@@ -44,56 +44,41 @@
         <link rel="stylesheet" href="../css/cupertino/jquery-ui-1.10.3.custom.css" />
         <link rel="stylesheet" type="text/css" href="../css/jquery.dataTables.css">
         <!---->
-        <title>SIALSS</title>
+        <title>SIALSS · Existencias por proyecto</title>
     </head>
     <body>
-        <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
+        <% String catTitulo = "Existencias por proyecto";
+           String catDescripcion = "Elige el proyecto y cómo agrupar: global por clave, por lote (con su tarima) o por ubicación (con tarima y bodega). Descarga el mismo detalle en Excel."; %>
+        <%@include file="../jspf/catalogoEncabezado.jspf" %>
+        <div class="container sialss-catv sialss-exi">
+            <section class="sialss-exi__filtros" aria-label="Filtros de la consulta">
+                <div class="sialss-exi__campo">
+                    <label for="Nombre">Proyecto</label>
+                    <select id="Nombre" name="Nombre" class="form-control"></select>
+                </div>
+                <fieldset class="sialss-exi__vista">
+                    <legend>Ver existencias</legend>
+                    <label><input type="radio" name="Consulta" value="1" checked> Global</label>
+                    <label><input type="radio" name="Consulta" value="2"> Por lote</label>
+                    <label><input type="radio" name="Consulta" value="3"> Por ubicación</label>
+                </fieldset>
+                <button type="button" class="sialss-boton sialss-boton--primario sialss-exi__descargar" id="Descargar">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+                    Descargar Excel
+                </button>
+                <button type="button" class="hidden" id="Mostrar">Mostrar todos</button>
+            </section>
 
-            <%@include file="../jspf/menuPrincipal.jspf"%>
-
-            <h5>
-                Consulta Existencias
-            </h5>
-            <div class="panel panel-success" style="overflow:scroll; width:102%;">
-                <div class="panel-body">
-                    <div class="row">
-                        <h5 class="col-sm-2">Seleccione Proyecto</h5>
-                        <div class="col-sm-3" >
-                            <select id="Nombre" name="Nombre" class="form-control">
-                            </select>
-                        </div>
-                        <div class="col-sm-3">
-                            <input type="radio" name="Consulta" id="Consulta" value="1" checked="">Global
-                            <input type="radio" name="Consulta" id="Consulta" value="2">Lote
-                            <input type="radio" name="Consulta" id="Consulta" value="3">Ubicación
-                        </div>
-                        <div class="hidden">
-                            <button type="hidden" class="btn btn-success btn-sm form-control" id="Mostrar">Mostrar Todos</button>
-                        </div>
-                        <div class="col-sm-2">
-                            <button type="button" class="btn btn-info btn-sm form-control" id="Descargar">Descargar</button>
-                        </div>
-                    </div>
-                </div>
-                <!--
-                Insumo a remisionar
-                -->
-                <div class="panel panel-success table-responsive" id="folDetalle"  >
-                    <br/>
-                    <div class="panel-body" id="tableTot" >
-                        <div id="dynamic"></div>
-                    </div>
-                </div>
-                <div style="display:none;" id="Registro">
-                    <div class="row">
-                        <label class="col-sm-2"><h4>Total : <samp id="total" /></h4></label>
-                    </div>
-                </div>
+            <div class="sialss-exi__totales" id="Registro" style="display:none;" aria-live="polite">
+                <div><span>Piezas en existencia</span><strong id="total"></strong></div>
+                <div><span>Claves con existencia</span><strong id="totalClave"></strong></div>
             </div>
+
+            <section class="sialss-exi__resultado" id="folDetalle" aria-label="Existencias">
+                <div id="tableTot"><div id="dynamic"><p class="sialss-exi__vacio">Elige un proyecto para ver sus existencias.</p></div></div>
+            </section>
         </div>
-        <br><br><br>
         <%@include file="../jspf/piePagina.jspf" %>
         <!-- 
     ================================================== -->
@@ -110,7 +95,7 @@
         <script src="../js/jquery.dataTables.min_1.js"></script>
         <script src="../js/select2.js" type="text/javascript"></script>
         <script src="../js/sweetalert.min.js" type="text/javascript"></script>
-        <script src="../js/existencia/ExistenciaProyecto_1.js"></script>
+        <script src="../js/existencia/ExistenciaProyecto_1.js?v=2"></script>
         <!--script src="js/jquery-1.9.1.js"></script-->
     </body>
 

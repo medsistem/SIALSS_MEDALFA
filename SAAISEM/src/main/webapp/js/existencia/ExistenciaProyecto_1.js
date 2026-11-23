@@ -4,7 +4,7 @@ $(document).ready(function () {
     $('#Descargar').click(function () {
         var ConsultaT = $('input:radio[name=Consulta]:checked').val();
         var Proyecto = $("#Nombre option:selected").val();
-        if (Proyecto === 0){
+        if (!Proyecto || Proyecto === "0") {
             swal("Seleccionar proyecto");
             return false;
         }
@@ -98,6 +98,7 @@ function MostrarTabla(data) {
         var Lugar = json[i].Lugar;
        // var fuenteF = json[i].fuenteF;
         var NomGen = json[i].NomGen;
+        var Tarima = json[i].Tarima || "";
         Contar = json[i].Contar;
         CantidadT = json[i].CantidadT;
         ContarClave = json[i].ContarClave;
@@ -108,10 +109,10 @@ function MostrarTabla(data) {
                 aDataSet.push([ClaPro, NomGen, Descripcion,Presentacion, Cantidad]);
                 break;
             case "2":
-                aDataSet.push([ClaPro, NomGen, Descripcion,Presentacion, Lote, Caducidad,Cantidad, Origen,Proveedor]);
+                aDataSet.push([ClaPro, NomGen, Descripcion,Presentacion, Lote, Caducidad, Tarima, Cantidad, Origen,Proveedor]);
                 break;
             case "3":
-                aDataSet.push([ClaPro, NomGen, Descripcion,Presentacion,Lote, Caducidad, Ubicacion, Cantidad, Origen, Lugar]);
+                aDataSet.push([ClaPro, NomGen, Descripcion,Presentacion,Lote, Caducidad, Ubicacion, Tarima, Cantidad, Origen, Lugar]);
                 break;
             default:
                 aDataSet.push([ClaPro, NomGen, Descripcion,Presentacion, Lote, Caducidad, Cantidad, Origen]);
@@ -120,7 +121,7 @@ function MostrarTabla(data) {
     }
 
     if (Contar > 0) {
-        $("#Registro").css("display", "block");
+        $("#Registro").css("display", "flex");
         $('#total').html(CantidadT);
         $('#totalClave').html(ContarClave);
     } else {
@@ -169,6 +170,7 @@ function MostrarTabla(data) {
                         {"sTitle": "Presentacion", "sClass": "center"},
                         {"sTitle": "Lote", "sClass": "center"},
                         {"sTitle": "Caducidad", "sClass": "center"},
+                        {"sTitle": "Tarima", "sClass": "center"},
                         {"sTitle": "Cantidad", "sClass": "center"},
                         {"sTitle": "Origen", "sClass": "center"},
                         {"sTitle": "Proveedor", "sClass": "center"}
@@ -196,6 +198,7 @@ function MostrarTabla(data) {
                         {"sTitle": "Lote", "sClass": "center"},
                         {"sTitle": "Caducidad", "sClass": "center"},
                         {"sTitle": "Ubicación", "sClass": "center"},
+                        {"sTitle": "Tarima", "sClass": "center"},
                         {"sTitle": "Cantidad", "sClass": "center"},
                         {"sTitle": "Origen", "sClass": "center"},
                         {"sTitle": "Bodega", "sClass": "center"}
