@@ -42,7 +42,7 @@
 
             <div class="text-center">
                 <br /><br /><br />
-                <img src="imagenes/LogoMedalfa.png" width="200" height="100" alt="Logo GNK claro2"/>
+                <img src="imagenes/mdf/LogoMedalfa.png" width="200" height="100" alt="Logo GNK claro2"/>
                 <br/><br/>
 
             </div>

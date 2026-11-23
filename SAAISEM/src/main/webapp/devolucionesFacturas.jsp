@@ -66,7 +66,7 @@
         <!---->
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.26" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.29" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body>
@@ -389,8 +389,8 @@
                                     <input name="ContraDevo<%=rset.getString("F_IdFact")%>" id="ContraDevo<%=rset.getString("F_IdFact")%>" class="form-control" type="password" onkeyup="validaContra(this.id);" />
                                 </div>
                             </div>
-                            <div style="display: none;" class="text-center" id="Loader">
-                                <img src="imagenes/ajax-loader-1.gif" height="150" />
+                            <div style="display: none;" class="text-center sialss-cargando" role="status" aria-label="Cargando" id="Loader">
+                                <img src="imagenes/carga%20info/sialss_cargando.gif" height="150" />
                             </div>
                             <div class="modal-footer">
                                 <button type="submit" class="btn btn-success" id="<%=rset.getString("F_IdFact")%>" disabled onclick="return validaDevolucion(this.id);" name="accion" value="devolucion">Devolver</button>

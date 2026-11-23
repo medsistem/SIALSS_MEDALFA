@@ -8,6 +8,10 @@
 	<parameter name="F_Obs" class="java.lang.String"/>
 	<parameter name="NombreResponsable" class="java.lang.String"/>
 	<parameter name="Folfact" class="java.lang.String"/>
+	<parameter name="LogoEmpresa" class="java.lang.String">
+		<parameterDescription><![CDATA[Ruta del logo de la empresa del proyecto (mx.medalfa.sialss.empresa.Empresas)]]></parameterDescription>
+		<defaultValueExpression><![CDATA["image/LogoMedalfa.png"]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[SELECT
 U.F_NomCli,
@@ -110,7 +114,7 @@ ORDER BY
 		<band height="117">
 			<image hAlign="Center" vAlign="Middle">
 				<reportElement uuid="3abcd692-39ba-487a-a02f-18421da2001c" x="2" y="0" width="108" height="25"/>
-				<imageExpression><![CDATA["image/LogoMedalfa.png"]]></imageExpression>
+				<imageExpression><![CDATA[$P{LogoEmpresa}]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement uuid="e3f6c11c-610f-4690-bf0b-9a8364e5aa58" x="447" y="1" width="43" height="14"/>

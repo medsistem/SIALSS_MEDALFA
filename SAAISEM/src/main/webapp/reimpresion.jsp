@@ -49,7 +49,7 @@
         <!---->
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.26" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.29" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body>
@@ -195,8 +195,8 @@
                                 </div>
                             </div>
 
-                            <div style="display: none;" class="text-center" id="Loader">
-                                <img src="imagenes/ajax-loader-1.gif" height="150" />
+                            <div style="display: none;" class="text-center sialss-cargando" role="status" aria-label="Cargando" id="Loader">
+                                <img src="imagenes/carga%20info/sialss_cargando.gif" height="150" />
                             </div>
                             <div class="modal-footer">
                                 <button type="submit" class="btn btn-success" onclick="return validaISEM();" name="accion" value="actualizarCB">Imprimir</button>
@@ -242,8 +242,8 @@
                                     <input type="password" name="contrasena" id="remiContraseña" class="form-control"  onkeyup="validaContra(this.id);" />
                                 </div>
                             </div>
-                            <div style="display: none;" class="text-center" id="LoaderRemi">
-                                <img src="imagenes/ajax-loader-1.gif" height="150" />
+                            <div style="display: none;" class="text-center sialss-cargando" role="status" aria-label="Cargando" id="LoaderRemi">
+                                <img src="imagenes/carga%20info/sialss_cargando.gif" height="150" />
                             </div>
                             <div class="modal-footer">
                                 <button type="submit" class="btn btn-success" onclick="return validaRemision();" name="accion" value="actualizarRemi" id="actualizaRemi" disabled>Actualizar</button>

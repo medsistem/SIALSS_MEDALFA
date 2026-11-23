@@ -10,12 +10,12 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>SIALSS · Sin permiso</title>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.26" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.29" rel="stylesheet">
     </head>
     <body class="sialss-login-pagina">
         <main class="sialss-login" aria-labelledby="titulo-sin-permiso">
             <div class="sialss-login__titulo">
-                <img src="<%=request.getContextPath()%>/imagenes/LogoMedalfa.png" alt="Medalfa" width="175" height="34">
+                <img src="<%=request.getContextPath()%>/imagenes/mdf/LogoMedalfa.png" alt="Medalfa" width="175" height="34">
                 <div><p class="sialss-login__sistema">SIALSS</p></div>
             </div>
             <h1 id="titulo-sin-permiso">Opción bloqueada</h1>

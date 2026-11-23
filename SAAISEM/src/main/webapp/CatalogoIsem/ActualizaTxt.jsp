@@ -315,8 +315,8 @@
                                                             <input type="text" class="form-control" required name="" id="ModalCosto2" />
                                                         </div>
                                                     </div>
-                                                    <div style="display: none;" class="text-center" id="Loader">
-                                                        <img src="imagenes/ajax-loader-1.gif" height="150" />
+                                                    <div style="display: none;" class="text-center sialss-cargando" role="status" aria-label="Cargando" id="Loader">
+                                                        <img src="imagenes/carga%20info/sialss_cargando.gif" height="150" />
                                                     </div>
                                                     <div class="modal-footer">
                                                         <button type="button" class="btn btn-success" onclick="return confirmaModal();" name="accion" value="CambiOrCost">Actualizar</button>
@@ -398,8 +398,8 @@
                                                                 </select>                                                            
                                                         </div>                                                        
                                                     </div>                                                    
-                                                    <div style="display: none;" class="text-center" id="Loader">
-                                                        <img src="imagenes/ajax-loader-1.gif" height="150" />
+                                                    <div style="display: none;" class="text-center sialss-cargando" role="status" aria-label="Cargando" id="Loader">
+                                                        <img src="imagenes/carga%20info/sialss_cargando.gif" height="150" />
                                                     </div>
                                                     <div class="modal-footer">
                                                         <button type="button" class="btn btn-success" onclick="return confirmaModalU();" name="accion" value="CambioUnidad">Actualizar</button>
@@ -416,8 +416,8 @@
                                 }catch(Exception e){}
                                 %>
                                 <!-- Modal --> 
-            <div style="display: none;" class="text-center" id="Loader">
-                <img src="../imagenes/ajax-loader-1.gif" height="150" />
+            <div style="display: none;" class="text-center sialss-cargando" role="status" aria-label="Cargando" id="Loader">
+                <img src="../imagenes/carga%20info/sialss_cargando.gif" height="150" />
             </div>
         <%@include file="../jspf/piePagina.jspf" %>
         <!-- 

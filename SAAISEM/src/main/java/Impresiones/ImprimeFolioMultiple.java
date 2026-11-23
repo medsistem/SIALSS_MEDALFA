@@ -223,6 +223,7 @@ public class ImprimeFolioMultiple extends HttpServlet {
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", usua);
                         parameters.put("F_Obs", F_Obs);
                         JasperPrint jasperPrint = JasperFillManager.fillReport(reportFile.getPath(), parameters, conexion);
@@ -237,6 +238,7 @@ public class ImprimeFolioMultiple extends HttpServlet {
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", usua);
                         parameters.put("F_Obs", F_Obs);
                         JasperPrint jasperPrint = JasperFillManager.fillReport(reportFile.getPath(), parameters, conexion);
@@ -356,6 +358,7 @@ public class ImprimeFolioMultiple extends HttpServlet {
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", usua);
                         parameters.put("F_Obs", F_Obs);
                         JasperPrint jasperPrint = JasperFillManager.fillReport(reportFile.getPath(), parameters, conexion);
@@ -370,6 +373,7 @@ public class ImprimeFolioMultiple extends HttpServlet {
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", usua);
                         parameters.put("F_Obs", F_Obs);
                         JasperPrint jasperPrint = JasperFillManager.fillReport(reportFile.getPath(), parameters, conexion);

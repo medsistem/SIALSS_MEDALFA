@@ -25,7 +25,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>SIALSS <%=loginModulo%> · Iniciar sesión</title>
-        <link href="<%=ctxLogin%>/css/sialss-app.css?v=2.0.26" rel="stylesheet">
+        <link href="<%=ctxLogin%>/css/sialss-app.css?v=2.0.29" rel="stylesheet">
     </head>
     <body class="sialss-login-pagina">
         <!-- Fondo animado: cadena de suministro de medicamento y material de curación -->
@@ -34,7 +34,7 @@
         </div>
         <main class="sialss-login" aria-labelledby="titulo-login">
             <div class="sialss-login__titulo">
-                <img src="<%=ctxLogin%>/imagenes/LogoMedalfa.png" alt="Medalfa" width="175" height="34">
+                <img src="<%=ctxLogin%>/imagenes/mdf/LogoMedalfa.png" alt="Medalfa" width="175" height="34">
                 <div>
                     <p class="sialss-login__sistema">SIALSS</p>
                     <p class="sialss-login__lema">Administración y logística para servicios de salud · <%=loginModulo%></p>

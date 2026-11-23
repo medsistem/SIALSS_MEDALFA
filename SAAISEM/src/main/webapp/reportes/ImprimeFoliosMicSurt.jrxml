@@ -91,6 +91,10 @@
 	<parameter name="ImagenControlado" class="java.lang.String"/>
 	<parameter name="TipoInsumo" class="java.lang.String"/>
 	<parameter name="BanTip" class="java.lang.String"/>
+	<parameter name="LogoEmpresa" class="java.lang.String">
+		<parameterDescription><![CDATA[Ruta del logo de la empresa del proyecto (mx.medalfa.sialss.empresa.Empresas)]]></parameterDescription>
+		<defaultValueExpression><![CDATA["image/LogoMedalfa.png"]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[CALL imprimefolio_surtido($P{Folfact},$P{TipoInsumo},$P{BanTip})]]>
 	</queryString>
@@ -233,7 +237,7 @@
 			</textField>
 			<image hAlign="Center" vAlign="Middle">
 				<reportElement uuid="158d3a02-929c-4835-975c-bdf0750b3bfb" x="1" y="0" width="105" height="35"/>
-				<imageExpression><![CDATA["image/LogoMedalfa.png"]]></imageExpression>
+				<imageExpression><![CDATA[$P{LogoEmpresa}]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement uuid="7da0a11a-02f5-4927-a68c-cf6a6b561d0b" x="189" y="-1" width="184" height="13"/>

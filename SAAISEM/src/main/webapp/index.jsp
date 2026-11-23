@@ -4,9 +4,9 @@
 <%
     String ctx = request.getContextPath();
     String[][] accesos = {
-        {"Almacén", "indexalmacen.jsp", "imagenes/alm6.jpg",
+        {"Almacén", "indexalmacen.jsp", "imagenes/inicio%20de%20pagina/alm6.jpg",
             "Entradas, inventario, remisiones, cargas de archivos, reportes y catálogos del almacén."},
-        {"Compras", "indexCompras.jsp", "imagenes/alm7.jpg",
+        {"Compras", "indexCompras.jsp", "imagenes/inicio%20de%20pagina/alm7.jpg",
             "Órdenes de compra, proveedores, puntos de entrega y seguimiento de lo recibido."},
         {"Auditoría", "indexAuditoria.jsp", "",
             "Consulta de órdenes de compra, existencias y reportes para revisión."}};
@@ -17,7 +17,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>SIALSS · Inicio</title>
-        <link href="<%=ctx%>/css/sialss-app.css?v=2.0.26" rel="stylesheet">
+        <link href="<%=ctx%>/css/sialss-app.css?v=2.0.29" rel="stylesheet">
     </head>
     <body class="sialss-login-pagina sialss-inicio-pagina">
         <div class="sialss-login-fondo" aria-hidden="true">
@@ -25,7 +25,7 @@
         </div>
         <main class="sialss-inicio" aria-labelledby="titulo-inicio">
             <header class="sialss-inicio__encabezado">
-                <img src="<%=ctx%>/imagenes/LogoMedalfa.png" alt="Medalfa" width="175" height="34">
+                <img src="<%=ctx%>/imagenes/mdf/LogoMedalfa.png" alt="Medalfa" width="175" height="34">
                 <div>
                     <p class="sialss-login__sistema">SIALSS</p>
                     <p class="sialss-login__lema">Sistema Integral de Administración y Logística para Servicios de Salud</p>

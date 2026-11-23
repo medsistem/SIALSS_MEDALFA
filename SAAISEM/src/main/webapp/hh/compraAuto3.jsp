@@ -1784,8 +1784,8 @@
 
                                 </div>
                             </div>
-                            <div class="text-center" id="imagenCarga" style="display: none;" > 
-                                <img src="../imagenes/ajax-loader-1.gif">
+                            <div class="text-center sialss-cargando" role="status" aria-label="Cargando" id="imagenCarga" style="display: none;" > 
+                                <img src="../imagenes/carga%20info/sialss_cargando.gif">
                             </div>
                         </div>
                         <div class="modal-footer">

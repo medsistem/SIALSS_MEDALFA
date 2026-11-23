@@ -7,6 +7,10 @@
 	<parameter name="oc" class="java.lang.String"/>
 	<parameter name="remision" class="java.lang.String"/>
 	<parameter name="Imagen" class="java.lang.String"/>
+	<parameter name="LogoEmpresa" class="java.lang.String">
+		<parameterDescription><![CDATA[Ruta del logo de la empresa del proyecto (mx.medalfa.sialss.empresa.Empresas)]]></parameterDescription>
+		<defaultValueExpression><![CDATA[null]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[SELECT * FROM tb_cajasmarbetes WHERE F_ClaDoc = $P{documento} AND F_OrdCom = $P{oc} AND F_FolRemi = $P{remision};]]>
 	</queryString>
@@ -78,6 +82,12 @@
 	</pageHeader>
 	<detail>
 		<band height="243" splitType="Stretch">
+			<image scaleImage="RetainShape" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement uuid="a5fd5e07-075d-4452-8d02-d0ea414fad16" x="82" y="224" width="140" height="19">
+					<printWhenExpression><![CDATA[$P{LogoEmpresa} != null]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{LogoEmpresa}]]></imageExpression>
+			</image>
 			<textField pattern="dd/MM/yyyy">
 				<reportElement uuid="8e17b574-0f97-46a6-b856-36bacffbe546" x="82" y="207" width="113" height="17"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">

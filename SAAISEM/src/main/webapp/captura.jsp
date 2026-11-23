@@ -822,8 +822,8 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <!-- En duda -->
-                            <div id="imgCarga" class="text-center" style="display: none">
-                                <img src="imagenes/ajax-loader-1.gif" />
+                            <div id="imgCarga" class="text-center sialss-cargando" role="status" aria-label="Cargando" style="display: none">
+                                <img src="imagenes/carga%20info/sialss_cargando.gif" />
                             </div>
                             <%
                                 if (Cuenta == 0) {

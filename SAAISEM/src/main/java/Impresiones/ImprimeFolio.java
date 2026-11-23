@@ -169,6 +169,7 @@ public class ImprimeFolio extends HttpServlet {
                         reportFile = new File(context.getRealPath("/reportes/ImprimeFoliosIsemCero.jasper"));
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", usua);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("Imgape", Imgape);
@@ -219,6 +220,7 @@ public class ImprimeFolio extends HttpServlet {
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", usua);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("Imgape", Imgape);
@@ -242,6 +244,7 @@ public class ImprimeFolio extends HttpServlet {
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", usua);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("RedFria", RedFria);
@@ -274,6 +277,7 @@ public class ImprimeFolio extends HttpServlet {
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
                     Map parameters = new HashMap();
                     parameters.put("Folfact", remis);
+                    parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                     parameters.put("Usuario", usua);
                     parameters.put("F_Obs", F_Obs);
                     parameters.put("Imgape", Imgape);
@@ -315,6 +319,7 @@ public class ImprimeFolio extends HttpServlet {
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", usua);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("Imgape", Imgape);
@@ -355,6 +360,7 @@ public class ImprimeFolio extends HttpServlet {
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", usua);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("Imgape", Imgape);
@@ -390,6 +396,7 @@ public class ImprimeFolio extends HttpServlet {
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", usua);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("Imgape", Imgape);
@@ -424,6 +431,7 @@ public class ImprimeFolio extends HttpServlet {
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", usua);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("Imgape", Imgape);

@@ -52,7 +52,7 @@
             }
         </style>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.26" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.29" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body>
@@ -471,7 +471,7 @@
          
             $('#btn-distribuir').click(function () {
                 // add loading image to div
-                $('#loading').html('<img src="img/ajax-loader-1.gif" width="10%" height="10%">');
+                $('#loading').html('<div class="sialss-cargando" role="status" aria-label="Cargando"><img src="../imagenes/carga%20info/sialss_cargando.gif" alt="Cargando"></div>');
                 // run ajax request
             $.ajax({
                 type: "GET",

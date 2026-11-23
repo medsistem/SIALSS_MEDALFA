@@ -84,7 +84,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="text-center" id="imagenCarga">
-                            <img src="${generalContext}/imagenes/ajax-loader-1.gif" alt="" />
+                            <img src="${generalContext}/imagenes/carga%20info/sialss_cargando.gif" alt="" />
                         </div>
                     </div>
                     <div class="modal-footer">

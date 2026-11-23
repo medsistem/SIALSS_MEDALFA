@@ -17,15 +17,19 @@
     mx.medalfa.sialss.seguridad.Acceso sialssAcceso = mx.medalfa.sialss.seguridad.PoliticaSesion.acceso(session);
     String sialssMenu = sialssAcceso != null ? sialssAcceso.menu : "main_menu.jsp";
     String sialssLogin = sialssAcceso != null ? sialssAcceso.paginaLogin : "indexalmacen.jsp";
+    // Logo de la empresa del proyecto con el que trabaja el usuario (Configuración › Selección de Empresa); si no, Medalfa.
+    mx.medalfa.sialss.empresa.Empresas.LogoBarra sialssLogo = mx.medalfa.sialss.empresa.Empresas.logoBarra(session);
+    String sialssLogoNombre = sialssLogo.nombre().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+    String sialssProyecto = mx.medalfa.sialss.config.ProyectoUsuario.html(sialssLogo.proyecto());
 %>
-<link href="<%=sialssCtx%>/css/sialss-app.css?v=2.0.26" rel="stylesheet">
+<link href="<%=sialssCtx%>/css/sialss-app.css?v=2.0.29" rel="stylesheet">
 <header class="sialss-barra" id="sialss-barra">
     <button type="button" class="sialss-barra__alternar" id="sialss-alternar-menu" aria-controls="sialss-menu" aria-expanded="true">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span class="sr-only" id="sialss-alternar-texto">Ocultar menú</span>
     </button>
     <a class="sialss-barra__marca" href="<%=sialssCtx%>/<%=sialssMenu%>">
-        <span class="sialss-barra__logo"><img src="<%=sialssCtx%>/imagenes/LogoMedalfa.png" alt="Medalfa" width="113" height="22"></span>
+        <span class="sialss-barra__logo<%=sialssLogo.ruta().equals(mx.medalfa.sialss.empresa.Empresas.LOGO_BARRA_BASE) ? "" : " sialss-barra__logo--empresa"%>" title="<%=sialssLogoNombre%>"><img src="<%=sialssCtx%>/<%=sialssLogo.ruta()%>" alt="<%=sialssLogoNombre%>" height="22"></span>
         <span>SIALSS</span>
     </a>
     <span class="sialss-barra__lema">Administración y logística para servicios de salud</span>
@@ -38,6 +42,7 @@
         <div class="sialss-barra__desplegable" id="sialss-menu-usuario" hidden>
             <div class="sialss-barra__desplegable-nombre"><%=sialssNombre%></div>
             <div class="sialss-barra__desplegable-rol">Usuario: <%=sialssUsuario%></div>
+            <% if (!sialssProyecto.isEmpty()) { %><div class="sialss-barra__desplegable-rol">Proyecto: <%=sialssProyecto%> · Empresa: <%=sialssLogoNombre%></div><% } %>
             <a class="sialss-boton" href="<%=sialssCtx%>/<%=sialssLogin%>">Cerrar sesión</a>
         </div>
     </div>

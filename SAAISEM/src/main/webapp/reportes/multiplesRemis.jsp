@@ -159,6 +159,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                         File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsemCero.jasper"));
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", User);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("RedFria", RedFria);
@@ -196,6 +197,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                         File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsemReceta.jasper"));
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", User);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("Imgape", Imgape);
@@ -232,6 +234,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                             File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                             Map parameters = new HashMap();
                             parameters.put("Folfact", remis);
+                            parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                             parameters.put("Usuario", User);
                             parameters.put("F_Obs", F_Obs);
                             parameters.put("Imgape", Imgape);
@@ -274,6 +277,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                             File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                             Map parameters = new HashMap();
                             parameters.put("Folfact", remis);
+                            parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                             parameters.put("Usuario", User);
                             parameters.put("F_Obs", F_Obs);
                             parameters.put("Imgape", Imgape);
@@ -315,6 +319,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                             File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                             Map parameters = new HashMap();
                             parameters.put("Folfact", remis);
+                            parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                             parameters.put("Usuario", User);
                             parameters.put("F_Obs", F_Obs);
                             parameters.put("Imgape", Imgape);
@@ -352,6 +357,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                             File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                             Map parameters = new HashMap();
                             parameters.put("Folfact", remis);
+                            parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                             parameters.put("Usuario", User);
                             parameters.put("F_Obs", F_Obs);
                             parameters.put("Imgape", Imgape);
@@ -392,6 +398,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                             File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                             Map parameters = new HashMap();
                             parameters.put("Folfact", remis);
+                            parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                             parameters.put("Usuario", User);
                             parameters.put("F_Obs", F_Obs);
                             parameters.put("Imgape", Imgape);
@@ -430,6 +437,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                             File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                             Map parameters = new HashMap();
                             parameters.put("Folfact", remis);
+                            parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                             parameters.put("Usuario", User);
                             parameters.put("F_Obs", F_Obs);
                             parameters.put("Imgape", Imgape);
@@ -468,6 +476,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                             File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                             Map parameters = new HashMap();
                             parameters.put("Folfact", remis);
+                            parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                             parameters.put("Usuario", User);
                             parameters.put("F_Obs", F_Obs);
                             parameters.put("Imgape", Imgape);
@@ -503,6 +512,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                             File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                             Map parameters = new HashMap();
                             parameters.put("Folfact", remis);
+                            parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                             parameters.put("Usuario", User);
                             parameters.put("F_Obs", F_Obs);
                             parameters.put("Imgape", Imgape);
@@ -541,6 +551,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                             File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                             Map parameters = new HashMap();
                             parameters.put("Folfact", remis);
+                            parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                             parameters.put("Usuario", User);
                             parameters.put("F_Obs", F_Obs);
                             parameters.put("Imgape", Imgape);
@@ -579,6 +590,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                             File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                             Map parameters = new HashMap();
                             parameters.put("Folfact", remis);
+                            parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                             parameters.put("Usuario", User);
                             parameters.put("F_Obs", F_Obs);
                             parameters.put("Imgape", Imgape);
@@ -746,6 +758,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                         File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", User);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("Imgape", Imgape);
@@ -776,6 +789,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                         File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsemReceta.jasper"));
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", User);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("Imgape", Imgape);
@@ -871,6 +885,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                         File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", User);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("Imgape", Imgape);
@@ -966,6 +981,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                         File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", User);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("RedFria", RedFria);
@@ -1060,6 +1076,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                         File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                         Map parameters = new HashMap();
                         parameters.put("Folfact", remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", User);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("RedFria", RedFria);
@@ -1163,6 +1180,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                         File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                         Map parameters = new HashMap();
                         parameters.put("Folfact", Nomenclatura + remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", User);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("RedFria", RedFria);
@@ -1190,6 +1208,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                         File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsemReceta.jasper"));
                         Map parameters = new HashMap();
                         parameters.put("Folfact", Nomenclatura + remis);
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", User);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("RedFria", RedFria);
@@ -1278,6 +1297,7 @@ ResultSet DatosRedF = con.consulta("SELECT COUNT(*) FROM tb_redfria r INNER JOIN
                         File reportFile = new File(application.getRealPath("/reportes/ImprimeFoliosIsem.jasper"));
                         Map parameters = new HashMap();
                         parameters.put("Folfact", Nomenclatura + remis+"-RF");
+                        parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoRemision(request.getServletContext(), remis)); // logo de la empresa del proyecto
                         parameters.put("Usuario", User);
                         parameters.put("F_Obs", F_Obs);
                         parameters.put("RedFria", RedFria);

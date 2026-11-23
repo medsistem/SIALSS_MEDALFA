@@ -42,7 +42,7 @@
             <%@include file="jspf/menuPrincipal.jspf" %>
             <div class="text-center">
                 <br /><br /><br />
-                <img src="imagenes/LogoMedalfa.png" class="img-fluid" width="200" height="100" alt="Logo GNK claro2" />
+                <img src="imagenes/mdf/LogoMedalfa.png" class="img-fluid" width="200" height="100" alt="Logo GNK claro2" />
                 <br/>
 
             </div>

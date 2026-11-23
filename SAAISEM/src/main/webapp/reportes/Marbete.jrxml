@@ -20,6 +20,10 @@
 	<parameter name="F_FolRemi" class="java.lang.String">
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
 	</parameter>
+	<parameter name="LogoEmpresa" class="java.lang.String">
+		<parameterDescription><![CDATA[Ruta del logo de la empresa del proyecto (mx.medalfa.sialss.empresa.Empresas)]]></parameterDescription>
+		<defaultValueExpression><![CDATA[null]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[SELECT * FROM tb_marbetes where F_OrdCom = $P{F_OrdCom}]]>
 	</queryString>
@@ -49,6 +53,12 @@
 	</field>
 	<detail>
 		<band height="558">
+			<image scaleImage="RetainShape" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement uuid="69d5647a-fddf-42e4-99fa-922e47e3670e" x="110" y="486" width="240" height="66">
+					<printWhenExpression><![CDATA[$P{LogoEmpresa} != null]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{LogoEmpresa}]]></imageExpression>
+			</image>
 			<image hAlign="Center">
 				<reportElement uuid="a3c2fa31-8e1f-474e-b3ec-c11dfea65b20" x="12" y="195" width="303" height="286"/>
 				<imageExpression><![CDATA[com.google.zxing.client.j2se.MatrixToImageWriter.toBufferedImage(

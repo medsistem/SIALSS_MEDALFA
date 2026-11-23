@@ -82,7 +82,7 @@
         <!---->
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.26" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.29" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body>
@@ -276,7 +276,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="text-center" id="imagenCarga">
-                            <img src="../imagenes/ajax-loader-1.gif" alt="" />
+                            <img src="../imagenes/carga%20info/sialss_cargando.gif" alt="" />
                         </div>
                     </div>
                     <div class="modal-footer">

@@ -292,8 +292,8 @@
                                             <input name="ContraCancel<c:out value="${detalle.folio}" /><c:out value="${detalle.idproyecto}" />" id="ContraCancel<c:out value="${detalle.folio}" /><c:out value="${detalle.idproyecto}" />" class="form-control" type="password" onkeyup="validaContra(this.id);" />
                                         </div>
                                     </div>
-                                    <div style="display: none;" class="text-center" id="Loader">
-                                        <img src="imagenes/ajax-loader-1.gif" height="150" />
+                                    <div style="display: none;" class="text-center sialss-cargando" role="status" aria-label="Cargando" id="Loader">
+                                        <img src="imagenes/carga%20info/sialss_cargando.gif" height="150" />
                                     </div>
                                     <div class="modal-footer">
                                         <button type="submit" class="btn btn-success" id="<c:out value="${detalle.folio}" /><c:out value="${detalle.idproyecto}" />" disabled onclick="return validaCancel(this.id);" name="accion" value="CancelarFolio">Cancelar</button>

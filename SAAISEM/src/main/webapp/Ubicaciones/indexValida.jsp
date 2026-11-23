@@ -56,7 +56,7 @@
             <form name ="form" id="forma-login" class="marco" action="../ServletK" method="post" >
                 <!--label for="username" class="uname" data-icon="u" > Your email or username </label-->
                 <div class="row">
-                    <div class="col-md-4"><img src="../imagenes/GNKL_Small.jpg" ></div>
+                    <div class="col-md-4"><img src="../imagenes/gnkl/GNKL_Small.JPG" ></div>
                     <div class="col-md-8"><h2>Validar Usuario</h2></div>
 
                 </div>

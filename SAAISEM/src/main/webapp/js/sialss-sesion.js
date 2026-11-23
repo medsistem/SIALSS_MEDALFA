@@ -70,7 +70,7 @@
     d.innerHTML =
       '<form class="sialss-login sialss-bloqueo__tarjeta" novalidate>' +
       '  <div class="sialss-login__titulo">' +
-      '    <img src="' + ctx + '/imagenes/LogoMedalfa.png" alt="Medalfa" width="175" height="34">' +
+      '    <img src="' + ctx + '/imagenes/mdf/LogoMedalfa.png" alt="Medalfa" width="175" height="34">' +
       '    <div><p class="sialss-login__sistema">SIALSS</p><p class="sialss-login__lema">Sesión bloqueada</p></div>' +
       '  </div>' +
       '  <h1 id="sialss-bloqueo-titulo">Pantalla bloqueada</h1>' +

@@ -55,7 +55,7 @@ System.out.println("Concentrado por ruta");
         <hr/>        
         <div class="row" id="divImagen">
             <div class="text-center">
-                <!--img src="imagenes/ajax-loader-1.gif" width="100" /-->
+                <!--img src="imagenes/carga%20info/sialss_cargando.gif" width="100" /-->
             </div>
         </div>
         <table class="table table-bordered table-condensed table-striped" id="tbConcentrados">

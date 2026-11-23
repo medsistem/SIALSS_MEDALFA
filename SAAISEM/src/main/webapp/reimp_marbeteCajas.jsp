@@ -84,6 +84,7 @@
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
     Map parameters = new HashMap();
     parameters.put("documento", folio_gnk);
+    parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoCompra(request.getServletContext(), folio_gnk)); // logo de la empresa del proyecto
     parameters.put("oc", request.getParameter("F_OrdCom"));
     parameters.put("remision", request.getParameter("F_FolRemi"));
     /*Enviamos la ruta del reporte, los parámetros y la conexión(objeto Connection)*/

@@ -163,8 +163,8 @@
                     </div>
                 </div>
             </form>
-            <div style="display: none;" class="text-center" id="Loader">
-                <img src="images/ajax-loader-1.gif" height="150" alt="gif" />
+            <div style="display: none;" class="text-center sialss-cargando" role="status" aria-label="Cargando" id="Loader">
+                <img src="imagenes/carga%20info/sialss_cargando.gif" height="150" alt="gif" />
                
             </div>
         </div>

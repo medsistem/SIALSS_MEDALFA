@@ -53,7 +53,7 @@
         
         
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.26" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.29" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body>
@@ -223,7 +223,7 @@
                     var dir = 'jsp/consultas.jsp?ban=32&cb=' + cbm + ''
                 }
                 
-           $('#loading').html('<img src="img/ajax-loader-1.gif" width="10%" height="10%">');
+           $('#loading').html('<div class="sialss-cargando" role="status" aria-label="Cargando"><img src="../imagenes/carga%20info/sialss_cargando.gif" alt="Cargando"></div>');
                 
             $.ajax({
                 url: dir,
@@ -364,7 +364,7 @@
                     var dir = 'jsp/consultas.jsp?ban=32&cb=' + cbm + ''
                 }
                 
-              $('#loading').html('<img src="img/ajax-loader-1.gif" width="10%" height="10%">');
+              $('#loading').html('<div class="sialss-cargando" role="status" aria-label="Cargando"><img src="../imagenes/carga%20info/sialss_cargando.gif" alt="Cargando"></div>');
                 // run ajax request
             $.ajax({
                 url: dir,
@@ -474,7 +474,7 @@
             $("#btn-ubi").click(function() {
                 var dir = 'jsp/consultas.jsp?ban=24'
 
-              $('#loading').html('<img src="img/ajax-loader-1.gif" width="10%" height="10%">');
+              $('#loading').html('<div class="sialss-cargando" role="status" aria-label="Cargando"><img src="../imagenes/carga%20info/sialss_cargando.gif" alt="Cargando"></div>');
                 // run ajax request
             $.ajax({
                 url: dir,
@@ -586,7 +586,7 @@
             $("#btn-mostrar").click(function() {
                 var dir = 'jsp/consultas.jsp?ban=29'
                 
-               $('#loading').html('<img src="img/ajax-loader-1.gif" width="10%" height="10%">');
+               $('#loading').html('<div class="sialss-cargando" role="status" aria-label="Cargando"><img src="../imagenes/carga%20info/sialss_cargando.gif" alt="Cargando"></div>');
                 // run ajax request
             $.ajax({
                 url: dir,
@@ -713,7 +713,7 @@
                     var dir = 'jsp/consultas.jsp?ban=23&cb=' + cb + ''
                 }
 
-                       $('#loading').html('<img src="img/ajax-loader-1.gif" width="10%" height="10%">');
+                       $('#loading').html('<div class="sialss-cargando" role="status" aria-label="Cargando"><img src="../imagenes/carga%20info/sialss_cargando.gif" alt="Cargando"></div>');
                 // run ajax request
             $.ajax({
                 url: dir,
@@ -818,7 +818,7 @@
             $("#btn-ubi2").click(function() {
                 var dir = 'jsp/consultas.jsp?ban=24'
 
-                       $('#loading').html('<img src="img/ajax-loader-1.gif" width="10%" height="10%">');
+                       $('#loading').html('<div class="sialss-cargando" role="status" aria-label="Cargando"><img src="../imagenes/carga%20info/sialss_cargando.gif" alt="Cargando"></div>');
                 // run ajax request
             $.ajax({
                 url: dir,
@@ -926,7 +926,7 @@
             $("#btn-mostrar2").click(function() {
                 var dir = 'jsp/consultas.jsp?ban=29'
 
-                     $('#loading').html('<img src="img/ajax-loader-1.gif" width="10%" height="10%">');
+                     $('#loading').html('<div class="sialss-cargando" role="status" aria-label="Cargando"><img src="../imagenes/carga%20info/sialss_cargando.gif" alt="Cargando"></div>');
                 // run ajax request
             $.ajax({
                 url: dir,
@@ -1109,7 +1109,7 @@
                     var dir = 'jsp/consultas.jsp?ban=41&cb=' + cbm + ''
                 }
 
-               $('#loading').html('<img src="img/ajax-loader-1.gif" width="10%" height="10%">');
+               $('#loading').html('<div class="sialss-cargando" role="status" aria-label="Cargando"><img src="../imagenes/carga%20info/sialss_cargando.gif" alt="Cargando"></div>');
                 // run ajax request
             $.ajax({
                 url: dir,
@@ -1218,7 +1218,7 @@
             $("#btn-mostrarq").click(function() {
                 var dir = 'jsp/consultas.jsp?ban=42'
               
-               $('#loading').html('<img src="img/ajax-loader-1.gif" width="10%" height="10%">');
+               $('#loading').html('<div class="sialss-cargando" role="status" aria-label="Cargando"><img src="../imagenes/carga%20info/sialss_cargando.gif" alt="Cargando"></div>');
                 // run ajax request
             $.ajax({
                 url: dir,

@@ -66,7 +66,7 @@
         
         <title>SIALSS</title>
                 <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.26" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.29" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
 	<body id="dt_example">
@@ -175,7 +175,7 @@
                         if (tipo =='-Seleccione-'){
                             return false;
                         }else{
-                            $('#loading').html('<img src="img/ajax-loader-1.gif" width="10%" height="10%">');
+                            $('#loading').html('<div class="sialss-cargando" role="status" aria-label="Cargando"><img src="../imagenes/carga%20info/sialss_cargando.gif" alt="Cargando"></div>');
                             $.ajax({
                                 type: "GET",
                                 dataType: "json",

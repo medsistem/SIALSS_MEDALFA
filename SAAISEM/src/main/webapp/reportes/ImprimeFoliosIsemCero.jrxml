@@ -12,6 +12,10 @@
 	<parameter name="Proyecto" class="java.lang.String"/>
 	<parameter name="Imgape" class="java.lang.String"/>
 	<parameter name="BanTip" class="java.lang.String"/>
+	<parameter name="LogoEmpresa" class="java.lang.String">
+		<parameterDescription><![CDATA[Ruta del logo de la empresa del proyecto (mx.medalfa.sialss.empresa.Empresas)]]></parameterDescription>
+		<defaultValueExpression><![CDATA["image/LogoMedalfa.png"]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[CALL imprimefoliocero($P{Folfact},$P{TipoInsumo},$P{Proyecto})]]>
 	</queryString>
@@ -93,7 +97,7 @@
 		<band height="114">
 			<image hAlign="Center" vAlign="Middle">
 				<reportElement uuid="3abcd692-39ba-487a-a02f-18421da2001c" x="2" y="0" width="127" height="23"/>
-				<imageExpression><![CDATA["image/LogoMedalfa.png"]]></imageExpression>
+				<imageExpression><![CDATA[$P{LogoEmpresa}]]></imageExpression>
 			</image>
 			<textField isStretchWithOverflow="true" pattern="00000">
 				<reportElement uuid="b02bb1b0-aed4-49c4-9bd2-651ce8ebfd63" x="477" y="37" width="84" height="11"/>

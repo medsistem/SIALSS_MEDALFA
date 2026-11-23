@@ -405,8 +405,8 @@
                                     <input name="ContraCancel<%=rset.getString(1)%>" id="ContraCancel<%=rset.getString(1)%>" class="form-control" type="password" onkeyup="validaContra(this.id);" />
                                 </div>
                             </div>
-                            <div style="display: none;" class="text-center" id="Loader">
-                                <img src="imagenes/ajax-loader-1.gif" height="150" />
+                            <div style="display: none;" class="text-center sialss-cargando" role="status" aria-label="Cargando" id="Loader">
+                                <img src="imagenes/carga%20info/sialss_cargando.gif" height="150" />
                             </div>
                             <div class="modal-footer">
                                 <button type="submit" class="btn btn-success" id="<%=rset.getString(1)%>" disabled onclick="return validaCancel(this.id);" name="accion" value="CancelarFolio">Cancelar</button>

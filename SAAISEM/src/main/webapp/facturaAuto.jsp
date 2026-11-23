@@ -212,7 +212,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="text-center" id="imagenCarga">
-                            <img src="imagenes/ajax-loader-1.gif" />
+                            <img src="imagenes/carga%20info/sialss_cargando.gif" />
                         </div>
                     </div>
                     <div class="modal-footer">

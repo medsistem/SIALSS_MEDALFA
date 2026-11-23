@@ -48,7 +48,7 @@
         parameters.put("Clave", Clave);
         parameters.put("Lote", Lote);
         parameters.put("Proyecto", Proyecto);
-        parameters.put("Logo", application.getRealPath("/reportes/image/LogoMedalfa.png"));
+        parameters.put("Logo", mx.medalfa.sialss.empresa.Empresas.logoProyecto(application, Proyecto)); // logo de la empresa del proyecto (antes siempre Medalfa)
 
         /*Enviamos la ruta del reporte, los parámetros y la conexión(objeto Connection)*/
         byte[] bytes = JasperRunManager.runReportToPdf(reportFile.getPath(), parameters, conexion);

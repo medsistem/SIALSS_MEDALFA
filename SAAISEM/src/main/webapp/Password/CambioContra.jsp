@@ -165,8 +165,8 @@
                 </div>
                 <br/>
             </form>
-                    <div style="display: none;" class="text-center" id="Loader">
-                        <img src="images/ajax-loader-1.gif" height="150" />
+                    <div style="display: none;" class="text-center sialss-cargando" role="status" aria-label="Cargando" id="Loader">
+                        <img src="../imagenes/carga%20info/sialss_cargando.gif" height="150" />
                     </div>
             <div id="pswd_info">
                 <h4>Requerimiento del password:</h4>

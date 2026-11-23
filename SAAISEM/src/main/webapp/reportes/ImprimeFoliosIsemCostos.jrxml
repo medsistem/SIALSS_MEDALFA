@@ -10,6 +10,10 @@
 	<parameter name="ImagenControlado" class="java.lang.String"/>
 	<parameter name="CargoResponsable" class="java.lang.String"/>
 	<parameter name="NombreResponsable" class="java.lang.String"/>
+	<parameter name="LogoEmpresa" class="java.lang.String">
+		<parameterDescription><![CDATA[Ruta del logo de la empresa del proyecto (mx.medalfa.sialss.empresa.Empresas)]]></parameterDescription>
+		<defaultValueExpression><![CDATA["image/LogoMedalfa.png"]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[SELECT F_NomCli, F_Direc, F_ClaDoc, F_FecEnt, F_ClaPro, F_DesPro, F_ClaLot, F_FecCad, FORMAT(F_CantReq, 0) AS F_CantReq, FORMAT(F_CantSur, 0) AS F_CantSur, FORMAT(F_Costo, 2) AS F_Costo, CASE WHEN LENGTH(F_Monto) > 7 THEN CONCAT( "$ ", REPLACE ( SUBSTR( F_Monto, 1, LENGTH(F_Monto) - 7 ), ",", "'" ), SUBSTR( F_Monto, LENGTH(F_Monto) - 6, LENGTH(F_Monto))) ELSE CONCAT("$ ", FORMAT(F_Monto, 2)) END AS F_Monto, F_Obs, F_Obs AS Observa, F_Elabo, F_Razon, F_Proyecto, F_Piezas, CASE WHEN LENGTH(F_MontoT) > 7 THEN CONCAT( "$ ", REPLACE ( SUBSTR( F_MontoT, 1, LENGTH(F_MontoT) - 7 ), ",", "'" ), SUBSTR( F_MontoT, LENGTH(F_MontoT) - 6, LENGTH(F_MontoT))) ELSE CONCAT("$ ", FORMAT(F_MontoT, 2)) END AS F_MontoT, CASE WHEN LENGTH(F_Iva) > 7 THEN CONCAT( "$ ", REPLACE ( SUBSTR(F_Iva, 1, LENGTH(F_Iva) - 7), ",", "'" ), SUBSTR( F_Iva, LENGTH(F_Iva) - 6, LENGTH(F_Iva))) ELSE CONCAT("$ ", FORMAT(F_Iva, 2)) END AS F_Iva, UPPER(F_Letra) AS F_Letra, CASE WHEN LENGTH(F_Subtotal) > 7 THEN CONCAT( "$ ", REPLACE ( SUBSTR( F_Subtotal, 1, LENGTH(F_Subtotal) - 7 ), ",", "'" ), SUBSTR( F_Subtotal, LENGTH(F_Subtotal) - 6, LENGTH(F_Subtotal))) ELSE CONCAT("$ ", FORMAT(F_Subtotal, 2)) END AS F_Subtotal, F_Presentacion, F_Contrato, F_OC, F_RedF, F_Encabezado, F_Folio, F_Juris, F_Muni, F_ClaCli, F_Clues FROM tb_imprefolio WHERE F_ClaDoc=$P{Folfact} AND F_User=$P{Usuario} ORDER BY F_RedF ASC, F_ClaPro+0]]>
 	</queryString>
@@ -101,7 +105,7 @@
 		<band height="106">
 			<image hAlign="Center" vAlign="Middle">
 				<reportElement uuid="3abcd692-39ba-487a-a02f-18421da2001c" x="2" y="0" width="108" height="28"/>
-				<imageExpression><![CDATA["image/LogoMedalfa.png"]]></imageExpression>
+				<imageExpression><![CDATA[$P{LogoEmpresa}]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement uuid="7da0a11a-02f5-4927-a68c-cf6a6b561d0b" x="181" y="0" width="184" height="11"/>

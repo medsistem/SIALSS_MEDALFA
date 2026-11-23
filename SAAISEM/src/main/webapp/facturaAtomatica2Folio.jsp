@@ -539,7 +539,7 @@ System.out.println("ya me sali");
                     </div>
                     <div class="modal-body">
                         <div class="text-center" id="imagenCarga">
-                            <img src="imagenes/ajax-loader-1.gif" alt="" />
+                            <img src="imagenes/carga%20info/sialss_cargando.gif" alt="" />
                         </div>
                     </div>
                     <div class="modal-footer">

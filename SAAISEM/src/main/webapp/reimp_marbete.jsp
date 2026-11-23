@@ -102,6 +102,7 @@
      cualquier cadena de texto ya que solo seguiremos el formato del método runReportToPdf*/
     Map parameters = new HashMap();
     parameters.put("folmar", folio_gnk);
+    parameters.put(mx.medalfa.sialss.empresa.Empresas.PARAMETRO, mx.medalfa.sialss.empresa.Empresas.logoCompra(request.getServletContext(), folio_gnk)); // logo de la empresa del proyecto
     parameters.put("F_OrdCom", request.getParameter("F_OrdCom"));
     /*Enviamos la ruta del reporte, los parámetros y la conexión(objeto Connection)*/
     byte[] bytes = JasperRunManager.runReportToPdf(reportFile.getPath(), parameters, conexion);

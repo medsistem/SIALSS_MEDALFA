@@ -145,7 +145,9 @@ body.sialss-app .container { width: auto; max-width: 1170px; }
 .sialss-barra__alternar:focus-visible { outline: 3px solid var(--s-lima); outline-offset: 1px; }
 .sialss-barra__marca { display: flex; align-items: center; gap: 10px; color: var(--s-blanco) !important; text-decoration: none !important; font-weight: 700; letter-spacing: 2px; font-size: 18px; }
 .sialss-barra__logo { display: grid; place-items: center; background: var(--s-blanco); border-radius: 6px; padding: 3px 7px; height: 38px; }
-.sialss-barra__logo img { height: 22px; width: auto; }
+.sialss-barra__logo img { height: 22px; width: auto; max-width: 160px; object-fit: contain; }
+/* Logo de otra empresa (cuadrado o alto): ocupa el alto de la caja blanca. */
+.sialss-barra__logo--empresa img { height: 32px; }
 .sialss-barra__lema { font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--s-barra-texto-2); padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, .2); }
 .sialss-barra__usuario { margin-left: auto; position: relative; }
 .sialss-barra__usuario-boton {
@@ -488,6 +490,36 @@ body.sialss-bloqueada { overflow: hidden; }
 .sialss-exi table.dataTable tbody td { vertical-align: middle; }
 .sialss-exi .dataTables_wrapper .dataTables_paginate .paginate_button.current,
 .sialss-exi .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover { background: var(--s-turquesa-osc); border-color: var(--s-turquesa-osc); color: var(--s-blanco) !important; }
+/* Cargador (imagenes/carga info/sialss_cargando.gif). Los contenedores #Loader, #LoaderRemi y los que insertan las
+   pantallas llevan .sialss-cargando: mientras se ven, son una capa que tapa y bloquea el contenido (debajo de la barra)
+   hasta que llega la respuesta; se ocultan igual que antes (display: none). Ver skill cargador-sialss. */
+.sialss-cargando {
+  position: fixed; inset: var(--s-alto-barra) 0 0 0; z-index: 1060; margin: 0 !important; padding: 18vh 16px 0;
+  text-align: center; background: rgba(243, 247, 249, .88); cursor: progress;
+}
+.modal .sialss-cargando { position: absolute; inset: 0; padding-top: 24px; border-radius: var(--s-radio); }
+.sialss-cargando img { width: auto !important; height: auto !important; max-width: min(320px, 80vw); max-height: 220px; }
+.sialss-cargando::after { content: "Cargando, espera un momento…"; display: block; margin-top: 10px; font-weight: 600; color: var(--s-barra); }
+/* Selección de empresa por proyecto (SeleccionEmpresa.jsp + js/sialss-seleccion-empresa.js). */
+.sialss-emp section { margin: 0 0 24px; }
+.sialss-emp__select { min-width: 240px; }
+.sialss-emp__celda-logo { width: 190px; }
+.sialss-emp__logo { display: block; max-width: 160px; max-height: 56px; width: auto; height: auto; object-fit: contain; }
+.sialss-emp__empresas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.sialss-emp__tarjeta { display: flex; gap: 14px; align-items: center; padding: 14px 16px; background: var(--s-superficie); border: 1px solid var(--s-borde); border-radius: var(--s-radio); box-shadow: var(--s-sombra); }
+.sialss-emp__tarjeta--inactiva { opacity: .6; }
+.sialss-emp__tarjeta h3 { margin: 0 0 4px; font-size: 16px; color: var(--s-barra); }
+.sialss-emp__tarjeta .sialss-emp__logo { flex: none; width: 90px; max-height: 60px; }
+.sialss-emp__dato { margin: 0; font-size: 13px; color: var(--s-texto-2); }
+.sialss-emp__marca { display: inline-block; margin: 4px 0 0; padding: 1px 8px; border-radius: 999px; background: var(--s-superficie-2); font-size: 12px; font-weight: 600; }
+.sialss-emp__falta { margin: 4px 0 0; font-size: 12px; color: var(--s-error); }
+.sialss-emp__tarjeta { align-items: flex-start; }
+.sialss-emp__tarjeta > div { flex: 1; min-width: 0; }
+.sialss-emp__gobierno { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--s-borde); }
+.sialss-emp__gobierno label { display: block; margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+.sialss-emp__gobierno select { width: 100%; }
+.sialss-emp__gobierno-vista { margin-top: 6px; min-height: 0; }
+.sialss-emp__gobierno-vista .sialss-emp__logo { max-width: 180px; max-height: 50px; }
 /* ===================== Manual de usuario (ManualUsuario.jsp + js/sialss-manual.js) ===================== */
 .sialss-manual { max-width: 1240px; padding-bottom: 96px; }
 .sialss-manual__cabeza {

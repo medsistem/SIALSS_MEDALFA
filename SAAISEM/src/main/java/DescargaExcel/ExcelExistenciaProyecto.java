@@ -116,7 +116,7 @@ public class ExcelExistenciaProyecto extends HttpServlet {
             sheet.setDefaultColumnWidth(width);
             
             // Logo desde la aplicación (antes una ruta fija C:\Imagenes que no existe en todos los equipos y tiraba la descarga).
-            try (java.io.InputStream is = sesion.getServletContext().getResourceAsStream("/imagenes/LogoMedalfa.png")) {
+            try (java.io.InputStream is = sesion.getServletContext().getResourceAsStream("/imagenes/mdf/LogoMedalfa.png")) {
                 if (is != null) {
                     int pictureIdx = wb.addPicture(IOUtils.toByteArray(is), Workbook.PICTURE_TYPE_PNG);
                     XSSFCreationHelper helper = wb.getCreationHelper();
