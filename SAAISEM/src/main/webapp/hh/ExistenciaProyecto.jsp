@@ -47,7 +47,8 @@
         <title>SIALSS · Existencias por proyecto</title>
     </head>
     <body>
-        <% String catTitulo = "Existencias por proyecto";
+        <% request.setAttribute("catSinSalir", Boolean.TRUE); // se entra desde el menú: sin botón Salir
+           String catTitulo = "Existencias por proyecto";
            String catDescripcion = "Elige el proyecto y cómo agrupar: global por clave, por lote (con su tarima) o por ubicación (con tarima y bodega). Descarga el mismo detalle en Excel."; %>
         <%@include file="../jspf/catalogoEncabezado.jspf" %>
         <div class="container sialss-catv sialss-exi">
