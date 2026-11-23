@@ -62,8 +62,6 @@
     <body onload="focusLocus();">
         <div class="container">
             <div class="row">
-                <h1>MEDALFA</h1>
-                <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
                 <%if (tipo.equals("13") || tipo.equals("14")){%>
            <%@include file="jspf/menuPrincipalCompra.jspf" %>
             <% } %>
@@ -338,10 +336,10 @@
                             <br>
                             <div class="row">
                                 <div class="col-sm-6">
-                                    <button class="btn btn-success btn-block" name="accion" value="cancelaOrden" onclick="return CancelaCompra();">CANCELAR ORDEN DE COMPRA</button>
+                                    <button class="btn btn-success btn-block" name="accion" value="cancelaOrden" onclick="return CancelaCompra();">Cancelar orden de compra</button>
                                 </div>
                                 <div class="col-sm-6">
-                                    <button type="button" class="btn btn-info btn-block" data-toggle="modal" data-target="#modalCambioFecha" id="btnRecalendarizar" >CAMBIO DE FECHA Y HORA ENTREGA</button>
+                                    <button type="button" class="btn btn-info btn-block" data-toggle="modal" data-target="#modalCambioFecha" id="btnRecalendarizar" >Cambio de fecha y hora entrega</button>
                                 </div>
                             </div>
                             <%
@@ -350,7 +348,7 @@
                             <br />
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <button class="btn btn-info btn-block" name="accion" value="AbrirOrden">ABRIR ORDEN DE COMPRA</button>
+                                    <button class="btn btn-info btn-block" name="accion" value="AbrirOrden">Abrir orden de compra</button>
                                 </div>
                             </div>
                             <%

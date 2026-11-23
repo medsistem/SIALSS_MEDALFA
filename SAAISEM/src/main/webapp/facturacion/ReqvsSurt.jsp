@@ -60,8 +60,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
 
             <%@include file="../jspf/menuPrincipal.jspf" %>
 
@@ -86,7 +84,7 @@
 
                 <div class="panel-body">
                     <div class="row">
-                        <button class="btn btn-block btn-success" id="btn_capturar" onclick="return confirma();">MOSTRAR&nbsp;<label class="glyphicon glyphicon-search"></label></button>                        
+                        <button class="btn btn-block btn-success" id="btn_capturar" onclick="return confirma();">Mostrar&nbsp;<label class="glyphicon glyphicon-search"></label></button>                        
                     </div>
                 </div>  
             </form>

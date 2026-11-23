@@ -176,7 +176,6 @@
     </head>
     <body onload="focusLocus();">
         <div class="container">
-            <h1>SIALSS</h1>
             <h4>Módulo - Sistema de Administración de Almacenes (SAA)</h4>
             <%@include file="jspf/menuPrincipalCompra.jspf" %>
             <h4>Captura OC Proyecto <%=Desproyecto%></h4>

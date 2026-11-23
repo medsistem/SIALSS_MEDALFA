@@ -119,6 +119,13 @@ public class EntradaEquiposServlet extends HttpServlet {
             if (costo.signum() < 0) {
                 throw new EquipoDao.Rechazo("El costo no puede ser negativo.");
             }
+            // tb_equipo.F_Costo es DECIMAL(14,2): máximo 2 decimales y 12 enteros.
+            if (costo.stripTrailingZeros().scale() > 2) {
+                throw new EquipoDao.Rechazo("El costo lleva máximo 2 decimales.");
+            }
+            if (costo.compareTo(new BigDecimal("999999999999.99")) > 0) {
+                throw new EquipoDao.Rechazo("El costo es demasiado grande (máximo 999,999,999,999.99).");
+            }
         }
         String condicion = texto(r, "condicion", 30);
         if (condicion != null && !EquipoDao.CONDICIONES.contains(condicion)) {

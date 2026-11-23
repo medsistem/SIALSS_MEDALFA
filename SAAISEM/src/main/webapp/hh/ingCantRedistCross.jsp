@@ -76,10 +76,8 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
             
             <%@include file="../jspf/menuPrincipal.jspf" %>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <form action="leerInsRedistClaveCross.jsp" method="post">
                 <input class="hidden" name="UbiAnt" value="<%=UbiAnt%>" />
                 <input class="hidden" name="ClaPro" value="<%=ClaPro%>" />

@@ -56,7 +56,6 @@
     <body onload="focusLocus();">
         <div class="container">
             <div class="row">
-                <h1>SIALSS</h1>
                 <h4>Módulo - Sistema de Administración de Almacenes (SAA)</h4>
                 <%@include file="jspf/menuPrincipalCompra.jspf" %>
                 <h4>Ver OC</h4>
@@ -273,10 +272,10 @@
                                 <br>
                                 <div class="row">
                                     <div class="col-sm-6">
-                                        <button class="btn btn-danger btn-block" name="accion" value="cancelaOrden" onclick="return CancelaCompra();">CANCELAR ORDEN DE COMPRA</button>
+                                        <button class="btn btn-danger btn-block" name="accion" value="cancelaOrden" onclick="return CancelaCompra();">Cancelar orden de compra</button>
                                     </div>
                                     <div class="col-sm-6">
-                                        <button type="button" class="btn btn-info btn-block" data-toggle="modal" data-target="#modalCambioFecha" id="btnRecalendarizar" >CAMBIO DE FECHA Y HORA ENTREGA</button>
+                                        <button type="button" class="btn btn-info btn-block" data-toggle="modal" data-target="#modalCambioFecha" id="btnRecalendarizar" >Cambio de fecha y hora entrega</button>
                                     </div>
                                 </div>
                                 <%

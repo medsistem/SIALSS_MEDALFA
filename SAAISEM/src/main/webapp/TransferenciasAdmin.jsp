@@ -57,8 +57,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
 
             <%@include file="jspf/menuPrincipal.jspf" %>
 
@@ -76,7 +74,7 @@
                         <input class="form-control" id="fecha_fin" name="fecha_fin" value="<%=Fecha2%>" type="date" onchange="habilitar(this.value);"/>
                     </div>    
                     <div class="col-sm-3">
-                            <button class="btn btn-block btn-success" name="Accion" value="btnMostrar">MOSTRAR&nbsp;<label class="glyphicon glyphicon-search"></label></button>
+                            <button class="btn btn-block btn-success" name="Accion" value="btnMostrar">Mostrar&nbsp;<label class="glyphicon glyphicon-search"></label></button>
                         </div>
                 </div>   
             </div>

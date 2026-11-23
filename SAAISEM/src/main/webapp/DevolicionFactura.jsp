@@ -52,8 +52,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <%@include file="jspf/menuPrincipal.jspf" %>
             <div class="row">
                 <h4 class="col-sm-6">Devoluciones de Facturas</h4>
@@ -72,10 +70,10 @@
                             </select>
                         </div>
                         <div class="col-sm-2">
-                            <button class="btn btn-block btn-info" name="Accion" value="btnMostrar" >MOSTRAR TODO&nbsp;<label class="glyphicon glyphicon-search"></label></button>
+                            <button class="btn btn-block btn-info" name="Accion" value="btnMostrar" >Mostrar todo&nbsp;<label class="glyphicon glyphicon-search"></label></button>
                         </div>
                         <div class="col-sm-3">
-                            <button class="btn btn-block btn-warning" name="Accion" value="btnMostrarClave" >MOSTRAR POR CLAVE&nbsp;<label class="glyphicon glyphicon-search"></label></button>
+                            <button class="btn btn-block btn-warning" name="Accion" value="btnMostrarClave" >Mostrar por clave&nbsp;<label class="glyphicon glyphicon-search"></label></button>
                         </div>
                     </div>
                 </div>

@@ -113,8 +113,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <%if (!tipo.equals("13")) { %>
           <%@include file="../jspf/menuPrincipal.jspf"%>
               <%  }else { %>
@@ -186,7 +184,7 @@
                 </div>
                 <div class="panel-body">
                     <div class="row ">
-                        <button class="btn btn-block btn-success" id="btn_capturar">MOSTRAR&nbsp;<label class="glyphicon glyphicon-search"></label></button>                        
+                        <button class="btn btn-block btn-success" id="btn_capturar">Mostrar&nbsp;<label class="glyphicon glyphicon-search"></label></button>                        
                     </div>
 
                 </div>  

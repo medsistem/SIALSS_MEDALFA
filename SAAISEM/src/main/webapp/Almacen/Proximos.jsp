@@ -64,14 +64,12 @@
     </head>
     <body>
         <div class="container" >
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <%@include file="../jspf/menuPrincipal.jspf"%>
         </div> 
         <div class="container" >
             <div class="panel-danger" >
                 <div class="panel-heading" >
-                    <h4 class="text-center" > PROXIMOS A CADUCAR </h4>
+                    <h4 class="text-center" > PRÓXIMOS A CADUCAR </h4>
                 </div>
             </div>    
             <div class="panel panel-success">
@@ -128,12 +126,12 @@
                     <table class="table table-bordered table-striped" id="tbProx">
                         <thead>
                         <th>CLAVE</th>
-                        <th>DESCRIPCION</th>
+                        <th>DESCRIPCIÓN</th>
                         <th>LOTE</th>
                         <th>CADUCIDAD</th>
-                        <th>PRESENTACION</th>
+                        <th>PRESENTACIÓN</th>
                         <th>EXISTENCIA</th>
-                        <th>UBICACION</th>
+                        <th>UBICACIÓN</th>
                         <th>ORIGEN</th>
                         <th>RE-UBICAR</th>
 

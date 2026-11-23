@@ -61,8 +61,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>           
             <% if (tipo.equals("13")) {
                     %>
                     <%@include file="../jspf/menuPrincipalCompra.jspf" %>
@@ -77,7 +75,7 @@
             <div class="panel panel-success">
                 <div class="panel-heading">
                         
-                    <h3>Reporte Clave FUERA DE CATALOGO</h3>
+                    <h3>Reporte Clave FUERA DE CATÁLOGO</h3>
                
                     <form action="ReporteClavesFuera.jsp" method="post">
                         <a class="btn btn-success" href="gnrReporteClavesFuera.jsp">Descargar&nbsp;<label class="glyphicon glyphicon-download-alt"></label></a>

@@ -57,8 +57,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD</h4>
             <!--%@include file="jspf/menuPrincipal.jspf" %-->
         </div>
         <div class="container">

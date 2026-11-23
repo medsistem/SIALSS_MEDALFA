@@ -53,8 +53,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
 
             <%@include file="../jspf/menuPrincipal.jspf" %>
             
@@ -69,7 +67,7 @@
                         <input class="form-control" id="fecha_ini" name="fecha_ini" type="date" onchange="habilitar(this.value);"/>
                     </div>
                               <div class="col-sm-4">
-                            <button class="btn btn-block btn-success" id="btn_capturar" onclick="return confirma();">MOSTRAR&nbsp;<label class="glyphicon glyphicon-search"></label></button>                        
+                            <button class="btn btn-block btn-success" id="btn_capturar" onclick="return confirma();">Mostrar&nbsp;<label class="glyphicon glyphicon-search"></label></button>                        
                     </div>         
                 </div>   
             </div>

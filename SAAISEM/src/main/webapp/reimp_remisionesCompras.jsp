@@ -62,8 +62,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
 
             <%@include file="jspf/menuPrincipalCompra.jspf" %>
 
@@ -111,7 +109,7 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-sm-6">
-                            <button class="btn btn-block btn-success" name="Accion" value="mostrar" >MOSTRAR&nbsp;<label class="glyphicon glyphicon-search"></label></button>
+                            <button class="btn btn-block btn-success" name="Accion" value="mostrar" >Mostrar&nbsp;<label class="glyphicon glyphicon-search"></label></button>
                         </div>
                         <!--div class="col-sm-3">
                             <button class="btn btn-block btn-warning" name="Accion" value="exportarDispen" onclick="return confirm('Seguro que desea exportar los Folios por Dispensador?');">Exportar por Dispensador&nbsp;<label class="glyphicon glyphicon-floppy-saved"></label></button>                        

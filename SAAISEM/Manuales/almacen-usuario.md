@@ -39,7 +39,7 @@
 
 **Quién la ve:** Perfiles 100, 1 y 5.
 
-**Cómo llegar:** Menú › Usuario › Nuevo Usuario. La pantalla tiene pestañas: **Nuevo usuario**, **Perfiles de usuario** (solo perfil 100) y **Menús por perfil y usuario** (solo quien tenga esa opción).
+**Cómo llegar:** Menú › Usuario › Nuevo Usuario. La pantalla tiene pestañas: **Nuevo usuario**, **Perfiles de usuario** (solo perfil 100) y **Menús por perfil y usuario** (solo quien tenga esa opción); esas dos también están en Menú › Configuración.
 
 **Paso a paso:**
 1. Captura **Nombre**, **Apellido Paterno**, **Apellido Materno** y **Correo**.
@@ -99,39 +99,6 @@
 
 **Notas:** Abajo de la pantalla se listan las ubicaciones que incluye el parámetro actual (con su descripción y código de barras). El cambio es solo para tu usuario.
 
-## Menús por Perfil y Usuario
-
-**Para qué sirve:** Definir qué opciones del menú ve cada perfil o cada usuario.
-
-**Quién la ve:** Perfil 100.
-
-**Cómo llegar:** Menú › Usuario › Menús por Perfil y Usuario.
-
-**Paso a paso:**
-1. Elige el **Acceso** (Almacén, Compras, etc.).
-2. En la pestaña **Por perfil**, elige el **Perfil**, marca u omite las opciones (**Marcar todas**, **Quitar todas**, **Deshacer cambios**) y da clic en **Guardar menú del perfil**.
-3. En la pestaña **Por usuario**, busca al usuario, ajusta sus opciones y da clic en **Guardar permisos del usuario**. **Todo según su perfil** quita los ajustes propios.
-4. En **Historial de cambios** consulta qué se modificó.
-
-**Campos:**
-
-| Campo | Qué capturar | Obligatorio |
-|---|---|---|
-| Acceso | Almacén, Compras u otro | Sí |
-| Perfil | Perfil a configurar | Sí (pestaña Por perfil) |
-| Buscar usuario / Usuario | Usuario a configurar | Sí (pestaña Por usuario) |
-
-**Mensajes y errores frecuentes:**
-- "Se guardó el menú del perfil …" y "Se guardaron los permisos de …": el cambio quedó registrado.
-- "No había cambios que guardar.": no modificaste nada.
-- "Hay cambios sin guardar. ¿Descartarlos?": confirma solo si quieres perder lo marcado.
-- "No puede quitarle a su propio perfil la opción "Menús por Perfil y Usuario"" y "No puede bloquearse a sí mismo la opción "Menús por Perfil y Usuario".": el sistema evita que te quedes sin esta pantalla.
-- "La página caducó. Vuelva a abrirla.": recarga la pantalla y repite el cambio.
-- "No se pudo guardar. No se cambió nada.": inténtalo de nuevo; si persiste, avisa a sistemas.
-- Aviso "Todavía no se pueden guardar cambios.": el menú se toma del archivo del sistema porque faltan las tablas de menú en la base; pide al administrador de la base que las cree.
-
-**Notas:** Una opción bloqueada a un usuario tampoco se puede abrir escribiendo su dirección. El menú se lee al abrir cada pantalla; pide a la persona afectada que recargue o vuelva a entrar para ver el cambio. Pendiente de confirmar: no se encontró en el código si una sesión ya abierta conserva el menú anterior.
-
 ## Mi PIN de Acceso
 
 **Para qué sirve:** Crear, cambiar o quitar tu PIN numérico para entrar al sistema o desbloquear la pantalla sin escribir la contraseña.
@@ -164,34 +131,6 @@
 - "Escriba su contraseña actual.": captura tu contraseña.
 
 **Notas:** No se permiten PIN con números repetidos (111111) ni seguidos (123456). Tu contraseña sigue funcionando. Los intentos fallidos con PIN o con contraseña cuentan igual para el bloqueo.
-
-## Perfiles de Usuario
-
-**Para qué sirve:** Dar de alta perfiles nuevos y suspender o reactivar los existentes.
-
-**Quién la ve:** Perfil 100 (SUPERUSUARIO).
-
-**Cómo llegar:** Menú › Usuario › Perfiles de Usuario.
-
-**Paso a paso:**
-1. Captura el **Nombre del perfil**.
-2. Da clic en **Dar de alta**.
-3. En la lista **Perfiles** puedes suspender o reactivar un perfil.
-
-**Campos:**
-
-| Campo | Qué capturar | Obligatorio |
-|---|---|---|
-| Nombre del perfil | De 3 a 30 caracteres: letras, números, espacios, punto y guion | Sí |
-
-**Mensajes y errores frecuentes:**
-- "El nombre del perfil debe tener de 3 a 30 caracteres."
-- "El nombre solo puede llevar letras, números, espacios, punto y guion."
-- "Ya existe el perfil …": usa otro nombre.
-- "El perfil SUPERUSUARIO no se puede suspender."
-- "No puede suspender su propio perfil."
-
-**Notas:** Un perfil suspendido no puede iniciar sesión y no se ofrece al dar de alta usuarios. El nombre se guarda en mayúsculas.
 
 ## Manual de Usuario
 

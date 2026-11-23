@@ -32,6 +32,11 @@
   --s-sombra: 0 1px 3px rgba(10, 40, 40, .14), 0 1px 2px rgba(10, 40, 40, .07);
   --s-fuente: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --s-alto-barra: 56px;
+  --s-alto-pie: 40px;
+  --s-fila-alterna: #f7fafa;          /* renglón alterno de tablas */
+  --s-accion-hover: #09665f;          /* botón principal al pasar el mouse */
+  --s-foco: rgba(19, 181, 168, .25);  /* anillo de foco de los campos */
+  --s-aviso-boton: #8a6100;           /* botón de advertencia (texto blanco con contraste AA) */
   --s-ancho-menu: 250px;
 }
 
@@ -214,8 +219,32 @@ body.sialss-menu-oculto .navbar.sialss-menu { display: none; }
 .sialss-menu a:focus-visible { outline: 3px solid var(--s-lima); outline-offset: -3px; }
 
 /* El pie antiguo (navbar-fixed-bottom) no debe quedar bajo el menú. */
-body.sialss-app .navbar-fixed-bottom { left: var(--s-ancho-menu); }
-body.sialss-app.sialss-menu-oculto .navbar-fixed-bottom { left: 0; }
+body.sialss-app .navbar-fixed-bottom, body.sialss-app .sialss-pie { left: var(--s-ancho-menu); }
+body.sialss-app.sialss-menu-oculto .navbar-fixed-bottom, body.sialss-app.sialss-menu-oculto .sialss-pie { left: 0; }
+
+/* Pie de página común (jspf/piePagina.jspf). */
+.sialss-pie {
+  position: fixed; inset: auto 0 0 0; z-index: 1030; min-height: var(--s-alto-pie);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap;
+  padding: 6px 20px; background: var(--s-superficie); border-top: 3px solid var(--s-turquesa);
+  box-shadow: 0 -2px 8px rgba(10, 40, 40, .08); font-family: var(--s-fuente); font-size: 12px; line-height: 1.4; color: var(--s-texto-2);
+}
+.sialss-pie__marca { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.sialss-pie__nombre { font-weight: 700; letter-spacing: 2px; color: var(--s-barra); font-size: 13px; }
+.sialss-pie__lema { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sialss-pie__legal { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.sialss-pie__sep { color: var(--s-borde); }
+.sialss-pie__version {
+  padding: 1px 8px; border-radius: 999px; background: var(--s-activo-fondo); color: var(--s-turquesa-osc); font-weight: 600;
+}
+.sialss-pie-espacio { height: calc(var(--s-alto-pie) + 24px); }
+@media (max-width: 900px) {
+  body.sialss-app .sialss-pie { left: 0; }
+  .sialss-pie { justify-content: center; text-align: center; padding: 6px 12px; }
+  .sialss-pie__lema, .sialss-pie__sep { display: none; }
+  .sialss-pie__legal { justify-content: center; }
+}
+@media print { .sialss-pie, .sialss-pie-espacio { display: none; } }
 
 /* Teléfono y tableta: el menú se superpone y empieza oculto. */
 @media (max-width: 900px) {
@@ -703,3 +732,216 @@ body.sialss-app .btn-block { width: min-content; min-width: 100%; padding-left: 
 .sialss-captura__errores { margin: 0 0 16px; padding: 10px 12px 10px 30px; border-radius: var(--s-radio); background: var(--s-error-fondo); color: var(--s-error); max-height: 260px; overflow-y: auto; }
 .sialss-captura__confirmar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 0 0 18px; padding: 16px; border: 1px solid var(--s-aviso-borde); border-radius: var(--s-radio); background: var(--s-aviso-fondo); color: var(--s-aviso-texto); }
 .sialss-captura__confirmar[hidden] { display: none; }
+
+/* ==== Pantallas anteriores (body.sialss-clasica; lo pone jspf/menuPrincipal*.jspf). Solo cambia la apariencia de las
+   clases de Bootstrap 3 que ya usan; las pantallas nuevas no llevan esta clase. Skill mejora-pantallas-sialss. ==== */
+body.sialss-clasica { font-family: var(--s-fuente); color: var(--s-texto); font-size: 14px; }
+body.sialss-clasica .container { max-width: 1320px; padding: 4px 24px 0; }
+body.sialss-clasica a { color: var(--s-turquesa-osc); }
+body.sialss-clasica .container h1, body.sialss-clasica .container h2, body.sialss-clasica .container h3,
+body.sialss-clasica .container h4, body.sialss-clasica .container h5 { font-family: var(--s-fuente); color: var(--s-barra); }
+body.sialss-clasica hr { border-top-color: var(--s-borde); }
+
+/* Ruta Inicio › Módulo › Opción (js/sialss-clasica.js). */
+.sialss-ruta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0 10px; font-size: 12px; color: var(--s-texto-2); }
+.sialss-ruta a { color: var(--s-texto-2) !important; text-decoration: none; }
+.sialss-ruta a:hover { color: var(--s-turquesa-osc) !important; text-decoration: underline; }
+.sialss-ruta__sep { color: var(--s-borde-campo); }
+.sialss-ruta__actual { color: var(--s-turquesa-osc); font-weight: 600; }
+.sialss-ruta--suelta { padding: 0 24px; }
+
+/* Tarjetas: .panel y los .panel-body / .panel-footer sueltos. */
+body.sialss-clasica .panel {
+  background: var(--s-superficie); border: 1px solid var(--s-borde); border-radius: var(--s-radio);
+  box-shadow: var(--s-sombra); margin-bottom: 18px;
+}
+body.sialss-clasica .panel > .panel-heading {
+  background: var(--s-superficie) !important; color: var(--s-barra) !important; border: 0; border-bottom: 1px solid var(--s-borde);
+  border-radius: var(--s-radio) var(--s-radio) 0 0; padding: 12px 18px;
+}
+body.sialss-clasica .panel > .panel-heading .panel-title, body.sialss-clasica .panel > .panel-heading h3,
+body.sialss-clasica .panel > .panel-heading h4 {
+  display: flex; align-items: center; gap: 10px; margin: 0; font-size: 16px; font-weight: 700; color: var(--s-barra);
+}
+body.sialss-clasica .panel > .panel-heading .panel-title::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--s-turquesa); flex: none; }
+body.sialss-clasica .panel-body, body.sialss-clasica .panel-footer { background: var(--s-superficie); border-top: 0; padding: 16px 18px; }
+body.sialss-clasica .panel > .panel-footer { border-top: 1px solid var(--s-borde); border-radius: 0 0 var(--s-radio) var(--s-radio); }
+body.sialss-clasica :not(.panel) > .panel-body, body.sialss-clasica :not(.panel) > .panel-footer {
+  border: 1px solid var(--s-borde); border-radius: var(--s-radio); box-shadow: var(--s-sombra); margin-bottom: 18px;
+}
+/* .panel-heading suelto (fuera de .panel) = título de la pantalla. */
+body.sialss-clasica :not(.panel) > .panel-heading { background: transparent !important; border: 0; padding: 0 0 12px; }
+body.sialss-clasica :not(.panel) > .panel-heading .panel-title,
+body.sialss-clasica :not(.panel) > .panel-heading h3 { font-size: 22px; font-weight: 700; color: var(--s-barra); margin: 0; letter-spacing: .2px; }
+
+/* Campos. */
+body.sialss-clasica label, body.sialss-clasica .control-label { font-weight: 600; color: var(--s-texto-2); font-size: 13px; }
+body.sialss-clasica .form-control {
+  height: 36px; border: 1px solid var(--s-borde-campo); border-radius: 6px; box-shadow: none; font-size: 14px; color: var(--s-texto);
+  transition: border-color .15s, box-shadow .15s;
+}
+body.sialss-clasica textarea.form-control, body.sialss-clasica select[multiple].form-control { height: auto; }
+body.sialss-clasica .form-control:focus { border-color: var(--s-turquesa); box-shadow: 0 0 0 3px var(--s-foco); outline: 0; }
+body.sialss-clasica .form-control[readonly], body.sialss-clasica .form-control[disabled] { background: var(--s-neutro-fondo); color: var(--s-neutro-texto); }
+body.sialss-clasica .input-group-addon { background: var(--s-superficie-2); border-color: var(--s-borde-campo); color: var(--s-texto-2); }
+body.sialss-clasica input[type=checkbox], body.sialss-clasica input[type=radio] { accent-color: var(--s-turquesa-osc); }
+
+/* Botones (mismas clases de Bootstrap, colores de SIALSS). */
+body.sialss-clasica .btn { border-radius: 6px; font-weight: 600; letter-spacing: .2px; box-shadow: none; transition: background-color .15s, border-color .15s, color .15s; }
+body.sialss-clasica .btn:focus-visible { outline: 3px solid var(--s-lima); outline-offset: 1px; }
+body.sialss-clasica .btn-success, body.sialss-clasica .btn-primary { background: var(--s-turquesa-osc); border-color: var(--s-turquesa-osc); color: var(--s-blanco); }
+body.sialss-clasica .btn-success:hover, body.sialss-clasica .btn-success:focus, body.sialss-clasica .btn-success:active,
+body.sialss-clasica .btn-primary:hover, body.sialss-clasica .btn-primary:focus, body.sialss-clasica .btn-primary:active {
+  background: var(--s-accion-hover); border-color: var(--s-accion-hover); color: var(--s-blanco);
+}
+body.sialss-clasica .btn-info { background: var(--s-superficie); border-color: var(--s-turquesa-osc); color: var(--s-turquesa-osc); }
+body.sialss-clasica .btn-info:hover, body.sialss-clasica .btn-info:focus, body.sialss-clasica .btn-info:active { background: var(--s-activo-fondo); border-color: var(--s-turquesa-osc); color: var(--s-turquesa-osc); }
+body.sialss-clasica .btn-default { background: var(--s-superficie); border-color: var(--s-borde-campo); color: var(--s-texto); }
+body.sialss-clasica .btn-default:hover, body.sialss-clasica .btn-default:focus { background: var(--s-superficie-2); color: var(--s-texto); }
+body.sialss-clasica .btn-danger { background: var(--s-error); border-color: var(--s-error); color: var(--s-blanco); }
+body.sialss-clasica .btn-danger:hover, body.sialss-clasica .btn-danger:focus { filter: brightness(.9); color: var(--s-blanco); }
+body.sialss-clasica .btn-warning { background: var(--s-aviso-boton); border-color: var(--s-aviso-boton); color: var(--s-blanco); }
+body.sialss-clasica .btn-warning:hover, body.sialss-clasica .btn-warning:focus { filter: brightness(.9); color: var(--s-blanco); }
+body.sialss-clasica .btn[disabled], body.sialss-clasica .btn.disabled { opacity: .55; }
+
+/* Tablas y DataTables. */
+body.sialss-clasica .table { background: var(--s-superficie); font-size: 13px; margin-bottom: 12px; }
+body.sialss-clasica .table > thead > tr > th {
+  background: var(--s-superficie-2); color: var(--s-barra); font-weight: 700; font-size: 12px; letter-spacing: .3px;
+  border-bottom: 2px solid var(--s-turquesa); vertical-align: middle;
+}
+body.sialss-clasica .table > tbody > tr > td, body.sialss-clasica .table > tbody > tr > th { border-top-color: var(--s-borde); vertical-align: middle; }
+body.sialss-clasica .table-bordered, body.sialss-clasica .table-bordered > thead > tr > th,
+body.sialss-clasica .table-bordered > tbody > tr > td, body.sialss-clasica .table-bordered > tbody > tr > th { border-color: var(--s-borde); }
+body.sialss-clasica .table-striped > tbody > tr:nth-of-type(odd) { background: var(--s-fila-alterna); }
+body.sialss-clasica .table-hover > tbody > tr:hover { background: var(--s-activo-fondo); }
+body.sialss-clasica .dataTables_wrapper { font-size: 13px; color: var(--s-texto-2); }
+body.sialss-clasica .dataTables_wrapper .dataTables_filter input, body.sialss-clasica .dataTables_wrapper .dataTables_length select {
+  height: 32px; border: 1px solid var(--s-borde-campo); border-radius: 6px; padding: 4px 8px; margin-left: 6px; box-shadow: none;
+}
+body.sialss-clasica .dataTables_wrapper .dataTables_filter input:focus { border-color: var(--s-turquesa); box-shadow: 0 0 0 3px var(--s-foco); outline: 0; }
+body.sialss-clasica .pagination > li > a, body.sialss-clasica .pagination > li > span { color: var(--s-turquesa-osc); border-color: var(--s-borde); }
+body.sialss-clasica .pagination > .active > a, body.sialss-clasica .pagination > .active > a:hover, body.sialss-clasica .pagination > .active > span {
+  background: var(--s-turquesa-osc); border-color: var(--s-turquesa-osc); color: var(--s-blanco);
+}
+
+/* Otros componentes. */
+body.sialss-clasica .well { background: var(--s-superficie-2); border: 1px solid var(--s-borde); border-radius: var(--s-radio); box-shadow: none; }
+body.sialss-clasica .alert { border-radius: var(--s-radio); }
+body.sialss-clasica .modal-content { border: 0; border-radius: 10px; box-shadow: 0 12px 32px rgba(10, 40, 40, .25); overflow: hidden; }
+body.sialss-clasica .modal-header { background: var(--s-barra); color: var(--s-blanco); border-bottom: 0; }
+body.sialss-clasica .modal-header .modal-title, body.sialss-clasica .modal-header h4 { color: var(--s-blanco); font-weight: 600; }
+body.sialss-clasica .modal-header .close { color: var(--s-blanco); opacity: .85; text-shadow: none; }
+body.sialss-clasica .nav-tabs > li.active > a { border-top: 3px solid var(--s-turquesa); color: var(--s-barra); font-weight: 600; }
+body.sialss-clasica .badge { background: var(--s-turquesa-osc); }
+@media (prefers-reduced-motion: reduce) { body.sialss-clasica .btn, body.sialss-clasica .form-control { transition: none; } }
+
+/* Botones y textos de las pantallas anteriores (ajuste 2): misma altura que los campos, ancho natural en lugar de
+   barras a todo lo ancho (btn-block), y escala de títulos para los h1-h5 que se usan como etiquetas. */
+body.sialss-clasica .btn { min-height: 36px; padding: 7px 18px; font-size: 14px; line-height: 1.4; white-space: normal; }
+body.sialss-clasica .btn-lg { min-height: 42px; padding: 9px 22px; font-size: 15px; }
+body.sialss-clasica .btn-sm, body.sialss-clasica .btn-xs { min-height: 30px; padding: 4px 12px; font-size: 13px; }
+/* btn-block: en columnas angostas (hasta 7/12) llena su columna y queda alineado con los campos, como lo diseñó la
+   pantalla; en columnas anchas (8-12/12) no se ve como barra: ancho natural y alineado a la derecha, al final del formulario. */
+body.sialss-clasica .col-xs-8 > .btn-block,
+body.sialss-clasica .col-xs-9 > .btn-block,
+body.sialss-clasica .col-xs-10 > .btn-block,
+body.sialss-clasica .col-xs-11 > .btn-block,
+body.sialss-clasica .col-xs-12 > .btn-block,
+body.sialss-clasica .col-sm-8 > .btn-block,
+body.sialss-clasica .col-sm-9 > .btn-block,
+body.sialss-clasica .col-sm-10 > .btn-block,
+body.sialss-clasica .col-sm-11 > .btn-block,
+body.sialss-clasica .col-sm-12 > .btn-block,
+body.sialss-clasica .col-md-8 > .btn-block,
+body.sialss-clasica .col-md-9 > .btn-block,
+body.sialss-clasica .col-md-10 > .btn-block,
+body.sialss-clasica .col-md-11 > .btn-block,
+body.sialss-clasica .col-md-12 > .btn-block,
+body.sialss-clasica .col-lg-8 > .btn-block,
+body.sialss-clasica .col-lg-9 > .btn-block,
+body.sialss-clasica .col-lg-10 > .btn-block,
+body.sialss-clasica .col-lg-11 > .btn-block,
+body.sialss-clasica .col-lg-12 > .btn-block {
+  display: block; width: auto; min-width: 180px; max-width: 100%; margin-left: auto;
+}
+/* btn-block suelto (hijo directo del formulario, tarjeta o contenedor, sin columna): botón de ancho natural. */
+body.sialss-clasica :is(form, .panel-body, .panel-footer, .container, .modal-body) > .btn-block {
+  display: inline-block; width: auto; min-width: 180px; max-width: 100%;
+}
+body.sialss-clasica .btn .glyphicon, body.sialss-clasica .btn label.glyphicon { margin-left: 4px; font-size: 13px; }
+body.sialss-clasica .btn.glyphicon { padding: 9px 14px; }
+@media (max-width: 767px) {
+  body.sialss-clasica .btn-block { display: block; width: 100%; min-width: 0; margin-left: 0; }
+}
+body.sialss-clasica h1 { font-size: 24px; font-weight: 700; }
+body.sialss-clasica h2 { font-size: 21px; font-weight: 700; }
+body.sialss-clasica h3 { font-size: 18px; font-weight: 600; }
+body.sialss-clasica h4 { font-size: 15px; font-weight: 600; }
+body.sialss-clasica h5 { font-size: 14px; font-weight: 600; }
+body.sialss-clasica h1, body.sialss-clasica h2, body.sialss-clasica h3, body.sialss-clasica h4, body.sialss-clasica h5 {
+  font-family: var(--s-fuente); color: var(--s-barra); line-height: 1.3; margin-top: 10px; margin-bottom: 8px;
+}
+/* Primer título antes de la primera tarjeta (lo marca js/sialss-clasica.js) = título de la pantalla. */
+body.sialss-clasica .sialss-titulo-pagina { font-size: 22px; font-weight: 700; color: var(--s-barra); margin: 0 0 14px; letter-spacing: .2px; }
+body.sialss-clasica .panel > .panel-heading { font-weight: 700; font-size: 15px; }
+/* Botón solo con ícono (lo marca js/sialss-clasica.js). */
+body.sialss-clasica .btn.sialss-btn-icono { min-width: 44px; padding-left: 12px; padding-right: 12px; }
+body.sialss-clasica .btn.sialss-btn-icono .glyphicon { margin: 0; }
+body.sialss-clasica .panel-heading .panel-title { text-transform: none; }
+body.sialss-clasica .text-muted, body.sialss-clasica small { color: var(--s-texto-2); }
+
+/* Inicio (jspf/inicioBienvenida.jspf + js/sialss-clasica.js): saludo y accesos rápidos por módulo. */
+.sialss-inicio-app { padding: 20px 0 8px; font-family: var(--s-fuente); }
+.sialss-inicio-app__saludo {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 28px; margin-bottom: 24px;
+  background: var(--s-superficie); border: 1px solid var(--s-borde); border-left: 5px solid var(--s-turquesa);
+  border-radius: var(--s-radio); box-shadow: var(--s-sombra);
+}
+.sialss-inicio-app__fecha { margin: 0 0 4px; font-size: 13px; color: var(--s-texto-2); }
+body.sialss-clasica .container .sialss-inicio-app h1 { margin: 0 0 6px; font-size: 26px; color: var(--s-barra); }
+.sialss-inicio-app__texto { margin: 0; color: var(--s-texto-2); }
+.sialss-inicio-app__contexto { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 0; font-size: 13px; color: var(--s-texto-2); }
+.sialss-inicio-app__contexto strong { color: var(--s-texto); }
+.sialss-inicio-app__logo { max-height: 72px; max-width: 220px; object-fit: contain; flex: none; }
+body.sialss-clasica .container .sialss-inicio-app__subtitulo { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--s-texto-2); }
+.sialss-inicio-app__modulos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.sialss-inicio-app__modulo {
+  display: flex; flex-direction: column; padding: 16px 18px; background: var(--s-superficie); border: 1px solid var(--s-borde);
+  border-radius: var(--s-radio); box-shadow: var(--s-sombra); transition: box-shadow .15s, border-color .15s;
+}
+.sialss-inicio-app__modulo:hover { border-color: var(--s-turquesa); box-shadow: 0 4px 14px rgba(10, 40, 40, .12); }
+.sialss-inicio-app__cabeza { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.sialss-inicio-app__inicial {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; flex: none;
+  background: var(--s-activo-fondo); color: var(--s-turquesa-osc); font-weight: 700; font-size: 13px;
+}
+body.sialss-clasica .container .sialss-inicio-app__cabeza h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--s-barra); flex: 1; }
+.sialss-inicio-app__cuenta { font-size: 12px; color: var(--s-texto-2); white-space: nowrap; }
+.sialss-inicio-app__modulo ul { list-style: none; margin: 0; padding: 0; flex: 1; }
+.sialss-inicio-app__modulo li + li { border-top: 1px solid var(--s-borde); }
+.sialss-inicio-app__modulo li a { display: block; padding: 7px 2px; font-size: 13px; color: var(--s-texto) !important; text-decoration: none; }
+.sialss-inicio-app__modulo li a:hover, .sialss-inicio-app__modulo li a:focus-visible { color: var(--s-turquesa-osc) !important; text-decoration: underline; }
+.sialss-inicio-app__mas {
+  align-self: flex-start; margin-top: 8px; padding: 4px 0; border: 0; background: none; cursor: pointer;
+  font-size: 13px; font-weight: 600; color: var(--s-turquesa-osc);
+}
+.sialss-inicio-app__mas:hover { text-decoration: underline; }
+.sialss-inicio-app__mas:focus-visible { outline: 3px solid var(--s-lima); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .sialss-inicio-app__saludo { flex-direction: column-reverse; align-items: flex-start; padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .sialss-inicio-app__modulo { transition: none; } }
+
+/* Error de un campo (validación por campo, p. ej. Entrada de Equipos): texto rojo debajo y borde rojo. */
+.sialss-campo-error { margin: 4px 0 0; color: var(--s-error) !important; font-weight: 600; }
+.sialss-campo-error[hidden] { display: none; }
+.form-control[aria-invalid="true"] { border-color: var(--s-error) !important; box-shadow: 0 0 0 3px var(--s-error-fondo) !important; }
+
+/* Tablas con encabezado fijo (sticky) dentro de un contenedor con scroll lateral: el "top" se mide desde el
+   contenedor, no desde la ventana; con la altura de la barra el encabezado bajaba y tapaba los renglones. */
+.sialss-tabla-scroll .sialss-mr__tabla thead th, .table-responsive .sialss-mr__tabla thead th { top: 0; }
+.sialss-tabla-scroll--recientes { border: 1px solid var(--s-borde); border-radius: var(--s-radio); background: var(--s-superficie); }
+.sialss-mr__tabla--ancha { min-width: 1100px; margin: 0; }
+.sialss-mr__tabla--ancha th, .sialss-mr__tabla--ancha td { white-space: nowrap; vertical-align: middle; }
+.sialss-mr__tabla--ancha td:nth-child(3) { white-space: normal; min-width: 180px; }

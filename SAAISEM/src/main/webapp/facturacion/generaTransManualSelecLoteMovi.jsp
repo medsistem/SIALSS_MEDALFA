@@ -82,7 +82,6 @@ response.setContentType("text/html;charset=UTF-8");
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS</h1>
             <h4>Módulo - Sistema de Administración de Almacenes (SAA)</h4>
 
             <%if (tipo.equals("13") || tipo.equals("14")) {%>

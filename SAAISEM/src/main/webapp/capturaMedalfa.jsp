@@ -172,8 +172,6 @@
     <body onload="focusLocus();
             SelectProve(FormBusca);">
         <div class="container">
-            <h1>SIALSS</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <%@include file="jspf/menuPrincipalCompra.jspf" %>
             <h4>Captura OC Proyecto <%=Desproyecto%></h4>
 

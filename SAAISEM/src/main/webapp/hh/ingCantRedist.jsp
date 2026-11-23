@@ -99,7 +99,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
 
             <%@include file="../jspf/menuPrincipal.jspf" %>
             <h4>Redistribución</h4>

@@ -108,8 +108,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <% if (tipo.equals("13") || tipo.equals("14")) {
             %>
             <%@include file="jspf/menuPrincipalCompra.jspf" %>
@@ -326,7 +324,7 @@
                                         <td>Lote</td>
                                         <td>Caducidad</td>
                                         <td>Cantidad</td>
-                                        <td>Ubicacion</td>
+                                        <td>Ubicación</td>
                                         <td>Proyecto</td>
                                         <td>Fecha</td>
                                         <td>Hora</td>
@@ -437,7 +435,7 @@
                                         <td>Lote</td>
                                         <td>Caducidad</td>
                                         <td>Cantidad</td>
-                                        <td>Ubicacion</td>
+                                        <td>Ubicación</td>
                                         <td>Proyecto</td>
                                         <td>Fecha</td>
                                         <td>Hora</td>

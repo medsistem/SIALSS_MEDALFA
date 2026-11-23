@@ -42,11 +42,9 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
             
             <%@include file="../jspf/menuPrincipal.jspf" %>
 
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <a class="btn btn-default" href="insumoNuevoRedist.jsp">Regresar</a>
             <form action="leerInsRedist.jsp" method="post">
                 <div class="row">

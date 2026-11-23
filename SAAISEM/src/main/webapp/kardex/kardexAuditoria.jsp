@@ -15,8 +15,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>            
             <%@include file="../jspf/menuPrincipalAuditoria.jspf" %>
             
         <div style="width: 90%; margin: auto;">

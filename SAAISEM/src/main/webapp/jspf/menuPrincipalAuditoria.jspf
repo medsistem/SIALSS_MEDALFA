@@ -3,6 +3,12 @@
 <%@include file="sialssBarra.jspf" %>
 <% mx.medalfa.sialss.seguridad.Acceso menuAcceso = mx.medalfa.sialss.seguridad.Acceso.AUDITORIA; %>
 <%@include file="menuSialss.jspf" %>
+<%-- Pantallas anteriores: estilo común (body.sialss-clasica en css/sialss-app.css) y ruta "Módulo › Opción".
+     Una pantalla nueva que use este menú pone antes request.setAttribute("sialssPantallaNueva", Boolean.TRUE). --%>
+<% if (request.getAttribute("sialssPantallaNueva") == null) { %>
+<script>document.body.classList.add('sialss-clasica');</script>
+<script src="<%=sialssCtx%>/js/sialss-clasica.js?v=6" defer></script>
+<% } %>
 <% if ("27".equals(tipo)) { %>
 <%-- Perfil 27: aviso para importar información (se conserva del menú anterior; no tiene opciones de menú). --%>
 <div class="modal fade" id="myModal">

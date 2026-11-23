@@ -52,8 +52,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>SIALSS</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD</h4>
 
             <% if (!tipo.equals("13") || !tipo.equals("14")) {
                     %>
@@ -67,7 +65,7 @@
             <hr/>
 
             <div>
-                <h3>Reimpresion de folios de Compras</h3>
+                <h3>Reimpresión de folios de Compras</h3>
                 <form name="FormOC" action="reimpresionCliente.jsp" method="Post">
                     <div class="row">
                         <h4 class="col-sm-2">Rango de Fecha</h4>

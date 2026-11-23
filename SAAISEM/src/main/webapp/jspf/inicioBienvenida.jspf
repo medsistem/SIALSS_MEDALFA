@@ -1,0 +1,22 @@
+<%-- Inicio de Almacén, Compras y Auditoría (main_menu*.jsp): saludo, fecha, proyecto/empresa y accesos rápidos a los
+     módulos del menú del usuario (las tarjetas las arma js/sialss-clasica.js con las opciones de su menú).
+     Va después de jspf/menuPrincipal*.jspf (usa sialssNombre, sialssLogo y sialssProyecto de sialssBarra.jspf). --%>
+<%@ page pageEncoding="UTF-8" %>
+<%
+    String inicioNombre = sialssNombre.trim().isEmpty() ? "" : sialssNombre.trim().split("\\s+")[0];
+%>
+<section class="sialss-inicio-app" aria-labelledby="sialss-inicio-titulo">
+    <div class="sialss-inicio-app__saludo">
+        <div>
+            <p class="sialss-inicio-app__fecha" id="sialss-inicio-fecha"></p>
+            <h1 id="sialss-inicio-titulo">Hola<%= inicioNombre.isEmpty() ? "" : ", " + inicioNombre %></h1>
+            <p class="sialss-inicio-app__texto">Elige un módulo para empezar. También puedes usar el menú de la izquierda.</p>
+            <% if (!sialssProyecto.isEmpty()) { %>
+            <p class="sialss-inicio-app__contexto"><span>Proyecto: <strong><%=sialssProyecto%></strong></span><span>Empresa: <strong><%=sialssLogoNombre%></strong></span></p>
+            <% } %>
+        </div>
+        <img class="sialss-inicio-app__logo" src="<%=sialssCtx%>/<%=sialssLogo.ruta()%>" alt="<%=sialssLogoNombre%>">
+    </div>
+    <h2 class="sialss-inicio-app__subtitulo">Accesos rápidos</h2>
+    <div class="sialss-inicio-app__modulos" id="sialss-inicio-modulos"></div>
+</section>

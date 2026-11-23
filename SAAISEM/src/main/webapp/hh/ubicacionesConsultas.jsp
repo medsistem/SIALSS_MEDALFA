@@ -99,8 +99,6 @@
     </head>
     <body class="container">
         <form action="ubicacionesConsultas.jsp" method="post">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <%@include file="../jspf/menuPrincipal.jspf" %>
             <hr />
             <div class="row small">
@@ -146,7 +144,7 @@
                 <tr>
                     <td>Proyecto</td>
                     <td>CLAVE</td>
-                    <td>Presentacion</td>
+                    <td>Presentación</td>
                     <td>Origen</td>
                     <td>Lote</td>
                     <td>Caducidad</td>

@@ -57,8 +57,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>            
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <hr/>
             <%@include file="../jspf/menuPrincipal.jspf" %>
             <div class="panel panel-success">

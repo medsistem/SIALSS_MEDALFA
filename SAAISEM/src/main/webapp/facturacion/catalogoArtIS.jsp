@@ -43,10 +43,8 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
             <%@include file="../jspf/menuPrincipal.jspf" %>
 
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <hr/>
             <form action="CargaInsumoServlet" method="post" enctype="multipart/form-data" name="form1">
                 <div class="row">

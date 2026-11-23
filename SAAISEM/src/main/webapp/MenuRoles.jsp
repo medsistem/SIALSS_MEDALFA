@@ -27,6 +27,7 @@
         <title>SIALSS · Menús por perfil y usuario</title>
     </head>
     <body>
+        <% request.setAttribute("sialssPantallaNueva", Boolean.TRUE); %>
         <%@include file="jspf/menuPrincipal.jspf"%>
         <div class="container sialss-mr">
             <%@include file="jspf/usuariosSecciones.jspf"%>

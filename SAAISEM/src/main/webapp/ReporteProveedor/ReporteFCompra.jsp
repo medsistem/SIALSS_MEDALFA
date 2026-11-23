@@ -78,8 +78,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>           
             <%@include file="../jspf/menuPrincipalCompra.jspf" %>
             
             <div class="panel-heading">
@@ -180,7 +178,7 @@
                                 <!-- <th class="text-center">Proyecto</th>-->
                                 <th class="text-center">Clave</th>
                                 <th class="text-center">Nombre Generico</th><!-- comment -->
-                                <th class="text-center">Descripcion Esp.</th>
+                                <th class="text-center">Descripción Esp.</th>
                                 <th class="text-center">Presentación</th>
 
                                 <th class="text-center">Proveedor</th>
@@ -201,7 +199,7 @@
                                 <th class="text-center">Ord. Sum.</th>
 
                                 <th class="text-center">Forma Farmaceutica</th>
-                                <th class="text-center">Concentracion</th>
+                                <th class="text-center">Concentración</th>
                                 <th class="text-center">Contrato</th>
 
                             </tr>

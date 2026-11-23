@@ -55,8 +55,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
            
             
             <% if (tipo.equals("13")) { %>
@@ -84,7 +82,7 @@
                     %>
                     <h4>Documento de Compra: <%=request.getParameter("fol_gnkl")%></h4>
                     <h4>Proveedor: <%=rset.getString(1)%></h4>
-                    <h4>Remision: <%=rset.getString(3)%></h4>
+                    <h4>Remisión: <%=rset.getString(3)%></h4>
                     <h4>Orden de Compra: <%=rset.getString(2)%> </h4>
                     <%
                                 }

@@ -98,8 +98,6 @@
     <body onLoad="foco();
             mueveReloj();">
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <%if (tipo.equals("13") || tipo.equals("14")) {%>
             <%@include file="jspf/menuPrincipalCompra.jspf" %>
             <% } else {%>
@@ -209,7 +207,7 @@
                                 <input type="text" class="form-control" id="clave" name="clave" placeholder="CLAVE" onKeyPress="return tabular(event, this)">
                             </div>
                             <div class="col-sm-2">
-                                <button class="btn btn-block btn-success" type = "submit" value = "clave" name = "accion" >CLAVE</button>
+                                <button class="btn btn-block btn-success" type = "submit" value = "clave" name = "accion" >Clave</button>
                             </div>
                         </div>
                         <br/>

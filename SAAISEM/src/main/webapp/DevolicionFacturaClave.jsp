@@ -53,8 +53,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <%@include file="jspf/menuPrincipal.jspf" %>
             <div class="row">
                 <h4 class="col-sm-6">Devoluciones de Facturas por Clave</h4>
@@ -80,7 +78,7 @@
                             <input name="Clave" id="Clave" class="form-control" required="" />
                         </div>
                         <div class="col-sm-2">
-                            <button class="btn btn-block btn-info" name="Accion" value="btnClave" >MOSTRAR CLAVE&nbsp;<label class="glyphicon glyphicon-search"></label></button>
+                            <button class="btn btn-block btn-info" name="Accion" value="btnClave" >Mostrar clave&nbsp;<label class="glyphicon glyphicon-search"></label></button>
                         </div>
                         <% if (tipo.equals("7")) { %>
                         <div>                       

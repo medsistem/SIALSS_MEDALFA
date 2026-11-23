@@ -97,8 +97,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <%@include file="jspf/menuPrincipal.jspf" %>
         </div>
         <div style="width: 90%; margin: auto;">
@@ -302,7 +300,7 @@
                                         <td>Lote</td>
                                         <td>Caducidad</td>
                                         <td>Cantidad</td>
-                                        <td>Ubicacion</td>
+                                        <td>Ubicación</td>
                                         <td>Proyecto</td>
                                         <td>Fecha</td>
                                         <td>Hora</td>
@@ -417,7 +415,7 @@
                                         <td>Lote</td>
                                         <td>Caducidad</td>
                                         <td>Cantidad</td>
-                                        <td>Ubicacion</td>
+                                        <td>Ubicación</td>
                                         <td>Proyecto</td>
                                         <td>Fecha</td>
                                         <td>Hora</td>

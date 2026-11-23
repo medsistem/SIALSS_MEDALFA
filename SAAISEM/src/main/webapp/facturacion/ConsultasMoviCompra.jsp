@@ -87,8 +87,6 @@
     </head>
     <body>
         <div class="container">
-             <h1>MEDALFA</h1>
-                <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
 
                 <%@include file="../jspf/menuPrincipalCompra.jspf"%>
            
@@ -213,7 +211,7 @@
                                                 <td>Caducidad</td>
                                                 <td>Cantidad</td>
                                                 <td>Origen</td>
-                                                <td>Remision</td>
+                                                <td>Remisión</td>
                                                 <td>Proveedor</td>
                                                 <td>OC</td>
                                                 <td>Contrato</td>

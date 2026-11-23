@@ -207,11 +207,134 @@
   recientes();
   empaque();
 
+  // Validación por campo -------------------------------------------------------------
+  // Cada campo acepta solo lo que su función permite (al escribir se quitan los caracteres que no van) y al salir del
+  // campo se revisa; el error sale debajo del campo. El servidor vuelve a validar al guardar.
+  var COSTO_MAX = 999999999999.99; // tb_equipo.F_Costo DECIMAL(14,2)
+  function hoy() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  function avisoDe(campo) {
+    var id = campo.id + '-error', p = $(id);
+    if (!p) {
+      p = document.createElement('p');
+      p.id = id;
+      p.className = 'sialss-filtros__ayuda sialss-campo-error';
+      p.setAttribute('role', 'alert');
+      campo.insertAdjacentElement('afterend', p);
+      campo.setAttribute('aria-describedby', ((campo.getAttribute('aria-describedby') || '') + ' ' + id).trim());
+    }
+    return p;
+  }
+  function marcar(campo, error) {
+    var p = avisoDe(campo);
+    p.textContent = error || '';
+    p.hidden = !error;
+    campo.setAttribute('aria-invalid', error ? 'true' : 'false');
+    return !error;
+  }
+  /* Quita lo que no va sin mover el cursor al final si no hubo cambio. */
+  function filtrar(campo, quitar, mayusculas) {
+    var v = campo.value, n = v.replace(quitar, '');
+    if (mayusculas) { n = n.toUpperCase(); }
+    if (n !== v) {
+      var pos = Math.max(0, (campo.selectionStart || n.length) - (v.length - n.length));
+      campo.value = n;
+      try { campo.setSelectionRange(pos, pos); } catch (e) { /* type=date/number */ }
+    }
+  }
+  var REGLAS = {
+    'eq-costo': {
+      escribir: function (c) {
+        filtrar(c, /[^0-9.]/g);
+        var partes = c.value.split('.');
+        if (partes.length > 2) { c.value = partes.shift() + '.' + partes.join(''); }
+        var m = c.value.match(/^(\d*)(?:\.(\d*))?$/);
+        if (m && m[2] && m[2].length > 2) { c.value = m[1] + '.' + m[2].slice(0, 2); }
+      },
+      revisar: function (c) {
+        var v = c.value.replace(/,/g, '').trim();
+        if (!v) { return marcar(c, ''); }
+        if (!/^\d+(\.\d{1,2})?$/.test(v)) { return marcar(c, 'Escriba solo números, con máximo 2 decimales (ejemplo: 15250.50).'); }
+        var n = Number(v);
+        if (n > COSTO_MAX) { return marcar(c, 'El costo es demasiado grande (máximo 999,999,999,999.99).'); }
+        c.value = n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return marcar(c, '');
+      },
+      alEnfocar: function (c) { c.value = c.value.replace(/,/g, ''); }
+    },
+    'eq-serie': {
+      escribir: function (c) { filtrar(c, /[^A-Za-z0-9\-_/.]/g, true); },
+      revisar: function (c) {
+        return marcar(c, c.value && !/[A-Z0-9]/.test(c.value) ? 'La serie debe tener al menos una letra o número.' : '');
+      }
+    },
+    'eq-cb': {
+      escribir: function (c) { filtrar(c, /[^A-Za-z0-9]/g, true); },
+      revisar: function (c) { return marcar(c, c.value && c.value.length < 4 ? 'El código de barras debe tener al menos 4 caracteres.' : ''); }
+    },
+    'eq-tarima': {
+      escribir: function (c) { filtrar(c, /[^A-Za-z0-9\-]/g, true); },
+      revisar: function (c) { return marcar(c, ''); }
+    },
+    'eq-oc': {
+      escribir: function (c) { filtrar(c, /[^A-Za-z0-9\-_/. ]/g, true); },
+      revisar: function (c) { c.value = c.value.replace(/\s+/g, ' ').trim(); return marcar(c, ''); }
+    },
+    'eq-remision': {
+      escribir: function (c) { filtrar(c, /[^A-Za-z0-9\-_/. ]/g, true); },
+      revisar: function (c) { c.value = c.value.replace(/\s+/g, ' ').trim(); return marcar(c, ''); }
+    },
+    'eq-compra': {
+      revisar: function (c) {
+        var ok = marcar(c, c.value && c.value > hoy() ? 'La fecha de compra no puede ser futura.' : '');
+        $('eq-garantia').min = c.value || '';
+        if ($('eq-garantia').value) { REGLAS['eq-garantia'].revisar($('eq-garantia')); }
+        return ok;
+      }
+    },
+    'eq-garantia': {
+      revisar: function (c) {
+        var compra = $('eq-compra').value;
+        return marcar(c, c.value && compra && c.value < compra ? 'La garantía no puede terminar antes de la fecha de compra.' : '');
+      }
+    }
+  };
+  ['eq-marca-nueva', 'eq-modelo-nuevo', 'eq-categoria'].forEach(function (id) {
+    REGLAS[id] = {
+      escribir: function (c) { filtrar(c, /[<>{}\[\]|\\^~`]/g); },
+      revisar: function (c) { c.value = c.value.replace(/\s+/g, ' ').trim(); return marcar(c, ''); }
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.eq-empaque'), function (c) {
+    c.setAttribute('maxlength', '7');
+    REGLAS[c.id] = {
+      escribir: function (x) { filtrar(x, /[^0-9]/g); },
+      revisar: function (x) { return marcar(x, ''); }
+    };
+  });
+  $('eq-compra').max = hoy();
+  Object.keys(REGLAS).forEach(function (id) {
+    var c = $(id), r = REGLAS[id];
+    if (!c) { return; }
+    if (r.escribir) { c.addEventListener('input', function () { r.escribir(c); if (c.getAttribute('aria-invalid') === 'true') { r.revisar(c); } }); }
+    c.addEventListener('blur', function () { r.revisar(c); });
+    c.addEventListener('change', function () { r.revisar(c); });
+    if (r.alEnfocar) { c.addEventListener('focus', function () { r.alEnfocar(c); }); }
+  });
+  function camposValidos() {
+    var primero = null;
+    Object.keys(REGLAS).forEach(function (id) {
+      var c = $(id);
+      if (c && !c.hidden && !REGLAS[id].revisar(c) && !primero) { primero = c; }
+    });
+    if (primero) { primero.focus(); }
+    return !primero;
+  }
+
   // Guardar ------------------------------------------------------------------------
   function limpiarEquipo() {
     ['eq-clave', 'eq-serie', 'eq-cb', 'eq-costo', 'eq-tarima', 'eq-compra', 'eq-garantia', 'eq-accesorios', 'eq-notas',
      'eq-marca-nueva', 'eq-modelo-nuevo', 'eq-tarimas-c', 'eq-cajas-xt', 'eq-piezas-xc', 'eq-tarimas-i', 'eq-cajas-i', 'eq-resto']
-      .forEach(function (id) { $(id).value = ''; });
+      .forEach(function (id) { $(id).value = ''; marcar($(id), ''); });
     empaque();
     $('eq-elegido').textContent = '';
     $('eq-buscar').focus();
@@ -227,8 +350,10 @@
       if (!$(id).value.trim()) { faltan.push($(id).labels[0].firstChild.textContent.trim().toLowerCase()); }
     });
     if (faltan.length) { estado('Falta: ' + faltan.join(', ') + '.', 'error'); return; }
+    if (!camposValidos()) { estado('Revise los campos marcados en rojo.', 'error'); return; }
 
     var datos = new URLSearchParams(new FormData(this));
+    if (datos.get('costo')) { datos.set('costo', datos.get('costo').replace(/,/g, '')); }
     if (datos.get('marca') === OTRA) { datos.delete('marca'); }
     if (datos.get('modelo') === OTRA) { datos.delete('modelo'); }
     var boton = $('eq-guardar');

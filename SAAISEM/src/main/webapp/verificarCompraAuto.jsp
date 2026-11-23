@@ -77,8 +77,6 @@
     </head>
 
     <div class="container">
-        <h1>MEDALFA</h1>
-        <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
 
         <%if (tipo.equals("13") || tipo.equals("14")) {%>
         <%@include file="jspf/menuPrincipalCompra.jspf" %>
@@ -125,7 +123,7 @@
             </div>
             <br/>    
             <div class="row">    
-                <h4 class="col-sm-2">Elegir Ubicacion: </h4>
+                <h4 class="col-sm-2">Elegir Ubicación: </h4>
                 <div class="col-sm-3">
                     <select class="form-control" name="UbicaN" id="UbicaN" >
                         <option selected disabled>-- Ubicacion --</option>
@@ -450,7 +448,7 @@
                                 <br/>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label align="rigth" for="CbNuevo" class="col-sm-10">Codigo de Barras</label>
+                                        <label align="rigth" for="CbNuevo" class="col-sm-10">Código de Barras</label>
                                     </div>
                                     <!--  <div class="col-sm-4">
                                           <label  for="ordenSuministroNuevo"class="col-sm-10" >Orden de Suministro</label>

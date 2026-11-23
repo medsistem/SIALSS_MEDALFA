@@ -139,8 +139,6 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <%if (tipo.equals("13") || tipo.equals("14")) {%>
             <%@include file="../jspf/menuPrincipalCompra.jspf" %>
             <% } else {%>
@@ -152,7 +150,7 @@
                     <label class="col-sm-2 text-right">
                         <h4>Proveedor</h4>
                     </label>
-                    <div class="col-sm-5">
+                    <div class="col-sm-4">
                         <select class="form-control" name="Proveedor" id="Proveedor" onchange="document.getElementById('Fecha').focus()">
 
                             <option value="">--Proveedor--</option>
@@ -181,17 +179,14 @@
 
                         </select>
                     </div>
-                    <label class="col-sm-2 text-right">
+                    <label class="col-sm-1 text-right">
                         <h4>Fecha</h4>
                     </label>
-                    <div class="col-sm-2">
+                    <div class="col-sm-3">
                         <input type="date" class="form-control" data-date-format="dd/mm/yyyy" id="Fecha" name="Fecha" value="<%=Fecha%>" onkeypress="return tabular(event, this)" />
                     </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-sm-12">
-                        <button class="btn btn-success btn-block" name="accion" value="Buscar">Buscar</button>
+                    <div class="col-sm-2">
+                        <button class="btn btn-success btn-block" name="accion" value="Buscar">Buscar <span class="glyphicon glyphicon-search"></span></button>
                     </div>
                 </div>
 
@@ -300,7 +295,7 @@
                                     </select>
                                 </div>
                                 <div class="col-sm-1">
-                                    <button class="btn btn-success btn-block" name="accion" value="seleccionaClave">CLAVE</button>
+                                    <button class="btn btn-success btn-block" name="accion" value="seleccionaClave">Clave</button>
                                 </div>
                                 <div class="col-sm-5">
                                     <%
@@ -353,11 +348,11 @@
                                 %>
 
                                 <h4 class="bg-success" style="padding: 5px">CLAVE : <%=rset2.getString(2)%>  | <%=rset2.getString(3)%>  | <%=rset2.getString(13)%> |</h4>
-                                <h4 class="bg-success" style="padding: 5px">PRESENTACION : <%=rset2.getString(10)%></h4>
+                                <h4 class="bg-success" style="padding: 5px">PRESENTACIÓN : <%=rset2.getString(10)%></h4>
                                 <input name="tipoInsumo" id="tipoInsumo" value="<%=tipoInsumo%>" type="hidden"/> 
 
                                 <% if (TipoMed.contentEquals("2504")) {%>
-                                <h4 class="bg-success" style="padding: 5px">CONCENTRACION | <%=rset2.getString(11)%></h4>        
+                                <h4 class="bg-success" style="padding: 5px">CONCENTRACIÓN | <%=rset2.getString(11)%></h4>        
                                 <h4 class="bg-success" style="padding: 5px">Formula Farmaceutica | <%=rset2.getString(12)%></h4>
                                 <% }
                                     }%>

@@ -37,15 +37,8 @@
     </head>
     <body>
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <%@include file="jspf/menuPrincipal.jspf" %>
-            <div class="text-center">
-                <br /><br /><br />
-                <img src="imagenes/mdf/LogoMedalfa.png" class="img-fluid" width="200" height="100" alt="Logo GNK claro2" />
-                <br/>
-
-            </div>
+            <%@include file="jspf/inicioBienvenida.jspf" %>
              
         </div>
            

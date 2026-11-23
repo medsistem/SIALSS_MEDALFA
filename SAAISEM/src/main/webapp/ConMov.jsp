@@ -73,13 +73,11 @@
         <!---->
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.29" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.38" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
-    <body>
+    <body class="sialss-clasica">
         <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             <hr/>
             <div class="panel panel-success">
                 <div class="panel-heading">
@@ -96,7 +94,7 @@
                                 
                                 <label for="Descripcion" class="col-xs-1 control-label">Descripción</label>
                                 <div class="col-xs-3">
-                                    <input type="text" class="form-control" id="Descripcion" maxlength="40" name="Descripcion" placeholder="Descripcion" onKeyPress="return tabular(event, this)"  />
+                                    <input type="text" class="form-control" id="Descripcion" maxlength="40" name="Descripcion" placeholder="Descripción" onKeyPress="return tabular(event, this)"  />
                                 </div>
                             </div>
                         </div>

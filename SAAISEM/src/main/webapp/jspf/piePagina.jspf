@@ -1,4 +1,5 @@
-<%-- any content can be specified here e.g.: --%>
+<%-- Pie de página común de SIALSS: marca a la izquierda y derechos, año y versión a la derecha (estilos .sialss-pie en
+     css/sialss-app.css). Fijo abajo; el espacio .sialss-pie-espacio evita que tape el final de la página. --%>
 <%@ page pageEncoding="UTF-8" %>
 <%
     String warName = request.getContextPath();
@@ -7,26 +8,22 @@
     // No en exportaciones (Excel, texto): ensuciaría el archivo.
     String piePaginaTipo = response.getContentType() == null ? "" : response.getContentType().toLowerCase();
     boolean piePaginaHtml = piePaginaTipo.isEmpty() || piePaginaTipo.startsWith("text/html");
+    int piePaginaAnio = java.time.Year.now().getValue();
 %>
 <% if (piePaginaHtml) { %>
-<link href="<%=warName%>/css/sialss-app.css?v=2.0.29" rel="stylesheet">
+<link href="<%=warName%>/css/sialss-app.css?v=2.0.38" rel="stylesheet">
 <script src="<%=warName%>/js/sialss-tablas.js?v=3" defer></script>
 <% } %>
-<br><br><br>
-<br><br><br>
-<div class="navbar navbar-inverse navbar-fixed-bottom">
-    <div class="text-center" style="color: white; bottom: auto">
-        <%=Nombrewar%> | Desarrollo de Aplicaciones
-        <div id="current_date">
-            <script>
-                date = new Date();
-                year = date.getFullYear();
-                month = date.getMonth() + 1;
-                day = date.getDate();
-                document.getElementById("current_date").innerHTML = '2019 -' + year;
-            </script>
-            <span class="glyphicon glyphicon-registration-mark"></span><br />
-            Todos los Derechos Reservados
-        </div>
+<div class="sialss-pie-espacio" aria-hidden="true"></div>
+<footer class="sialss-pie" role="contentinfo">
+    <div class="sialss-pie__marca">
+        <span class="sialss-pie__nombre">SIALSS</span>
+        <span class="sialss-pie__lema">Sistema Integral de Administración y Logística para Servicios de Salud</span>
     </div>
-</div>
+    <div class="sialss-pie__legal">
+        <span>© 2019–<%=piePaginaAnio%> Medalfa · Desarrollo de Aplicaciones</span>
+        <span class="sialss-pie__sep" aria-hidden="true">|</span>
+        <span>Todos los derechos reservados</span>
+        <span class="sialss-pie__version" title="Aplicación <%=Nombrewar%>">v2.0 · <%=Nombrewar%></span>
+    </div>
+</footer>

@@ -61,8 +61,6 @@ String ubicaciones = "";
     <body>
         <div class="container">
             <div class="panel-title">
-                <h1>MEDALFA</h1>
-                <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
             </div>
             <%if ( tipo.equals("14")) {%>
             <%@include file="jspf/menuPrincipalCompra.jspf" %>
@@ -145,7 +143,7 @@ String ubicaciones = "";
                 <div class="panel-footer">
                     <div class="row center-block">
                         <div class="col-sm-6">
-                            <button class="btn btn-block btn-success" id="accion" name="accion" value="ActualizarU" onclick="return confirma();">ACTUALIZAR&nbsp;<label class="glyphicon glyphicon-search"></label></button>                        
+                            <button class="btn btn-block btn-success" id="accion" name="accion" value="ActualizarU" onclick="return confirma();">Actualizar&nbsp;<label class="glyphicon glyphicon-search"></label></button>                        
                         </div>                           
                     </div>
                 </div> 
@@ -160,7 +158,7 @@ String ubicaciones = "";
                             <th scope="col">#</th>
                             <th scope="col">Ubicación</th> 
                             <th scope="col">Ubica Descripción </th>
-                            <th scope="col">Codigo de Barras</th>
+                            <th scope="col">Código de Barras</th>
                             
                             </thead>
                             <tbody>

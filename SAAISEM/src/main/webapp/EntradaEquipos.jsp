@@ -189,7 +189,8 @@
             </form>
 
             <h2 class="sialss-etq__subtitulo">Últimas entradas de equipos</h2>
-            <table class="sialss-mr__tabla">
+            <div class="sialss-tabla-scroll sialss-tabla-scroll--recientes">
+            <table class="sialss-mr__tabla sialss-mr__tabla--ancha">
                 <caption class="sr-only">Últimas 20 entradas de equipos</caption>
                 <thead><tr><th scope="col">Fecha</th><th scope="col">Clave</th><th scope="col">Equipo</th><th scope="col">Serie</th>
                         <th scope="col">CB</th><th scope="col">Marca</th><th scope="col">Modelo</th><th scope="col">Categoría</th>
@@ -197,8 +198,9 @@
                         <th scope="col">Formatos</th></tr></thead>
                 <tbody id="eq-recientes"><tr><td colspan="14" class="sialss-mr__vacio">Cargando…</td></tr></tbody>
             </table>
+            </div>
         </div>
-        <script src="<%=request.getContextPath()%>/js/sialss-entrada-equipos.js?v=3" defer data-ctx="<%=request.getContextPath()%>"></script>
+        <script src="<%=request.getContextPath()%>/js/sialss-entrada-equipos.js?v=4" defer data-ctx="<%=request.getContextPath()%>"></script>
         <%@include file="jspf/piePagina.jspf" %>
     </body>
 </html>
