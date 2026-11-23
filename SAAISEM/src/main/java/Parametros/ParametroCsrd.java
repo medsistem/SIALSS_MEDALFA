@@ -120,6 +120,8 @@ public class ParametroCsrd extends HttpServlet {
 //                        }
                          }
                     sesion.setAttribute("F_IndGlobal", null);
+                    // Las consultas toman este proyecto como el del usuario (mx.medalfa.sialss.config.ProyectoUsuario).
+                    mx.medalfa.sialss.config.ProyectoUsuario.guardar(sesion, Proyecto);
                     out.println("<script>alert('Datos Actualizados')</script>");
                 } else {
                     out.println("<script>alert('Seleccione Proyecto')</script>");

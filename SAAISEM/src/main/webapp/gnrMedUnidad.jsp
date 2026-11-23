@@ -19,6 +19,8 @@
     HttpSession sesion = request.getSession();
     String usua = "";
     ConectionDB con = new ConectionDB();
+    // Proyecto de la consulta: el del selector o el del Parámetro Facturación del usuario (antes fijo en 1).
+    int proyectoConsulta = mx.medalfa.sialss.config.ProyectoUsuario.elegido(request);
     String Unidad = request.getParameter("Unidad");
 
     response.setContentType("application/vnd.ms-excel");
@@ -46,7 +48,7 @@
                     try {
                         con.conectar();
                         ResultSet rset = null;
-                        rset = con.consulta("SELECT U.F_NomCli, M.F_ClaPro, MD.F_DesPro, CASE WHEN F_TipMed = '2505' THEN 'MAT. CURACION' ELSE 'MEDICAMENTO' END AS F_TipMed, CASE WHEN M.F_Autorizado = '1' THEN 'SI' ELSE 'NO' END AS F_Autorizado, M.F_CantMax FROM tb_medicaunidad M INNER JOIN tb_uniatn U ON M.F_ClaUni = U.F_ClaCli INNER JOIN tb_medica MD ON M.F_ClaPro = MD.F_ClaPro WHERE M.F_Autorizado != 2 AND U.F_Proyecto = 1 AND M.F_ClaUni = '" + Unidad + "';");
+                        rset = con.consulta("SELECT U.F_NomCli, M.F_ClaPro, MD.F_DesPro, CASE WHEN F_TipMed = '2505' THEN 'MAT. CURACION' ELSE 'MEDICAMENTO' END AS F_TipMed, CASE WHEN M.F_Autorizado = '1' THEN 'SI' ELSE 'NO' END AS F_Autorizado, M.F_CantMax FROM tb_medicaunidad M INNER JOIN tb_uniatn U ON M.F_ClaUni = U.F_ClaCli INNER JOIN tb_medica MD ON M.F_ClaPro = MD.F_ClaPro WHERE M.F_Autorizado != 2 AND U.F_Proyecto = " + proyectoConsulta + " AND M.F_ClaUni = '" + Unidad + "';");
 
                         while (rset.next()) {
                 %>

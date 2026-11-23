@@ -28,6 +28,8 @@
         response.sendRedirect("index.jsp");
     }
     ConectionDB con = new ConectionDB();
+    // Proyecto de la consulta: el del selector o el del Parámetro Facturación del usuario (antes fijo en 1).
+    int proyectoConsulta = mx.medalfa.sialss.config.ProyectoUsuario.elegido(request);
 
     String fecha_ini = "", fecha_fin = "";
     try {
@@ -76,7 +78,10 @@
                         <div class="col-sm-2">
                             <input class="form-control" id="fecha_fin" name="fecha_fin" type="date" onchange="habilitar(this.value);"/>
                         </div>
-                    </div>   
+                        <div class="col-sm-4">
+                            <%@include file="../jspf/selectorProyecto.jspf" %>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="panel-body">
@@ -92,7 +97,7 @@
                     try {
                         ResultSet rset = null;
                         if (fecha_ini != "" && fecha_fin != "") {
-                            rset = con.consulta("SELECT SUM(F.F_CantReq) AS F_CantReq, SUM(F.F_CantSur) AS F_CantSur FROM tb_factura F WHERE F.F_FecEnt BETWEEN '" + fecha_ini + "' AND '" + fecha_fin + "' AND F.F_Proyecto = 1 AND F.F_StsFact = 'A';");
+                            rset = con.consulta("SELECT SUM(F.F_CantReq) AS F_CantReq, SUM(F.F_CantSur) AS F_CantSur FROM tb_factura F WHERE F.F_FecEnt BETWEEN '" + fecha_ini + "' AND '" + fecha_fin + "' AND F.F_Proyecto = " + proyectoConsulta + " AND F.F_StsFact = 'A';");
 
                             if (rset.next()) {
                                 Contar = rset.getInt(1);
@@ -117,10 +122,10 @@
                 <input class="form-control" id="fecha_ini1" name="fecha_ini1" type="hidden" value="<%=fecha_ini%>" />
                 <input class="form-control" id="fecha_fin1" name="fecha_fin1" type="hidden" value="<%=fecha_fin%>" />   
                 <div class="col-sm-6">
-                    <a class="btn btn-block btn-info" href="gnrNivelAbastoDiario.jsp?fecha_ini=<%=fecha_ini%>&fecha_fin=<%=fecha_fin%>">Exportar Nivel Abasto<span class="glyphicon glyphicon-save"></span></a>
+                    <a class="btn btn-block btn-info" href="gnrNivelAbastoDiario.jsp?fecha_ini=<%=fecha_ini%>&fecha_fin=<%=fecha_fin%>&proyecto=<%=proyectoConsulta%>">Exportar Nivel Abasto<span class="glyphicon glyphicon-save"></span></a>
                 </div>
                 <div class="col-sm-6">
-                    <a class="btn btn-block btn-warning" href="gnrReporteAbastoDiario.jsp?fecha_ini=<%=fecha_ini%>&fecha_fin=<%=fecha_fin%>">Exportar Reporte Abasto<span class="glyphicon glyphicon-save"></span></a>
+                    <a class="btn btn-block btn-warning" href="gnrReporteAbastoDiario.jsp?fecha_ini=<%=fecha_ini%>&fecha_fin=<%=fecha_fin%>&proyecto=<%=proyectoConsulta%>">Exportar Reporte Abasto<span class="glyphicon glyphicon-save"></span></a>
                 </div>
                 <br />
             </div>
@@ -148,7 +153,7 @@
                                                 ResultSet rset = null;
                                                 int CantReq = 0, CantSur = 0, Diferencia = 0, Unidades = 0;
                                                 if (fecha_ini != "" && fecha_fin != "") {
-                                                    rset = con.consulta("SELECT U.F_Tipo, CONT.CONTAR, SUM(F.F_CantReq) AS F_CantReq, SUM(F.F_CantSur) AS F_CantSur, SUM(F.F_CantReq) - SUM(F.F_CantSur) AS pzasNO, ROUND((( SUM(F.F_CantSur) / (SUM(F.F_CantReq))) * 100 ), 2 ) AS Porcentaje FROM tb_factura F INNER JOIN tb_uniatn U ON F.F_ClaCli = U.F_ClaCli INNER JOIN ( SELECT U.F_Tipo, COUNT(DISTINCT TIPO.F_ClaCli) AS CONTAR FROM tb_uniatn U INNER JOIN ( SELECT U.F_Tipo, U.F_ClaCli FROM tb_factura F LEFT JOIN tb_uniatn U ON F.F_ClaCli = U.F_ClaCli WHERE F.F_FecEnt BETWEEN '" + fecha_ini + "' AND '" + fecha_fin + "' AND F.F_Proyecto = 1 AND F.F_StsFact = 'A' GROUP BY U.F_ClaCli ) AS TIPO ON U.F_Tipo = TIPO.F_Tipo GROUP BY U.F_Tipo ) AS CONT ON U.F_Tipo = CONT.F_Tipo WHERE F.F_FecEnt BETWEEN '" + fecha_ini + "' AND '" + fecha_fin + "' AND F.F_Proyecto = 1 AND F.F_StsFact = 'A' GROUP BY U.F_Tipo;");
+                                                    rset = con.consulta("SELECT U.F_Tipo, CONT.CONTAR, SUM(F.F_CantReq) AS F_CantReq, SUM(F.F_CantSur) AS F_CantSur, SUM(F.F_CantReq) - SUM(F.F_CantSur) AS pzasNO, ROUND((( SUM(F.F_CantSur) / (SUM(F.F_CantReq))) * 100 ), 2 ) AS Porcentaje FROM tb_factura F INNER JOIN tb_uniatn U ON F.F_ClaCli = U.F_ClaCli INNER JOIN ( SELECT U.F_Tipo, COUNT(DISTINCT TIPO.F_ClaCli) AS CONTAR FROM tb_uniatn U INNER JOIN ( SELECT U.F_Tipo, U.F_ClaCli FROM tb_factura F LEFT JOIN tb_uniatn U ON F.F_ClaCli = U.F_ClaCli WHERE F.F_FecEnt BETWEEN '" + fecha_ini + "' AND '" + fecha_fin + "' AND F.F_Proyecto = " + proyectoConsulta + " AND F.F_StsFact = 'A' GROUP BY U.F_ClaCli ) AS TIPO ON U.F_Tipo = TIPO.F_Tipo GROUP BY U.F_Tipo ) AS CONT ON U.F_Tipo = CONT.F_Tipo WHERE F.F_FecEnt BETWEEN '" + fecha_ini + "' AND '" + fecha_fin + "' AND F.F_Proyecto = " + proyectoConsulta + " AND F.F_StsFact = 'A' GROUP BY U.F_Tipo;");
 
                                                     while (rset.next()) {
                                     %>

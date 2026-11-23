@@ -41,6 +41,8 @@
     }
 
     ConectionDB con = new ConectionDB();
+    // Proyecto de la consulta: el del selector o el del Parámetro Facturación del usuario (antes fijo en 1).
+    int proyectoConsulta = mx.medalfa.sialss.config.ProyectoUsuario.elegido(request);
 %>
 <html>
     <head>
@@ -94,9 +96,14 @@
                                 </div>
                                 <%if (!(SelectUnidad.equals("0"))) {%>
                                 <div class="col-sm-2">
-                                    <a href="gnrMedUnidad.jsp?Unidad=<%=SelectUnidad%>" target="_black" class="btn btn-block btn-success form-control">Exportar</a>
+                                    <a href="gnrMedUnidad.jsp?Unidad=<%=SelectUnidad%>&proyecto=<%=proyectoConsulta%>" target="_black" class="btn btn-block btn-success form-control">Exportar</a>
                                 </div>
                                 <%}%>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-sm-6 col-sm-offset-1">
+                                    <%@include file="jspf/selectorProyecto.jspf" %>
+                                </div>
                             </div>
                         </div>
                     </form>
@@ -118,7 +125,7 @@
                                 try {
                                     con.conectar();
                                     ResultSet rset = null;
-                                        rset = con.consulta("SELECT U.F_NomCli, M.F_ClaPro, MD.F_DesPro, CASE WHEN F_TipMed = '2505' THEN 'MAT. CURACION' ELSE 'MEDICAMENTO' END AS F_TipMed, CASE WHEN M.F_Autorizado = '1' THEN 'SI' ELSE 'NO' END AS F_Autorizado, M.F_CantMax FROM tb_medicaunidad M INNER JOIN tb_uniatn U ON M.F_ClaUni = U.F_ClaCli INNER JOIN tb_medica MD ON M.F_ClaPro = MD.F_ClaPro WHERE M.F_Autorizado != 2 AND U.F_Proyecto = 1 AND M.F_ClaUni = '" + SelectUnidad + "';");
+                                        rset = con.consulta("SELECT U.F_NomCli, M.F_ClaPro, MD.F_DesPro, CASE WHEN F_TipMed = '2505' THEN 'MAT. CURACION' ELSE 'MEDICAMENTO' END AS F_TipMed, CASE WHEN M.F_Autorizado = '1' THEN 'SI' ELSE 'NO' END AS F_Autorizado, M.F_CantMax FROM tb_medicaunidad M INNER JOIN tb_uniatn U ON M.F_ClaUni = U.F_ClaCli INNER JOIN tb_medica MD ON M.F_ClaPro = MD.F_ClaPro WHERE M.F_Autorizado != 2 AND U.F_Proyecto = " + proyectoConsulta + " AND M.F_ClaUni = '" + SelectUnidad + "';");
                                     while (rset.next()) {
                             %>
                             <tr>

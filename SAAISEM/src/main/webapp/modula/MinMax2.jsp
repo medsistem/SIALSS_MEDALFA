@@ -22,6 +22,8 @@
         response.sendRedirect("index.jsp");
     }
     ConectionDB con = new ConectionDB();
+    // Proyecto de la consulta: el del selector o el del Parámetro Facturación del usuario (antes fijo en 1).
+    int proyectoConsulta = mx.medalfa.sialss.config.ProyectoUsuario.elegido(request);
 
     response.setContentType("application/vnd.ms-excel");
     response.setHeader("Content-Disposition", "attachment;filename=\"Reabastecer_Modula2.xls");
@@ -56,7 +58,7 @@
                         F_Max = rset.getInt(5);
                         F_Reo = rset.getInt(4);
                         F_Min = rset.getInt(3);
-                       ResultSet ExiMod = con.consulta("SELECT SUM(F_ExiLot) FROM tb_lote WHERE F_ClaPro='"+rset.getString(1)+"' AND F_Ubica='"+rset.getString(6)+"' AND F_Proyecto = 1;");
+                       ResultSet ExiMod = con.consulta("SELECT SUM(F_ExiLot) FROM tb_lote WHERE F_ClaPro='"+rset.getString(1)+"' AND F_Ubica='"+rset.getString(6)+"' AND F_Proyecto = " + proyectoConsulta + ";");
                        if(ExiMod.next()){
                            F_ExiLot = ExiMod.getString(1);
                        }
@@ -98,7 +100,7 @@
                 <%
                         int Exi=0,DifeLot=0,Existencia=0;
                 if(Reabastecer > 0){
-                    ResultSet Lote = con.consulta("SELECT F_ClaLot,F_Ubica,F_ExiLot,F_Origen,date_format(F_FecCad,'%d/%m/%Y') as F_FecCad1 FROM tb_lote WHERE F_ClaPro='"+rset.getString(1)+"' AND F_Ubica NOT IN('"+rset.getString(6)+"','MODULA','MODULA2','A0S','AF','DENTAL','RACKG','RACKH','RACKI','RACKJ','RACKK','APE','MATCUR','CADUCADOS','PROXACADUCAR','LERMA','MERMA','CROSSDOCKMORELIA','INGRESOS_V','CUARENTENA') and F_ExiLot>0 AND F_Proyecto = 1 ORDER BY F_FecCad ASC");
+                    ResultSet Lote = con.consulta("SELECT F_ClaLot,F_Ubica,F_ExiLot,F_Origen,date_format(F_FecCad,'%d/%m/%Y') as F_FecCad1 FROM tb_lote WHERE F_ClaPro='"+rset.getString(1)+"' AND F_Ubica NOT IN('"+rset.getString(6)+"','MODULA','MODULA2','A0S','AF','DENTAL','RACKG','RACKH','RACKI','RACKJ','RACKK','APE','MATCUR','CADUCADOS','PROXACADUCAR','LERMA','MERMA','CROSSDOCKMORELIA','INGRESOS_V','CUARENTENA') and F_ExiLot>0 AND F_Proyecto = " + proyectoConsulta + " ORDER BY F_FecCad ASC");
                     while(Lote.next()){
                         Exi = Lote.getInt(3);                        
                         if (Exi >= Reabastecer && Reabastecer > 0){                            

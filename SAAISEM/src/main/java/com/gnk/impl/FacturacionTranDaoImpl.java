@@ -216,7 +216,7 @@ public static String BUSCA_UNIDADFACTURA2FOLIO2Controlado = "SELECT f.F_ClaPro, 
 
     public static String BUSCA_DATOSporFACTURARLote = "SELECT U.F_ClaUni, U.F_ClaPro, F_PiezasReq AS piezas, F_IdReq, F_Solicitado AS F_Solicitado, U.F_Obs, U.F_Referencia, U.F_Lote, U.F_Caducidad FROM tb_unireqlote U INNER JOIN tb_medica M ON U.F_ClaPro=M.F_ClaPro WHERE F_ClaUni IN (%s) and F_Status='0' and F_Solicitado!=0 AND M.F_StsPro='A' AND F_N%d='1' order by U.F_ClaUni ASC,U.F_ClaPro+0;";
 
-    public static String BUSCA_ExistenciaLote = "SELECT F_ClaPro, SUM(F_ExiLot) AS F_ExiLot, F_FolLot, F_Ubica, F_ClaLot, F_FecCad FROM tb_lote %s AND F_Proyecto = 1 AND F_ClaPro = ? AND F_ExiLot > 0 AND F_ClaLot = ? AND F_FecCad = ? GROUP BY F_ClaPro, F_ClaLot, F_FecCad";
+    public static String BUSCA_ExistenciaLote = "SELECT F_ClaPro, SUM(F_ExiLot) AS F_ExiLot, F_FolLot, F_Ubica, F_ClaLot, F_FecCad FROM tb_lote %s AND F_Proyecto = %d AND F_ClaPro = ? AND F_ExiLot > 0 AND F_ClaLot = ? AND F_FecCad = ? GROUP BY F_ClaPro, F_ClaLot, F_FecCad";
 
     public static String BUSCA_EXITFOLUBILote = "SELECT L.F_IdLote,L.F_ExiLot,L.F_FolLot,M.F_TipMed,M.F_Costo,L.F_Ubica,L.F_ExiLot AS EXILOT,L.F_ClaOrg  FROM tb_lote L INNER JOIN tb_medica M ON L.F_ClaPro=M.F_ClaPro %s AND L.F_ExiLot>0 AND L.F_Proyecto = ? AND M.F_N%d='1' AND M.F_StsPro='A' AND L.F_ClaPro=? AND L.F_ClaLot = ? AND L.F_FecCad = ? AND L.F_FecCad >= CURDATE() HAVING EXILOT>0 ORDER BY L.F_Origen,L.F_FecCad,L.F_ClaLot ASC;";
 
@@ -5739,7 +5739,7 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
                     Lote = rsBuscaDatosFact.getString(8);
                     Caducidad = rsBuscaDatosFact.getString(9);
 
-                    psBuscaExiLote = con.getConn().prepareStatement(String.format(BUSCA_ExistenciaLote, UbicaDesc));
+                    psBuscaExiLote = con.getConn().prepareStatement(String.format(BUSCA_ExistenciaLote, UbicaDesc, Proyecto));
                     psBuscaExiLote.setString(1, Clave);
                     psBuscaExiLote.setString(2, Lote);
                     psBuscaExiLote.setString(3, Caducidad);

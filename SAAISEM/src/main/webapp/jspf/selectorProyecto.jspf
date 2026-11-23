@@ -1,0 +1,12 @@
+<%-- Selector de proyecto para consultas y reportes (mx.medalfa.sialss.config.ProyectoUsuario).
+     Antes de incluirlo, la página define:  int proyectoConsulta = ProyectoUsuario.elegido(request);
+     Aparece con el proyecto elegido; el del "Parámetro Facturación" del usuario se marca como "(mi parámetro)". --%>
+<%
+    int selProyParametro = mx.medalfa.sialss.config.ProyectoUsuario.deSesion(request.getSession());
+%>
+<label for="proyecto">Proyecto</label>
+<select id="proyecto" name="<%=mx.medalfa.sialss.config.ProyectoUsuario.PARAMETRO%>" class="form-control">
+    <% for (mx.medalfa.sialss.config.ProyectoUsuario.Proyecto selProy : mx.medalfa.sialss.config.ProyectoUsuario.lista()) { %>
+    <option value="<%=selProy.id()%>" <%=selProy.id() == proyectoConsulta ? "selected" : ""%>><%=mx.medalfa.sialss.config.ProyectoUsuario.html(selProy.nombre())%><%=selProy.id() == selProyParametro ? " (mi parámetro)" : ""%></option>
+    <% } %>
+</select>
