@@ -37,22 +37,14 @@
         <!---->
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.23" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.25" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body>
-        <div class="container">
-            <h1>MEDALFA</h1>
-            <h4 class="col-xs-10">SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
-
-        </div>
-
-        <div class="container">
+        <% String catTitulo = "Catálogo de unidades"; String catDescripcion = "Unidades de atención (tb_uniatn): alta, consulta y cambios."; %>
+        <%@include file="jspf/catalogoEncabezado.jspf" %>
+        <div class="container sialss-catv">
             <div class="panel panel-success">
-
-                <div class="panel-heading">
-                    <h3 class="panel-title">Catalogo de Unidades</h3>
-                </div>
 
                 <% if (tipo.equals("1") || tipo.equals("7")) { %>
                 <div class="panel-body ">
@@ -142,9 +134,6 @@
                         <div class="panel-group col-xs-11">
                             <div class="col-xs-3 navbar-right" >
                                 <button class="btn btn-block btn-success" type="submit" name="accion" value="guardar" >Guardar <span class="glyphicon glyphicon-floppy-save"></span> </button>
-                            </div>
-                            <div class="col-xs-3 navbar-right" >
-                                <a class="btn btn-block btn-info" onclick="window.close();">Salir  <span class="glyphicon glyphicon-log-out"></span></a>
                             </div> 
                         </div>
                     </form>

@@ -35,20 +35,14 @@
         <!---->
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.23" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.25" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body>
-        <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
-            <hr/>
-        </div>
-        <div class="container">
+        <% String catTitulo = "Catálogo de proveedores"; String catDescripcion = "Proveedores dados de alta (tb_proveedor)."; %>
+        <%@include file="jspf/catalogoEncabezado.jspf" %>
+        <div class="container sialss-catv">
             <div class="panel panel-success">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Catalogo de Proveedores</h3>
-                </div>
                    <% if(tipo.equals("1") || tipo.equals("11") || tipo.equals("13")){ %>
                 <div class="panel-body ">
                     <form class="form-horizontal" role="form" name="formulario1" id="formulario1" method="post" action="Proveedores">
@@ -67,8 +61,6 @@
                                     <input name="Telefono" type="text" class="form-control" id="Telefono" placeholder="Telefono" onKeyPress="LP_data();
                                             anade(this);
                                             return isNumberKey(event, this);" maxlength="14" /><h6>(XXX) XXX-XXXX</h6></div>
-                                <div class="col-lg-1"></div>
-                                <div class="col-lg-2 navbar-right"><a class="btn btn-block btn-danger" onclick="window.close();">Salir <span class="glyphicon glyphicon-log-out"></a></div>
                             </div>
 
                         </div>

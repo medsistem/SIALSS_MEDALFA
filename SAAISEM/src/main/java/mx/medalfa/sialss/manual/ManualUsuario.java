@@ -374,47 +374,64 @@ public final class ManualUsuario {
 
     // ------------------------------------------------------------------ HTML
 
-    /** Contenido del manual en HTML (sin encabezado de página), con índice al inicio. */
+    /**
+     * Contenido del manual en HTML (sin encabezado de página): índice lateral (módulos plegables, con buscador que
+     * llena js/sialss-manual.js) y, a la derecha, Generalidades y un capítulo por módulo con una tarjeta por opción.
+     */
     public static String html(Manual manual) {
         StringBuilder sb = new StringBuilder();
-        sb.append("<nav class=\"sialss-manual__indice\" aria-label=\"Contenido\"><h2>Contenido</h2><ol>");
+        sb.append("<div class=\"sialss-manual__cuerpo\">");
+        sb.append("<nav class=\"sialss-manual__indice\" aria-label=\"Contenido del manual\"><h2>Contenido</h2>")
+          .append("<label class=\"sr-only\" for=\"manual-buscar\">Buscar en el contenido</label>")
+          .append("<input type=\"search\" id=\"manual-buscar\" class=\"sialss-manual__buscar\" placeholder=\"Buscar opción…\" autocomplete=\"off\">")
+          .append("<ol class=\"sialss-manual__modulos\">");
+        if (!manual.generales().isEmpty()) {
+            sb.append("<li class=\"sialss-manual__modulo\"><a class=\"sialss-manual__modulo-liga\" href=\"#m0\">Generalidades</a></li>");
+        }
         int c = 0;
         for (Capitulo cap : manual.capitulos()) {
             c++;
-            sb.append("<li><a href=\"#m").append(c).append("\">").append(esc(cap.titulo())).append("</a><ol>");
+            sb.append("<li class=\"sialss-manual__modulo\"><details open><summary><a class=\"sialss-manual__modulo-liga\" href=\"#m")
+              .append(c).append("\">").append(esc(cap.titulo())).append("</a><span class=\"sialss-manual__cuenta\">")
+              .append(cap.secciones().size()).append("</span></summary><ol>");
             int s = 0;
             for (Seccion sec : cap.secciones()) {
                 s++;
                 sb.append("<li><a href=\"#m").append(c).append('-').append(s).append("\">")
                   .append(esc(sec.titulo())).append("</a></li>");
             }
-            sb.append("</ol></li>");
+            sb.append("</ol></details></li>");
         }
-        sb.append("</ol></nav>");
+        sb.append("</ol><p class=\"sialss-manual__sin\" id=\"manual-sin\" hidden>Ninguna opción coincide.</p></nav>");
+
+        sb.append("<div class=\"sialss-manual__contenido\">");
         if (!manual.generales().isEmpty()) {
-            sb.append("<section class=\"sialss-manual__capitulo\"><h2>Generalidades</h2>");
+            sb.append("<section class=\"sialss-manual__capitulo\"><h2 id=\"m0\">Generalidades</h2>");
             for (Seccion s : manual.generales()) {
-                sb.append("<h3>").append(esc(s.titulo())).append("</h3>");
+                sb.append("<article class=\"sialss-manual__opcion\"><h3>").append(esc(s.titulo())).append("</h3>");
                 bloques(sb, s.bloques(), 1);
+                sb.append("</article>");
             }
             sb.append("</section>");
         }
         c = 0;
         for (Capitulo cap : manual.capitulos()) {
             c++;
-            sb.append("<section class=\"sialss-manual__capitulo\"><h2 id=\"m").append(c).append("\">")
-              .append(esc(cap.titulo())).append("</h2>");
+            sb.append("<section class=\"sialss-manual__capitulo\"><h2 id=\"m").append(c).append("\"><span class=\"sialss-manual__num\">")
+              .append(c).append("</span>").append(esc(cap.titulo())).append("</h2>");
             bloques(sb, cap.introduccion(), 1);
             int s = 0;
             for (Seccion sec : cap.secciones()) {
                 s++;
-                sb.append("<article class=\"sialss-manual__opcion\"><h3 id=\"m").append(c).append('-').append(s).append("\">")
-                  .append(esc(sec.titulo())).append("</h3>");
+                sb.append("<article class=\"sialss-manual__opcion\"><p class=\"sialss-manual__ruta\">")
+                  .append(esc(cap.titulo())).append(" › ").append(c).append('.').append(s).append("</p><h3 id=\"m")
+                  .append(c).append('-').append(s).append("\">").append(esc(sec.titulo())).append("</h3>");
                 bloques(sb, sec.bloques(), 1);
-                sb.append("</article>");
+                sb.append("<a class=\"sialss-manual__arriba\" href=\"#manual-inicio\">Volver al inicio ↑</a></article>");
             }
             sb.append("</section>");
         }
+        sb.append("</div></div>");
         return sb.toString();
     }
 
@@ -434,7 +451,7 @@ public final class ManualUsuario {
                     sb.append("</").append(et).append('>');
                 }
                 case TABLA -> {
-                    sb.append("<div class=\"table-responsive\"><table class=\"table table-bordered table-condensed\">");
+                    sb.append("<div class=\"sialss-manual__tabla\"><table>");
                     for (int f = 0; f < b.filas().size(); f++) {
                         String celda = f == 0 ? "th" : "td";
                         sb.append(f == 0 ? "<thead><tr>" : "<tr>");

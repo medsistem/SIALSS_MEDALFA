@@ -55,15 +55,10 @@
         <title>SIALSS IMSS</title>
     </head>
     <body>
-        <div class="container">
-            <h1>SIALSS</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD</h4>
-            <%@include file="jspf/menuPrincipal.jspf" %>
-            <hr/>
+        <% String catTitulo = "Catálogo"; String catDescripcion = "Insumos del catálogo para tu proyecto."; %>
+        <%@include file="jspf/catalogoEncabezado.jspf" %>
+        <div class="container sialss-catv">
             <div class="panel panel-primary">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Catálogo</h3>
-                </div>
                 <div class="panel-footer">
                     <form method="post" action="Medicamentos">
                         <table class="table table-striped table-bordered" id="datosProv">

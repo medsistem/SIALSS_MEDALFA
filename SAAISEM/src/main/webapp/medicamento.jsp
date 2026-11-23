@@ -58,18 +58,14 @@
         <!---->
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.23" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.25" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body>
-        <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
-            <hr/>
+        <% String catTitulo = "Catálogo de medicamento"; String catDescripcion = "Insumos para la salud (tb_medica): consulta por clave o descripción y cambios."; String tipo = (String) session.getAttribute("Tipo"); %>
+        <%@include file="jspf/catalogoEncabezado.jspf" %>
+        <div class="container sialss-catv">
             <div class="panel panel-success">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Catalogo de Insumo para la Salud</h3>
-                </div>
               
                 <div class="panel-body ">
                     <form class="form-horizontal" role="form" name="formulario1" id="formulario1" method="post" action="medicamento.jsp">
@@ -124,7 +120,7 @@
                                     try {
                                         con.conectar();
                                         ResultSet rset = null;
-                                        int tipo = 0, ori = 0;
+                                        int tipoInsumo = 0, ori = 0;
                                         String DesTipo = "";
                                         if (Descripcion != "") {
                                             System.out.println("Descripcion");
@@ -138,9 +134,9 @@
                                         }
 
                                         while (rset.next()) {
-                                            tipo = Integer.parseInt(rset.getString(5));
+                                            tipoInsumo = Integer.parseInt(rset.getString(5));
                                             
-                                            if (tipo == 2504) {
+                                            if (tipoInsumo == 2504) {
                                                 DesTipo = "MEDICAMENTO";
                                             } else {
                                                 DesTipo = "MAT. CURACIÓN";

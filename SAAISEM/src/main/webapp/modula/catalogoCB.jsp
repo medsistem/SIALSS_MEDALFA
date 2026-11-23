@@ -50,14 +50,13 @@
         <!---->
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.23" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.25" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body>
-        <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
-            <hr/>
+        <% String catTitulo = "Catálogo de códigos de barras"; String catDescripcion = "Códigos de barras por clave y lote."; String tipo = (String) session.getAttribute("Tipo"); %>
+        <%@include file="../jspf/catalogoEncabezado.jspf" %>
+        <div class="container sialss-catv">
             <div class="panel panel-success">
 
                 <div class=" panel-heading bg-success">
@@ -79,9 +78,6 @@
                                 </div>
                                 <div class="col-sm-1">
                                     <button class="btn btn-block btn-success glyphicon glyphicon-search" type="submit" /> 
-                                </div>
-                                <div class=" navbar-right">
-                                    <a class="btn btn-block btn-danger" onclick="window.close();"><span class="glyphicon glyphicon-log-out"></a>
                                 </div>
                             </div>
                         </div>

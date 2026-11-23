@@ -36,17 +36,10 @@
         <title>SIALSS</title>
     </head>
     <body>
-        <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
-            <%@include file="jspf/menuPrincipalCompra.jspf" %>
-            <hr/>
-        </div>
-        <div class="container">
+        <% String catTitulo = "Puntos de entrega"; String catDescripcion = "Unidades a las que se entrega (tb_uniatn)."; %>
+        <%@include file="jspf/catalogoEncabezado.jspf" %>
+        <div class="container sialss-catv">
             <div class="panel panel-success">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Catalogo de Unidades</h3>
-                </div>
                 <div class="panel-footer">
                     <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datosProv">
                         <thead>

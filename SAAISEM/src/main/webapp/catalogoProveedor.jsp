@@ -36,17 +36,10 @@
         <title>SIALSS</title>
     </head>
     <body>
-        <div class="container">
-            <h1>MEDALFA</h1>
-            <h4>SISTEMA INTEGRAL DE ADMINISTRACIÓN Y LOGÍSTICA PARA SERVICIOS DE SALUD (SIALSS)</h4>
-            <%@include file="jspf/menuPrincipalCompra.jspf" %>            
-            <hr/>
-        </div>
-        <div class="container">
+        <% String catTitulo = "Alta de proveedor"; String catDescripcion = "Da de alta proveedores y consulta los registrados (tb_proveedor)."; %>
+        <%@include file="jspf/catalogoEncabezado.jspf" %>
+        <div class="container sialss-catv">
             <div class="panel panel-success">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Catalogo de Proveedores</h3>
-                </div>
                 <% if( tipo.equals("13") || tipo.equals("1") || tipo.equals("14")){ %>
                 <div class="panel-body ">
                     <form class="form-horizontal" role="form" name="formulario1" id="formulario1" method="post" action="Proveedores">
