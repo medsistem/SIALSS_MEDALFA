@@ -111,6 +111,38 @@
         });
     });
 
+    /* Aviso al terminar: confirmación con lo creado o el error (con la lista de lo que falta corregir). */
+    function aviso(titulo, parrafo, lista, error) {
+        var dlg = $('pr-aviso');
+        dlg.className = 'sialss-proy__aviso' + (error ? ' sialss-proy__aviso--error' : '');
+        $('pr-aviso-titulo').textContent = titulo;
+        var cuerpo = $('pr-aviso-cuerpo');
+        cuerpo.textContent = '';
+        cuerpo.appendChild(el('p', parrafo));
+        if (lista && lista.length) {
+            var ul = el('ul', undefined, error ? 'sialss-proy__errores' : '');
+            lista.forEach(function (t) { ul.appendChild(el('li', t)); });
+            cuerpo.appendChild(ul);
+        }
+        if (typeof dlg.showModal === 'function') {
+            dlg.showModal();
+            $('pr-aviso-aceptar').focus();
+        } else {
+            window.alert(titulo + '\n\n' + parrafo + (lista && lista.length ? '\n- ' + lista.join('\n- ') : ''));
+        }
+    }
+
+    /* Deja la captura en blanco para el siguiente proyecto (los responsables vuelven a los del proyecto 1). */
+    function limpiar() {
+        forma.reset();
+        abrTocada = false;
+        ultimaValida = false;
+        $('pr-guardar').disabled = true;
+        $('pr-previa').textContent = '';
+        $('pr-previa').appendChild(el('p', 'Escriba el nombre y la abreviatura.', 'sialss-pin__ayuda'));
+        return cargarBase();
+    }
+
     forma.addEventListener('submit', function (ev) {
         ev.preventDefault();
         if (!ultimaValida) { return; }
@@ -122,27 +154,115 @@
         $('pr-guardar').disabled = true;
         estado('Guardando…');
         pedir(d, 'POST').then(function (r) {
-            if (r.plan) { pintarPlan(r.plan); }
-            if (r.status !== 200) { estado(r.error || 'Revise los datos.', 'error'); return; }
+            if (r.status !== 200) {
+                if (r.plan) { pintarPlan(r.plan); }
+                var errores = r.plan && r.plan.errores ? r.plan.errores : [];
+                estado('No se dio de alta el proyecto. ' + (r.error || 'Revise los datos.'), 'error');
+                aviso('No se pudo dar de alta el proyecto', (r.error || 'Revise los datos.') + ' No se guardó nada.', errores, true);
+                return;
+            }
+            var p = r.plan;
             estado(r.mensaje, 'ok');
+            aviso('Proyecto dado de alta', 'Se dio de alta el proyecto "' + d.nombre + '" con el id ' + p.id + '.', [
+                'Nomenclatura: ' + p.nomenclatura,
+                'Columna en tb_medica: ' + p.campoMedica,
+                'Índice de facturación: tb_indice.' + p.columnaIndice,
+                'Ubicaciones de ingreso: ' + p.ingreso.join(', '),
+                'Ubicaciones de salida: ' + p.salida.join(', '),
+                'tb_ubicafact y tb_tipocause: ' + p.abreviatura
+            ], false);
             pintarProyectos(r.proyectos);
-            $('pr-guardar').disabled = true;
-        }).catch(function (e) { estado(e.message, 'error'); $('pr-guardar').disabled = false; });
+            limpiar();
+            elegir(p.id);
+        }).catch(function (e) {
+            estado('No se dio de alta el proyecto. ' + e.message, 'error');
+            aviso('No se pudo dar de alta el proyecto', e.message + ' Revise y vuelva a intentarlo.', [], true);
+            $('pr-guardar').disabled = !ultimaValida;
+        });
     });
+
+    /* ---------- Proyectos existentes: al elegir uno se muestran sus datos ---------- */
+    var elegido = null;
 
     function pintarProyectos(lista) {
         var t = $('pr-proyectos');
         t.textContent = '';
         lista.forEach(function (p) {
             var tr = el('tr');
-            [p.id, p.nombre, p.nomenclatura, p.campo].forEach(function (v) { tr.appendChild(el('td', v)); });
+            tr.setAttribute('data-id', p.id);
+            tr.setAttribute('aria-selected', String(String(p.id) === String(elegido)));
+            tr.appendChild(el('td', p.id));
+            var td = el('td');
+            var b = el('button', p.nombre, 'sialss-proy__elegir');
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Ver datos del proyecto ' + p.nombre);
+            td.appendChild(b);
+            tr.appendChild(td);
+            [p.nomenclatura, p.campo].forEach(function (v) { tr.appendChild(el('td', v === 'null' ? '' : v)); });
             t.appendChild(tr);
         });
     }
 
-    pedir({ accion: 'base' }).then(function (r) {
-        $('pr-qfb1').value = r.responsables['2504'] || '';
-        $('pr-qfb2').value = r.responsables['2505'] || '';
-        pintarProyectos(r.proyectos);
-    }).catch(function (e) { estado(e.message, 'error'); });
+    $('pr-proyectos').addEventListener('click', function (ev) {
+        var tr = ev.target.closest('tr[data-id]');
+        if (tr) { elegir(tr.getAttribute('data-id')); }
+    });
+
+    function nota(dl, termino, valor, notaTexto, falta) {
+        dl.appendChild(el('dt', termino));
+        var dd = el('dd', valor || '—', falta ? 'sialss-proy__falta' : '');
+        if (notaTexto) { dd.appendChild(el('span', ' ' + notaTexto, 'sialss-proy__nota')); }
+        dl.appendChild(dd);
+    }
+
+    function elegir(id) {
+        elegido = String(id);
+        Array.prototype.forEach.call($('pr-proyectos').querySelectorAll('tr[data-id]'), function (tr) {
+            tr.setAttribute('aria-selected', String(tr.getAttribute('data-id') === elegido));
+        });
+        var c = $('pr-detalle');
+        c.textContent = '';
+        c.appendChild(el('p', 'Cargando…', 'sialss-pin__ayuda'));
+        pedir({ accion: 'detalle', id: elegido }).then(function (p) {
+            if (String(p.id) !== elegido) { return; }
+            c.textContent = '';
+            var dl = el('dl', undefined, 'sialss-proy__plan');
+            nota(dl, 'Id del proyecto', String(p.id));
+            nota(dl, 'Proyecto', p.nombre);
+            nota(dl, 'Nomenclatura', p.nomenclatura);
+            nota(dl, 'Dirección', p.direccion);
+            nota(dl, 'RFC', p.rfc);
+            nota(dl, 'Encabezado', p.encabezado);
+            nota(dl, 'Contrato', p.contrato);
+            nota(dl, 'Responsable de medicamento (2504)', p.qfbMedicamento);
+            nota(dl, 'Responsable de dispositivos (2505)', p.qfbDispositivos);
+            var sec = el('dt', 'Lo que tiene en la base', 'sialss-proy__seccion');
+            dl.appendChild(sec);
+            nota(dl, 'Columna en tb_medica', p.campoMedica,
+                p.existeCampoMedica ? '(' + p.insumosMarcados + ' insumos marcados)' : '(no existe en tb_medica)', !p.existeCampoMedica);
+            nota(dl, 'Índice de facturación', 'tb_indice.' + p.columnaIndice,
+                p.existeIndice ? '(folio actual ' + p.folioActual + ')' : '(no existe)', !p.existeIndice);
+            nota(dl, 'Ubicaciones de ingreso', p.ingreso.join(', '), p.ingreso.length ? '(tb_ubicanueva)' : '(sin ubicaciones en tb_ubicanueva)');
+            nota(dl, 'Ubicaciones de salida', p.salida.join(', '), p.salida.length ? '(tb_ubicafact)' : '');
+            nota(dl, 'tb_ubicafact', p.ubicaFact ? p.ubicaFact + ' · ' + p.ubicaSql : '', p.ubicaFact ? '' : '(sin registro)', !p.ubicaFact);
+            nota(dl, 'tb_tipocause', p.tipoCause, p.tipoCause ? '' : '(sin registro)', !p.tipoCause);
+            c.appendChild(dl);
+            if (window.matchMedia('(max-width: 900px)').matches) {
+                $('pr-detalle-caja').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }).catch(function (e) {
+            c.textContent = '';
+            c.appendChild(el('p', e.message, 'sialss-proy__titulo-error'));
+        });
+    }
+
+    function cargarBase() {
+        return pedir({ accion: 'base' }).then(function (r) {
+            $('pr-qfb1').value = r.responsables['2504'] || '';
+            $('pr-qfb2').value = r.responsables['2505'] || '';
+            pintarProyectos(r.proyectos);
+        }).catch(function (e) { estado(e.message, 'error'); });
+    }
+
+    cargarBase();
 })();

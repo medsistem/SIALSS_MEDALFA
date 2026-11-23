@@ -74,7 +74,16 @@ public class ProyectoNuevoServlet extends HttpServlet {
                     json(res, 200, r);
                 }
                 case "previa" -> json(res, 200, AltaProyecto.planear(datos(req)));
-                case "sugerir" -> json(res, 200, Map.of("abreviatura", AltaProyecto.sugerirAbreviatura(req.getParameter("nombre"))));
+                case "detalle" -> {
+                    String id = String.valueOf(req.getParameter("id")).trim();
+                    Map<String, Object> d = id.matches("\\d{1,9}") ? AltaProyecto.detalle(Integer.parseInt(id)) : null;
+                    if (d == null) {
+                        json(res, 404, Map.of("error", "No existe el proyecto " + id + "."));
+                    } else {
+                        json(res, 200, d);
+                    }
+                }
+                case "sugerir" ->json(res, 200, Map.of("abreviatura", AltaProyecto.sugerirAbreviatura(req.getParameter("nombre"))));
                 default -> json(res, 400, Map.of("error", "Acción no válida."));
             }
         } catch (SQLException e) {

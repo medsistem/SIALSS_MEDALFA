@@ -387,6 +387,21 @@ body.sialss-bloqueada { overflow: hidden; }
 .sialss-proy__nota { font-weight: 400; color: var(--s-texto-2); }
 .sialss-proy__titulo-error { margin: 0 0 4px; font-weight: 700; color: var(--s-error); }
 .sialss-proy__errores { margin: 0 0 14px; padding-left: 20px; color: var(--s-error); font-size: 14px; }
+/* Proyectos existentes: la fila elegida muestra sus datos en "Datos del proyecto". */
+.sialss-proy__lista tbody tr { cursor: pointer; }
+.sialss-proy__lista tbody tr:hover td { background: var(--s-superficie-2); }
+.sialss-proy__lista tbody tr[aria-selected=true] td { background: var(--s-cambio-fondo); font-weight: 600; }
+.sialss-proy__elegir { padding: 0; border: 0; background: none; font: inherit; color: var(--s-turquesa-osc); text-align: left; text-decoration: underline; cursor: pointer; }
+.sialss-proy__elegir:focus-visible { outline: 3px solid var(--s-lima); outline-offset: 2px; }
+.sialss-proy__seccion { grid-column: 1 / -1; margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--s-borde); font-size: 13px; letter-spacing: .4px; text-transform: uppercase; color: var(--s-barra); }
+.sialss-proy__falta { color: var(--s-error); }
+/* Aviso al terminar el alta. */
+.sialss-proy__aviso { width: min(560px, calc(100vw - 32px)); padding: 22px 24px; font-family: inherit; font-size: 15px; border: 0; border-top: 6px solid var(--s-turquesa-osc); border-radius: var(--s-radio); background: var(--s-superficie); color: var(--s-texto); box-shadow: 0 18px 48px rgba(0, 0, 0, .28); }
+.sialss-proy__aviso--error { border-top-color: var(--s-error); }
+.sialss-proy__aviso::backdrop { background: rgba(10, 30, 35, .45); }
+.sialss-proy__aviso h2 { margin: 0 0 12px; font-size: 20px; }
+.sialss-proy__aviso--error h2 { color: var(--s-error); }
+.sialss-proy__aviso form { margin: 18px 0 0; text-align: right; }
 /* Proyectos del insumo: tres columnas, en orden alfabético de arriba hacia abajo. */
 .sialss-proyectos-insumo { margin: 18px 0 8px; padding: 12px 14px 6px; border: 1px solid var(--s-borde); border-radius: var(--s-radio); background: var(--s-superficie); min-width: 0; }
 .sialss-proyectos-insumo legend { width: auto; margin: 0; padding: 0 6px; border: 0; font-size: 15px; font-weight: 600; color: var(--s-texto); }

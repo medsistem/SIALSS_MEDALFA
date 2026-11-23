@@ -82,6 +82,11 @@ public final class ErrorBase {
             case 1205:
             case 1213:
                 return "Otro usuario estaba guardando al mismo tiempo. Vuelva a intentarlo en unos segundos.";
+            case 1142:
+            case 1143:
+            case 1044:
+                return "El usuario de la base de datos del sistema no tiene permiso para esta operación"
+                        + (m.contains("ALTER") ? " (crear columnas, ALTER)" : "") + ". Sistemas debe darle ese permiso.";
             default:
                 if (estado.startsWith("08")) {
                     return "No hay conexión con la base de datos.";

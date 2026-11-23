@@ -73,14 +73,27 @@
                 </section>
             </div>
 
-            <h2 class="sialss-etq__subtitulo">Proyectos existentes</h2>
-            <table class="sialss-mr__tabla">
-                <caption class="sr-only">Proyectos dados de alta</caption>
-                <thead><tr><th scope="col">Id</th><th scope="col">Proyecto</th><th scope="col">Nomenclatura</th><th scope="col">Columna en tb_medica</th></tr></thead>
-                <tbody id="pr-proyectos"></tbody>
-            </table>
+            <h2 class="sialss-etq__subtitulo" id="titulo-proyectos">Proyectos existentes</h2>
+            <p class="sialss-pin__ayuda">Seleccione un proyecto para ver sus datos.</p>
+            <div class="sialss-proy__columnas">
+                <table class="sialss-mr__tabla sialss-proy__lista" aria-labelledby="titulo-proyectos">
+                    <thead><tr><th scope="col">Id</th><th scope="col">Proyecto</th><th scope="col">Nomenclatura</th><th scope="col">Columna en tb_medica</th></tr></thead>
+                    <tbody id="pr-proyectos"></tbody>
+                </table>
+                <section class="sialss-pin__tarjeta sialss-proy__previa" id="pr-detalle-caja" aria-labelledby="titulo-detalle">
+                    <h2 id="titulo-detalle">Datos del proyecto</h2>
+                    <div id="pr-detalle" aria-live="polite"><p class="sialss-pin__ayuda">Seleccione un proyecto de la tabla.</p></div>
+                </section>
+            </div>
         </div>
-        <script src="<%=request.getContextPath()%>/js/sialss-proyecto-nuevo.js?v=2.0.7" defer
+
+        <%-- Aviso al terminar el alta: confirmación con lo creado, o el error. --%>
+        <dialog id="pr-aviso" class="sialss-proy__aviso" aria-labelledby="pr-aviso-titulo">
+            <h2 id="pr-aviso-titulo"></h2>
+            <div id="pr-aviso-cuerpo"></div>
+            <form method="dialog"><button class="sialss-boton sialss-boton--primario" id="pr-aviso-aceptar">Aceptar</button></form>
+        </dialog>
+        <script src="<%=request.getContextPath()%>/js/sialss-proyecto-nuevo.js?v=2.0.8" defer
                 data-ctx="<%=request.getContextPath()%>" data-token="<%=tokenProyecto%>"></script>
         <%@include file="jspf/piePagina.jspf" %>
     </body>

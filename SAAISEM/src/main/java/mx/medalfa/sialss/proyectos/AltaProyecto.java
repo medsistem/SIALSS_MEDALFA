@@ -272,6 +272,82 @@ public final class AltaProyecto {
         }
     }
 
+    /**
+     * Datos de un proyecto ya dado de alta, con lo mismo que muestra el plan de alta ("Datos del proyecto" en la pantalla):
+     * datos capturados, nomenclatura, columna en tb_medica (y cuántos insumos tiene marcados), índice de facturación,
+     * ubicaciones de ingreso (tb_ubicanueva), de salida (tb_ubicafact) y tb_tipocause. Null si el id no existe.
+     */
+    public static Map<String, Object> detalle(int id) throws SQLException {
+        try (Connection c = BaseDatos.GENERAL.conexion()) {
+            Set<String> colsProy = CamposProyecto.columnas(c, "tb_proyectos");
+            String extra = (colsProy.contains("f_direccion") ? ", F_Direccion" : ", NULL AS F_Direccion")
+                    + (colsProy.contains("f_rfc") ? ", F_Rfc" : ", NULL AS F_Rfc");
+            List<Fila> filas = Consultas.lista(c, "SELECT F_Id, F_DesProy, F_Nomenclatura, F_Campo, F_Contrato, F_Encabezado, F_Qfb"
+                    + extra + " FROM tb_proyectos WHERE F_Id = ?", id);
+            if (filas.isEmpty()) {
+                return null;
+            }
+            Fila p = filas.get(0);
+            Map<String, Object> r = new LinkedHashMap<>();
+            r.put("id", id);
+            r.put("nombre", texto(p.get("F_DesProy")));
+            r.put("nomenclatura", texto(p.get("F_Nomenclatura")));
+            r.put("direccion", texto(p.get("F_Direccion")));
+            r.put("rfc", texto(p.get("F_Rfc")));
+            r.put("encabezado", texto(p.get("F_Encabezado")));
+            r.put("contrato", texto(p.get("F_Contrato")));
+            Map<String, String> qfb = new LinkedHashMap<>();
+            try {
+                if (p.get("F_Qfb") != null && !p.get("F_Qfb").isBlank()) {
+                    List<Map<String, String>> lista = GSON.fromJson(p.get("F_Qfb"), new TypeToken<List<Map<String, String>>>() { }.getType());
+                    for (Map<String, String> m : lista) {
+                        qfb.put(m.get("tipo"), m.get("quimico"));
+                    }
+                }
+            } catch (RuntimeException e) {
+                // F_Qfb con otro formato: no se muestran responsables.
+            }
+            r.put("qfbMedicamento", texto(qfb.get("2504")));
+            r.put("qfbDispositivos", texto(qfb.get("2505")));
+
+            String campo = texto(p.get("F_Campo"));
+            r.put("campoMedica", campo);
+            boolean existeCampo = !campo.isEmpty() && CamposProyecto.columnas(c, "tb_medica").contains(campo.toLowerCase(Locale.ROOT));
+            r.put("existeCampoMedica", existeCampo);
+            r.put("insumosMarcados", existeCampo && CamposProyecto.COLUMNA.matcher(campo).matches()
+                    ? Consultas.lista(c, "SELECT COUNT(*) FROM tb_medica WHERE " + campo + " <> 0").get(0).entero(1) : 0);
+
+            String colIndice = "F_IndFactP" + id;
+            r.put("columnaIndice", colIndice);
+            boolean existeIndice = CamposProyecto.columnas(c, "tb_indice").contains(colIndice.toLowerCase(Locale.ROOT));
+            r.put("existeIndice", existeIndice);
+            r.put("folioActual", existeIndice ? texto(Consultas.lista(c, "SELECT MAX(" + colIndice + ") FROM tb_indice").get(0).get(1)) : "");
+
+            List<String> ingreso = new ArrayList<>();
+            for (Fila f : Consultas.lista(c, "SELECT DescUbi FROM tb_ubicanueva WHERE F_ClaCli = ? ORDER BY DescUbi", String.valueOf(id))) {
+                ingreso.add(f.get(1));
+            }
+            r.put("ingreso", ingreso);
+            List<Fila> fact = Consultas.lista(c, "SELECT F_UbicaFact, F_UbicaSQL FROM tb_ubicafact WHERE F_idUbicaFac = ?", id);
+            String ubicaSql = fact.isEmpty() ? "" : texto(fact.get(0).get(2));
+            r.put("ubicaFact", fact.isEmpty() ? "" : texto(fact.get(0).get(1)));
+            r.put("ubicaSql", ubicaSql);
+            List<String> salida = new ArrayList<>();
+            java.util.regex.Matcher m = Pattern.compile("'([^']+)'").matcher(ubicaSql);
+            while (m.find()) {
+                salida.add(m.group(1));
+            }
+            r.put("salida", salida);
+            List<Fila> cause = Consultas.lista(c, "SELECT F_Cause FROM tb_tipocause WHERE F_Id = ?", id);
+            r.put("tipoCause", cause.isEmpty() ? "" : texto(cause.get(0).get(1)));
+            return r;
+        }
+    }
+
+    private static String texto(String s) {
+        return s == null ? "" : s.trim();
+    }
+
     /** {"tipo": ..., "quimico": ...} en ese orden, como los F_Qfb existentes. */
     private static Map<String, String> responsable(String tipo, String texto) {
         Map<String, String> m = new LinkedHashMap<>();
@@ -282,6 +358,10 @@ public final class AltaProyecto {
 
     /** F_Direccion y F_Rfc en tb_proyectos (también en despliegue/proyecto_nuevo.sql). */
     static void asegurarColumnasProyectos(Connection c) throws SQLException {
+        Set<String> cols = CamposProyecto.columnas(c, "tb_proyectos");
+        if (cols.contains("f_direccion") && cols.contains("f_rfc")) {
+            return; // ya existen: no hace falta ALTER (ni el permiso)
+        }
         try (Statement st = c.createStatement()) {
             st.execute("ALTER TABLE tb_proyectos ADD COLUMN IF NOT EXISTS F_Direccion VARCHAR(255) NULL COMMENT 'Dirección del proyecto', "
                     + "ADD COLUMN IF NOT EXISTS F_Rfc VARCHAR(13) NULL COMMENT 'RFC del proyecto'");
