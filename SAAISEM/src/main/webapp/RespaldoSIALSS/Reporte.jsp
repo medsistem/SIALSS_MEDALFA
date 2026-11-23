@@ -21,7 +21,7 @@
     String folio_gnk = (String) session.getAttribute("folio");
     Connection conexion;
     Class.forName("org.mariadb.jdbc.Driver").newInstance();
-    conexion = DriverManager.getConnection("jdbc:mariadb://localhost:3306/dgo", "root", "eve9397");
+    conexion = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion() /* antes: usuario y contraseña escritos aquí; ahora del .env */;
     /*Establecemos la ruta del reporte*/
     File reportFile = new File(application.getRealPath("/reportes/cap_insumo.jasper"));
     /* No enviamos parámetros porque nuestro reporte no los necesita asi que escriba 

@@ -62,7 +62,7 @@ if (Fol2 == 1){
 
     Connection conn; 
     Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver"); 
-    conn = DriverManager.getConnection("jdbc:sqlserver://192.168.2.170:1433;databaseName=gnklmex6","sa","gnklmex");
+    conn = DriverManager.getConnection(mx.medalfa.sialss.config.Entorno.get("MARBETES_SQLSERVER_URL"), mx.medalfa.sialss.config.Entorno.get("MARBETES_SQLSERVER_USUARIO"), mx.medalfa.sialss.config.Entorno.get("MARBETES_SQLSERVER_CONTRASENA")) /* antes escritos aquí; ahora del .env */;
     if (Ban == 1){
     /*Establecemos la ruta del reporte*/ 
     File reportfile = new File(application.getRealPath("MarbeteTarimaT.jasper")); 

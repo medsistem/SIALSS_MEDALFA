@@ -26,7 +26,7 @@ piezas = (String)Session.getAttribute("piezas");
 
     Connection conn; 
     Class.forName("org.mariadb.jdbc.Driver"); 
-    conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/gnklmex_consolidada2","root","eve9397");
+    conn = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion() /* antes: usuario y contraseña escritos aquí; ahora del .env */;
     
     /*Establecemos la ruta del reporte*/ 
     File reportfile = new File(application.getRealPath("/Ubicaciones/consult_resto.jasper")); 

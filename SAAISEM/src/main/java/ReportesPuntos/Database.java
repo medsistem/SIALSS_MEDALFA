@@ -31,9 +31,9 @@ public class Database {
         }
     }
 
-    private static final String URL = "jdbc:mariadb://localhost:3306/scr_ceaps";
-    private static final String USER = "root";
-    private static final String PASSWORD = "eve9397";
+    private static final String URL = mx.medalfa.sialss.config.Entorno.get("CEAPS_URL"); // antes escrita aquí
+    private static final String USER = mx.medalfa.sialss.config.Entorno.get("CEAPS_USUARIO");
+    private static final String PASSWORD = mx.medalfa.sialss.config.Entorno.get("CEAPS_CONTRASENA");
     private static String INSTRUCTIONS = new String();
 
     public static Connection getConnection() throws SQLException {

@@ -297,10 +297,6 @@
         <servlet-class>ReportesPuntos.Database</servlet-class>
     </servlet>
     <servlet>
-        <servlet-name>DatabaseReseter</servlet-name>
-        <servlet-class>ReportesPuntos.DatabaseReseter</servlet-class>
-    </servlet>
-    <servlet>
         <servlet-name>FacturaPromeStock</servlet-name>
         <servlet-class>ReportesPuntos.FacturaPromeStock</servlet-class>
     </servlet>
@@ -795,10 +791,6 @@
     <servlet-mapping>
         <servlet-name>Database</servlet-name>
         <url-pattern>/Database</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>DatabaseReseter</servlet-name>
-        <url-pattern>/DatabaseReseter</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>FacturaPromeStock</servlet-name>

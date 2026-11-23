@@ -39,7 +39,7 @@ public class DatabaseReseter extends HttpServlet {
             Statement stmt = null;
             Connection Ceaps;
             Class.forName("org.mariadb.jdbc.Driver");
-            Ceaps = DriverManager.getConnection("jdbc:mariadb://localhost:3306/scr_ceaps", "root", "eve9397");
+            Ceaps = null /* credenciales retiradas: estaban escritas aquí (usuario root de scr_ceaps) */;
             stmt = Ceaps.createStatement();
 
             String s = new String();

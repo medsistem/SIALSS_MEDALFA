@@ -27,7 +27,7 @@
     }
 
     Class.forName("org.mariadb.jdbc.Driver").newInstance();
-    Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/medalfa_isem",  "facturacion_saa", "S44faCt0r4cI0n$c");
+    Connection conn = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion() /* antes: usuario y contraseña escritos aquí; ahora del .env */;
     File archivo;
     archivo = new File("C:\\ABASTO\\ISEM\\Abasto_" + request.getParameter("F_ClaDoc") + "-" + request.getParameter("ConInv") + "-" + request.getParameter("idProyecto") + ".csv");
     BufferedWriter fw = new BufferedWriter(new FileWriter(archivo));

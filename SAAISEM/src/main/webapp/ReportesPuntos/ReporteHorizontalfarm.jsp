@@ -53,7 +53,7 @@
     <%
         Connection conn;
         Class.forName("org.mariadb.jdbc.Driver");
-        conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/medalfa_isem", "saa_medalfaIsem", "S4a_M3d@l7@2020");
+        conn = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion() /* antes: usuario y contraseña escritos aquí; ahora del .env */;
         ContarReg = conn.createStatement();
         
         Contare = ContarReg.executeQuery("SELECT COUNT(F_FolCon),F_Region,F_DesJur,F_DesMun,F_DesLoc,F_DesUni,F_Fecha1,F_Fecha2,F_Serie1,F_Serie2,F_Provee,F_Surtido,F_Coberturas,F_Suministro FROM tb_imprepreqfarm WHERE F_FolCon='"+FolCon+"'");

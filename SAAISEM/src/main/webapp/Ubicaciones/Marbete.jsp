@@ -25,7 +25,7 @@ Cajas = (String)Session.getAttribute("cajas");
 
     Connection conn; 
    Class.forName("org.mariadb.jdbc.Driver");
-        conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/medalfa_isem", "saa_medalfaIsem", "S4a_M3d@l7@2020");
+        conn = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion() /* antes: usuario y contraseña escritos aquí; ahora del .env */;
     /*Establecemos la ruta del reporte*/ 
     File reportfile = new File(application.getRealPath("/Ubicaciones/consult.jasper")); 
     /* No enviamos parámetros porque nuestro reporte no los necesita */ 

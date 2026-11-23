@@ -51,7 +51,7 @@
     <%
         Connection conn;
        Class.forName("org.mariadb.jdbc.Driver");
-        conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/medalfa_isem", "saa_medalfaIsem", "S4a_M3d@l7@2020");    
+        conn = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion() /* antes: usuario y contraseña escritos aquí; ahora del .env */;    
         smtfolio = conn.createStatement();
         smtfolio2 = conn.createStatement();
         ContarReg = conn.createStatement();

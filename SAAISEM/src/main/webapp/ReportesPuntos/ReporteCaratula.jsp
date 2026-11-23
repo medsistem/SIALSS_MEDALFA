@@ -14,7 +14,6 @@
 <%@page import="javax.print.attribute.HashPrintRequestAttributeSet"%>
 <%@page import="javax.print.PrintServiceLookup"%>
 <%@page import="javax.print.PrintService"%>
-<%@page import="org.omg.PortableInterceptor.SYSTEM_EXCEPTION"%>
 <%@page import="java.sql.Statement"%>
 <%@page import="java.sql.DriverManager"%>
 <%@page import="java.io.*"%> 
@@ -192,8 +191,8 @@
             Connection conn;
             Class.forName("org.mariadb.jdbc.Driver");
 
-            conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/medalfa_isem", "saa_medalfaIsem", "S4a_M3d@l7@2020");
-            //conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/medalfa_isem", "saa_medalfaIsem", "S4a_M3d@l7@2020");    
+            conn = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion() /* antes: usuario y contraseña escritos aquí; ahora del .env */;
+            //conn = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion() /* antes: usuario y contraseña escritos aquí; ahora del .env */;    
             smtfacturas = conn.createStatement();
             smtfolio = conn.createStatement();
 

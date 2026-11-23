@@ -30,10 +30,10 @@ public class ConnectionSQLIsem {
     }
 
     public ConnectionSQLIsem() {
-        this.UsuarioBD = "sa";
-        this.Password = "gnklmex";
-        this.Url = "jdbc:sqlserver://192.168.2.170:1433;databaseName=gnklmex_prueba2015";
-        //this.Url="jdbc:sqlserver://SISTEMAS-HP:1433;databaseName=gnklmex6";
+        // Antes, usuario, contraseña y servidor escritos aquí; ahora del .env (vacío = deshabilitado).
+        this.UsuarioBD = mx.medalfa.sialss.config.Entorno.get("ISEM_SQLSERVER_USUARIO");
+        this.Password = mx.medalfa.sialss.config.Entorno.get("ISEM_SQLSERVER_CONTRASENA");
+        this.Url = mx.medalfa.sialss.config.Entorno.get("ISEM_SQLSERVER_URL");
 
         this.DriverForName = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
     }

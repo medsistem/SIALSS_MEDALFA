@@ -84,7 +84,7 @@ public class LogTxt {
             String Unidad = "";
             archivo = new File("C:\\SecuencialesLOGTXT\\SecLog.txt");
             Class.forName("org.mariadb.jdbc.Driver").newInstance();
-            Connection conn = DriverManager.getConnection("jdbc:mariadb://localhost:3306/medalfa_isem", "saa_medalfaIsem", "S4a_M3d@l7@2020");
+            Connection conn = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion() /* antes: usuario y contraseña escritos aquí; ahora del .env */;
             //BufferedWriter fw = new BufferedWriter(new FileWriter(archivo));
             FileWriter fw = new FileWriter(archivo, true);
             String query = "Select F_ClaUniIS FROM tb_unidis   WHERE F_ClaInt1 = '" + F_Cliente + "' OR  F_ClaInt2 = '" + F_Cliente + "' OR  F_ClaInt3 = '" + F_Cliente + "' "
