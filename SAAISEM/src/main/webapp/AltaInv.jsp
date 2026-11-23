@@ -68,16 +68,8 @@
                 </div>
             </div>
         </div>
-        <br><br><br>
-        <div class="navbar navbar-fixed-bottom navbar-inverse">
-            <div class="text-center text-muted">
-                MEDALFA || Desarrollo de Aplicaciones 2009 - 2019 <span class="glyphicon glyphicon-registration-mark"></span><br />
-                Todos los Derechos Reservados
-            </div>
-        </div>
-
-
-        <!-- 
+        <%@include file="jspf/piePagina.jspf" %>
+    <!-- 
         ================================================== -->
         <!-- Se coloca al final del documento para que cargue mas rapido -->
         <!-- Se debe de seguir ese orden al momento de llamar los JS -->

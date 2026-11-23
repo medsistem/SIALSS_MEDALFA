@@ -214,7 +214,7 @@ public final class MenuSialss {
             for (Opcion o : m.opciones()) {
                 sb.append("        <li><a href=\"").append(escapar(contexto + "/" + o.url())).append('"');
                 if (o.ventana()) {
-                    sb.append(" onclick=\"window.open(this.href, '', 'width=1200,height=800,left=50,top=50,toolbar=no'); return false;\"");
+                    sb.append(" onclick=\"window.open(this.href, 'sialssVentana' + Date.now(), 'width=1200,height=800,left=50,top=50,toolbar=no'); return false;\"");
                 }
                 sb.append('>').append(escapar(o.etiqueta())).append("</a></li>\n");
             }

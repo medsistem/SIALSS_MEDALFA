@@ -736,7 +736,10 @@ body.sialss-app .btn-block { width: min-content; min-width: 100%; padding-left: 
 /* ==== Pantallas anteriores (body.sialss-clasica; lo pone jspf/menuPrincipal*.jspf). Solo cambia la apariencia de las
    clases de Bootstrap 3 que ya usan; las pantallas nuevas no llevan esta clase. Skill mejora-pantallas-sialss. ==== */
 body.sialss-clasica { font-family: var(--s-fuente); color: var(--s-texto); font-size: 14px; }
-body.sialss-clasica .container { max-width: 1320px; padding: 4px 24px 0; }
+/* El contenido ocupa el 90 % del área disponible (a la derecha del menú), centrado; en teléfono, todo el ancho. */
+body.sialss-clasica .container { width: 90%; max-width: none; margin-left: auto; margin-right: auto; padding: 4px 0 0; }
+body.sialss-clasica .container .container { width: 100%; padding: 0; }
+@media (max-width: 767px) { body.sialss-clasica .container { width: 100%; padding: 4px 16px 0; } }
 body.sialss-clasica a { color: var(--s-turquesa-osc); }
 body.sialss-clasica .container h1, body.sialss-clasica .container h2, body.sialss-clasica .container h3,
 body.sialss-clasica .container h4, body.sialss-clasica .container h5 { font-family: var(--s-fuente); color: var(--s-barra); }
@@ -945,3 +948,85 @@ body.sialss-clasica .container .sialss-inicio-app__cabeza h3 { margin: 0; font-s
 .sialss-mr__tabla--ancha { min-width: 1100px; margin: 0; }
 .sialss-mr__tabla--ancha th, .sialss-mr__tabla--ancha td { white-space: nowrap; vertical-align: middle; }
 .sialss-mr__tabla--ancha td:nth-child(3) { white-space: normal; min-width: 180px; }
+
+/* Columna de botones de opciones (p. ej. hh/insumoNuevoRedist.jsp): mismo ancho y misma separación. */
+.sialss-acciones { display: grid; gap: 12px; width: 100%; max-width: 360px; margin-top: 4px; }
+.sialss-acciones > form { margin: 0; }
+body.sialss-clasica .sialss-acciones .btn-block,
+body.sialss-clasica .sialss-acciones > form > .btn-block { display: block; width: 100%; min-width: 0; margin: 0; }
+
+/* Botón suelto envuelto en ".row col-sm-N" (Exportar…): flotaba y dejaba la tabla apretada a un lado. Se vuelve una
+   barra de botones encima de la tabla y la tabla queda a todo lo ancho. */
+body.sialss-clasica .row[class*="col-"]:has(> .btn:only-child) {
+  float: none; display: inline-block; width: auto; margin: 0 10px 14px 0; padding: 0; vertical-align: top;
+}
+body.sialss-clasica .row[class*="col-"]:has(> .btn:only-child) > .btn { display: inline-block; width: auto; min-width: 180px; }
+/* Tablas en una caja con scroll propio (style="height:…; overflow:auto"): alto según la pantalla y encabezado fijo. */
+body.sialss-clasica div[style*="overflow"]:has(> .table) {
+  height: auto !important; max-height: max(320px, calc(100vh - 290px)); border: 1px solid var(--s-borde); border-radius: var(--s-radio);
+}
+body.sialss-clasica div[style*="overflow"] > .table { margin-bottom: 0; }
+body.sialss-clasica div[style*="overflow"] > .table > thead > tr > th {
+  position: sticky; top: 0; z-index: 2; box-shadow: inset 0 -2px 0 var(--s-turquesa);
+}
+/* Celdas numéricas (las marca js/sialss-clasica.js): a la derecha y con dígitos del mismo ancho. */
+body.sialss-clasica .table td.sialss-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.sialss-clasica div[style*="overflow"] > .table > tbody > tr > td:first-child { white-space: nowrap; }
+
+/* Semaforización (semaforo.jsp, ventana aparte): encabezado, filtros tipo chip, etiquetas de semáforo y total. */
+.sialss-semaforo .container { padding-top: 20px; }
+.sialss-semaforo__cabeza { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
+.sialss-semaforo__cabeza .sialss-titulo-pagina { margin: 0 0 4px; }
+.sialss-semaforo__desc { margin: 0; color: var(--s-texto-2); }
+.sialss-semaforo__acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.sialss-semaforo__filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.sialss-chip {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 14px; border: 1px solid var(--s-borde-campo);
+  border-radius: 999px; background: var(--s-superficie); color: var(--s-texto) !important; font-size: 13px; font-weight: 600;
+  cursor: pointer; text-decoration: none !important;
+}
+.sialss-chip:hover { border-color: var(--s-turquesa); }
+.sialss-chip input { margin: 0; }
+.sialss-chip::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--s-turquesa); }
+.sialss-chip--rojo::before { background: var(--s-error); }
+.sialss-chip--ambar::before { background: var(--s-aviso-borde); }
+.sialss-chip--activo { border-color: var(--s-turquesa-osc); background: var(--s-activo-fondo); color: var(--s-turquesa-osc) !important; }
+body.sialss-clasica label.sialss-chip { color: var(--s-texto); }
+.sialss-semaforo__total {
+  display: inline-flex; align-items: baseline; gap: 10px; margin-top: 14px; padding: 10px 16px; border-radius: var(--s-radio);
+  background: var(--s-superficie-2); color: var(--s-texto-2); font-size: 14px;
+}
+.sialss-semaforo__total strong { font-size: 22px; color: var(--s-barra); font-variant-numeric: tabular-nums; }
+/* Etiquetas de estado de Bootstrap (label-*) con colores de SIALSS y contraste AA. */
+body.sialss-clasica .label { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .2px; white-space: nowrap; }
+body.sialss-clasica .label-success { background: var(--s-activo-fondo); color: var(--s-turquesa-osc); }
+body.sialss-clasica .label-warning { background: var(--s-aviso-fondo); color: var(--s-aviso-texto); border: 1px solid var(--s-aviso-borde); }
+body.sialss-clasica .label-danger { background: var(--s-error-fondo); color: var(--s-error); }
+body.sialss-clasica .label-info, body.sialss-clasica .label-primary { background: var(--s-superficie-2); color: var(--s-barra); }
+body.sialss-clasica .label-default { background: var(--s-neutro-fondo); color: var(--s-neutro-texto); }
+
+/* Tarjeta dentro de tarjeta (.panel dentro de .panel o de un .panel-body suelto): se aplana para que no se vea doble. */
+body.sialss-clasica .panel .panel, body.sialss-clasica .panel-body .panel-body, body.sialss-clasica .panel-footer .panel-body,
+body.sialss-clasica .panel-body .panel-footer, body.sialss-clasica .panel-footer .panel-footer {
+  border: 0; box-shadow: none; margin-bottom: 0; background: transparent;
+}
+/* Título suelto en h4 (p. ej. "PRÓXIMOS A CADUCAR" centrado): igual que el título de pantalla. */
+body.sialss-clasica :not(.panel) > .panel-heading h4 { font-size: 22px; font-weight: 700; color: var(--s-barra); margin: 0; text-align: left; }
+/* Botón con la clase glyphicon en el propio botón: el texto usaba la fuente de íconos; solo el ícono la usa. */
+body.sialss-clasica .btn.glyphicon { font-family: var(--s-fuente); top: 0; line-height: 1.4; }
+body.sialss-clasica .btn.glyphicon::before { font-family: 'Glyphicons Halflings'; margin-right: 6px; position: relative; top: 1px; }
+body.sialss-clasica .btn.glyphicon.sialss-btn-icono::before { margin-right: 0; }
+
+/* Ventanas emergentes (html.sialss-ventana, lo marca jspf/sialssBarra.jspf): sin menú lateral ni botón de menú;
+   el contenido usa todo el ancho de la ventana. */
+html.sialss-ventana .navbar.sialss-menu, html.sialss-ventana #sialss-alternar-menu { display: none !important; }
+html.sialss-ventana body.sialss-app { padding-left: 0 !important; }
+html.sialss-ventana body.sialss-app .navbar-fixed-bottom, html.sialss-ventana body.sialss-app .sialss-pie { left: 0 !important; }
+
+/* Renglones de tarjetas (.row > .col-* > .panel, p. ej. filtros del Reporteador): misma altura por renglón y las
+   columnas crecen en proporción para llenar el ancho, sin huecos al final del renglón. */
+body.sialss-clasica .row:has(> [class*="col-"] > .panel) { display: flex; flex-wrap: wrap; }
+body.sialss-clasica .row:has(> [class*="col-"] > .panel)::before, body.sialss-clasica .row:has(> [class*="col-"] > .panel)::after { display: none; }
+body.sialss-clasica .row:has(> [class*="col-"] > .panel) > [class*="col-"] { float: none; flex: 1 1 auto; display: flex; flex-direction: column; }
+body.sialss-clasica .row:has(> [class*="col-"] > .panel) > [class*="col-"] > .panel { flex: 1; }
+body.sialss-clasica .panel-title i, body.sialss-clasica .panel-title em { font-style: normal; }

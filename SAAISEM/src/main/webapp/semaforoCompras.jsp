@@ -57,19 +57,30 @@
 
 
     </head>
-    <body>
+    <body class="sialss-semaforo">
         <div class="container">
             <%@include file="jspf/menuPrincipalCompra.jspf" %>
         </div>
         <div class="container">
             <form action="semaforoCompras.jsp" method="post">
-                <div class="panel panel-success">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Semaforización
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<!--input type="text" name="clave" id="clave" placeholder="Clave" > <button class="btn btn-sm btn-success" id="btn-buscar2">BUSCAR&nbsp;<label class="glyphicon glyphicon-search"></label></button-->&nbsp;&nbsp;&nbsp;<input type="checkbox" name="kardex" id="kardex" value="1" onchange="this.form.submit();" /> Menor a 6 Meses&nbsp;&nbsp;&nbsp;<!--<input type="checkbox" name="kardex" id="kardex" value="2" onchange="this.form.submit();" /> Entre 9 y 12 Meses-->&nbsp;&nbsp;&nbsp;<input type="checkbox" name="kardex" id="kardex" value="2" onchange="this.form.submit();" />Mayor a 6 Meses &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<%if ((Kardex.equals("1")) || (Kardex.equals("2"))) {%><a href="Procesos/gnrSemaforo.jsp?Kardex=<%=Kardex%>">Descargar<label class="glyphicon glyphicon-download"></label></a><%}%>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="semaforoCompras.jsp">Actualizar<label class="glyphicon glyphicon-refresh"></label></a></h3>
+                <header class="sialss-semaforo__cabeza">
+                    <div>
+                        <h1 class="sialss-titulo-pagina">Semaforización de caducidades</h1>
+                        <p class="sialss-semaforo__desc">Existencias por fecha de caducidad. Elige un grupo para ver solo esos lotes y descargarlos.</p>
                     </div>
+                    <div class="sialss-semaforo__acciones">
+                        <%if ((Kardex.equals("1")) || (Kardex.equals("2"))) {%><a class="btn btn-info" href="Procesos/gnrSemaforo.jsp?Kardex=<%=Kardex%>">Descargar <span class="glyphicon glyphicon-download-alt"></span></a><%}%>
+                        <a class="btn btn-default" href="semaforoCompras.jsp">Actualizar <span class="glyphicon glyphicon-refresh"></span></a>
+                    </div>
+                </header>
+                <div class="sialss-semaforo__filtros" role="group" aria-label="Filtrar por caducidad">
+                    <a class="sialss-chip<%= (Kardex.isEmpty() || "0".equals(Kardex)) ? " sialss-chip--activo" : "" %>" href="semaforoCompras.jsp">Todos</a>
+                    <label class="sialss-chip sialss-chip--rojo<%= Kardex.equals("1") ? " sialss-chip--activo" : "" %>"><input type="checkbox" name="kardex" id="kardex-menor6" value="1" onchange="this.form.submit();" <%= Kardex.equals("1") ? "checked" : "" %> /> Menor a 6 meses</label>
+                    <label class="sialss-chip sialss-chip--ambar<%= Kardex.equals("2") ? " sialss-chip--activo" : "" %>"><input type="checkbox" name="kardex" id="kardex-mayor6" value="2" onchange="this.form.submit();" <%= Kardex.equals("2") ? "checked" : "" %> /> Mayor a 6 meses</label>
+                </div>
+                <div class="panel">
 
-                    <div class="panel-footer">
+                    <div class="panel-body">
                         <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datosProv">
                             <thead>
                                 <tr>
@@ -148,7 +159,8 @@
                                 %>
                             </tbody>
 
-                        </table><h3>Total Piezas = <%=formatter.format(Cantidad)%>&nbsp;&nbsp;&nbsp;<%//=formatter2.format(monto)%></h3>
+                        </table>
+                        <div class="sialss-semaforo__total">Total de piezas <strong><%=formatter.format(Cantidad)%></strong></div>
                     </div>
                 </div>
             </form>

@@ -88,6 +88,16 @@
     }
   });
 
+  /* ---- Celdas numéricas de las tablas (no la primera columna): a la derecha. También las que dibuja DataTables. ---- */
+  var NUMERO = /^[-+$]?\s*\d{1,3}(,\d{3})*(\.\d+)?%?$|^[-+$]?\s*\d+(\.\d+)?%?$/;
+  function numeros(raiz) {
+    Array.prototype.forEach.call((raiz || document).querySelectorAll('.table tbody td:not(:first-child):not(.sialss-num)'), function (td) {
+      if (!td.children.length && NUMERO.test(td.textContent.trim())) { td.classList.add('sialss-num'); }
+    });
+  }
+  numeros();
+  if (window.jQuery) { window.jQuery(document).on('draw.dt', function (e) { numeros(e.target); }); }
+
   /* ---- Título de la pantalla: primer h1-h4 del contenido que aparece antes de la primera tarjeta. ---- */
   if (!document.querySelector(':not(.panel) > .panel-heading')) {
     var primeraTarjeta = document.querySelector('.panel, .panel-body, .panel-footer, table');
@@ -101,6 +111,19 @@
       t.classList.add('sialss-titulo-pagina');
     }
   }
+
+  /* ---- Títulos de pantalla TODO EN MAYÚSCULAS ("PRÓXIMOS A CADUCAR") -> "Próximos a caducar" (solo lo visible). ---- */
+  Array.prototype.forEach.call(document.querySelectorAll(':not(.panel) > .panel-heading h3, :not(.panel) > .panel-heading h4, .sialss-titulo-pagina'), function (h) {
+    if (h.children.length || h.closest('#sialss-menu, .modal')) { return; }
+    var tx = h.textContent.trim();
+    if (tx.length > 3 && /[A-ZÁÉÍÓÚÑ]/.test(tx) && tx === tx.toUpperCase()) {
+      h.textContent = tx.split(/\s+/).map(function (p, i) {
+        if (SIGLAS.indexOf(p) >= 0) { return p; }
+        var q = p.toLowerCase();
+        return i === 0 ? q.charAt(0).toUpperCase() + q.slice(1) : q;
+      }).join(' ');
+    }
+  });
 
   /* ---- Ruta ---- */
   if (document.querySelector('.sialss-ruta')) { return; }

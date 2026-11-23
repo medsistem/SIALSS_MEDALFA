@@ -7,5 +7,5 @@
      Una pantalla nueva que use este menú pone antes request.setAttribute("sialssPantallaNueva", Boolean.TRUE). --%>
 <% if (request.getAttribute("sialssPantallaNueva") == null) { %>
 <script>document.body.classList.add('sialss-clasica');</script>
-<script src="<%=sialssCtx%>/js/sialss-clasica.js?v=6" defer></script>
+<script src="<%=sialssCtx%>/js/sialss-clasica.js?v=8" defer></script>
 <% } %>

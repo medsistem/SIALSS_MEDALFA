@@ -388,6 +388,7 @@
         <script src="../js/sweetalert.min.js" type="text/javascript"></script>
         <script src="../js/consultaMovCompras.js" type="text/javascript"></script>
 
+        <%@include file="../jspf/piePagina.jspf" %>
     </body>
 </html>
 

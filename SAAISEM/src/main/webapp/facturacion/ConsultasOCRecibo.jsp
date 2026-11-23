@@ -379,6 +379,7 @@
                 $("#fecha").datepicker('option', {dateFormat: 'dd/mm/yy'});
             });
         </script>
+        <%@include file="../jspf/piePagina.jspf" %>
     </body>
 </html>
 

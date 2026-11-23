@@ -1792,6 +1792,7 @@
             </div>
         </div>
 
+        <%@include file="../jspf/piePagina.jspf" %>
     </body>
 
     <script src="../js/jquery-2.1.4.min.js" type="text/javascript"></script>

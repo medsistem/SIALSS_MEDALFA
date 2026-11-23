@@ -45,18 +45,19 @@
             <%@include file="../jspf/menuPrincipal.jspf" %>
 
             <h4>Redistribución</h4>
-            <form action="leerInsRedist.jsp" method="post">
-                <input name="UbiAnt" value="1" class="hidden">
-                <button type="submit" class="btn btn-block btn-success btn-lg">Insumo Recién Ingresado</button>
-            </form>
-            <br/>
-            <!--a class="btn btn-block btn-success btn-lg" href="ubiAntRedist.jsp">Insumo Ya Ubicado</a-->
-            <a class="btn btn-block btn-success btn-lg" href="leerInsRedistCBUbica.jsp">Insumo Ya Ubicado</a>
-            <br/>
-            <form action="leerInsRedistClave.jsp" method="post">
-                <input name="UbiAnt" value="1" class="hidden">
-                <button type="submit" class="btn btn-block btn-warning btn-lg">Por Clave de Insumo</button>
-            </form>
+            <%-- Opciones como columna de botones del mismo ancho (css: .sialss-acciones). --%>
+            <div class="sialss-acciones">
+                <form action="leerInsRedist.jsp" method="post">
+                    <input name="UbiAnt" value="1" class="hidden">
+                    <button type="submit" class="btn btn-block btn-success btn-lg">Insumo Recién Ingresado</button>
+                </form>
+                <!--a class="btn btn-block btn-success btn-lg" href="ubiAntRedist.jsp">Insumo Ya Ubicado</a-->
+                <a class="btn btn-block btn-success btn-lg" href="leerInsRedistCBUbica.jsp">Insumo Ya Ubicado</a>
+                <form action="leerInsRedistClave.jsp" method="post">
+                    <input name="UbiAnt" value="1" class="hidden">
+                    <button type="submit" class="btn btn-block btn-warning btn-lg">Por Clave de Insumo</button>
+                </form>
+            </div>
         </div>
 
         <%@include file="../jspf/piePagina.jspf" %>
