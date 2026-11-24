@@ -1022,5 +1022,70 @@
     </listener>
     <session-config>
         <session-timeout>60</session-timeout>
+        <!-- La cookie de sesión no es accesible por JavaScript (HttpOnly). En PRODUCCIÓN (HTTPS) marcarla además como
+             Secure a nivel del servidor (en el Context de Tomcat: <Context useHttpOnly="true"> y el conector con
+             secure="true"), para no romper los ambientes de prueba que corren en HTTP. -->
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
     </session-config>
+
+    <!-- Carpetas donde se guardan los archivos que suben los usuarios: nunca se sirven por HTTP (evita que un archivo
+         subido, p. ej. un .jsp, se ejecute). Se leen desde el disco, no desde el navegador. -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Carpetas de subidas</web-resource-name>
+            <url-pattern>/exceles/*</url-pattern>
+            <url-pattern>/CatalogoIsemArch/*</url-pattern>
+            <url-pattern>/RelacionaFacturas/*</url-pattern>
+            <url-pattern>/iso9001/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint/>
+    </security-constraint>
+
+    <!-- Cabeceras de seguridad en todas las respuestas (anti-clickjacking y anti-sniffing). -->
+    <filter>
+        <filter-name>CabecerasSeguridad</filter-name>
+        <filter-class>org.apache.catalina.filters.HttpHeaderSecurityFilter</filter-class>
+        <init-param>
+            <param-name>antiClickJackingOption</param-name>
+            <param-value>DENY</param-value>
+        </init-param>
+        <init-param>
+            <param-name>blockContentTypeSniffingEnabled</param-name>
+            <param-value>true</param-value>
+        </init-param>
+        <!-- HSTS: dejar en false hasta que todo el sitio esté en HTTPS. -->
+        <init-param>
+            <param-name>hstsEnabled</param-name>
+            <param-value>false</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>CabecerasSeguridad</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Páginas de error propias: no mostrar la traza de Java ni la versión de Tomcat. -->
+    <error-page>
+        <error-code>400</error-code>
+        <location>/WEB-INF/error/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>403</error-code>
+        <location>/WEB-INF/error/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/error/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/error/error.jsp</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/WEB-INF/error/error.jsp</location>
+    </error-page>
 </web-app>

@@ -29,11 +29,24 @@ public class SesionFilter extends HttpFilter {
             throws IOException, ServletException {
         String ruta = req.getRequestURI().substring(req.getContextPath().length());
         HttpSession s = req.getSession(false);
-        if (LIBRES.matcher(ruta).find() || PoliticaSesion.acceso(s) == null) {
+        if (LIBRES.matcher(ruta).find()) {
             chain.doFilter(req, res);
             return;
         }
         boolean deFondo = esLlamadaDeFondo(req);
+        // Negar por defecto: sin sesión válida, una ruta que no es pública no se atiende. (Antes se dejaba pasar,
+        // así que los servlets heredados que no revisan la sesión quedaban accesibles sin iniciar sesión.)
+        if (PoliticaSesion.acceso(s) == null) {
+            if (deFondo) {
+                res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                res.setHeader("X-SIALSS-Sesion", "cerrada");
+                res.setContentType("application/json;charset=UTF-8");
+                res.getWriter().write("{\"cerrada\":true}");
+            } else {
+                res.sendRedirect(req.getContextPath() + "/indexalmacen.jsp?motivo=sesion");
+            }
+            return;
+        }
         if (PoliticaSesion.vencida(s)) {
             Acceso acceso = PoliticaSesion.acceso(s);
             s.invalidate();

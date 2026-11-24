@@ -23,7 +23,7 @@ public class CargaUnidades {
             if (!f.exists()) {
                 f.mkdir();
             }
-            File savedFile = new File(f.getAbsolutePath() + File.separator + item.getName());
+            File savedFile = new File(f.getAbsolutePath() + File.separator + mx.medalfa.sialss.seguridad.SubidaSegura.nombreSeguro(item.getName()));
             FileOutputStream fos = new FileOutputStream(savedFile);
             InputStream is = item.getInputStream();
             int x = 0;
