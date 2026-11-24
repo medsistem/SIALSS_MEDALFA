@@ -47,6 +47,11 @@ public class DevolucionGlobal extends HttpServlet {
         java.text.DateFormat df3 = new java.text.SimpleDateFormat("yyyy-MM-dd");
         java.text.DateFormat df = new java.text.SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
         response.setContentType("text/html;charset=UTF-8");
+        // Seguridad: estas consultas arman el SQL con texto; se rechaza cualquier parámetro con signos de SQL.
+        if (mx.medalfa.sialss.seguridad.Entrada.revisarTodos(request) != null) {
+            response.sendError(400, "Hay un dato con caracteres no válidos.");
+            return;
+        }
         PrintWriter out = response.getWriter();
         HttpSession sesion = request.getSession(true);
 

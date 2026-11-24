@@ -40,6 +40,11 @@ public class ProcesaRequerimientoLocal extends HttpServlet {
         ConectionDB con = new ConectionDB();
         //ConectionDB_InventariosLocal conInv = new ConectionDB_InventariosLocal();
         response.setContentType("text/html;charset=UTF-8");
+        // Seguridad: estas consultas arman el SQL con texto; se rechaza cualquier parámetro con signos de SQL.
+        if (mx.medalfa.sialss.seguridad.Entrada.revisarTodos(request) != null) {
+            response.sendError(400, "Hay un dato con caracteres no válidos.");
+            return;
+        }
         PrintWriter out = response.getWriter();
         HttpSession sesion = request.getSession(true);
         ResultSet ConsultaReq = null;
