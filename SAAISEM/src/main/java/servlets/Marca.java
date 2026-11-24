@@ -60,7 +60,23 @@ public class Marca extends HttpServlet {
                     }
                     //consql.actualizar("update TB_Provee set F_ClaPrv='" + clave + "', F_NomPrv='" + request.getParameter("Nombre").toUpperCase() + "', F_Dir='" + request.getParameter("Direccion").toUpperCase() + "', F_Col='" + request.getParameter("Colonia").toUpperCase() + "', F_Pob='" + request.getParameter("Poblacion").toUpperCase() + "', F_CP='" + request.getParameter("CP").toUpperCase() + "', F_RFC='" + request.getParameter("RFC").toUpperCase() + "', F_Con='" + request.getParameter("CON").toUpperCase() + "', F_Cls='" + request.getParameter("CLS").toUpperCase() + "', F_Tel='" + request.getParameter("Telefono").toUpperCase() + "', F_Fax='" + request.getParameter("FAX").toUpperCase() + "', F_Mail='" + request.getParameter("Mail").toUpperCase() + "', F_Obs='" + request.getParameter("Observaciones").toUpperCase() + "' where F_ClaPrv='" + request.getParameter("id").toUpperCase() + "';");
 
-                    con.actualizar("update provee_all set F_ClaPrv='" + clave + "', F_nomprov='" + request.getParameter("Nombre").toUpperCase() + "', F_Dir='" + request.getParameter("Direccion").toUpperCase() + "', F_Col='" + request.getParameter("Colonia").toUpperCase() + "', F_Pob='" + request.getParameter("Poblacion").toUpperCase() + "', F_CP='" + request.getParameter("CP").toUpperCase() + "', F_RFC='" + request.getParameter("RFC").toUpperCase() + "', F_Con='" + request.getParameter("CON").toUpperCase() + "', F_Cls='" + request.getParameter("CLS").toUpperCase() + "', F_Tel='" + request.getParameter("Telefono").toUpperCase() + "', F_Fax='" + request.getParameter("FAX").toUpperCase() + "', F_Mail='" + request.getParameter("Mail").toUpperCase() + "', F_Obs='" + request.getParameter("Observaciones").toUpperCase() + "' where F_ClaPrv='" + request.getParameter("id").toUpperCase() + "';");
+                    java.sql.PreparedStatement psUpd = con.getConn().prepareStatement("update provee_all set F_ClaPrv=?, F_nomprov=?, F_Dir=?, F_Col=?, F_Pob=?, F_CP=?, F_RFC=?, F_Con=?, F_Cls=?, F_Tel=?, F_Fax=?, F_Mail=?, F_Obs=? where F_ClaPrv=?");
+                    java.util.function.Function<String, String> may = x -> request.getParameter(x) == null ? "" : request.getParameter(x).toUpperCase();
+                    psUpd.setString(1, clave);
+                    psUpd.setString(2, may.apply("Nombre"));
+                    psUpd.setString(3, may.apply("Direccion"));
+                    psUpd.setString(4, may.apply("Colonia"));
+                    psUpd.setString(5, may.apply("Poblacion"));
+                    psUpd.setString(6, may.apply("CP"));
+                    psUpd.setString(7, may.apply("RFC"));
+                    psUpd.setString(8, may.apply("CON"));
+                    psUpd.setString(9, may.apply("CLS"));
+                    psUpd.setString(10, may.apply("Telefono"));
+                    psUpd.setString(11, may.apply("FAX"));
+                    psUpd.setString(12, may.apply("Mail"));
+                    psUpd.setString(13, may.apply("Observaciones"));
+                    psUpd.setString(14, may.apply("id"));
+                    psUpd.executeUpdate();
 
                 } catch (Exception e) {
                     System.out.println(e.getMessage());
@@ -89,7 +105,9 @@ public class Marca extends HttpServlet {
                 con.conectar();
                 try {
                     //consql.insertar("delete from TB_Provee where F_ClaPrv = '" + request.getParameter("id") + "' ");
-                    con.insertar("delete from provee_all where F_ClaPrv = '" + request.getParameter("id") + "' ");
+                    java.sql.PreparedStatement psDel = con.getConn().prepareStatement("delete from provee_all where F_ClaPrv = ?");
+                    psDel.setString(1, request.getParameter("id"));
+                    psDel.executeUpdate();
                 } catch (SQLException e) {
                     System.out.println(e.getMessage());
 
@@ -111,7 +129,10 @@ public class Marca extends HttpServlet {
                     con.conectar();
                     //consql.conectar();
                     try {
-                        ResultSet rst_prov = con.consulta("SELECT F_DesMar FROM tb_marca WHERE F_DesMar='" + request.getParameter("Nombre").toUpperCase() + "'");
+                        String marcaNueva = request.getParameter("Nombre") == null ? "" : request.getParameter("Nombre").toUpperCase();
+                        java.sql.PreparedStatement psSel = con.getConn().prepareStatement("SELECT F_DesMar FROM tb_marca WHERE F_DesMar = ?");
+                        psSel.setString(1, marcaNueva);
+                        ResultSet rst_prov = psSel.executeQuery();
                         while (rst_prov.next()) {
                             Nombre = rst_prov.getString("F_DesMar");
                         }
@@ -120,8 +141,9 @@ public class Marca extends HttpServlet {
                             out.println("<script>window.location='marcas.jsp'</script>");
 
                         } else {
-                            con.insertar("insert into tb_marca values (0,'" + request.getParameter("Nombre").toUpperCase() + "');");
-                            //consql.insertar("insert into TB_Marcas values ('" + request.getParameter("Nombre").toUpperCase() + "');");
+                            java.sql.PreparedStatement psIns = con.getConn().prepareStatement("insert into tb_marca values (0, ?)");
+                            psIns.setString(1, marcaNueva);
+                            psIns.executeUpdate();
                         }
                     } catch (SQLException e) {
                         System.out.println(e.getMessage());
