@@ -138,9 +138,9 @@ public class EditaPassword extends HttpServlet {
                 String ApellidoM = request.getParameter("ApellidoM");
                 String Correo = request.getParameter("Correo");
                 String pswd = request.getParameter("pswd");
-                Consulta = "UPDATE tb_usuario SET F_Pass=MD5(?),F_ApellidoM=?,F_Correo=? WHERE F_IdUsu=? AND F_Usu=?";
+                Consulta = "UPDATE tb_usuario SET F_Pass=?,F_ApellidoM=?,F_Correo=? WHERE F_IdUsu=? AND F_Usu=?";
                 ps = con.getConn().prepareStatement(Consulta);
-                ps.setString(1, pswd);
+                ps.setString(1, mx.medalfa.sialss.seguridad.Contrasena.cifrar(pswd));  // antes MD5(?); ahora PBKDF2 con sal
                 ps.setString(2, ApellidoM);
                 ps.setString(3, Correo);
                 ps.setString(4, Id);
@@ -159,20 +159,19 @@ public class EditaPassword extends HttpServlet {
                 String pswd = request.getParameter("pswd");
                 String Correo = request.getParameter("Correo");
                 String Usu = request.getParameter("Usuarios");
-                Consulta = "SELECT MD5(?), F_Pass from tb_usuario where F_IdUsu = ?";
+                Consulta = "SELECT F_Pass from tb_usuario where F_IdUsu = ?";
                 ps = con.getConn().prepareStatement(Consulta);
-                ps.setString(1, pswd);
-                ps.setString(2, Id);
+                ps.setString(1, Id);
                 ResultSet comparaPassRs = ps.executeQuery();
                 comparaPassRs.next();
-                String oldPass = comparaPassRs.getString(1);
-                String newPass = comparaPassRs.getString(2);
-                if (oldPass.equals(newPass)) {
+                String actual = comparaPassRs.getString(1);
+                if (mx.medalfa.sialss.seguridad.Contrasena.verificar(pswd, actual)) {
+                    // La nueva contraseña es igual a la actual.
                     response.sendRedirect("Password/EditaPasswordUsuario.jsp?error=samePass");
                 } else {
-                    Consulta = "UPDATE tb_usuario SET F_Pass=MD5(?), F_FecMod = curdate() WHERE F_IdUsu=?";
+                    Consulta = "UPDATE tb_usuario SET F_Pass=?, F_FecMod = curdate() WHERE F_IdUsu=?";
                     ps = con.getConn().prepareStatement(Consulta);
-                    ps.setString(1, pswd);
+                    ps.setString(1, mx.medalfa.sialss.seguridad.Contrasena.cifrar(pswd));  // antes MD5(?); ahora PBKDF2 con sal
                     ps.setString(2, Id);
                     System.out.println("Password.EditaPassword.processRequest()" + ps);
                     ps.execute();

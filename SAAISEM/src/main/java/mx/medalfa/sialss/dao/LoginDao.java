@@ -27,13 +27,37 @@ public class LoginDao {
 
     /** Usuario con esa contraseña y su estatus (A activo, S suspendido, B baja), o null si no coinciden. */
     public Usuario buscar(String usuario, String contrasena) throws SQLException {
-        String sql = "SELECT " + columnasUsuario() + " FROM " + acceso.tabla + " WHERE F_Usu = ? AND F_Pass = MD5(?)";
+        // La contraseña se compara en Java (no en el SQL con MD5) para aceptar las guardadas en MD5 y en PBKDF2,
+        // y migrar a PBKDF2 la primera vez que el usuario entra con una contraseña vieja. Ver mx...seguridad.Contrasena.
+        String sql = "SELECT " + columnasUsuario() + ", F_Pass FROM " + acceso.tabla + " WHERE F_Usu = ?";
         try (PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, usuario);
-            ps.setString(2, contrasena);
             try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() ? usuarioDe(rs) : null;
+                if (!rs.next()) {
+                    return null;
+                }
+                String guardado = rs.getString("F_Pass");
+                if (!mx.medalfa.sialss.seguridad.Contrasena.verificar(contrasena, guardado)) {
+                    return null;
+                }
+                Usuario u = usuarioDe(rs);
+                if (mx.medalfa.sialss.seguridad.Contrasena.esMd5(guardado)) {
+                    migrarContrasena(u.getId(), contrasena);
+                }
+                return u;
             }
+        }
+    }
+
+    /** Vuelve a guardar la contraseña cifrada con PBKDF2. Si falla, el usuario entra igual y se reintenta al próximo acceso. */
+    private void migrarContrasena(int idUsuario, String contrasena) {
+        try (PreparedStatement ps = c.prepareStatement("UPDATE " + acceso.tabla + " SET F_Pass = ? WHERE F_IdUsu = ?")) {
+            ps.setString(1, mx.medalfa.sialss.seguridad.Contrasena.cifrar(contrasena));
+            ps.setInt(2, idUsuario);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            java.util.logging.Logger.getLogger(LoginDao.class.getName())
+                    .log(java.util.logging.Level.WARNING, "No se pudo migrar la contraseña a PBKDF2", e);
         }
     }
 
@@ -112,11 +136,20 @@ public class LoginDao {
     /** Para el desbloqueo de pantalla: la contraseña corresponde al usuario de la sesión y sigue activo. */
     public boolean contrasenaCorrecta(int idUsuario, String contrasena) throws SQLException {
         try (PreparedStatement ps = c.prepareStatement(
-                "SELECT 1 FROM " + acceso.tabla + " WHERE F_IdUsu = ? AND F_Pass = MD5(?) AND F_Status = 'A'")) {
+                "SELECT F_Pass FROM " + acceso.tabla + " WHERE F_IdUsu = ? AND F_Status = 'A'")) {
             ps.setInt(1, idUsuario);
-            ps.setString(2, contrasena);
             try (ResultSet rs = ps.executeQuery()) {
-                return rs.next();
+                if (!rs.next()) {
+                    return false;
+                }
+                String guardado = rs.getString(1);
+                if (!mx.medalfa.sialss.seguridad.Contrasena.verificar(contrasena, guardado)) {
+                    return false;
+                }
+                if (mx.medalfa.sialss.seguridad.Contrasena.esMd5(guardado)) {
+                    migrarContrasena(idUsuario, contrasena);
+                }
+                return true;
             }
         }
     }

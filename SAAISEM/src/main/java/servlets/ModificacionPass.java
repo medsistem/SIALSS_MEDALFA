@@ -36,6 +36,11 @@ public class ModificacionPass extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        // Seguridad: estas consultas arman el SQL con texto; se rechaza cualquier parámetro con signos de SQL.
+        if (mx.medalfa.sialss.seguridad.Entrada.revisarTodos(request) != null) {
+            response.sendError(400, "Hay un dato con caracteres no válidos.");
+            return;
+        }
         PrintWriter out = response.getWriter();
         ConectionDB con = new ConectionDB();
         CorreoModiPass correo = new CorreoModiPass();
@@ -75,7 +80,7 @@ public class ModificacionPass extends HttpServlet {
                 String Correo = request.getParameter("Correo");
                 String pswd = request.getParameter("pswd");
 
-                con.actualizar("UPDATE tb_usuario SET F_Pass=MD5('" + pswd + "'),F_ApellidoM='" + ApellidoM + "',F_Correo='" + Correo + "' WHERE F_IdUsu='" + Id + "' AND F_Usu='" + Usu + "';");
+                con.actualizar("UPDATE tb_usuario SET F_Pass='" + mx.medalfa.sialss.seguridad.Contrasena.cifrar(pswd) + "',F_ApellidoM='" + ApellidoM + "',F_Correo='" + Correo + "' WHERE F_IdUsu='" + Id + "' AND F_Usu='" + Usu + "';");
                 correo.enviaCorreo(Correo, Usu, pswd);
                 response.sendRedirect("CambioContra.jsp");
             }
@@ -115,10 +120,7 @@ public class ModificacionPass extends HttpServlet {
                 }
 
                 if (Contar == 0) {
-                    ResultSet PassW = con.consulta("SELECT MD5('" + pswd + "');");
-                    if (PassW.next()) {
-                        Password = PassW.getString(1);
-                    }
+                    Password = mx.medalfa.sialss.seguridad.Contrasena.cifrar(pswd);  // antes MD5; ahora PBKDF2 con sal
 
                     Concat = Nombre + " " + ApellidoP;
 
