@@ -49,9 +49,9 @@
         <title>-</title>
     </head>
     <body>
-        <h2>Trazabilidad: <%=request.getParameter("Clave")%></h2>
-        <h3>Lote: <%=request.getParameter("Lote")%></h3>
-        <h3>Caducidad: <%=request.getParameter("Cadu")%></h3>
+        <h2>Trazabilidad: <%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Clave")) %></h2>
+        <h3>Lote: <%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Lote")) %></h3>
+        <h3>Caducidad: <%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Cadu")) %></h3>
         <%
             try {
                 con.conectar();

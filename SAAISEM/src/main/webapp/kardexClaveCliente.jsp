@@ -240,7 +240,7 @@
                             </div>
                             <div class="col-sm-5">
                                
-                                <a class="btn btn-success form-control" a href="kardex/gnrKardexClave.jsp?Clave=<%=Clave%>&Lote=<%=request.getParameter("Lote")%>&Cadu=<%=request.getParameter("Cadu")%>&Btn=<%=request.getParameter("accion")%>&ProyectoCL=<%=ProyectoCL%>">Reporte de Trazabilidad</a>
+                                <a class="btn btn-success form-control" a href="kardex/gnrKardexClave.jsp?Clave=<%=Clave%>&Lote=<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Lote")) %>&Cadu=<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Cadu")) %>&Btn=<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("accion")) %>&ProyectoCL=<%=ProyectoCL%>">Reporte de Trazabilidad</a>
                             </div>
                         </div>
                     </form>
@@ -249,14 +249,14 @@
                     <h4>Lote: 
                         <%
                             if (request.getParameter("Lote") != null) {
-                                out.println(request.getParameter("Lote"));
+                                out.println(mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Lote")));
                             }
                         %>
                     </h4>
                     <h4>Caducidad: 
                         <%
                             if (request.getParameter("Cadu") != null) {
-                                out.println(request.getParameter("Cadu"));
+                                out.println(mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Cadu")));
                             }
                         %>
                         <%

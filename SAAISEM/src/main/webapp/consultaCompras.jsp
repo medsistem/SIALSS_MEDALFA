@@ -275,7 +275,9 @@
                             <%
                                 try {
                                     con.conectar();
-                                    ResultSet rset = con.consulta("SELECT P.F_NomPro, C.F_ClaDoc, C.F_ClaPro, M.F_DesPro, L.F_ClaLot, DATE_FORMAT(F_FecCad, '%d/%m/%Y') AS F_FecCad, C.F_Pz, C.F_Cajas, C.F_Resto, C.F_CanCom, C.F_Costo, C.F_ComTot, (@csum:= @csum+F_ComTot) AS totales FROM (SELECT @csum := 0) r, tb_compra C INNER JOIN tb_lote L ON C.F_Lote = L.F_FolLot INNER JOIN tb_medica M ON C.F_ClaPro = M.F_ClaPro INNER JOIN tb_proveedor P ON C.F_ProVee = P.F_ClaProve WHERE C.F_ClaDoc = '" + request.getParameter("F_ClaDoc") + "' group by L.F_ClaLot;");
+                                    java.sql.PreparedStatement psCompra = con.getConn().prepareStatement("SELECT P.F_NomPro, C.F_ClaDoc, C.F_ClaPro, M.F_DesPro, L.F_ClaLot, DATE_FORMAT(F_FecCad, '%d/%m/%Y') AS F_FecCad, C.F_Pz, C.F_Cajas, C.F_Resto, C.F_CanCom, C.F_Costo, C.F_ComTot, (@csum:= @csum+F_ComTot) AS totales FROM (SELECT @csum := 0) r, tb_compra C INNER JOIN tb_lote L ON C.F_Lote = L.F_FolLot INNER JOIN tb_medica M ON C.F_ClaPro = M.F_ClaPro INNER JOIN tb_proveedor P ON C.F_ProVee = P.F_ClaProve WHERE C.F_ClaDoc = ? group by L.F_ClaLot");
+                                    psCompra.setString(1, request.getParameter("F_ClaDoc"));
+                                    ResultSet rset = psCompra.executeQuery();
                                     while (rset.next()) {
                                         int cantXCaja = Integer.parseInt(rset.getString(10)) / Integer.parseInt(rset.getString(8));
                             %>

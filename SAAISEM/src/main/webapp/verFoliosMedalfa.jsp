@@ -157,8 +157,8 @@
                 <form method="post">
                     <div class="panel-heading">
                     <input value="<%=Fecha%>" name="Fecha" class="hidden"/>
-                    <input value="<%=request.getParameter("Usuario")%>" name="Usuario"  class="hidden"/>
-                    <input value="<%=request.getParameter("Proveedor")%>" name="Proveedor"  class="hidden"/>
+                    <input value="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Usuario")) %>" name="Usuario"  class="hidden"/>
+                    <input value="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Proveedor")) %>" name="Proveedor"  class="hidden"/>
                     <label class="col-sm-12">
                         <h4>Órdenes de Compra: </h4>
                     </label>

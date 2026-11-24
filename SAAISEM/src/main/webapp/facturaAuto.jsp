@@ -157,7 +157,7 @@
                                 <form action="detRequerimiento.jsp" method="post">
                                     <input name="pagina" class="hidden" value="facturaAuto.jsp">
                                     <input name="F_ClaUni" value="<%=rset.getString("F_ClaCli")%>" class="hidden" />
-                                    <input name="F_FecEnt" value="<%=request.getParameter("F_FecEnt")%>" class="hidden" />
+                                    <input name="F_FecEnt" value="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("F_FecEnt")) %>" class="hidden" />
                                     <button class="btn btn-block btn-sm btn-success"  ><span class="glyphicon glyphicon-search"></span></button>
 
                                 </form>
@@ -172,7 +172,7 @@
                                 %>
                                 <form action="Facturacion" method="post">
                                     <input name="F_ClaUni" value="<%=rset.getString("F_ClaCli")%>" class="hidden" />
-                                    <input name="F_FecEnt" value="<%=request.getParameter("F_FecEnt")%>" class="hidden" />
+                                    <input name="F_FecEnt" value="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("F_FecEnt")) %>" class="hidden" />
                                     <button class="btn btn-block btn-warning" name="accion" value="cancelar"><span class="glyphicon glyphicon-remove"></span></button>
                                 </form>
                                 <%

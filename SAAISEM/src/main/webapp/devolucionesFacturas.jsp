@@ -212,7 +212,7 @@
 
             <div>
                 <h3>Devoluciones</h3>
-                <h4>Folio de Factura: <%=request.getParameter("fol_gnkl")%></h4>
+                <h4>Folio de Factura: <%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("fol_gnkl")) %></h4>
                 <%
                     try {
                         con.conectar();
@@ -242,7 +242,7 @@
                     <h5 class="col-sm-3">Total Surtido: <%=formatter.format(sur)%></h5>
                     <h5 class="col-sm-3">Total Importe: $ <%=formatterDecimal.format(imp)%></h5>
                     <a href="reimp_factura.jsp" class="btn btn-default">Regresar</a>
-                    <a href="reimpDevolucionFactura.jsp?fol_gnkl=<%=request.getParameter("fol_gnkl")%>" target="_blank" class="btn btn-success">Impr Devolución</a>
+                    <a href="reimpDevolucionFactura.jsp?fol_gnkl=<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("fol_gnkl")) %>" target="_blank" class="btn btn-success">Impr Devolución</a>
                 </div>
                 <%
                             }

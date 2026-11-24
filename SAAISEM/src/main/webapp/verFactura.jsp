@@ -70,7 +70,7 @@
             
             <div>
                 <h3>Ver Facturas</h3>
-                <h4>Folio de Factura: <%=request.getParameter("fol_gnkl")%></h4>
+                <h4>Folio de Factura: <%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("fol_gnkl")) %></h4>
                 <%
                     try {
                         con.conectar();
@@ -186,7 +186,7 @@
                 <div class="panel panel-success">
                     <div class="panel-heading">
                         Devoluciones&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        <a class="btn btn-default" onclick="window.open('reportes/MarbeteDevo.jsp?fol_gnkl=<%=request.getParameter("fol_gnkl")%>', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Marbete Devolución</a></li>
+                        <a class="btn btn-default" onclick="window.open('reportes/MarbeteDevo.jsp?fol_gnkl=<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("fol_gnkl")) %>', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Marbete Devolución</a></li>
                          
                     </div>
                     <div class="panel-body">

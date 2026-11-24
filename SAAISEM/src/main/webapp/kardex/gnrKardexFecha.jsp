@@ -63,7 +63,7 @@
             </tr>
             <tr></tr>
             <tr>
-                <th colspan="6"><h2>Trazabilidad del día: <%=request.getParameter("fecha")%></h2></th>
+                <th colspan="6"><h2>Trazabilidad del día: <%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("fecha")) %></h2></th>
             </tr>
             <tr>
                 <td><h4>Ingresos y Egresos</h4></td>

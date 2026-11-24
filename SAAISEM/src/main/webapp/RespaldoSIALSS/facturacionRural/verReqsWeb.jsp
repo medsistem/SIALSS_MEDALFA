@@ -64,7 +64,7 @@
         %>
 
         <hr/>
-        <h3>Folio:<%=request.getParameter("F_IdReq")%></h3>
+        <h3>Folio:<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("F_IdReq")) %></h3>
         <%
             try {
                 conRur.conectar();
@@ -78,7 +78,7 @@
                 <div class="col-sm-2 col-sm-offset-8">
                 </div>
                 <div class="col-sm-2">
-                    <input name="F_IdReq" class="hidden" value="<%=request.getParameter("F_IdReq")%>" />
+                    <input name="F_IdReq" class="hidden" value="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("F_IdReq")) %>" />
                     <input name="F_ClaCli" class="" value="<%=rset.getString("F_ClaCli")%>" />
                     <button class="btn btn-success" data-toggle="modal" id="muestraModal" data-target="#myModal">Descargar Folio</button>
                     <button class="hidden" type="submit" name="accion" value="cargaReqRur" id="cargaReqRur">Descargar Folio</button>

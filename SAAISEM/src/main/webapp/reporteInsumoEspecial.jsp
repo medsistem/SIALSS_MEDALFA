@@ -73,7 +73,7 @@
                         </div>
                         &nbsp;&nbsp;&nbsp;
                         <%if (insumoEspecial.equals("Controlado") || insumoEspecial.equals("Red_Fria") || insumoEspecial.equals("APE") || insumoEspecial.equals("Oncologico")) {%>
-                        <a href="gnrExcelTipoInsumo.jsp?tipoIns=<%=request.getParameter("insumoEspecial")%>" class="btn btn-success" onsubmit="return descargarExcel(this)" name="accion" value="enviar" method="get"><span class="glyphicon glyphicon-download-alt"></span> Descargar</a>
+                        <a href="gnrExcelTipoInsumo.jsp?tipoIns=<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("insumoEspecial")) %>" class="btn btn-success" onsubmit="return descargarExcel(this)" name="accion" value="enviar" method="get"><span class="glyphicon glyphicon-download-alt"></span> Descargar</a>
                         <% } %>
                         &nbsp;&nbsp;&nbsp;
                         <button type="button" class="btn btn-info" data-toggle="modal" data-target="#myModal"><span class="glyphicon glyphicon-plus col-sm-2"></span> Clave</button>

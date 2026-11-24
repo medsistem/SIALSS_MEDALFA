@@ -72,7 +72,7 @@
 
             <div>
                 <h3>Devoluciones</h3>
-                <h4>Folio de Factura: <%=request.getParameter("fol_gnkl")%></h4>
+                <h4>Folio de Factura: <%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("fol_gnkl")) %></h4>
                 <%
                     try {
                         con.conectar();
@@ -106,12 +106,12 @@
                     <h5 class="col-sm-3">Total Solicitado: <%=formatter.format(req)%></h5>
                     <h5 class="col-sm-3">Total Surtido: <%=formatter.format(sur)%></h5>
                     <h5 class="col-sm-3">Total Importe: $ <%=formatterDecimal.format(imp)%></h5>
-                    <a href="reimpReintegraInventario.jsp?fol_gnkl=<%=request.getParameter("fol_gnkl")%>" target="_blank" class="btn btn-info"><span class="glyphicon glyphicon-print"></span></a>
+                    <a href="reimpReintegraInventario.jsp?fol_gnkl=<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("fol_gnkl")) %>" target="_blank" class="btn btn-info"><span class="glyphicon glyphicon-print"></span></a>
                     <a href="reimp_factura.jsp" class="btn btn-default">Regresar</a>
                     <%
                         if (banReint == 1) {
                     %>
-                    <a href="FacturacionManual?accion=reintegrarInsumo&F_ClaDoc=<%=request.getParameter("fol_gnkl")%>" class="btn btn-success" onclick="return confirm('Seguro que desea reintegrar el insumo a inventario?')">Reintegrar Insumo</a>
+                    <a href="FacturacionManual?accion=reintegrarInsumo&F_ClaDoc=<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("fol_gnkl")) %>" class="btn btn-success" onclick="return confirm('Seguro que desea reintegrar el insumo a inventario?')">Reintegrar Insumo</a>
                     <%
                         }
                     %>

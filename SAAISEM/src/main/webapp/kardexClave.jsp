@@ -52,7 +52,7 @@
     }
     String qryLote = "";
     try {
-        System.out.println(request.getParameter("accion"));
+        System.out.println(mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("accion")));
 
         if (request.getParameter("accion").equals("CB")) {
             con.conectar();
@@ -220,7 +220,7 @@
                                 <button class="btn btn-success form-control" name="accion" value="Buscar">Buscar</button>
                             </div>
                             <div class="col-sm-5">
-                                <a class="btn btn-success form-control" a href="gnrKardexClave.jsp?Clave=<%=Clave%>&Lote=<%=request.getParameter("Lote")%>&Cadu=<%=request.getParameter("Cadu")%>&Btn=<%=request.getParameter("accion")%>&ProyectoCL=">Reporte de Trazabilidad</a>
+                                <a class="btn btn-success form-control" a href="gnrKardexClave.jsp?Clave=<%=Clave%>&Lote=<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Lote")) %>&Cadu=<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Cadu")) %>&Btn=<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("accion")) %>&ProyectoCL=">Reporte de Trazabilidad</a>
                             </div>
                         </div>
                     </form>
@@ -229,14 +229,14 @@
                     <h4>Lote: 
                         <%
                             if (request.getParameter("Lote") != null) {
-                                out.println(request.getParameter("Lote"));
+                                out.println(mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Lote")));
                             }
                         %>
                     </h4>
                     <h4>Caducidad: 
                         <%
                             if (request.getParameter("Cadu") != null) {
-                                out.println(request.getParameter("Cadu"));
+                                out.println(mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Cadu")));
                             }
                         %>
                         <%

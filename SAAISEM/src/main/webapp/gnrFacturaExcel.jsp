@@ -64,7 +64,7 @@
     </head>
     <body>
         <div>
-            <h4>Folio de Factura: <%=request.getParameter("fol_gnkl")%></h4>
+            <h4>Folio de Factura: <%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("fol_gnkl")) %></h4>
             <%
                 try {
                     con.conectar();

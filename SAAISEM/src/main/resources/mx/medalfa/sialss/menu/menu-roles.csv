@@ -25,7 +25,6 @@ ALMACEN;PDF;Administrar Remisiones;AdministraRemisionesClientes?Accion=ListaRemi
 ALMACEN;PDF;Costos Remisiones;CostosRemisiones?Accion=ListaRemision;0;100,1
 ALMACEN;PDF;Marbete Manual;Marbetes/Marbete_Manual.jsp;0;100,1
 ALMACEN;PDF;Marbetes Surtido (APAGADO);Marbetes/genMarbete.jsp;0;100,1
-ALMACEN;PDF;Marbetes Surtido Juris (APAGADO);Marbetes/genMarbeteSur.jsp;0;100,1
 ALMACEN;PDF;Múltiples Remisiones/Recalendarizar;facturacion/cambioFechas.jsp;0;100,1,2,3,5
 ALMACEN;PDF;Reimpresión de Remisiones;reimpresion.jsp;1;100,1,2,3,5,6
 ALMACEN;PDF;Reimpresión de Remisiones;reimpresionCliente.jsp;0;17

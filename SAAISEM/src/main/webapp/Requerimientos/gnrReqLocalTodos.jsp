@@ -55,7 +55,7 @@
     </head>
     <body>
         <div>
-            <h4>Folio del Requerimiento: <%=request.getParameter("fol_gnkl")%></h4>
+            <h4>Folio del Requerimiento: <%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("fol_gnkl")) %></h4>
             <%
                 try {
                     con.conectar();

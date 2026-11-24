@@ -85,16 +85,16 @@
                 }
             %>
         </h4>
-        <form action="<%=request.getParameter("pagina")%>" method="post">
-            <input type="text" class="hidden" id="F_Ruta" name="F_Ruta" value="<%=request.getParameter("F_Ruta")%>" />
-            <input type="text" class="hidden" id="F_Mes" name="F_Mes" value="<%=request.getParameter("F_Mes")%>" />
+        <form action="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("pagina")) %>" method="post">
+            <input type="text" class="hidden" id="F_Ruta" name="F_Ruta" value="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("F_Ruta")) %>" />
+            <input type="text" class="hidden" id="F_Mes" name="F_Mes" value="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("F_Mes")) %>" />
             <button class="btn btn-default" type="submit">Regresar</button>
         </form>
         <form action="RequerimientosUnidades" method="post" >
-            <input type="text" class="hidden" id="F_Ruta" name="F_Ruta" value="<%=request.getParameter("F_Ruta")%>" />
-            <input type="text" class="hidden" id="F_Mes" name="F_Mes" value="<%=request.getParameter("F_Mes")%>" />
+            <input type="text" class="hidden" id="F_Ruta" name="F_Ruta" value="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("F_Ruta")) %>" />
+            <input type="text" class="hidden" id="F_Mes" name="F_Mes" value="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("F_Mes")) %>" />
             <input name="F_ClaUni" class="hidden" value="<%=Clave%>" />
-            <input name="pagina" class="hidden" value="<%=request.getParameter("pagina")%>" />
+            <input name="pagina" class="hidden" value="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("pagina")) %>" />
             <div class="row">
                 <div class="col-sm-2 col-sm-offset-10">
                     <button class="btn btn-warning btn-block" name="accion" value="actualizaRequerimiento">Actualizar</button>

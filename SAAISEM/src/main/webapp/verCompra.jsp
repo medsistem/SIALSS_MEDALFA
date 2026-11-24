@@ -80,7 +80,7 @@
                                 ResultSet rset = con.consulta("SELECT P.F_NomPro, C.F_OrdCom ,C.F_FolRemi FROM  tb_compra C  INNER JOIN tb_proveedor P ON C.F_ProVee = P.F_ClaProve WHERE C.F_OrdCom = '" + request.getParameter("F_OrdCom") + "' and C.F_FolRemi = '" + request.getParameter("F_FolRemi") + "'  GROUP BY P.F_NomPro;");
                                 if (rset.next()) {
                     %>
-                    <h4>Documento de Compra: <%=request.getParameter("fol_gnkl")%></h4>
+                    <h4>Documento de Compra: <%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("fol_gnkl")) %></h4>
                     <h4>Proveedor: <%=rset.getString(1)%></h4>
                     <h4>Remisión: <%=rset.getString(3)%></h4>
                     <h4>Orden de Compra: <%=rset.getString(2)%> </h4>
