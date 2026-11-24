@@ -19,6 +19,11 @@
     HttpSession sesion = request.getSession();
     String usua = "";
     ConectionDB con = new ConectionDB();
+    // Seguridad: estas consultas arman el SQL con texto; se rechaza cualquier parámetro con signos de SQL.
+    if (mx.medalfa.sialss.seguridad.Entrada.revisar(request, "Clave", "Lote", "Cadu", "ProyectoCL") != null) {
+        response.sendError(400, "El dato de búsqueda no es válido.");
+        return;
+    }
     String Btn = request.getParameter("Btn");
     String ProyectoCL = "1";
     String Campo = "", ANDP="";

@@ -31,6 +31,12 @@
     }
     ConectionDB con = new ConectionDB();
 
+    // Seguridad: estas consultas arman el SQL con texto; se rechaza cualquier parámetro con signos de SQL.
+    if (mx.medalfa.sialss.seguridad.Entrada.revisar(request, "Clave", "CB", "Lote", "Cadu", "F_Origen", "Proyecto", "Descrip") != null) {
+        response.sendError(400, "El dato de búsqueda no es válido.");
+        return;
+    }
+
     String Clave = "", Proyecto = "", CB = "", Descripcion = "";
     try {
         Clave = request.getParameter("Clave");

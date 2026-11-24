@@ -29,6 +29,14 @@
     }
     ConectionDB con = new ConectionDB();
 
+    // Seguridad: estas consultas todavía arman el SQL con texto; se rechaza cualquier parámetro con signos de SQL
+    // (comillas, ';', comentarios) para cortar la inyección. Los valores legítimos (clave, lote, fecha, número) no los llevan.
+    String parMalo = mx.medalfa.sialss.seguridad.Entrada.revisar(request, "Clave", "CB", "Lote", "Cadu", "F_Origen", "Proyecto", "Descrip");
+    if (parMalo != null) {
+        response.sendError(400, "El dato de búsqueda no es válido.");
+        return;
+    }
+
     String Clave = "", Proyecto = "", CB = "", Descripcion = "";
     try {
         Clave = request.getParameter("Clave");
