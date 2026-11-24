@@ -45,6 +45,11 @@ public class Modificaciones extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
         PrintWriter out = response.getWriter();
         HttpSession sesion = request.getSession(true);
+        // Seguridad: estas consultas arman el SQL con texto; se rechaza cualquier parámetro con signos de SQL.
+        if (mx.medalfa.sialss.seguridad.Entrada.revisarTodos(request) != null) {
+            response.sendError(400, "Hay un dato con caracteres no válidos.");
+            return;
+        }
         try {
             if (request.getParameter("accion").equals("actualizarRemi")) {
 

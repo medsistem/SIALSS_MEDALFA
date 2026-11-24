@@ -49,6 +49,11 @@ public class Devoluciones extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
         PrintWriter out = response.getWriter();
         HttpSession sesion = request.getSession(true);
+        // Seguridad: estas consultas arman el SQL con texto; se rechaza cualquier parámetro con signos de SQL.
+        if (mx.medalfa.sialss.seguridad.Entrada.revisar(request, "IdLote", "F_ClaLot", "F_FecCad", "Obser") != null) {
+            response.sendError(400, "El dato de la devolución no es válido.");
+            return;
+        }
         try {
             try {
                 if (request.getParameter("accion").equals("devolucion")) {

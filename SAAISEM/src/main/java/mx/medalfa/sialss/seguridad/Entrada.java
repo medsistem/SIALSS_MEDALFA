@@ -33,4 +33,24 @@ public final class Entrada {
         }
         return null;
     }
+
+    /**
+     * Revisa TODOS los parámetros de la petición (útil en pantallas de captura con muchos campos de clave, lote, fecha
+     * y cantidad). Devuelve el nombre del primero con signos de SQL, o null si todos están bien.
+     */
+    public static String revisarTodos(jakarta.servlet.http.HttpServletRequest req) {
+        java.util.Enumeration<String> nombres = req.getParameterNames();
+        while (nombres.hasMoreElements()) {
+            String n = nombres.nextElement();
+            String[] valores = req.getParameterValues(n);
+            if (valores != null) {
+                for (String v : valores) {
+                    if (!seguro(v)) {
+                        return n;
+                    }
+                }
+            }
+        }
+        return null;
+    }
 }
