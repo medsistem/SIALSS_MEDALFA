@@ -43,6 +43,11 @@ public class Rechazos extends HttpServlet {
         ConectionDB con1 = new ConectionDB();
         DateFormat df2 = new SimpleDateFormat("dd/MM/yyyy");
         DateFormat df = new SimpleDateFormat("yyyy-MM-dd");
+        // Seguridad: estas consultas arman el SQL con texto; se rechaza cualquier parámetro con signos de SQL.
+        if (mx.medalfa.sialss.seguridad.Entrada.revisarTodos(request) != null) {
+            response.sendError(400, "Hay un dato con caracteres no válidos.");
+            return;
+        }
         PrintWriter out = response.getWriter();
 
         HttpSession sesion = request.getSession(true);
