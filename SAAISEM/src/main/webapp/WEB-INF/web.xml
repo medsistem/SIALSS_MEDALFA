@@ -1023,8 +1023,9 @@
     <session-config>
         <session-timeout>60</session-timeout>
         <!-- La cookie de sesión no es accesible por JavaScript (HttpOnly). En PRODUCCIÓN (HTTPS) marcarla además como
-             Secure a nivel del servidor (en el Context de Tomcat: <Context useHttpOnly="true"> y el conector con
-             secure="true"), para no romper los ambientes de prueba que corren en HTTP. -->
+             Secure y SameSite=Lax a nivel del servidor (Tomcat: en META-INF/context.xml un
+             <CookieProcessor sameSiteCookies="lax"/> y el conector con secure="true"), para no romper los ambientes de
+             prueba que corren en HTTP. El SameSite y la verificación de Origin del filtro de sesión protegen contra CSRF. -->
         <cookie-config>
             <http-only>true</http-only>
         </cookie-config>

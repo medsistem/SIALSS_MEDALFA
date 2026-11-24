@@ -47,6 +47,18 @@ public class SesionFilter extends HttpFilter {
             }
             return;
         }
+        // CSRF: una petición que cambia datos (POST) debe venir del propio sitio. Si trae un Origin o Referer de otro
+        // host, se rechaza (así una página externa no puede enviar acciones en nombre del usuario con sesión).
+        if ("POST".equalsIgnoreCase(req.getMethod()) && !mismoOrigen(req)) {
+            if (deFondo) {
+                res.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                res.setContentType("application/json;charset=UTF-8");
+                res.getWriter().write("{\"error\":\"Origen no permitido.\"}");
+            } else {
+                res.sendError(HttpServletResponse.SC_FORBIDDEN, "Origen no permitido.");
+            }
+            return;
+        }
         if (PoliticaSesion.vencida(s)) {
             Acceso acceso = PoliticaSesion.acceso(s);
             s.invalidate();
@@ -92,6 +104,28 @@ public class SesionFilter extends HttpFilter {
                 ? ruta + (req.getQueryString() == null ? "" : "?" + req.getQueryString())
                 : "/" + PoliticaSesion.acceso(s).menu;
         res.sendRedirect(req.getContextPath() + "/bloqueo.jsp?volver=" + URLEncoder.encode(volver, StandardCharsets.UTF_8));
+    }
+
+    /**
+     * ¿La petición POST viene del propio sitio? Compara el host del encabezado Origin (o, si no está, Referer) con el
+     * host al que se pidió. Si ninguno de los dos viene (algunos clientes no los mandan), se acepta para no romper
+     * integraciones internas; la defensa principal es que Origin/Referer de otro sitio se rechaza.
+     */
+    private static boolean mismoOrigen(HttpServletRequest req) {
+        String fuente = req.getHeader("Origin");
+        if (fuente == null || fuente.isBlank()) {
+            fuente = req.getHeader("Referer");
+        }
+        if (fuente == null || fuente.isBlank()) {
+            return true;
+        }
+        try {
+            String hostFuente = java.net.URI.create(fuente).getHost();
+            String hostDestino = req.getServerName();
+            return hostFuente != null && hostFuente.equalsIgnoreCase(hostDestino);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 
     private static boolean esLlamadaDeFondo(HttpServletRequest req) {
