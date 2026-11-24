@@ -13,15 +13,22 @@ import java.util.Map;
 public final class Fila {
 
     private final List<String> valores;
+    private final List<String> etiquetas;
     private final Map<String, Integer> posiciones;
 
     Fila(List<String> etiquetas, List<String> valores) {
         this.valores = Collections.unmodifiableList(new ArrayList<>(valores));
+        this.etiquetas = Collections.unmodifiableList(new ArrayList<>(etiquetas));
         Map<String, Integer> p = new HashMap<>();
         for (int i = 0; i < etiquetas.size(); i++) {
             p.putIfAbsent(etiquetas.get(i).toLowerCase(), i);
         }
         this.posiciones = p;
+    }
+
+    /** Etiquetas de las columnas, en el orden de la consulta. */
+    public List<String> etiquetas() {
+        return etiquetas;
     }
 
     /** Valor de la columna {@code n} (1 = primera), como {@code ResultSet.getString(n)}. */

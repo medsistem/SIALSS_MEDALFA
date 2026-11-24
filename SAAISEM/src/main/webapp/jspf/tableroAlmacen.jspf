@@ -1,0 +1,118 @@
+<%-- Tablero (Dashboard) de entradas o salidas del almacén. Lo incluyen DashboardEntradas.jsp y DashboardSalidas.jsp,
+     que definen tableroTipo ("entradas" | "salidas"). Datos: servlet /TableroAlmacen (mx.medalfa.sialss.tablero),
+     gráficas: js/sialss-tablero.js. Solo lectura. --%>
+<%@ page pageEncoding="UTF-8" %>
+<%
+    HttpSession sesion = request.getSession();
+    mx.medalfa.sialss.seguridad.Acceso menuAcceso = mx.medalfa.sialss.seguridad.PoliticaSesion.acceso(sesion);
+    if (menuAcceso == null || sesion.getAttribute("nombre") == null) {
+        response.sendRedirect(request.getContextPath() + "/indexalmacen.jsp");
+        return;
+    }
+    String tipo = (String) sesion.getAttribute("Tipo");   // lo usa jspf/menuSialss.jspf
+    boolean tableroEntradas = "entradas".equals(tableroTipo);
+    String tableroNombre = tableroEntradas ? "entradas" : "salidas";
+%>
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="css/bootstrap.css" rel="stylesheet">
+        <title>SIALSS · Dashboard de <%=tableroNombre%></title>
+    </head>
+    <body>
+        <%@include file="sialssBarra.jspf"%>
+        <%@include file="menuSialss.jspf"%>
+        <div class="container sialss-mr sialss-tablero" id="tb" data-tipo="<%=tableroTipo%>" data-ctx="<%=request.getContextPath()%>">
+            <div class="sialss-tablero__cabeza">
+                <div class="sialss-tablero__titulo">
+                    <h1>Dashboard de <%=tableroNombre%></h1>
+                    <p class="sialss-secundario"><%= tableroEntradas
+                        ? "Lo que entró al almacén: compras, altas de inventario, devoluciones, equipos y transferencias."
+                        : "Lo que salió del almacén: facturación, ajustes, mermas, caducos, bajas y transferencias." %>
+                        No incluye la redistribución entre ubicaciones.</p>
+                </div>
+                <a class="sialss-boton sialss-tablero__otro" href="<%= tableroEntradas ? "DashboardSalidas.jsp" : "DashboardEntradas.jsp" %>">
+                    Ver <%= tableroEntradas ? "salidas" : "entradas" %></a>
+            </div>
+
+            <form class="sialss-tablero__filtros" id="tb-filtros" novalidate>
+                <div class="sialss-tablero__rapidos" role="group" aria-label="Periodo">
+                    <button type="button" class="sialss-tablero__rapido" aria-pressed="false" data-dias="7">7 días</button>
+                    <button type="button" class="sialss-tablero__rapido" aria-pressed="false" data-dias="30">30 días</button>
+                    <button type="button" class="sialss-tablero__rapido" aria-pressed="false" data-dias="90">90 días</button>
+                    <button type="button" class="sialss-tablero__rapido" aria-pressed="false" data-dias="365">12 meses</button>
+                    <button type="button" class="sialss-tablero__rapido" aria-pressed="false" data-dias="anio">Este año</button>
+                </div>
+                <div class="sialss-tablero__campo">
+                    <label for="tb-desde">Desde</label>
+                    <input type="date" class="form-control" id="tb-desde" name="desde" required>
+                </div>
+                <div class="sialss-tablero__campo">
+                    <label for="tb-hasta">Hasta</label>
+                    <input type="date" class="form-control" id="tb-hasta" name="hasta" required>
+                </div>
+                <div class="sialss-tablero__campo sialss-tablero__campo--ancho">
+                    <label for="tb-proyecto">Proyecto</label>
+                    <select class="form-control" id="tb-proyecto" name="proyecto"><option value="">Todos los proyectos</option></select>
+                </div>
+                <button type="submit" class="sialss-boton sialss-boton--primario" id="tb-actualizar">Actualizar</button>
+            </form>
+            <p class="sialss-mr__estado" id="tb-estado" role="status" aria-live="polite"></p>
+
+            <section class="sialss-tablero__kpis" aria-label="Indicadores del periodo" id="tb-kpis"></section>
+
+            <section class="sialss-tablero__panel sialss-tablero__panel--ancho" aria-labelledby="tb-serie-titulo">
+                <h2 id="tb-serie-titulo">Piezas por día</h2>
+                <div class="sialss-tablero__grafica" id="tb-serie"></div>
+                <details class="sialss-tablero__datos"><summary>Ver los datos de la gráfica</summary><div id="tb-serie-tabla"></div></details>
+            </section>
+
+            <div class="sialss-tablero__rejilla">
+                <section class="sialss-tablero__panel" aria-labelledby="tb-conceptos-titulo">
+                    <h2 id="tb-conceptos-titulo">Por concepto</h2>
+                    <div id="tb-conceptos"></div>
+                </section>
+                <section class="sialss-tablero__panel" aria-labelledby="tb-claves-titulo">
+                    <h2 id="tb-claves-titulo">10 claves con más piezas</h2>
+                    <div id="tb-claves"></div>
+                </section>
+                <section class="sialss-tablero__panel" aria-labelledby="tb-proyectos-titulo">
+                    <h2 id="tb-proyectos-titulo">Por proyecto</h2>
+                    <div id="tb-proyectos"></div>
+                </section>
+                <% if (tableroEntradas) { %>
+                <section class="sialss-tablero__panel" aria-labelledby="tb-proveedores-titulo">
+                    <h2 id="tb-proveedores-titulo">10 proveedores con más piezas</h2>
+                    <div id="tb-proveedores"></div>
+                </section>
+                <% } %>
+                <section class="sialss-tablero__panel" aria-labelledby="tb-usuarios-titulo">
+                    <h2 id="tb-usuarios-titulo">Movimientos por usuario</h2>
+                    <div id="tb-usuarios"></div>
+                </section>
+            </div>
+
+            <section class="sialss-tablero__panel sialss-tablero__panel--ancho" aria-labelledby="tb-recientes-titulo">
+                <div class="sialss-tablero__panel-cabeza">
+                    <h2 id="tb-recientes-titulo">Últimos movimientos</h2>
+                    <button type="button" class="sialss-boton" id="tb-descargar" disabled>Descargar CSV</button>
+                </div>
+                <div class="sialss-tabla-scroll">
+                    <table class="sialss-mr__tabla sialss-mr__tabla--ancha">
+                        <caption class="sr-only">Últimos 100 movimientos del periodo</caption>
+                        <thead><tr><th scope="col">Fecha</th><th scope="col">Concepto</th><th scope="col">Clave</th><th scope="col">Descripción</th>
+                            <th scope="col">Lote</th><th scope="col" class="sialss-num">Piezas</th>
+                            <% if (tableroEntradas) { %><th scope="col" class="sialss-num">Importe</th><% } %>
+                            <th scope="col">Documento</th><th scope="col">Ubicación</th><th scope="col">Usuario</th></tr></thead>
+                        <tbody id="tb-recientes"><tr><td colspan="10" class="sialss-mr__vacio">Cargando…</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <div class="sialss-tablero__tip" id="tb-tip" role="tooltip" hidden></div>
+        </div>
+        <script src="<%=request.getContextPath()%>/js/sialss-tablero.js?v=1" defer></script>
+        <%@include file="piePagina.jspf" %>
+    </body>
+</html>

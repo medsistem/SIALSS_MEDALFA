@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -30,8 +31,9 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 public final class Excel {
 
     public static final int MAXIMO_RENGLONES = 5000;
-    private static final DateTimeFormatter DMA = DateTimeFormatter.ofPattern("d/M/uuuu");
-    private static final DateTimeFormatter DMA_GUION = DateTimeFormatter.ofPattern("d-M-uuuu");
+    // STRICT: "31/02/2026" es un error, no el 28/02 (el modo por defecto ajusta el día sin avisar).
+    private static final DateTimeFormatter DMA = DateTimeFormatter.ofPattern("d/M/uuuu").withResolverStyle(ResolverStyle.STRICT);
+    private static final DateTimeFormatter DMA_GUION = DateTimeFormatter.ofPattern("d-M-uuuu").withResolverStyle(ResolverStyle.STRICT);
 
     /** Renglón con datos: número de fila en Excel (2 = primera después de los títulos) y valores como texto. */
     public record Renglon(int numero, String[] v) {

@@ -23,6 +23,7 @@
         <!-- Jasper 5.1 se conserva: los .jasper ya vienen compilados y corren en Java 17.
              Pasar a Jasper 7 obliga a regrabar los .jrxml en Jaspersoft Studio 7. -->
         <jasper.version>5.1.0</jasper.version>
+        <junit.version>6.0.3</junit.version>
     </properties>
 
     <!-- JAR que no están en Maven Central (se agregan con deploy:deploy-file, ver el skill migracion-sialss) -->
@@ -214,11 +215,41 @@
             <artifactId>commons-lang</artifactId>
             <version>2.6</version>
         </dependency>
+        <!-- Pruebas unitarias (mvn test; ver pruebas/README.md). Solo para compilar y correr pruebas, no van en el WAR. -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
         <finalName>SIALSS_MDF_1</finalName>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.6</version>
+                <configuration>
+                    <!-- Las pruebas no leen el .env del servidor: usan uno vacío (valores por defecto). -->
+                    <systemPropertyVariables>
+                        <sialss.env>${project.basedir}/src/test/resources/sialss-prueba.env</sialss.env>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>

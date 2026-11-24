@@ -1,0 +1,11 @@
+pagina,nombre,peso
+main_menu.jsp,Menú principal,10
+semaforo.jsp,Semaforización,6
+captura.jsp,Entrada Manual,6
+hh/ExistenciaProyecto.jsp,Existencias por Proyecto,6
+kardex/kardex.jsp,Kardex Claves,5
+EntradaEquipos.jsp,Entrada de Equipos,4
+facturacion/ConsultasOCRecibo.jsp,Reporte OC,3
+medicamento.jsp,Catálogo de Medicamento,3
+catalogo.jsp,Catálogo de Proveedores,2
+ManualUsuario.jsp,Manual de Usuario,1

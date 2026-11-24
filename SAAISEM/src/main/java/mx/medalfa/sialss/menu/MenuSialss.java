@@ -34,18 +34,14 @@ import mx.medalfa.sialss.seguridad.Acceso;
  * (script {@code despliegue/menu_roles_tablas.sql}). Mientras no existan se usa {@code menu-roles.csv}
  * (mismo paquete), sin excepciones por usuario.
  * <p>
- * Orden, igual para todos: módulos según {@link #ORDEN_MODULOS} y, dentro de cada módulo, opciones en orden
- * alfabético. Un usuario ve una opción si su perfil la tiene o si se le permitió (P), salvo que se le haya
+ * Orden, igual para todos: módulos y, dentro de cada módulo, opciones en orden alfabético (sin distinguir acentos
+ * ni mayúsculas). Un usuario ve una opción si su perfil la tiene o si se le permitió (P), salvo que se le haya
  * bloqueado (B). Un bloqueo también niega la página (ver {@link #paginaBloqueada}).
  */
 public final class MenuSialss {
 
     private static final Logger LOG = Logger.getLogger(MenuSialss.class.getName());
 
-    /** Orden común de los módulos (los que no estén aquí van al final, en orden alfabético). */
-    public static final List<String> ORDEN_MODULOS = List.of(
-            "ENTRADA", "CARGA DE ARCHIVOS", "ÓRDENES DE COMPRA", "REMISIÓN", "INVENTARIO", "PDF",
-            "CONSULTA", "REPORTE", "FARMACIA", "CATÁLOGOS", "CONFIGURACIÓN", "USUARIO");
 
     /** Página de administración de este catálogo (sirve también para saber quién puede administrarlo). */
     public static final String PAGINA_ADMINISTRACION = "MenuRoles.jsp";
@@ -356,9 +352,7 @@ public final class MenuSialss {
         }
         // Alfabético sin distinguir acentos ni mayúsculas, con los espacios contando ("Carga R..." antes que "Cargar C...").
         Comparator<String> alfabetico = Comparator.comparing(MenuSialss::claveOrden);
-        Comparator<String> porModulo = Comparator
-                .comparingInt((String m) -> ORDEN_MODULOS.contains(m) ? ORDEN_MODULOS.indexOf(m) : ORDEN_MODULOS.size())
-                .thenComparing(alfabetico);
+        Comparator<String> porModulo = alfabetico.thenComparing(Comparator.naturalOrder());
         Comparator<Opcion> porOpcion = Comparator.comparing(Opcion::etiqueta, alfabetico).thenComparing(Opcion::url);
         Map<Acceso, List<Modulo>> ordenado = new EnumMap<>(Acceso.class);
         crudo.forEach((acceso, modulos) -> ordenado.put(acceso, modulos.keySet().stream()
@@ -368,7 +362,12 @@ public final class MenuSialss {
         return ordenado;
     }
 
-    private static String claveOrden(String t) {
+    /** Nombres de módulo en el orden en que salen en el menú (para pruebas y reportes). */
+    static List<String> ordenModulos(java.util.Collection<String> modulos) {
+        return modulos.stream().sorted(Comparator.comparing(MenuSialss::claveOrden).thenComparing(Comparator.naturalOrder())).toList();
+    }
+
+    static String claveOrden(String t) {
         return Normalizer.normalize(t, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT);
     }
 

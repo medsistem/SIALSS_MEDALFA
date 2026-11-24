@@ -1,0 +1,67 @@
+{
+  "descripcion": "Plan de Azure Boards de calidad y pruebas de SIALSS MDF. tipo: epica | funcionalidad | historia | tarea | defecto. estado: pendiente | en_curso | hecho. prioridad 1 (alta) a 4.",
+  "etiquetasComunes": ["SIALSS_MDF", "Pruebas"],
+  "elementos": [
+    {
+      "tipo": "epica", "titulo": "Calidad y pruebas de SIALSS MDF (migración Java 17 / Tomcat 11)", "estado": "en_curso", "prioridad": 1,
+      "descripcion": "Pruebas unitarias, de humo, de validación de campos y de carga del sistema migrado, con sus defectos.",
+      "hijos": [
+        {
+          "tipo": "funcionalidad", "titulo": "Pruebas unitarias (JUnit 6, mvn test)", "estado": "en_curso", "prioridad": 1,
+          "hijos": [
+            { "tipo": "historia", "titulo": "Pruebas unitarias de cargas: Claves, Parecidos, Excel y Campos", "estado": "hecho", "prioridad": 2,
+              "descripcion": "ClavesTest, ParecidosTest y ExcelCamposTest en src/test/java/mx/medalfa/sialss/cargas. Sin base de datos." },
+            { "tipo": "historia", "titulo": "Pruebas unitarias de seguridad: PIN, accesos y política de sesión", "estado": "hecho", "prioridad": 2,
+              "descripcion": "PinTest y AccesoTest. Corren con un .env vacío (src/test/resources/sialss-prueba.env)." },
+            { "tipo": "historia", "titulo": "Validación del servidor de Entrada de Equipos", "estado": "hecho", "prioridad": 1,
+              "descripcion": "EntradaEquiposServletTest: obligatorios, costo (número, no negativo, 2 decimales, máximo 999,999,999,999.99), condición, fechas y empaque." },
+            { "tipo": "tarea", "titulo": "Correr mvn test en Azure Pipelines en cada push a la rama de migración", "estado": "pendiente", "prioridad": 2 },
+            { "tipo": "tarea", "titulo": "Ampliar pruebas a DAOs con la base de prueba (copia 3307)", "estado": "pendiente", "prioridad": 3 }
+          ]
+        },
+        {
+          "tipo": "funcionalidad", "titulo": "Prueba de humo (pruebas/humo/humo.ps1)", "estado": "en_curso", "prioridad": 1,
+          "hijos": [
+            { "tipo": "historia", "titulo": "Humo: login y todas las opciones del menú del usuario abren sin error", "estado": "hecho", "prioridad": 1,
+              "descripcion": "Primera corrida en la copia 3307: 71 OK, 1 falla (404 en Marbetes Surtido Juris), 1 omitida." },
+            { "tipo": "tarea", "titulo": "Correr la prueba de humo después de cada despliegue a pruebas y producción", "estado": "pendiente", "prioridad": 2 },
+            { "tipo": "tarea", "titulo": "Humo para los accesos de Compras y Auditoría", "estado": "pendiente", "prioridad": 3 }
+          ]
+        },
+        {
+          "tipo": "funcionalidad", "titulo": "Validación de campos", "estado": "en_curso", "prioridad": 1,
+          "hijos": [
+            { "tipo": "historia", "titulo": "Validación en navegador de Entrada de Equipos (pruebas/validacion)", "estado": "hecho", "prioridad": 1,
+              "descripcion": "entrada-equipos.validacion.js: costo, serie, CB, tarima, OC, remisión, categoría, empaque y fechas. Corrida del 2026-11-24 en la copia 3307: 25 de 25 OK." },
+            { "tipo": "tarea", "titulo": "Validación en navegador: probar guardar con los obligatorios llenos y un campo inválido", "estado": "pendiente", "prioridad": 3,
+              "descripcion": "Hoy el caso de guardar se detiene antes por los obligatorios (Falta: el equipo, la marca...), así que no ejercita camposValidos()." },
+            { "tipo": "tarea", "titulo": "Validación de campos de Entrada Manual, cargas de Excel y Alta de Proyecto", "estado": "pendiente", "prioridad": 2 }
+          ]
+        },
+        {
+          "tipo": "funcionalidad", "titulo": "Pruebas de carga (k6 / JMeter)", "estado": "en_curso", "prioridad": 2,
+          "hijos": [
+            { "tipo": "historia", "titulo": "Plantillas de carga: k6, JMeter y simulador PowerShell", "estado": "hecho", "prioridad": 2,
+              "descripcion": "pruebas/carga: escenarios humo, carga, estrés, picos y resistencia. Corrida corta: 3 usuarios, 90 s, 132 peticiones, 0 errores, p95 127 ms." },
+            { "tipo": "tarea", "titulo": "Crear 20 usuarios de prueba en el ambiente de pruebas (sesión única por usuario)", "estado": "pendiente", "prioridad": 2 },
+            { "tipo": "tarea", "titulo": "Línea base de rendimiento: 20 usuarios, 10 minutos", "estado": "pendiente", "prioridad": 2 },
+            { "tipo": "tarea", "titulo": "Pruebas de estrés y de picos; definir umbrales de aceptación", "estado": "pendiente", "prioridad": 3 },
+            { "tipo": "tarea", "titulo": "Revisar por qué el login tarda alrededor de 2.2 s", "estado": "pendiente", "prioridad": 3 }
+          ]
+        },
+        {
+          "tipo": "funcionalidad", "titulo": "Defectos encontrados por las pruebas", "estado": "en_curso", "prioridad": 1,
+          "hijos": [
+            { "tipo": "defecto", "titulo": "Cargas de Excel: la fecha 31/02/2026 se aceptaba y se guardaba como 28/02/2026", "estado": "hecho", "prioridad": 1,
+              "descripcion": "Excel.fecha usaba el modo SMART de java.time. Corregido con ResolverStyle.STRICT; cubierto por ExcelCamposTest.fechasRechazadas." },
+            { "tipo": "defecto", "titulo": "Catálogos: nombres de 20 a 29 letras toleraban 1 letra distinta en vez de 2 (10 %)", "estado": "hecho", "prioridad": 3,
+              "descripcion": "Parecidos.permitidas: 1 - 0.90 en double es 0.0999… Corregido; cubierto por ParecidosTest.letrasPermitidas." },
+            { "tipo": "defecto", "titulo": "Menú: Marbetes Surtido Juris (APAGADO) abre Marbetes/genMarbeteSur.jsp, que no existe (404)", "estado": "pendiente", "prioridad": 3,
+              "descripcion": "Encontrado por la prueba de humo. Quitar la opción de menu-roles.csv y tb_menu_opcion o restaurar la página." },
+            { "tipo": "defecto", "titulo": "Semaforización: en la vista Todos todas las filas salen como Mayor a 12 meses", "estado": "pendiente", "prioridad": 2 }
+          ]
+        }
+      ]
+    }
+  ]
+}

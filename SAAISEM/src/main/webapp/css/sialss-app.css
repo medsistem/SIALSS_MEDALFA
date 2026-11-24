@@ -1030,3 +1030,69 @@ body.sialss-clasica .row:has(> [class*="col-"] > .panel)::before, body.sialss-cl
 body.sialss-clasica .row:has(> [class*="col-"] > .panel) > [class*="col-"] { float: none; flex: 1 1 auto; display: flex; flex-direction: column; }
 body.sialss-clasica .row:has(> [class*="col-"] > .panel) > [class*="col-"] > .panel { flex: 1; }
 body.sialss-clasica .panel-title i, body.sialss-clasica .panel-title em { font-style: normal; }
+
+/* ---- Dashboard de entradas y de salidas (jspf/tableroAlmacen.jspf, js/sialss-tablero.js) ---- */
+.sialss-tablero { position: relative; }
+.sialss-mr.sialss-tablero .sialss-secundario { max-width: 110ch; }
+.sialss-tablero__cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 16px; }
+.sialss-tablero__titulo { flex: 1 1 420px; min-width: 0; }
+.sialss-tablero__otro { margin-top: 10px; white-space: nowrap; }
+.sialss-tablero__filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; padding: 12px 14px; margin: 4px 0 8px;
+  background: var(--s-superficie); border: 1px solid var(--s-borde); border-radius: var(--s-radio); box-shadow: var(--s-sombra); }
+.sialss-tablero__rapidos { display: flex; flex-wrap: wrap; gap: 6px; margin-right: auto; }
+.sialss-tablero__rapido { padding: 6px 12px; min-height: 34px; border: 1px solid var(--s-borde-campo); border-radius: 999px; background: var(--s-superficie);
+  color: var(--s-texto); font: inherit; font-size: 13px; cursor: pointer; }
+.sialss-tablero__rapido:hover { background: var(--s-superficie-2); }
+.sialss-tablero__rapido:focus-visible { outline: 2px solid var(--s-turquesa-osc); outline-offset: 2px; }
+.sialss-tablero__rapido[aria-pressed="true"] { background: var(--s-activo-fondo); border-color: var(--s-turquesa-osc); color: var(--s-turquesa-osc); font-weight: 600; }
+.sialss-tablero__campo label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.sialss-tablero__campo .form-control { min-width: 150px; }
+.sialss-tablero__campo--ancho .form-control { min-width: 220px; }
+.sialss-tablero__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+@media (max-width: 900px) { .sialss-tablero__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sialss-tablero__kpi { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: var(--s-superficie);
+  border: 1px solid var(--s-borde); border-radius: var(--s-radio); box-shadow: var(--s-sombra); }
+.sialss-tablero__kpi-nombre { font-size: 13px; font-weight: 600; color: var(--s-texto-2); }
+.sialss-tablero__kpi-valor { font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--s-texto); font-variant-numeric: tabular-nums; }
+.sialss-tablero__cambio { font-size: 12.5px; color: var(--s-texto-2); }
+.sialss-tablero__cambio--sube, .sialss-tablero__cambio--baja { color: var(--s-texto); font-weight: 600; }
+.sialss-tablero__panel { background: var(--s-superficie); border: 1px solid var(--s-borde); border-radius: var(--s-radio);
+  box-shadow: var(--s-sombra); padding: 14px 16px; min-width: 0; }
+.sialss-tablero__panel--ancho { margin-bottom: 16px; }
+.sialss-tablero .sialss-tabla-scroll { max-height: 560px; overflow: auto; margin-bottom: 0; }
+.sialss-tablero .sialss-tabla-scroll thead th { position: sticky; top: 0; z-index: 1; }
+.sialss-tablero__panel h2 { font-size: 16px; font-weight: 700; margin: 0 0 10px; color: var(--s-texto); }
+.sialss-tablero__panel-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.sialss-tablero__panel-cabeza h2 { margin: 0; }
+.sialss-tablero__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.sialss-tablero__grafica { width: 100%; min-height: 260px; }
+.sialss-tablero__grafica svg { display: block; overflow: visible; }
+.sialss-tablero__barra { fill: var(--s-turquesa-osc); }
+.sialss-tablero__zona { fill: transparent; cursor: default; }
+.sialss-tablero__zona--activa { fill: rgba(11, 125, 116, .08); }
+.sialss-tablero__rejilla-linea { stroke: var(--s-borde); stroke-width: 1; stroke-dasharray: 2 3; }
+.sialss-tablero__base { stroke: var(--s-borde-campo); stroke-width: 1; }
+.sialss-tablero__eje { fill: var(--s-texto-2); font-size: 11px; font-family: var(--s-fuente); font-variant-numeric: tabular-nums; }
+.sialss-tablero__datos { margin-top: 8px; font-size: 13px; }
+.sialss-tablero__datos summary { cursor: pointer; color: var(--s-turquesa-osc); font-weight: 600; }
+.sialss-tablero__datos table { margin-top: 8px; }
+.sialss-tablero__barras { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.sialss-tablero__barras li { cursor: default; }
+.sialss-tablero__barras-cabeza { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; margin-bottom: 3px; }
+.sialss-tablero__barras-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--s-texto); min-width: 0; }
+.sialss-tablero__barras-valor { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--s-texto); }
+.sialss-tablero__pista { height: 8px; background: var(--s-superficie-2); border-radius: 4px; overflow: hidden; }
+.sialss-tablero__relleno { height: 100%; background: var(--s-turquesa-osc); border-radius: 0 4px 4px 0; }
+.sialss-tablero__barras li:hover .sialss-tablero__relleno { background: var(--s-accion-hover); }
+.sialss-tablero__vacio { color: var(--s-texto-2); margin: 8px 0; }
+.sialss-tablero__tip { position: absolute; z-index: 20; pointer-events: none; display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 10px; background: var(--s-texto); color: var(--s-blanco); border-radius: 6px; font-size: 12.5px; box-shadow: var(--s-sombra); max-width: 320px; }
+.sialss-tablero__tip[hidden] { display: none; }
+.sialss-tablero[aria-busy="true"] .sialss-tablero__kpis, .sialss-tablero[aria-busy="true"] .sialss-tablero__panel { opacity: .6; transition: opacity .2s; }
+@media (max-width: 600px) {
+  .sialss-tablero__rejilla { grid-template-columns: 1fr; }
+  .sialss-tablero__rapidos { margin-right: 0; width: 100%; }
+  .sialss-tablero__campo, .sialss-tablero__campo .form-control { width: 100%; min-width: 0; }
+  .sialss-tablero__filtros .sialss-boton { width: 100%; }
+  .sialss-tablero__kpi-valor { font-size: 24px; }
+}

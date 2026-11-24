@@ -110,3 +110,6 @@ ALMACEN;CARGA DE ARCHIVOS;Carga de Marcas;CargaArchivoMarcas.jsp;0;100,1,5
 ALMACEN;CARGA DE ARCHIVOS;Carga de Proveedores;CargaArchivoProveedores.jsp;0;100,1,5
 ALMACEN;CARGA DE ARCHIVOS;Carga de Unidades;CargaArchivoUnidades.jsp;0;100,1,5
 ALMACEN;CARGA DE ARCHIVOS;Carga de Productos;CargaArchivoProductos.jsp;0;100,1,5
+# Dashboard (tableros de entradas y salidas del almacén, solo lectura): mismos perfiles que Semaforización y Kardex.
+ALMACEN;DASHBOARD;Dashboard de Entradas;DashboardEntradas.jsp;0;100,1,2,3,5,6,17
+ALMACEN;DASHBOARD;Dashboard de Salidas;DashboardSalidas.jsp;0;100,1,2,3,5,6,17

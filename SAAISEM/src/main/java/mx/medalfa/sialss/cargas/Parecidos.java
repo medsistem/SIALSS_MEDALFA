@@ -102,7 +102,7 @@ public final class Parecidos {
 
     /** Letras distintas que se toleran: ninguna en nombres de menos de 4 letras, 1 hasta 19 y el 10 % en los largos. */
     static int permitidas(int largo) {
-        return largo < 4 ? 0 : Math.max(1, (int) Math.floor(largo * (1 - SIMILITUD)));
+        return largo < 4 ? 0 : Math.max(1, (int) Math.floor(largo * (1 - SIMILITUD) + 1e-9)); // 1 - 0.90 = 0.0999… en double
     }
 
     private static String numeros(String n) {

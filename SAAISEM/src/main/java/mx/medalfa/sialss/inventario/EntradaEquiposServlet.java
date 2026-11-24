@@ -89,7 +89,8 @@ public class EntradaEquiposServlet extends HttpServlet {
         }
     }
 
-    private static EquipoDao.Equipo leer(HttpServletRequest r) throws EquipoDao.Rechazo {
+    /** Valida y lee la captura. Sin private para probarla en EntradaEquiposServletTest (no usa la base). */
+    static EquipoDao.Equipo leer(HttpServletRequest r) throws EquipoDao.Rechazo {
         String clave = texto(r, "clave", 30);
         String serie = texto(r, "serie", mx.medalfa.sialss.config.ErrorBase.LARGO_LOTE);
         String ubicacion = texto(r, "ubicacion", 40);
