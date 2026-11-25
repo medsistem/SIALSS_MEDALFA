@@ -144,6 +144,7 @@
                     <th>Ubicacion</th>
                     <th>Origen</th>
                     <th>Proyecto</th>
+                    <th>Tarima</th>
                     <th>Fecha Aplicacion</th>
                     <th>Fecha Entrega</th>
                     <th>Hora</th>
@@ -172,6 +173,7 @@
                     <td><%=h(f.get("ubicacion"))%></td>
                     <td><%=h(f.get("origen"))%></td>
                     <td><%=h(f.get("proyecto"))%></td>
+                    <td style="mso-number-format:'@';"><%=h(f.get("tarima"))%></td>
                     <td><%=h(f.get("fechaMovimiento"))%></td>
                     <td><%=h(f.get("fechaEnt"))%></td>
                     <td><%=h(f.get("hora"))%></td>
@@ -208,6 +210,7 @@
                     <th>Ubicacion</th>
                     <th>Origen</th>
                     <th>Proyecto</th>
+                    <th>Tarima</th>
                     <th>Fecha Aplicacion</th>
                     <th>Fecha Entrega</th>
                     <th>Hora</th>
@@ -236,6 +239,7 @@
                     <td><%=h(f.get("ubicacion"))%></td>
                     <td><%=h(f.get("origen"))%></td>
                     <td><%=h(f.get("descProyecto"))%></td>
+                    <td style="mso-number-format:'@';"><%=h(f.get("tarima"))%></td>
                     <td><%=h(f.get("fechaMovimiento"))%></td>
                     <td></td>
                     <td><%=h(f.get("hora"))%></td>

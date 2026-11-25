@@ -100,6 +100,7 @@ function MostrarKardexIngresos(data) {
         var ubicacion = json[i].ubicacion;
         var origen = json[i].origen;
         var proyecto = json[i].proyecto;
+        var tarima = json[i].tarima || '';
         var fechaMovimiento = json[i].fechaMovimiento;
         var hora = json[i].hora;
         var comentarios = json[i].comentarios;
@@ -109,7 +110,7 @@ function MostrarKardexIngresos(data) {
 
         aDataSet.push([noMov, usuario, ori, remision,
             proveedor, folioSalida, folioReferencia, puntoEntrega, concepto, clave,
-            lote, caducidad, cantidadMovimiento, ubicacion, origen, proyecto, fechaMovimiento,fechaEnt, hora, comentarios]);
+            lote, caducidad, cantidadMovimiento, ubicacion, origen, proyecto, tarima, fechaMovimiento,fechaEnt, hora, comentarios]);
     }
     $(document).ready(function () {
         $('#dynamic').html('<table class="table table-borded table-condensed table-striped " width="100%" id="example"></table>');
@@ -133,6 +134,7 @@ function MostrarKardexIngresos(data) {
                 {"sTitle": "Ubicacion", "sClass": "center"},
                 {"sTitle": "Origen", "sClass": "center"},
                 {"sTitle": "Proyecto", "sClass": "center"},
+                {"sTitle": "Tarima", "sClass": "center"},
                 {"sTitle": "Fecha", "sClass": "center"},
                 {"sTitle": "Fecha Entrega", "sClass": "center"},
                 {"sTitle": "Hora", "sClass": "center"},
@@ -167,12 +169,13 @@ function MostrarKardexRedistribucion(data) {
         var ubicacion = json[i].ubicacion;
         var origen = json[i].origen;
         var proyecto = json[i].proyecto;
+        var tarima = json[i].tarima || '';
         var fechaMovimiento = json[i].fechaMovimiento;
         var hora = json[i].hora;
         var comentarios = json[i].comentarios;
 
         aDataSet.push([noMov, usuario, concepto, clave,
-            lote, caducidad, cantidadMovimiento, ubicacion, origen, proyecto, fechaMovimiento, hora, comentarios]);
+            lote, caducidad, cantidadMovimiento, ubicacion, origen, proyecto, tarima, fechaMovimiento, hora, comentarios]);
     }
     $(document).ready(function () {
         $('#dynamicRedistribucion').html('<table class="table table-borded table-condensed table-striped " width="100%" id="exampleRedistribucion"></table>');
@@ -190,6 +193,7 @@ function MostrarKardexRedistribucion(data) {
                 {"sTitle": "Ubicacion", "sClass": "center"},
                 {"sTitle": "Origen", "sClass": "center"},
                 {"sTitle": "Proyecto", "sClass": "center"},
+                {"sTitle": "Tarima", "sClass": "center"},
                 {"sTitle": "Fecha", "sClass": "center"},
                 {"sTitle": "Hora", "sClass": "center"},
                 {"sTitle": "Observ", "sClass": "center"}

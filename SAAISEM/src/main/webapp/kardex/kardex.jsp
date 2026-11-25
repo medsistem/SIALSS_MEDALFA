@@ -83,7 +83,9 @@
                     <hr/>
                     <h3>Clave: <span id="claveResult" ></span></h3>
                     <h4>Lote: <span id="loteResult" ></span></h4>
-                    <h4>Caducidad: <span id="caducidadResult" ></span></h4> 
+                    <h4>Caducidad: <span id="caducidadResult" ></span></h4>
+                    <h4>Proyecto: <span id="proyectoResult" ></span></h4>
+                    <h4>Tarima: <span id="tarimaResult" ></span></h4>
                     <h4><span id="descripcionResult" ></span></h4>
                     <br/>
                     <h4>Existencia Actual: <span id="existenciaResult" ></span></h4>
@@ -291,6 +293,8 @@
                     {
                         $("#origenKardex").val(data.origen);
                         $("#origenKardexId").val(data.idOrigen);
+                        $("#proyectoResult").text(data.proyecto || "Sin proyecto");
+                        $("#tarimaResult").text(data.tarima || "Sin tarima");
 
                     }, error: function (jqXHR, textStatus, errorThrown) {
 
@@ -306,7 +310,8 @@
 
         </script>
        
-        <script src="${generalContext}/js/kardex/kardexReload.js" ></script>
+        <%-- ?v= con la fecha del archivo: cada cambio al JS obliga al navegador a bajar la versión nueva. --%>
+        <script src="${generalContext}/js/kardex/kardexReload.js?v=<%= new java.io.File(application.getRealPath("/js/kardex/kardexReload.js")).lastModified() %>" ></script>
     
     </body>
 </html>

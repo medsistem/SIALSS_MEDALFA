@@ -150,6 +150,9 @@ public class CatalogoService {
                 while (rs.next()) {
                     informacion.put("origen", rs.getString("descripcionOrigen"));
                     informacion.put("idOrigen", rs.getInt("idOrigen"));
+                    // Un mismo folio de lote puede estar en varias ubicaciones: se juntan sus proyectos y tarimas.
+                    informacion.put("proyecto", rs.getString("proyecto"));
+                    informacion.put("tarima", rs.getString("tarima"));
                 }
             }
 
