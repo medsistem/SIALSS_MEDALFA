@@ -307,7 +307,9 @@ body.sialss-bloqueada { overflow: hidden; }
 /* Renglones repetidos que una carga no sube: aviso informativo (no error), plegado. */
 .sialss-captura__omitidos { margin: 0 0 16px; padding: 10px 12px; border-left: 4px solid var(--s-aviso-borde); border-radius: var(--s-radio); background: var(--s-aviso-fondo); color: var(--s-aviso-texto); }
 .sialss-captura__omitidos summary { cursor: pointer; font-weight: 600; }
-.sialss-captura__omitidos ul { margin: 8px 0 0; padding-left: 20px; max-height: 260px; overflow-y: auto; font-size: 14px; }
+.sialss-captura__omitidos ul { list-style: none; margin: 8px 0 0; padding: 0; max-height: 260px; overflow-y: auto; font-size: 14px; }
+.sialss-captura__omitidos li { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--s-aviso-borde); }
+.sialss-captura__omitidos li:first-child { border-top: 0; }
 /* Vista previa de las cargas: 50 renglones por página (js/sialss-tabla-paginada.js) dentro de un marco con desplazamiento;
    el encabezado queda fijo arriba del marco (top: 0, no debajo de la barra de la página). */
 .sialss-mr__desplaza { max-height: 60vh; overflow: auto; border: 1px solid var(--s-borde); border-radius: var(--s-radio); background: var(--s-superficie); }
@@ -529,6 +531,19 @@ body.sialss-bloqueada { overflow: hidden; }
 .modal .sialss-cargando { position: absolute; inset: 0; padding-top: 24px; border-radius: var(--s-radio); }
 .sialss-cargando img { width: auto !important; height: auto !important; max-width: min(320px, 80vw); max-height: 220px; }
 .sialss-cargando::after { content: "Cargando, espera un momento…"; display: block; margin-top: 10px; font-weight: 600; color: var(--s-barra); }
+/* Modal de resultado (Carga de Archivos: js/sialss-carga-archivo.js). Sin librerías. */
+.sialss-modal { position: fixed; inset: 0; z-index: 1080; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(15, 32, 39, .55); }
+.sialss-modal[hidden] { display: none; }
+.sialss-modal__caja { width: 100%; max-width: 580px; max-height: 85vh; overflow: auto; background: var(--s-superficie);
+  border-radius: var(--s-radio); border-top: 5px solid var(--s-turquesa-osc); box-shadow: var(--s-sombra); }
+.sialss-modal--error .sialss-modal__caja { border-top-color: var(--s-error); }
+.sialss-modal__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 20px; border-bottom: 1px solid var(--s-borde); }
+.sialss-modal__titulo { margin: 0; font-size: 18px; color: var(--s-barra); }
+.sialss-modal__cerrar { background: none; border: 0; padding: 0 4px; font-size: 24px; line-height: 1; cursor: pointer; color: var(--s-texto); }
+.sialss-modal__cuerpo { padding: 18px 20px; color: var(--s-texto); line-height: 1.5; }
+.sialss-modal__pie { padding: 0 20px 18px; text-align: right; }
 /* Selección de empresa por proyecto (SeleccionEmpresa.jsp + js/sialss-seleccion-empresa.js). */
 .sialss-emp section { margin: 0 0 24px; }
 .sialss-emp__select { min-width: 240px; }
@@ -549,6 +564,9 @@ body.sialss-bloqueada { overflow: hidden; }
 .sialss-emp__gobierno select { width: 100%; }
 .sialss-emp__gobierno-vista { margin-top: 6px; min-height: 0; }
 .sialss-emp__gobierno-vista .sialss-emp__logo { max-width: 180px; max-height: 50px; }
+.sialss-emp__logo-sel { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--s-borde); }
+.sialss-emp__logo-sel label { display: block; margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+.sialss-emp__logo-sel select { width: 100%; }
 /* ===================== Manual de usuario (ManualUsuario.jsp + js/sialss-manual.js) ===================== */
 .sialss-manual { max-width: 1240px; padding-bottom: 96px; }
 .sialss-manual__cabeza {
@@ -729,7 +747,25 @@ body.sialss-app .btn-block { width: min-content; min-width: 100%; padding-left: 
 .sialss-captura__elegido { margin: 0; padding: 8px 12px; border-radius: var(--s-radio); background: var(--s-activo-fondo); font-weight: 600; }
 .sialss-captura__elegido:empty { display: none; }
 .sialss-captura__acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 4px 0 18px; }
-.sialss-captura__errores { margin: 0 0 16px; padding: 10px 12px 10px 30px; border-radius: var(--s-radio); background: var(--s-error-fondo); color: var(--s-error); max-height: 260px; overflow-y: auto; }
+/* Lista de errores del archivo: tarjeta con acento rojo, una fila por error con su icono y el renglón resaltado. */
+.sialss-captura__errores {
+  list-style: none; margin: 0 0 16px; padding: 0; max-height: 320px; overflow-y: auto;
+  border: 1px solid var(--s-borde); border-left: 4px solid var(--s-error); border-radius: var(--s-radio);
+  background: var(--s-superficie); box-shadow: var(--s-sombra); font-size: 14px;
+}
+.sialss-captura__errores li {
+  display: flex; gap: 10px; align-items: baseline; padding: 8px 14px; border-top: 1px solid var(--s-borde);
+  color: var(--s-texto); line-height: 1.45;
+}
+.sialss-captura__errores li:first-child { border-top: 0; }
+.sialss-captura__errores li:nth-child(even) { background: var(--s-error-fondo); }
+.sialss-captura__errores li::before {
+  content: "!"; flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; display: inline-flex;
+  align-items: center; justify-content: center; border-radius: 50%; background: var(--s-error);
+  color: var(--s-blanco, #fff); font-size: 12px; font-weight: 700; line-height: 1;
+}
+.sialss-captura__renglon { flex: 0 0 auto; font-weight: 700; color: var(--s-error); font-variant-numeric: tabular-nums; }
+.sialss-captura__omitidos .sialss-captura__renglon { color: var(--s-aviso-texto); }
 .sialss-captura__confirmar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 0 0 18px; padding: 16px; border: 1px solid var(--s-aviso-borde); border-radius: var(--s-radio); background: var(--s-aviso-fondo); color: var(--s-aviso-texto); }
 .sialss-captura__confirmar[hidden] { display: none; }
 

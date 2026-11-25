@@ -15,6 +15,41 @@
     e.className = 'sialss-mr__estado' + (tipo ? ' sialss-mr__estado--' + tipo : '');
   }
 
+  /* Capa de bloqueo mientras se revisa o se guarda (tapa la pantalla). */
+  function bloqueo(mostrar) {
+    var e = $('ca-cargando');
+    if (e) { e.hidden = !mostrar; }
+  }
+
+  /* Modal con el resultado de la carga. */
+  function cerrarModal() {
+    var m = $('ca-modal');
+    if (m) { m.hidden = true; }
+  }
+
+  function modal(titulo, texto, tipo) {
+    var m = $('ca-modal');
+    if (!m) { return; }
+    $('ca-modal-titulo').textContent = titulo;
+    $('ca-modal-texto').textContent = texto;
+    m.className = 'sialss-modal' + (tipo ? ' sialss-modal--' + tipo : '');
+    m.hidden = false;
+    var b = $('ca-modal-aceptar');
+    if (b) { b.focus(); }
+  }
+
+  /* Deja la pantalla como al entrar: sin archivo, sin mensajes, sin vista previa. */
+  function limpiar() {
+    reiniciar();
+    $('ca-archivo').value = '';
+    mostrarErrores([], 0);
+    mostrarOmitidos([], 0);
+    cerrarModal();
+    $('ca-muestra').innerHTML = '<tr><td colspan="' + columnas + '" class="sialss-mr__vacio">Sube un archivo y pulsa "Revisar archivo".</td></tr>';
+    estado('');
+    $('ca-archivo').focus();
+  }
+
   function enviar(datos) {
     return fetch(URL_CARGA, {
       method: 'POST', body: datos, credentials: 'same-origin',
@@ -29,10 +64,26 @@
 
   function cuantos(n, uno, varios) { return n + ' ' + (n === 1 ? uno : varios); }
 
+  /* Fila de detalle: si el texto empieza con "Renglón N:", el renglón sale como etiqueta resaltada. */
+  function fila(texto) {
+    var li = document.createElement('li');
+    var m = /^(Renglón\s+\S+):\s*([\s\S]+)$/.exec(texto);
+    if (m) {
+      var etq = document.createElement('span');
+      etq.className = 'sialss-captura__renglon';
+      etq.textContent = m[1];
+      li.appendChild(etq);
+      li.appendChild(document.createTextNode(m[2]));
+    } else {
+      li.textContent = texto;
+    }
+    return li;
+  }
+
   function mostrarErrores(lista, total) {
     var ul = $('ca-errores');
     ul.textContent = '';
-    lista.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    lista.forEach(function (t) { ul.appendChild(fila(t)); });
     if (total > lista.length) {
       var li = document.createElement('li'); li.textContent = '… y ' + cuantos(total - lista.length, 'error más', 'errores más') + '.'; ul.appendChild(li);
     }
@@ -49,7 +100,7 @@
       + ' (ya cargados o repetidos en el archivo). Ver la lista';
     var ul = $('ca-omitidos-lista');
     ul.textContent = '';
-    (lista || []).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    (lista || []).forEach(function (t) { ul.appendChild(fila(t)); });
     if (total > (lista || []).length) {
       var li = document.createElement('li'); li.textContent = '… y ' + cuantos(total - lista.length, 'más', 'más') + '.'; ul.appendChild(li);
     }
@@ -80,6 +131,7 @@
     datos.append('archivo', archivo);
     var b = this;
     b.disabled = true;
+    bloqueo(true);
     estado('Revisando el archivo…');
     enviar(datos).then(function (r) {
       mostrarErrores(r.errores, r.totalErrores);
@@ -97,7 +149,7 @@
       } else {
         estado('El archivo tiene ' + cuantos(r.totalErrores, 'error', 'errores') + '. Corrígelo y vuelve a subirlo; no se guardó nada.', 'error');
       }
-    }).catch(function (e) { estado(e.message, 'error'); }).then(function () { b.disabled = false; });
+    }).catch(function (e) { estado(e.message, 'error'); }).then(function () { b.disabled = false; bloqueo(false); });
   });
 
   $('ca-confirmar').addEventListener('submit', function (ev) {
@@ -111,16 +163,18 @@
     $('ca-contrasena').value = '';
     var b = $('ca-aplicar');
     b.disabled = true;
+    bloqueo(true);
     estado('Guardando la carga…');
     enviar(datos).then(function (r) {
       reiniciar();
       $('ca-archivo').value = '';
-      estado(r.mensaje, 'ok');
+      estado('Carga guardada.', 'ok');
+      modal('Carga guardada', r.mensaje, 'ok');
     }).catch(function (e) {
       if (e.datos && e.datos.cancelada) { reiniciar(); }
       estado(e.message, 'error');
       if (!$('ca-confirmar').hidden) { $('ca-contrasena').focus(); }
-    }).then(function () { b.disabled = false; });
+    }).then(function () { b.disabled = false; bloqueo(false); });
   });
 
   $('ca-cancelar').addEventListener('click', function () {
@@ -129,5 +183,15 @@
     enviar(datos).catch(function () { /* nada que deshacer */ });
     reiniciar();
     estado('Carga cancelada; no se guardó nada.');
+  });
+
+  $('ca-limpiar').addEventListener('click', limpiar);
+
+  /* Cerrar el modal: botón Aceptar, la "×", el fondo o la tecla Esc. */
+  $('ca-modal-aceptar').addEventListener('click', cerrarModal);
+  $('ca-modal-x').addEventListener('click', cerrarModal);
+  $('ca-modal').addEventListener('click', function (ev) { if (ev.target === this) { cerrarModal(); } });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !$('ca-modal').hidden) { cerrarModal(); }
   });
 })();

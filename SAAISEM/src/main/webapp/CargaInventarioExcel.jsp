@@ -51,6 +51,7 @@
             <div class="sialss-captura__acciones">
                 <button type="button" class="sialss-boton sialss-boton--primario" id="ci-revisar">Revisar archivo</button>
                 <button type="button" class="sialss-boton" id="ci-cancelar" hidden>Cancelar carga</button>
+                <button type="button" class="sialss-boton" id="ci-limpiar">Limpiar pantalla</button>
             </div>
             <p class="sialss-mr__estado" id="ci-estado" role="status" aria-live="polite"></p>
             <ul class="sialss-captura__errores" id="ci-errores" hidden></ul>
@@ -79,8 +80,28 @@
             </table>
             </div>
         </div>
+
+        <%-- Capa de bloqueo mientras se revisa o se guarda la carga. --%>
+        <div class="sialss-cargando" id="ci-cargando" hidden>
+            <img src="<%=request.getContextPath()%>/imagenes/carga%20info/sialss_cargando.gif" alt="Cargando">
+        </div>
+
+        <%-- Modal con el resultado de la carga. --%>
+        <div class="sialss-modal" id="ci-modal" role="dialog" aria-modal="true" aria-labelledby="ci-modal-titulo" hidden>
+            <div class="sialss-modal__caja">
+                <div class="sialss-modal__cabeza">
+                    <h2 class="sialss-modal__titulo" id="ci-modal-titulo">Resultado de la carga</h2>
+                    <button type="button" class="sialss-modal__cerrar" id="ci-modal-x" aria-label="Cerrar">&times;</button>
+                </div>
+                <div class="sialss-modal__cuerpo" id="ci-modal-texto"></div>
+                <div class="sialss-modal__pie">
+                    <button type="button" class="sialss-boton sialss-boton--primario" id="ci-modal-aceptar">Aceptar</button>
+                </div>
+            </div>
+        </div>
+
         <script src="<%=request.getContextPath()%>/js/sialss-tabla-paginada.js?v=1" defer></script>
-        <script src="<%=request.getContextPath()%>/js/sialss-carga-inventario.js?v=5" defer data-ctx="<%=request.getContextPath()%>"></script>
+        <script src="<%=request.getContextPath()%>/js/sialss-carga-inventario.js?v=6" defer data-ctx="<%=request.getContextPath()%>"></script>
         <%@include file="jspf/piePagina.jspf" %>
     </body>
 </html>

@@ -48,7 +48,7 @@
                 <div class="sialss-emp__empresas" id="emp-empresas"></div>
             </section>
         </div>
-        <script src="<%=request.getContextPath()%>/js/sialss-seleccion-empresa.js?v=2" defer data-ctx="<%=request.getContextPath()%>"
+        <script src="<%=request.getContextPath()%>/js/sialss-seleccion-empresa.js?v=3" defer data-ctx="<%=request.getContextPath()%>"
                 data-token="<%=mx.medalfa.sialss.empresa.SeleccionEmpresaServlet.token(sesion)%>"></script>
         <%@include file="jspf/piePagina.jspf" %>
     </body>

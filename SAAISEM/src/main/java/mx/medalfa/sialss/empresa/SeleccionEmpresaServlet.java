@@ -102,6 +102,7 @@ public class SeleccionEmpresaServlet extends HttpServlet {
             r.put("columna", columna);
             r.put("columnaGobierno", Empresas.conLogoGobierno(c));
             r.put("gobiernos", Empresas.logosGobierno(getServletContext()));
+            r.put("logosEmpresa", Empresas.logosEmpresa(getServletContext()));
             json(res, 200, r);
         } catch (SQLException e) {
             LOG.log(Level.SEVERE, "Selección de empresa", e);
@@ -123,6 +124,10 @@ public class SeleccionEmpresaServlet extends HttpServlet {
         }
         if ("gobierno".equals(req.getParameter("accion"))) {
             gobierno(req, res, s);
+            return;
+        }
+        if ("logoEmpresa".equals(req.getParameter("accion"))) {
+            logoEmpresa(req, res, s);
             return;
         }
         String proyecto = String.valueOf(req.getParameter("proyecto")).trim();
@@ -216,6 +221,43 @@ public class SeleccionEmpresaServlet extends HttpServlet {
                     : "Se guardó el logo de gobierno de la empresa."));
         } catch (SQLException e) {
             LOG.log(Level.SEVERE, "Logo de gobierno", e);
+            json(res, 500, Map.of("error", ErrorBase.mensaje(e)));
+        }
+    }
+
+    /**
+     * POST accion=logoEmpresa: guarda tb_empresa.F_logo_empresa (una imagen de las carpetas de imagenes/ que no sean de
+     * gobierno; vacío = sin logo, se usa el de Medalfa). Solo se aceptan imágenes legibles de la lista disponible.
+     */
+    private void logoEmpresa(HttpServletRequest req, HttpServletResponse res, HttpSession s) throws IOException {
+        String empresa = String.valueOf(req.getParameter("empresa")).trim();
+        String logo = req.getParameter("logo") == null ? "" : req.getParameter("logo").trim();
+        if (!empresa.matches("\\d{1,9}")) {
+            json(res, 400, Map.of("error", "Datos no válidos."));
+            return;
+        }
+        if (!logo.isEmpty() && !Empresas.logosEmpresa(getServletContext()).contains(logo)) {
+            json(res, 400, Map.of("error", "El logo debe ser una imagen válida (PNG, JPG o GIF) de las carpetas de imagenes/."));
+            return;
+        }
+        try (Connection c = BaseDatos.GENERAL.conexion()) {
+            int n;
+            try (PreparedStatement ps = c.prepareStatement("UPDATE tb_empresa SET F_logo_empresa = ? WHERE F_IdEmp = ?")) {
+                ps.setString(1, logo); // "" cuando no tiene logo (los lectores tratan vacío = sin logo)
+                ps.setInt(2, Integer.parseInt(empresa));
+                n = ps.executeUpdate();
+            }
+            if (n == 0) {
+                json(res, 404, Map.of("error", "No existe la empresa " + empresa + "."));
+                return;
+            }
+            Empresas.cambio(); // la barra superior de las sesiones vuelve a leer su logo
+            LOG.info(() -> "Logo de la empresa " + empresa + " → " + (logo.isEmpty() ? "ninguno" : logo)
+                    + " por " + s.getAttribute("Usuario"));
+            json(res, 200, Map.of("mensaje", logo.isEmpty() ? "Se quitó el logo de la empresa (saldrá el de Medalfa)."
+                    : "Se guardó el logo de la empresa."));
+        } catch (SQLException e) {
+            LOG.log(Level.SEVERE, "Logo de la empresa", e);
             json(res, 500, Map.of("error", ErrorBase.mensaje(e)));
         }
     }

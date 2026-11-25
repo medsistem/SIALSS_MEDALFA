@@ -91,6 +91,36 @@ public final class Empresas {
         return r;
     }
 
+    /**
+     * Logos de empresa disponibles para elegir: imágenes legibles (PNG, JPG o GIF que Java pueda leer) dentro de cada
+     * carpeta de imagenes/ que no sea de gobierno (imagenes/Gobierno_*). Rutas web relativas a la aplicación, ordenadas.
+     * Una imagen con extensión .jpg pero que en realidad es AVIF o WEBP no aparece (no es legible), así se evita
+     * elegir un logo que luego no saldría en remisiones ni marbetes.
+     */
+    public static List<String> logosEmpresa(ServletContext ctx) {
+        List<String> r = new ArrayList<>();
+        String raiz = ctx.getRealPath("/imagenes");
+        File[] carpetas = raiz == null ? null
+                : new File(raiz).listFiles(f -> f.isDirectory() && !f.getName().startsWith(PREFIJO_GOBIERNO));
+        if (carpetas == null) {
+            return r;
+        }
+        java.util.Arrays.sort(carpetas);
+        for (File d : carpetas) {
+            File[] imgs = d.listFiles(f -> f.isFile() && f.getName().toLowerCase().matches(".*\\.(png|jpe?g|gif)$"));
+            if (imgs == null) {
+                continue;
+            }
+            java.util.Arrays.sort(imgs);
+            for (File f : imgs) {
+                if (legible(f)) {
+                    r.add("imagenes/" + d.getName() + "/" + f.getName());
+                }
+            }
+        }
+        return r;
+    }
+
     /** Ruta del logo para la remisión (folio F_ClaDoc de tb_factura). */
     public static String logoRemision(ServletContext ctx, Object folio) {
         return logo(ctx, "SELECT F_Proyecto FROM tb_factura WHERE F_ClaDoc = ? LIMIT 1", folio);

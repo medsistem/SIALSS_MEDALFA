@@ -32,6 +32,7 @@
     <div class="sialss-captura__acciones">
         <button type="button" class="sialss-boton sialss-boton--primario" id="ca-revisar">Revisar archivo</button>
         <button type="button" class="sialss-boton" id="ca-cancelar" hidden>Cancelar carga</button>
+        <button type="button" class="sialss-boton" id="ca-limpiar">Limpiar pantalla</button>
     </div>
     <p class="sialss-mr__estado" id="ca-estado" role="status" aria-live="polite"></p>
     <ul class="sialss-captura__errores" id="ca-errores" hidden></ul>
@@ -58,6 +59,26 @@
     </table>
     </div>
 </div>
+
+<%-- Capa de bloqueo mientras se revisa o se guarda la carga (gif imagenes/carga info/sialss_cargando.gif). --%>
+<div class="sialss-cargando" id="ca-cargando" hidden>
+    <img src="<%=request.getContextPath()%>/imagenes/carga%20info/sialss_cargando.gif" alt="Cargando">
+</div>
+
+<%-- Modal con el resultado de la carga. --%>
+<div class="sialss-modal" id="ca-modal" role="dialog" aria-modal="true" aria-labelledby="ca-modal-titulo" hidden>
+    <div class="sialss-modal__caja">
+        <div class="sialss-modal__cabeza">
+            <h2 class="sialss-modal__titulo" id="ca-modal-titulo">Resultado de la carga</h2>
+            <button type="button" class="sialss-modal__cerrar" id="ca-modal-x" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="sialss-modal__cuerpo" id="ca-modal-texto"></div>
+        <div class="sialss-modal__pie">
+            <button type="button" class="sialss-boton sialss-boton--primario" id="ca-modal-aceptar">Aceptar</button>
+        </div>
+    </div>
+</div>
+
 <script src="<%=request.getContextPath()%>/js/sialss-tabla-paginada.js?v=1" defer></script>
-<script src="<%=request.getContextPath()%>/js/sialss-carga-archivo.js?v=4" defer
+<script src="<%=request.getContextPath()%>/js/sialss-carga-archivo.js?v=6" defer
         data-ctx="<%=request.getContextPath()%>" data-servlet="<%=caPagina%>"></script>

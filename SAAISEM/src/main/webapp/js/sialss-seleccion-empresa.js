@@ -8,6 +8,14 @@
   var LOGO_BASE = CTX + '/imagenes/mdf/LogoMedalfa.png';
   var $ = function (id) { return document.getElementById(id); };
   var empresas = [];
+  var proyectos = [];
+  var columna = false;
+
+  /* Vuelve a pintar empresas y proyectos con el estado actual (p. ej. tras cambiar el logo de una empresa). */
+  function render() {
+    pintarEmpresas();
+    pintarProyectos(proyectos, columna);
+  }
 
   function estado(t, tipo) {
     var e = $('emp-estado');
@@ -65,10 +73,67 @@
       d.appendChild(el('p', e.clave + (e.rfc ? ' · RFC ' + e.rfc : ''), 'sialss-emp__dato'));
       if (!e.activa) { d.appendChild(el('p', 'Inactiva', 'sialss-emp__marca')); }
       if (!e.logoExiste) { d.appendChild(el('p', (e.logoMotivo || 'Logo no disponible.') + ' En remisiones y marbetes saldrá el logo de Medalfa.', 'sialss-emp__falta')); }
+      d.appendChild(selectorLogoEmpresa(e));
       d.appendChild(selectorGobierno(e));
       t.appendChild(d);
       c.appendChild(t);
     });
+  }
+
+  /* Logo de la empresa: imágenes válidas de imagenes/ (menos las de gobierno). Se guarda en tb_empresa.F_logo_empresa. */
+  var logosEmpresa = [];
+
+  /* Nombre legible de una ruta de logo para el <option>: "Cedis / uno.png" (sin la carpeta imagenes). */
+  function nombreLogo(ruta) {
+    var p = String(ruta).replace(/^\/+/, '').split('/');
+    if (p[0] === 'imagenes') { p.shift(); }
+    return p.join(' / ');
+  }
+
+  function selectorLogoEmpresa(e) {
+    var caja = el('div', null, 'sialss-emp__logo-sel');
+    var id = 'emp-logo-' + e.id;
+    var lab = el('label', 'Logo de la empresa');
+    lab.htmlFor = id;
+    var sel = el('select', null, 'form-control');
+    sel.id = id;
+    var ninguno = el('option', 'Sin logo (logo de Medalfa)');
+    ninguno.value = '';
+    sel.appendChild(ninguno);
+    // Si la empresa ya tiene un logo que no está en la lista (archivo no válido o fuera de carpeta), mostrarlo marcado.
+    if (e.logo && logosEmpresa.indexOf(e.logo) < 0) {
+      var oAct = el('option', nombreLogo(e.logo) + ' (actual, no válido)');
+      oAct.value = e.logo;
+      sel.appendChild(oAct);
+    }
+    logosEmpresa.forEach(function (g) {
+      var o = el('option', nombreLogo(g));
+      o.value = g;
+      sel.appendChild(o);
+    });
+    sel.value = e.logo || '';
+    sel.addEventListener('change', function () {
+      var anterior = e.logo;
+      sel.disabled = true;
+      estado('Guardando…');
+      pedir({
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'X-SIALSS-Token': TOKEN },
+        body: new URLSearchParams({ accion: 'logoEmpresa', empresa: e.id, logo: sel.value }).toString()
+      }).then(function (r) {
+        e.logo = sel.value;
+        e.logoExiste = sel.value !== '';            // la lista solo trae imágenes legibles
+        e.logoMotivo = sel.value === '' ? 'Sin logo.' : '';
+        render();
+        estado(r.mensaje + ' (' + e.nombre + ')', 'ok');
+      }).catch(function (err) {
+        sel.value = anterior || '';
+        estado(err.message, 'error');
+      }).then(function () { sel.disabled = false; });
+    });
+    caja.appendChild(lab);
+    caja.appendChild(sel);
+    return caja;
   }
 
   /* Logo del gobierno del estado de la empresa: imágenes de imagenes/Gobierno_* (se guarda al cambiar). */
@@ -185,9 +250,11 @@
   pedir().then(function (r) {
     empresas = r.empresas || [];
     gobiernos = r.gobiernos || [];
+    logosEmpresa = r.logosEmpresa || [];
     columnaGobierno = !!r.columnaGobierno;
-    pintarEmpresas();
-    pintarProyectos(r.proyectos || [], r.columna);
+    proyectos = r.proyectos || [];
+    columna = r.columna;
+    render();
     if (!r.columna) {
       estado('Falta aplicar el script 10_empresa_por_proyecto.sql en la base: todavía no se puede guardar la empresa de los proyectos.', 'aviso');
     } else if (!r.columnaGobierno) {
