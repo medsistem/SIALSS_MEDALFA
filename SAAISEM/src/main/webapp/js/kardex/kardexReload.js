@@ -53,6 +53,7 @@ function loadDataToDoom(data)
     $("#descripcionResult").text(data.header.descripcion);
     $("#existenciaResult").text(formatoNumero(data.header.existencia, 0, ','));
     $("#loteResult").text("");
+    $("#loteBusqueda").val("");
     $("#caducidad").text("");
     $("#caducidadResult").text("");
     $("#proyectoResult").text("");
