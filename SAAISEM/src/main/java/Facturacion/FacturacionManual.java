@@ -225,7 +225,7 @@ public class FacturacionManual extends HttpServlet {
                         if (idLote != "") {
                             con.insertar("update tb_lote set F_ExiLot ='" + (Integer.parseInt(CantSur) + CantLote) + "' where F_IdLote = '" + idLote + "'");
                         } else {
-                            con.insertar("INSERT INTO tb_lote VALUES(0,'" + rset.getString(4) + "','" + rset.getString(5) + "','" + rset.getString(6) + "','" + rset.getString(8) + "','" + FolLote + "','" + rset.getString(12) + "','NUEVA','" + rset.getString(13) + "','" + rset.getString(15) + "','" + rset.getString(16) + "','" + rset.getString(21) + "','" + rset.getString(12) + "','" + rset.getString(22) + "')");
+                            con.insertar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima) VALUES(0,'" + rset.getString(4) + "','" + rset.getString(5) + "','" + rset.getString(6) + "','" + rset.getString(8) + "','" + FolLote + "','" + rset.getString(12) + "','NUEVA','" + rset.getString(13) + "','" + rset.getString(15) + "','" + rset.getString(16) + "','" + rset.getString(21) + "','" + rset.getString(12) + "','" + rset.getString(22) + "')");
 
                         }
 
@@ -374,7 +374,7 @@ public class FacturacionManual extends HttpServlet {
                             con.actualizar("update tb_lote set F_ExiLot='" + F_TotalExi + "' WHERE F_FolLot='" + F_Lote + "' AND F_Ubica='" + F_Ubicacion + "' AND F_Proyecto='" + F_Proyecto + "' AND F_ClaPro='" + F_ClaPro + "';");
                         } else {
                             F_TotalExi = F_CantSur;
-                            con.insertar("INSERT INTO tb_lote VALUES(0,'" + F_ClaPro + "','" + F_ClaLot + "','" + F_FecCad + "','" + F_TotalExi + "','" + F_Lote + "','" + F_ClaPrv + "','" + F_Ubicacion + "','" + F_FecFab + "','" + F_Cb + "','" + F_ClaMar + "','" + F_Origen + "','" + F_ClaPrv + "','" + F_UniMed + "','" + F_Proyecto + "');");
+                            con.insertar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES(0,'" + F_ClaPro + "','" + F_ClaLot + "','" + F_FecCad + "','" + F_TotalExi + "','" + F_Lote + "','" + F_ClaPrv + "','" + F_Ubicacion + "','" + F_FecFab + "','" + F_Cb + "','" + F_ClaMar + "','" + F_Origen + "','" + F_ClaPrv + "','" + F_UniMed + "','" + F_Proyecto + "');");
                         }
                         con.insertar("INSERT INTO TB_MOVINV VALUES (0,CURDATE(),'" + Folio + "','3','" + F_ClaPro + "','" + F_CantSur + "','" + F_Costo + "','" + F_Total + "','1','" + F_Lote + "','" + F_Ubicacion + "','" + F_ClaPrv + "',CURTIME(),'" + (String) sesion.getAttribute("nombre") + "','');");
                         con.actualizar("update tb_factura set F_StsFact='C' where F_ClaDoc='" + Folio + "' AND F_IdFact='" + F_IdFact + "';");
@@ -1585,7 +1585,7 @@ response.setContentType("text/html;charset=UTF-8");
                             FolioLot = FolioLot + 1;
                             con.actualizar("UPDATE tb_indice SET F_IndLote='" + FolioLot + "'");
 
-                            con.actualizar("INSERT INTO TB_LOTE VALUES (0,'" + Clave + "','" + Lote + "','" + cadu + "','0','" + FolioLote + "','" + Proveedor + "','" + Ubicacion + "','" + fabri + "','" + Cb + "','" + Marca + "','" + Origen + "','" + Proveedor + "','131','" + Proyecto + "')");
+                            con.actualizar("INSERT INTO TB_LOTE (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES (0,'" + Clave + "','" + Lote + "','" + cadu + "','0','" + FolioLote + "','" + Proveedor + "','" + Ubicacion + "','" + fabri + "','" + Cb + "','" + Marca + "','" + Origen + "','" + Proveedor + "','131','" + Proyecto + "')");
                             out.println("<script>alert ('La clave:  " + Clave + "  \\nlote:  " + Lote + "  \\nUbicacion:  " + Ubicacion + "  \\n\\n\\tFue registrada con existo')</script>");
                             out.println("<script>window.location='facturacion/AltaLote.jsp?DesProyecto=" + DesProyecto + "&Proyecto=" + Proyecto + "'</script>");
                         }

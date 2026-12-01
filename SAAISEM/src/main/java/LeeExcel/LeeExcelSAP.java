@@ -161,7 +161,7 @@ public class LeeExcelSAP {
                     System.out.println(e.getMessage());
                 }
 
-                String qry = "insert into tb_compratemp values ('0', CURDATE(), '" + F_ClaPro + "', '" + F_ClaLot + "', '" + F_FecCad + "', '" + F_FecFab + "', '" + F_ClaMar + "', '" + F_Proveedor + "', '', 1,1,'" + F_Cant + "',0,0,0,'" + Costo + "','" + IVAPro + "','" + MontoIva + "','','" + F_Remi + "', '" + F_OrdCom + "','" + F_Proveedor + "','" + usua + "', '" + 2 + "', '" + F_Origen + "', curtime() )";
+                String qry = "insert into tb_compratemp (F_IdCom,F_FecApl,F_ClaPro,F_Lote,F_FecCad,F_FecFab,F_Marca,F_Provee,F_Cb,F_Tarimas,F_Cajas,F_Pz,F_TarimasI,F_CajasI,F_Resto,F_PzaCaja,F_Costo,F_ImpTo,F_ComTot,F_Obser,F_FolRemi,F_OrdCom,F_ClaOrg,F_User,F_Estado,F_Origen) values ('0', CURDATE(), '" + F_ClaPro + "', '" + F_ClaLot + "', '" + F_FecCad + "', '" + F_FecFab + "', '" + F_ClaMar + "', '" + F_Proveedor + "', '', 1,1,'" + F_Cant + "',0,0,0,'" + Costo + "','" + IVAPro + "','" + MontoIva + "','','" + F_Remi + "', '" + F_OrdCom + "','" + F_Proveedor + "','" + usua + "', '" + 2 + "', '" + F_Origen + "', curtime() )";
 
                 // looping every cell in each row
                 /*for (int j = 0; j < 10; j++) {

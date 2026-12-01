@@ -49,10 +49,10 @@ public final class MenuDao {
         return r;
     }
 
-    /** Usuarios del acceso (de su propia tabla: tb_usuario, tb_usuariocompra...). */
+    /** Usuarios del acceso (tb_usuarios con su F_Acceso). */
     public static List<Usuario> usuarios(Acceso acceso) throws SQLException {
         String sql = "SELECT F_IdUsu, F_Usu, TRIM(CONCAT_WS(' ', F_Nombre, F_Apellido, F_ApellidoM)) nombre, F_TipUsu, F_Status "
-                + "FROM " + acceso.tabla + " ORDER BY F_Status, F_Usu";
+                + "FROM " + acceso.tabla + " WHERE " + acceso.condicion() + " ORDER BY F_Status, F_Usu";
         List<Usuario> r = new ArrayList<>();
         try (Connection c = BaseDatos.GENERAL.conexion()) {
             for (Fila f : Consultas.lista(c, sql)) {

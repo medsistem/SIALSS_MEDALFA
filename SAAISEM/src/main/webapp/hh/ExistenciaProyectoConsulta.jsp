@@ -38,7 +38,7 @@
      ConectionDB con = new ConectionDB();
     try {
         con.conectar();
-        rset = con.consulta("SELECT * FROM tb_usuariocompra WHERE F_Usu LIKE '%" + usua + "%' ");
+        rset = con.consulta("SELECT F_IdUsu, F_Usu, F_Pass, F_Nombre, F_Apellido, F_ApellidoM, F_Status, F_TipUsu, F_Proyecto FROM tb_usuarios WHERE F_Acceso = 'COMPRAS' AND F_Usu LIKE '%" + usua + "%' ");
         System.out.println(" rset = " + rset);
         if (rset.next()) {
             Proyecto = rset.getString(9);

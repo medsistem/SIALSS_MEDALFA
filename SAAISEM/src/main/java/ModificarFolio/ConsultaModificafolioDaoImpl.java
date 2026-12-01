@@ -225,7 +225,7 @@ if ((Usuario.equals("Francisco")) || (Usuario.equals("carolina")) || (Usuario.eq
                             ps.clearParameters();
 
                             if (IdLote1 > 0) {
-                                Consulta2 = "INSERT INTO tb_lote VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,'131');";
+                                Consulta2 = "INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima) VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,'131');";
                                 ps2 = con.getConn().prepareStatement(Consulta2);
                                 ps2.setString(1, ClaPro);
                                 ps2.setString(2, ClaLot);
@@ -355,7 +355,7 @@ if ((Usuario.equals("Francisco")) || (Usuario.equals("carolina")) || (Usuario.eq
                             ps2.clearParameters();
 
                             if (IdLote1 > 0) {
-                                Consulta = "INSERT INTO tb_lote VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,'131');";
+                                Consulta = "INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima) VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,'131');";
                                 ps = con.getConn().prepareStatement(Consulta);
                                 ps.setString(1, ClaPro);
                                 ps.setString(2, ClaLot);

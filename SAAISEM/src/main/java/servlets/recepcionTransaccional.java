@@ -179,6 +179,19 @@ public class recepcionTransaccional extends HttpServlet {
                     System.out.println("cartaCanje: "+cartaCanje);
                     System.out.println("nombrecomercial recepcion: " + marcaComercial );
                     System.out.println("unidad: "  + unidadFonsabi);
+                    if (save) {
+                        // Estado del lote elegido en el modal (vacío o inválido: VIGENTE).
+                        int estatus = mx.medalfa.sialss.inventario.EstatusLote.elegidoODefecto(request.getParameter("estatus"), mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO);
+                        try (java.sql.Connection cn = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion();
+                                java.sql.PreparedStatement ps = cn.prepareStatement("UPDATE tb_compratemp SET F_IdEstatus = ? WHERE F_IdCom = ?")) {
+                            ps.setInt(1, estatus);
+                            ps.setInt(2, id);
+                            ps.executeUpdate();
+                        } catch (java.sql.SQLException ex) {
+                            java.util.logging.Logger.getLogger(recepcionTransaccional.class.getName()).log(java.util.logging.Level.WARNING, "Estado del lote", ex);
+                            save = false;
+                        }
+                    }
                     json.put("msj", save);
                 out.print(json);
                 out.close();

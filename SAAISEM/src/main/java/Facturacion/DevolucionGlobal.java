@@ -158,7 +158,7 @@ public class DevolucionGlobal extends HttpServlet {
                                         ClaOrg = RLote.getString(9);
                                     }
                                     if (IdLote1 > 0) {
-                                        con.insertar("INSERT INTO tb_lote VALUES(0,'" + ClaPro + "','" + ClaLot + "','" + FecCad + "','" + CantDevo + "','" + Lote + "','" + ClaOrg + "','" + Ubicacion + "','" + FecFab + "','" + Cb + "','" + ClaMar + "','" + Origen + "','" + ClaOrg + "','131');");
+                                        con.insertar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima) VALUES(0,'" + ClaPro + "','" + ClaLot + "','" + FecCad + "','" + CantDevo + "','" + Lote + "','" + ClaOrg + "','" + Ubicacion + "','" + FecFab + "','" + Cb + "','" + ClaMar + "','" + Origen + "','" + ClaOrg + "','131');");
                                         IdLote1 = 0;
                                     }
                                 }
@@ -207,7 +207,7 @@ public class DevolucionGlobal extends HttpServlet {
                                         ClaOrg = RLote.getString(9);
                                     }
                                     if (IdLote1 > 0) {
-                                        con.insertar("INSERT INTO tb_lote VALUES(0,'" + ClaPro + "','" + ClaLot + "','" + FecCad + "','" + CantDevo + "','" + Lote + "','" + ClaOrg + "','" + Ubicacion + "','" + FecFab + "','" + Cb + "','" + ClaMar + "','" + Origen + "','" + ClaOrg + "','131');");
+                                        con.insertar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima) VALUES(0,'" + ClaPro + "','" + ClaLot + "','" + FecCad + "','" + CantDevo + "','" + Lote + "','" + ClaOrg + "','" + Ubicacion + "','" + FecFab + "','" + Cb + "','" + ClaMar + "','" + Origen + "','" + ClaOrg + "','131');");
                                         IdLote1 = 0;
                                     }
                                 }

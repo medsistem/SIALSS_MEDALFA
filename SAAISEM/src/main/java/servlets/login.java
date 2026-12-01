@@ -14,7 +14,7 @@ import mx.medalfa.sialss.seguridad.ServicioAcceso;
 /**
  * Inicio de sesión de Almacén (indexalmacen.jsp). Reglas comunes en {@link ServicioAcceso}:
  * bloqueo a los 3 intentos fallidos, sesión nueva al entrar, cierre de la sesión previa.
- * {@link LoginAuditoria} lo extiende para el acceso de Auditoría (misma tabla tb_usuario).
+ * {@link LoginAuditoria} lo extiende para el acceso de Auditoría (mismos usuarios de Almacén en tb_usuarios).
  */
 @WebServlet(name = "login", urlPatterns = {"/login"})
 public class login extends HttpServlet {

@@ -75,8 +75,8 @@ public class OrdenesCompraService {
     {
         JSONObject result = new JSONObject();
         try (PreparedStatement ps = conn.prepareStatement(OrdenesCompraQuerys.INSERT_ESTATUS_ORDEN)) {
-            ps.setString(1, noOrden);
-            ps.setString(2, idUsu);
+            ps.setString(1, idUsu);   // F_UsuCierre
+            ps.setString(2, noOrden); // F_NoCompra
             ps.executeUpdate();
             result.put("msj", "true");
                 

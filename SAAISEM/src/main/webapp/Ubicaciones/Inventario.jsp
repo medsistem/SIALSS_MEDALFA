@@ -379,7 +379,7 @@
                     con.actualizar("UPDATE tb_lote SET F_ExiLot='"+total+"',F_FolLot='"+pzas+"' WHERE F_Idlote='"+Id+"'");
                    
                 }else{
-                    con.actualizar("INSERT INTO tb_lote VALUES(0,'"+clave+"','"+lote+"','"+caducidad+"','"+cantidad+"','"+pzas+"','1','"+ubica+"',CURDATE(),'1','1')");
+                    con.actualizar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar) VALUES(0,'"+clave+"','"+lote+"','"+caducidad+"','"+cantidad+"','"+pzas+"','1','"+ubica+"',CURDATE(),'1','1')");
                 }
                 con.actualizar("insert into tb_movinv values(0,curdate(),'4','"+clave+"','"+cantidad+"','1','"+lote+"','"+caducidad+"','"+ubica+"',curtime(),'"+usua+"','')");
                

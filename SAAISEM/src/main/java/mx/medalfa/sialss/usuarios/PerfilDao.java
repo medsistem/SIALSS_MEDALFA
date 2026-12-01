@@ -61,7 +61,7 @@ public final class PerfilDao {
         List<Perfil> r = new ArrayList<>();
         try (PreparedStatement ps = c.prepareStatement(
                 "SELECT t.F_IdTipo, t.F_DesTipo, " + estatus + ", COUNT(u.F_IdUsu), COALESCE(SUM(u.F_Status = 'A'), 0) "
-                + "FROM tb_tipusuario t LEFT JOIN tb_usuario u ON u.F_TipUsu = t.F_IdTipo "
+                + "FROM tb_tipusuario t LEFT JOIN tb_usuarios u ON u.F_TipUsu = t.F_IdTipo "
                 + "GROUP BY t.F_IdTipo, t.F_DesTipo ORDER BY t.F_IdTipo");
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {

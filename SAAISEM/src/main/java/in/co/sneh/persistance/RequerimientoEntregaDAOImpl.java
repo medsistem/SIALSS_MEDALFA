@@ -42,7 +42,7 @@ public class RequerimientoEntregaDAOImpl {
             ps.executeUpdate();
             
         } catch (SQLException ex) {
-            Logger.getLogger(ApartadoDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(RequerimientoEntregaDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
         
     }
@@ -57,7 +57,7 @@ public class RequerimientoEntregaDAOImpl {
                 return this.buildRequerimientoEntrega(rs);
             }
         } catch (SQLException ex) {
-            Logger.getLogger(ApartadoDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(RequerimientoEntregaDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
         return null;
     }
@@ -71,7 +71,7 @@ public class RequerimientoEntregaDAOImpl {
             ps.executeUpdate();
             
         } catch (SQLException ex) {
-            Logger.getLogger(ApartadoDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(RequerimientoEntregaDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
         return null;
     }
@@ -87,7 +87,7 @@ public class RequerimientoEntregaDAOImpl {
                 return this.buildRequerimientoEntrega(rs);
             }
         } catch (SQLException ex) {
-            Logger.getLogger(ApartadoDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(RequerimientoEntregaDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
         return null;
     }
@@ -97,22 +97,22 @@ public class RequerimientoEntregaDAOImpl {
         try {
             r.setId(rs.getInt("id"));
         } catch (SQLException ex) {
-            Logger.getLogger(ApartadoDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(RequerimientoEntregaDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
         try {
             r.setClaveUnidad(rs.getString("clave_unidad"));
         } catch (SQLException ex) {
-            Logger.getLogger(ApartadoDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(RequerimientoEntregaDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
         try {
             r.setFechaEntrega(rs.getDate("fecha_entrega"));
         } catch (SQLException ex) {
-            Logger.getLogger(ApartadoDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(RequerimientoEntregaDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
         try {
             r.setFolio(rs.getInt("folio"));
         } catch (SQLException ex) {
-            Logger.getLogger(ApartadoDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(RequerimientoEntregaDAOImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
         return r;
     }

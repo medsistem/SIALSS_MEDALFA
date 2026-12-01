@@ -53,7 +53,7 @@ public class ModificacionPass extends HttpServlet {
             if (request.getParameter("action").equals("Buscar")) {
                 String Usuario = request.getParameter("usuario");
 
-                ResultSet Consulta = con.consulta("select F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Usu from tb_usuario WHERE F_IdUsu='" + Usuario + "';");
+                ResultSet Consulta = con.consulta("select F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Usu from tb_usuarios WHERE F_IdUsu='" + Usuario + "';");
                 if (Consulta.next()) {
                     F_Nombre = Consulta.getString(1);
                     F_Apellido = Consulta.getString(2);
@@ -80,7 +80,7 @@ public class ModificacionPass extends HttpServlet {
                 String Correo = request.getParameter("Correo");
                 String pswd = request.getParameter("pswd");
 
-                con.actualizar("UPDATE tb_usuario SET F_Pass='" + mx.medalfa.sialss.seguridad.Contrasena.cifrar(pswd) + "',F_ApellidoM='" + ApellidoM + "',F_Correo='" + Correo + "' WHERE F_IdUsu='" + Id + "' AND F_Usu='" + Usu + "';");
+                con.actualizar("UPDATE tb_usuarios SET F_Pass='" + mx.medalfa.sialss.seguridad.Contrasena.cifrar(pswd) + "',F_ApellidoM='" + ApellidoM + "',F_Correo='" + Correo + "' WHERE F_IdUsu='" + Id + "' AND F_Usu='" + Usu + "';");
                 correo.enviaCorreo(Correo, Usu, pswd);
                 response.sendRedirect("CambioContra.jsp");
             }
@@ -114,7 +114,16 @@ public class ModificacionPass extends HttpServlet {
                 }
                 TipUsu = TipUsu.trim();
 
-                ResultSet Consulta = con.consulta("SELECT COUNT(F_Usu) FROM tb_usuario WHERE F_Usu='" + Usu + "';");
+                // Perfiles 13, 14 y 15 son de Compras; los demás, de Almacén (el mismo usuario puede estar en los dos).
+                String accesoAlta = (TipUsu.equals("13") || TipUsu.equals("14") || TipUsu.equals("15")) ? "COMPRAS" : "ALMACEN";
+                if (Usu == null || !Usu.trim().matches("[A-Za-z0-9._-]{1,60}")) {
+                    out.println("<script>alert('El usuario solo admite letras, números, punto, guion y guion bajo (máximo 60)')</script>");
+                    out.println("<script>window.location='NuevoUsuario.jsp'</script>");
+                    con.cierraConexion();
+                    return;
+                }
+                Usu = Usu.trim();
+                ResultSet Consulta = con.consulta("SELECT COUNT(F_Usu) FROM tb_usuarios WHERE F_Acceso = '" + accesoAlta + "' AND F_Usu='" + Usu + "';");
                 if (Consulta.next()) {
                     Contar = Consulta.getInt(1);
                 }
@@ -130,12 +139,12 @@ public class ModificacionPass extends HttpServlet {
 
                         if (Correo.matches(regex)) {
                             
-                            if(TipUsu.equals("13") || TipUsu.equals("14") || TipUsu.equals("15")){
-                            con.insertar("INSERT INTO tb_usuariocompra (F_IdUsu, F_Usu, F_Pass, F_Nombre, F_Apellido, F_ApellidoM, F_Status, F_TipUsu, F_Proyecto, F_Correo, F_FecMod) VALUES(0,'" + Usu + "','" + Password + "','" + Usu + "','" + Concat + "','" + ApellidoM + "','A','" + TipUsu + "','" + Proyecto + "','" + Correo + "',CURDATE());");
+                            if ("COMPRAS".equals(accesoAlta)) {
+                            con.insertar("INSERT INTO tb_usuarios (F_Acceso, F_Usu, F_Pass, F_Nombre, F_Apellido, F_ApellidoM, F_Status, F_TipUsu, F_Proyecto, F_Correo, F_FecMod) VALUES('COMPRAS','" + Usu + "','" + Password + "','" + Usu + "','" + Concat + "','" + ApellidoM + "','A','" + TipUsu + "','" + Proyecto + "','" + Correo + "',CURDATE());");
                             out.println("<script>alert('Usuario creado correctamente')</script>");
                             }else{
                             
-                            con.insertar("INSERT INTO tb_usuario (F_IdUsu, F_Usu, F_Pass, F_Nombre, F_Apellido, F_ApellidoM, F_Status, F_TipUsu, F_Juris, F_Correo, F_Area, F_Proyecto, F_FecMod) VALUES(0,'" + Usu + "','" + Password + "','" + Usu + "','" + Concat + "','" + ApellidoM + "','A','" + TipUsu + "','" + Juris + "','" + Correo + "','" + (String) sesion.getAttribute("Area") + "','" + Proyecto + "',CURDATE());");
+                            con.insertar("INSERT INTO tb_usuarios (F_Acceso, F_Usu, F_Pass, F_Nombre, F_Apellido, F_ApellidoM, F_Status, F_TipUsu, F_Juris, F_Correo, F_Area, F_Proyecto, F_FecMod) VALUES('ALMACEN','" + Usu + "','" + Password + "','" + Usu + "','" + Concat + "','" + ApellidoM + "','A','" + TipUsu + "','" + Juris + "','" + Correo + "','" + (String) sesion.getAttribute("Area") + "','" + Proyecto + "',CURDATE());");
                             out.println("<script>alert('Usuario creado correctamente')</script>");
                             }
                             correo.NuevoUsuario(Correo, Usu, pswd);

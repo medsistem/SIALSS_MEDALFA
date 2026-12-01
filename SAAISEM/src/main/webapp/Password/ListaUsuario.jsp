@@ -77,6 +77,7 @@
                         <thead>
                             <tr>
                                 <th>Id</th>
+                                <th>Acceso</th>
                                 <th>Nombre</th>
                                 <th>Sts</th>
                                 <th>Acciones</th>
@@ -86,8 +87,9 @@
                             <c:forEach items="${listaUsuario}" var="detalle">
                             <tr>
                                 <td class="idusu"><c:out value="${detalle.id}" /></td>
+                                <td><c:out value="${detalle.acceso}" /></td>
                                 <td class="nombre"><c:out value="${detalle.nombre}" />&nbsp;<c:out value="${detalle.apaterno}" />&nbsp;<c:out value="${detalle.amaterno}" /></td>
-                                <td class="sts"><c:out value="${detalle.sts}" /></td>
+                                <td class="sts"><c:out value="${detalle.stsDescripcion}" /></td>
                                 <td>
                                     <a href="EditaPassword?Id=${detalle.id}&action=Modifica" class="btn btn-info glyphicon glyphicon-pencil" title="Modificar Password"></a>                                    
                             

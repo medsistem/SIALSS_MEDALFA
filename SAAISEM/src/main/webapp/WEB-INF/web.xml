@@ -9,10 +9,6 @@
         <servlet-class>servlets.Altas</servlet-class>
     </servlet>
     <servlet>
-        <servlet-name>Altas_handheld</servlet-name>
-        <servlet-class>servlets.Altas_handheld</servlet-class>
-    </servlet>
-    <servlet>
         <servlet-name>Nuevo</servlet-name>
         <servlet-class>servlets.Nuevo</servlet-class>
     </servlet>
@@ -77,10 +73,6 @@
         <servlet-class>ISEM.CapturaPedidosCosto</servlet-class>
     </servlet>
     <servlet>
-        <servlet-name>CompraAutomatica</servlet-name>
-        <servlet-class>ISEM.CompraAutomatica</servlet-class>
-    </servlet>
-    <servlet>
         <servlet-name>Correo</servlet-name>
         <servlet-class>Correo.Correo</servlet-class>
     </servlet>
@@ -133,10 +125,6 @@
         <servlet-class>Inventario.JQIngresos</servlet-class>
     </servlet>
     <servlet>
-        <servlet-name>DescargaReqRural</servlet-name>
-        <servlet-class>Facturacion.DescargaReqRural</servlet-class>
-    </servlet>
-    <servlet>
         <servlet-name>Rutas</servlet-name>
         <servlet-class>Operaciones.Rutas</servlet-class>
     </servlet>
@@ -153,14 +141,6 @@
         <servlet-class>CatalogoISEM.CargaInsumoServlet</servlet-class>
     </servlet>
     <servlet>
-        <servlet-name>CargaUnidadesServlet</servlet-name>
-        <servlet-class>CatalogoISEM.CargaUnidadesServlet</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>FileUploadLocalidad</servlet-name>
-        <servlet-class>CatalogoISEM.FileUploadLocalidad</servlet-class>
-    </servlet>
-    <servlet>
         <servlet-name>FileUploadMunicipio</servlet-name>
         <servlet-class>CatalogoISEM.FileUploadMunicipio</servlet-class>
     </servlet>
@@ -171,10 +151,6 @@
     <servlet>
         <servlet-name>FileUploadRegion</servlet-name>
         <servlet-class>CatalogoISEM.FileUploadRegion</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>FileUploadDoctores</servlet-name>
-        <servlet-class>CatalogoISEM.FileUploadDoctores</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>LeerLocalidad</servlet-name>
@@ -197,16 +173,8 @@
         <servlet-class>CatalogoISEM.LeerMunicipio</servlet-class>
     </servlet>
     <servlet>
-        <servlet-name>CargaDoctores</servlet-name>
-        <servlet-class>CatalogoISEM.CargaDoctores</servlet-class>
-    </servlet>
-    <servlet>
         <servlet-name>CargaJurisdiccion</servlet-name>
         <servlet-class>CatalogoISEM.CargaJurisdiccion</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>CargaLocalidad</servlet-name>
-        <servlet-class>CatalogoISEM.CargaLocalidad</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>CargaMunicipio</servlet-name>
@@ -273,20 +241,8 @@
         <servlet-class>ExportarTxt.ExporTxtFarm</servlet-class>
     </servlet>
     <servlet>
-        <servlet-name>ExporTxtIs</servlet-name>
-        <servlet-class>ExportarTxt.ExporTxtIs</servlet-class>
-    </servlet>
-    <servlet>
         <servlet-name>ExporTxtIsFarm</servlet-name>
         <servlet-class>ExportarTxt.ExporTxtIsFarm</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>ExportMedico</servlet-name>
-        <servlet-class>ExportarTxt.ExportMedico</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>LogTxt</servlet-name>
-        <servlet-class>ExportarTxt.LogTxt</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>Caratula</servlet-name>
@@ -301,56 +257,12 @@
         <servlet-class>ReportesPuntos.FacturaPromeStock</servlet-class>
     </servlet>
     <servlet>
-        <servlet-name>RelacionaFact</servlet-name>
-        <servlet-class>ReportesPuntos.RelacionaFact</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>ReporteGlobaLote</servlet-name>
-        <servlet-class>ReportesPuntos.ReporteGlobaLote</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>Requerimiento</servlet-name>
-        <servlet-class>ReportesPuntos.Requerimiento</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>ReporteadorTxt</servlet-name>
-        <servlet-class>ReportesPuntos.ReporteadorTxt</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>ReporteSecuencialFarm</servlet-name>
-        <servlet-class>ReportesPuntos.ReporteSecuencialFarm</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>ReporteSecuencial</servlet-name>
-        <servlet-class>ReportesPuntos.ReporteSecuencial</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>ReporteImprimeAuto</servlet-name>
-        <servlet-class>ReportesPuntos.ReporteImprimeAuto</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>ReporteImprime</servlet-name>
-        <servlet-class>ReportesPuntos.ReporteImprime</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>ReporteGlobalFarm</servlet-name>
-        <servlet-class>ReportesPuntos.ReporteGlobalFarm</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>ReporteGlobal</servlet-name>
-        <servlet-class>ReportesPuntos.ReporteGlobal</servlet-class>
-    </servlet>
-    <servlet>
         <servlet-name>AbastoGNKLite</servlet-name>
         <servlet-class>Abastos.AbastoGNKLite</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>AbastoGNKLitExport</servlet-name>
         <servlet-class>Abastos.AbastoGNKLitExport</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>ReporteadorTxt2</servlet-name>
-        <servlet-class>ReportesPuntos.ReporteadorTxt2</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>ImprimeFolios</servlet-name>
@@ -373,16 +285,8 @@
         <servlet-class>CancelarSecuencial.ReactivarSecuencial</servlet-class>
     </servlet>
     <servlet>
-        <servlet-name>ActualizaTxt</servlet-name>
-        <servlet-class>ReportesPuntos.ActualizaTxt</servlet-class>
-    </servlet>
-    <servlet>
         <servlet-name>ReconstruirExist</servlet-name>
         <servlet-class>Facturacion.ReconstruirExist</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>Reporteador</servlet-name>
-        <servlet-class>ReportesPuntos.Reporteador</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>DevolucionGlobal</servlet-name>
@@ -435,10 +339,6 @@
     <servlet>
         <servlet-name>BajaInv</servlet-name>
         <servlet-class>MovInv.BajaInv</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>CargaExcelInv</servlet-name>
-        <servlet-class>in.co.sneh.controller.CargaExcelInv</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>CorreoModiPass</servlet-name>
@@ -509,10 +409,6 @@
         <url-pattern>/SubeRutasServlet</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>CargaUnidadesServlet</servlet-name>
-        <url-pattern>/facturacion/CargaUnidadesServlet</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
         <servlet-name>SubeOrdenSapServlet</servlet-name>
         <url-pattern>/SubeOrdenSapServlet</url-pattern>
     </servlet-mapping>
@@ -523,10 +419,6 @@
     <servlet-mapping>
         <servlet-name>Altas</servlet-name>
         <url-pattern>/Altas</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>Altas_handheld</servlet-name>
-        <url-pattern>/Altas_handheld</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>Nuevo</servlet-name>
@@ -585,10 +477,6 @@
         <url-pattern>/CapturaPedidosCosto</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>CompraAutomatica</servlet-name>
-        <url-pattern>/CompraAutomatica</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
         <servlet-name>Correo</servlet-name>
         <url-pattern>/Correo</url-pattern>
     </servlet-mapping>
@@ -641,20 +529,12 @@
         <url-pattern>/JQIngresos</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>DescargaReqRural</servlet-name>
-        <url-pattern>/DescargaReqRural</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
         <servlet-name>Rutas</servlet-name>
         <url-pattern>/Rutas</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>CargaInsumoServlet</servlet-name>
         <url-pattern>/facturacion/CargaInsumoServlet</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>FileUploadLocalidad</servlet-name>
-        <url-pattern>/FileUploadLocalidad</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>FileUploadMunicipio</servlet-name>
@@ -667,10 +547,6 @@
     <servlet-mapping>
         <servlet-name>FileUploadRegion</servlet-name>
         <url-pattern>/FileUploadRegion</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>FileUploadDoctores</servlet-name>
-        <url-pattern>/FileUploadDoctores</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>LeerLocalidad</servlet-name>
@@ -693,16 +569,8 @@
         <url-pattern>/LeerMunicipio</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>CargaDoctores</servlet-name>
-        <url-pattern>/CargaDoctores</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
         <servlet-name>CargaJurisdiccion</servlet-name>
         <url-pattern>/CargaJurisdiccion</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>CargaLocalidad</servlet-name>
-        <url-pattern>/CargaLocalidad</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>CargaMunicipio</servlet-name>
@@ -769,20 +637,8 @@
         <url-pattern>/ExporTxtFarm</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>ExporTxtIs</servlet-name>
-        <url-pattern>/ExporTxtIs</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
         <servlet-name>ExporTxtIsFarm</servlet-name>
         <url-pattern>/ExporTxtIsFarm</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>ExportMedico</servlet-name>
-        <url-pattern>/ExportMedico</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>LogTxt</servlet-name>
-        <url-pattern>/LogTxt</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>Caratula</servlet-name>
@@ -797,56 +653,12 @@
         <url-pattern>/FacturaPromeStock</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>RelacionaFact</servlet-name>
-        <url-pattern>/RelacionaFact</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>ReporteGlobaLote</servlet-name>
-        <url-pattern>/ReporteGlobaLote</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>Requerimiento</servlet-name>
-        <url-pattern>/Requerimiento</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>ReporteadorTxt</servlet-name>
-        <url-pattern>/ReporteadorTxt</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>ReporteSecuencialFarm</servlet-name>
-        <url-pattern>/ReporteSecuencialFarm</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>ReporteSecuencial</servlet-name>
-        <url-pattern>/ReporteSecuencial</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>ReporteImprimeAuto</servlet-name>
-        <url-pattern>/ReporteImprimeAuto</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>ReporteImprime</servlet-name>
-        <url-pattern>/ReporteImprime</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>ReporteGlobalFarm</servlet-name>
-        <url-pattern>/ReporteGlobalFarm</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>ReporteGlobal</servlet-name>
-        <url-pattern>/ReporteGlobal</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
         <servlet-name>AbastoGNKLite</servlet-name>
         <url-pattern>/AbastoGNKLite</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>AbastoGNKLitExport</servlet-name>
         <url-pattern>/AbastoGNKLitExport</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>ReporteadorTxt2</servlet-name>
-        <url-pattern>/ReporteadorTxt2</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>ImprimeFolios</servlet-name>
@@ -869,16 +681,8 @@
         <url-pattern>/ReactivarSecuencial</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>ActualizaTxt</servlet-name>
-        <url-pattern>/ActualizaTxt</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
         <servlet-name>ReconstruirExist</servlet-name>
         <url-pattern>/ReconstruirExist</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>Reporteador</servlet-name>
-        <url-pattern>/Reporteador</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>DevolucionGlobal</servlet-name>
@@ -931,10 +735,6 @@
     <servlet-mapping>
         <servlet-name>BajaInv</servlet-name>
         <url-pattern>/BajaInv</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>CargaExcelInv</servlet-name>
-        <url-pattern>/CargaExcelInv</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>CorreoModiPass</servlet-name>

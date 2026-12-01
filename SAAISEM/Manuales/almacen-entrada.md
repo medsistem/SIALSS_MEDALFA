@@ -93,7 +93,8 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 3. Busca el producto por **C.B**, **CLAVE** o **Descripción**.
 4. Captura **Código de Barras** (y su confirmación), **Lote** y **Caducidad** (día, mes, año; y su confirmación).
 5. Captura el empaque (Tarimas, Cajas x Tarima, Piezas x Caja, Resto, Factor de Empaque) y confírmalo.
-6. Escribe **Observaciones** si hace falta y guarda la captura.
+6. Revisa el **Estado del lote**: entra como **VIGENTE**; cámbialo solo si el lote llega en otro estado (por ejemplo **CUARENTENA** o **PRÓXIMO A CADUCAR**).
+7. Escribe **Observaciones** si hace falta y guarda la captura.
 
 **Campos:**
 
@@ -109,6 +110,7 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 | Lote | Lote del producto | Sí |
 | Caducidad y Confirmar Caducidad | Día, mes y año, dos veces | Sí |
 | Tarimas, Cajas x Tarima, Piezas x Caja, Resto, Factor de Empaque | Empaque, con confirmación | Sí |
+| Estado del lote | VIGENTE por defecto; se puede elegir otro estado de medicamento | No |
 | Observaciones | Comentarios | No |
 
 **Mensajes y errores frecuentes:**
@@ -148,6 +150,7 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 | Modelo | Elige el modelo; si no está, elige "Otra (escribir)" y captura el modelo nuevo (hasta 80 caracteres) | No |
 | Categoría | Texto libre, con sugerencias de las ya usadas (hasta 80 caracteres) | No |
 | Condición | Nuevo, Usado, Reacondicionado o Dañado | No |
+| Estado del lote | DISPONIBLE por defecto; también OPERATIVO, MANTENIMIENTO, DAÑADO, OBSOLETO, EN TRÁMITE, CANCELADO o REVOCADO | No |
 | No. de serie / Lote | Con una pieza se llama **No. de serie**; con varias, **Lote** (hasta 30 caracteres). Si lo dejas vacío, se usa el código de barras | No |
 | Código de barras | Código del equipo, o da clic en **Generar CB** para que el sistema lo genere. Si lo dejas vacío, se genera uno al guardar | No |
 | Costo | Costo del equipo, número sin signo negativo | No |
@@ -193,7 +196,7 @@ Los campos de empaque aceptan números enteros de 0 a 9,999,999. El **Total de l
 - "Su sesión terminó o no es de Almacén. Vuelva a iniciar sesión.": entra de nuevo al sistema.
 - Si el guardado falla, el mensaje explica qué dato falló (por ejemplo, "Un dato es más largo de lo que admite el sistema: el lote o número de serie (hasta 30 caracteres)"), indica que no se guardó ningún cambio y da una referencia para avisar a sistemas si el problema sigue.
 
-**Notas:** Con una sola pieza no se permite repetir la serie de un equipo que ya tiene existencia; con varias piezas se captura un lote y esa validación de serie no aplica. El código de barras no se puede repetir. Los formatos son los mismos de **Reimpresión de compras**. Abajo de la pantalla aparece la tabla **Últimas entradas de equipos** (Fecha, Clave, Equipo, Serie, CB, Marca, Modelo, Categoría, Condición, Costo, Piezas, Ubicación, Folio y Formatos). En **Formatos** de cada renglón están los vínculos **Acuse**, **Tarimas C**, **Tarimas A** y **Cajas**; si el renglón es una entrada anterior sin compra, dice "Sin compra".
+**Notas:** Con una sola pieza no se permite repetir la serie de un equipo que ya tiene existencia; con varias piezas se captura un lote y esa validación de serie no aplica. El código de barras no se puede repetir. Los formatos son los mismos de **Reimpresión de compras**. Abajo de la pantalla aparece la tabla **Últimas entradas de equipos** (Fecha, Clave, Equipo, Serie, CB, Marca, Modelo, Categoría, Condición, Estado, Costo, Piezas, Ubicación, Folio y Formatos). En **Formatos** de cada renglón están los vínculos **Acuse**, **Tarimas C**, **Tarimas A** y **Cajas**; si el renglón es una entrada anterior sin compra, dice "Sin compra".
 
 ## Verificar OC (ORI)
 
@@ -205,8 +208,8 @@ Los campos de empaque aceptan números enteros de 0 a 9,999,999. El **Total de l
 
 **Paso a paso:**
 1. En **Elegir Remisión** selecciona la remisión (se muestra proveedor, orden de compra, remisión y origen). Aparecen el folio, la remisión, el proveedor y la fecha y hora de entrega.
-2. Revisa la tabla **Validación Recibo** (Remisión, Clave, Descripción, Origen, Lote, Cantidad, Costo U, IVA, Importe, Caducidad, Marca, Nombre Comercial). Si necesitas el detalle en archivo, da clic en **Exportar**.
-3. Si hay un error, da clic en **Editar** en el renglón, corrige los datos en la ventana y da clic en **Guardar** (o en **Cancelar** para salir sin cambios).
+2. Revisa la tabla **Validación Recibo** (Remisión, Clave, Descripción, Origen, Lote, Cantidad, Costo U, IVA, Importe, Caducidad, Estado del lote, Marca, Nombre Comercial). Si necesitas el detalle en archivo, da clic en **Exportar**.
+3. Si hay un error, da clic en **Editar** en el renglón, corrige los datos en la ventana (incluido el **Estado del lote**) y da clic en **Guardar** (o en **Cancelar** para salir sin cambios).
 4. En **Elegir Ubicacion** selecciona la ubicación donde se guardará la mercancía.
 5. Da clic en el botón de palomita (**Validar**) del renglón para validar solo ese renglón, o en **Confirmar Remisión** para validar toda la remisión. Confirma en el aviso que aparece.
 6. Si la remisión no procede, da clic en **Cancelar Remisión** y confirma.
@@ -219,6 +222,7 @@ Los campos de empaque aceptan números enteros de 0 a 9,999,999. El **Total de l
 | Elegir Ubicacion | Ubicación de destino de la mercancía | Sí, para validar |
 | Lote | Lote corregido | Sí |
 | Caducidad | Fecha de caducidad | Sí |
+| Estado del lote | El que se capturó en la entrada (VIGENTE por defecto); el lote se crea con este estado | No |
 | Código de Barras | Código de barras del producto | Sí |
 | Orden de Suministro | Orden de suministro; solo se habilita en los orígenes que la piden | Según el origen |
 | Carta Canje | Solo se habilita en insumos controlados con caducidad menor a un año | Solo en ese caso |

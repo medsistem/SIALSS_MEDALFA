@@ -171,7 +171,7 @@ public static String BUSCA_UNIDADFACTURA2FOLIO2Controlado = "SELECT f.F_ClaPro, 
 
     public final String ACTUALIZA_INDICELOTE = "update tb_indice set F_IndLote=?;";
 
-    public final String INSERTAR_NUEVOLOTE = "INSERT INTO tb_lote VALUES(0,?,'S/L','2015-01-01','0',?,'900000000','SINUBICACION','2013-01-01','111','10372',?,'900000000','131',?)";
+    public final String INSERTAR_NUEVOLOTE = "INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES(0,?,'S/L','2015-01-01','0',?,'900000000','SINUBICACION','2013-01-01','111','10372',?,'900000000','131',?)";
 
     public static String BUSCA_UNIDADES = "SELECT U.F_ClaUni FROM tb_unireq U INNER JOIN tb_medica M ON U.F_ClaPro=M.F_ClaPro WHERE F_ClaUni IN (%s) and F_Status='0' and F_Solicitado!=0 AND M.F_StsPro='A' AND F_N%d='1' GROUP BY U.F_ClaUni order by U.F_ClaUni ASC;";
 
@@ -228,11 +228,11 @@ public static String BUSCA_UNIDADFACTURA2FOLIO2Controlado = "SELECT f.F_ClaPro, 
     //////////////// GENERAR ABASTO WEB  ////////////////  
     public static String DatosAbasto = "SELECT F.F_ClaCli, F.F_Proyecto, F.F_ClaDoc, LTRIM(RTRIM(F.F_ClaPro)), M.F_DesPro, LTRIM(RTRIM(L.F_ClaLot)), DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(F.F_CantSur), L.F_Origen, SUBSTR(L.F_Cb, 1, 13) AS F_Cb, NOW(), CASE WHEN ORI.F_DesOri LIKE 'SC%' THEN '2' WHEN ORI.F_TipOri = 'AR' THEN '1' ELSE '0' END AS ORIGEN, F.F_Lote as LOTE FROM tb_factura F INNER JOIN tb_lote L ON F.F_Lote = L.F_FolLot AND F.F_ClaPro = L.F_ClaPro AND F.F_Ubicacion = L.F_Ubica INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen ORI ON ORI.F_ClaOri = L.F_Origen WHERE F.F_Proyecto = ? AND F_ClaDoc = ? AND F_CantSur > 0 AND F_StsFact = 'A' GROUP BY F.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen;";
 
-    public final String InsertAbasto = "INSERT INTO tb_abastoweb VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0,?);";
+    public final String InsertAbasto = "INSERT INTO tb_abastos VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0,?);";
 
     public static String DatosAbastoByFacturaId = "SELECT F.F_ClaCli, F.F_Proyecto, F.F_ClaDoc, LTRIM(RTRIM(F.F_ClaPro)), M.F_DesPro, LTRIM(RTRIM(L.F_ClaLot)), DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(F.F_CantSur), L.F_Origen, SUBSTR(L.F_Cb, 1, 13) AS F_Cb, NOW(), CASE WHEN ORI.F_DesOri LIKE 'SC%' THEN '2' WHEN ORI.F_TipOri = 'AR' THEN '1' ELSE '0' END AS ORIGEN,F.F_Lote as LOTE FROM tb_factura F INNER JOIN tb_lote L ON F.F_Lote = L.F_FolLot AND F.F_ClaPro = L.F_ClaPro AND F.F_Ubicacion = L.F_Ubica INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen ORI ON ORI.F_ClaOri = L.F_Origen WHERE F.F_IdFact = ? GROUP BY F.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen;";
 
-//    public final String InsertAbasto = "INSERT INTO tb_abastoweb VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0);";
+//    public final String InsertAbasto = "INSERT INTO tb_abastos VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0);";
     //public static String BUSCA_UNIDADFACTURA2FOLIO = "SELECT IFNULL(CRL.CantSurCRL, 0) AS CantSurCRL, IFNULL(CR.CantSurCR, 0) AS CantSurCR, IFNULL(RF.CantSurRF, 0) AS CantSurRF, F_Obs FROM tb_facturatemp F LEFT JOIN ( SELECT F_ClaCli, SUM(F_CantSur) AS CantSurCR FROM tb_facturatemp f INNER JOIN tb_lote l ON f.F_ClaPro = l.F_ClaPro AND f.F_Lote = l.F_FolLot AND f.F_Ubicacion = l.F_Ubica WHERE F_ClaCli = ? AND F_CantSur > 0 AND (f.F_Ubicacion LIKE '%CONTROLADO%' AND f.F_ClaPro IN (SELECT F_ClaPro FROM tb_controlados)) AND F_User = ? ) AS CR ON F.F_ClaCli = CR.F_ClaCli LEFT JOIN ( SELECT F_ClaCli, SUM(F_CantSur) AS CantSurCRL FROM tb_facturatemp f INNER JOIN tb_lote l ON f.F_ClaPro = l.F_ClaPro AND f.F_Lote = l.F_FolLot AND f.F_Ubicacion = l.F_Ubica WHERE F_ClaCli = ? AND F_User = ? AND F_CantSur > 0  AND f.F_Ubicacion NOT LIKE '%REDFRIA%') AS CRL ON F.F_ClaCli = CRL.F_ClaCli left join (SELECT F_ClaCli, SUM(F_CantSur) AS CantSurRF FROM tb_facturatemp f INNER JOIN tb_lote l ON f.F_ClaPro = l.F_ClaPro AND f.F_Lote = l.F_FolLot AND f.F_Ubicacion = l.F_Ubica WHERE F_ClaCli = ? AND F_User = ? AND F_CantSur > 0 AND f.F_Ubicacion LIKE '%REDFRIA%') AS RF ON F.F_ClaCli = RF.F_ClaCli WHERE f.F_ClaCli = ? AND F_User = ? GROUP BY F.F_ClaCli;";
 
     /*CAMBIOS PARA SALIDA 2024*/

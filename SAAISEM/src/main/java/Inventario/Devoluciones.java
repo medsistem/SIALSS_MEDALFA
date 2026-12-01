@@ -109,7 +109,7 @@ public class Devoluciones extends HttpServlet {
                     if (F_FolLot.equals("")) {
                         F_Ubica = "NUEVA";
                         F_FolLot = devuelveIndLote() + "";
-                        con.insertar("insert into tb_lote values (0,'" + ClaPro + "','" + request.getParameter("F_ClaLot") + "','" + request.getParameter("F_FecCad") + "','" + cant + "','" + F_FolLot + "','" + Provee + "','" + F_Ubica + "','" + Fecfab + "','" + F_Cb + "','" + F_ClaMar + "') ");
+                        con.insertar("insert into tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar) values (0,'" + ClaPro + "','" + request.getParameter("F_ClaLot") + "','" + request.getParameter("F_FecCad") + "','" + cant + "','" + F_FolLot + "','" + Provee + "','" + F_Ubica + "','" + Fecfab + "','" + F_Cb + "','" + F_ClaMar + "') ");
                     } else {
                         con.insertar("update tb_lote set F_ExiLot = '" + (-ncant) + "' where F_IdLote = '" + F_IdLote + "' ");
                     }

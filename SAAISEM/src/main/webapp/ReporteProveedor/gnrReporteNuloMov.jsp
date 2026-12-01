@@ -77,11 +77,7 @@
                                     con.conectar();
 
                                     ResultSet rset = null;
-                                    String Ubicaciones = "";
-                                    rset = con.consulta("SELECT F_ClaUbi FROM tb_ubicanomostrar;");
-                                    if (rset.next()) {
-                                        Ubicaciones = rset.getString(1);
-                                    }
+                                    String Ubicaciones = com.gnk.impl.UbicacionesNoMostrar.NO_MOSTRAR; // antes: tabla tb_ubicanomostrar
 
                                     rset = con.consulta("SELECT P.F_DesProy, L.F_ClaPro, MD.F_DesPro, IFNULL(ME.F_CantMov, 0) AS COMPRA, IFNULL(F.F_CantReq, 0) AS REQ, SUM(L.F_ExiLot) AS F_ExiLot, M.F_ProMov, MD.F_NomGen FROM tb_lote L LEFT JOIN ( SELECT F_ProMov FROM tb_movinv WHERE F_ConMov BETWEEN 51 AND 100 GROUP BY F_ProMov ) AS M ON L.F_ClaPro = M.F_ProMov LEFT JOIN ( SELECT F_ProMov, SUM(F_CantMov) AS F_CantMov FROM tb_movinv WHERE F_ConMov = 1 GROUP BY F_ProMov ) AS ME ON L.F_ClaPro = ME.F_ProMov LEFT JOIN ( SELECT F_ClaPro, SUM(F_CantReq) AS F_CantReq FROM tb_factura WHERE F_StsFact = 'A' GROUP BY F_ClaPro ) AS F ON L.F_ClaPro = F.F_ClaPro INNER JOIN tb_medica MD ON L.F_ClaPro = MD.F_ClaPro INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id WHERE L.F_ClaLot != 'X' AND L.F_Ubica NOT IN (" + Ubicaciones + ") GROUP BY L.F_ClaPro HAVING M.F_ProMov IS NULL ORDER BY L.F_ClaPro + 0;");
 
@@ -133,11 +129,7 @@
 
                                     ResultSet rset = null;
 
-                                    String Ubicaciones = "";
-                                    rset = con.consulta("SELECT F_ClaUbi FROM tb_ubicanomostrar;");
-                                    if (rset.next()) {
-                                        Ubicaciones = rset.getString(1);
-                                    }
+                                    String Ubicaciones = com.gnk.impl.UbicacionesNoMostrar.NO_MOSTRAR; // antes: tabla tb_ubicanomostrar
 
                                     rset = con.consulta("SELECT P.F_DesProy, F_ProMov, MD.F_DesPro, SUM(F_CantMov) AS F_CantMov, F.F_CantReq, L.ExiLot, ROUND(((F.F_CantReq / SUM(F_CantMov)) * 100 ), 2 ) AS PORC FROM tb_movinv M INNER JOIN ( SELECT F_ClaPro, F_Proyecto, SUM(F_ExiLot) AS ExiLot FROM tb_lote WHERE F_Ubica NOT IN (" + Ubicaciones + ") GROUP BY F_ClaPro HAVING ExiLot > 0 ) AS L ON M.F_ProMov = L.F_ClaPro INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id INNER JOIN tb_medica MD ON M.F_ProMov = MD.F_ClaPro INNER JOIN ( SELECT F_ClaPro, SUM(F_CantReq) AS F_CantReq FROM tb_factura WHERE F_StsFact = 'A' GROUP BY F_ClaPro ) AS F ON M.F_ProMov = F.F_ClaPro WHERE M.F_ConMov = 1 GROUP BY F_ProMov HAVING PORC <= 10 ORDER BY PORC ASC;");
 

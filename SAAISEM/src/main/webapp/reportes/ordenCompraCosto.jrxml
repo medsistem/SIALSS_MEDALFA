@@ -61,8 +61,8 @@ FROM
 	INNER JOIN tb_prove_entrega p2 ON o.F_UniMed = p2.F_ClaProve
 	INNER JOIN tb_medica m ON o.F_Clave = m.F_ClaPro
 	INNER JOIN tb_proyectos w ON o.F_Proyecto = w.F_Id
-	LEFT JOIN tb_usuariocompra uc ON uc.F_IdUsu = o.F_IdUsu
-	LEFT JOIN tb_usuario u ON u.F_IdUsu = o.F_IdUsu
+	LEFT JOIN tb_usuarios uc ON uc.F_IdUsu = o.F_IdUsu
+	LEFT JOIN tb_usuarios u ON u.F_IdUsu = o.F_IdUsu
 	INNER JOIN tb_tipo_moneda tm ON o.F_Tipo = tm.Id_Moneda
 	INNER JOIN tb_cfdi cdi ON o.F_CDI = cdi.id_CFDI
 WHERE

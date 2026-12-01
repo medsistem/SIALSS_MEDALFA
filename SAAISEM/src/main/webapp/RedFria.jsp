@@ -126,7 +126,6 @@
                                     <th>Punto de Entrega</th>
                                     <th>Estatus</th>
                                     <th>Fec Ent</th>
-                                    <th>Folio</th>           
                                 </tr>
                             </thead>
                             <tbody>
@@ -149,12 +148,6 @@
                                     <td><%=rset.getString(2)%> - <%=rset.getString(3)%></td>
                                     <td><%=rset.getString("F_StsFact")%></td>
                                     <td><%=rset.getString("F_FecEnt")%></td>
-                                    <td>
-                                        <form action="RedFriaReporte" method="post">
-                                            <input class="hidden" name="fol_gnkl" value="<%=rset.getString(1)%>">
-                                            <button class="btn btn-block btn-success" name="accion" value="ModiRed"><span class="glyphicon glyphicon-arrow-down"></span></button>
-                                        </form>
-                                    </td>
 
                                 </tr>
                                 <%

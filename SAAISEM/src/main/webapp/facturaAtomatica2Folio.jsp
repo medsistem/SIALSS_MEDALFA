@@ -50,7 +50,7 @@
     String UsuaJuris = "";
     try {
         con.conectar();
-        ResultSet rset = con.consulta("select F_Juris from tb_usuario where F_Usu = '" + usua + "'");
+        ResultSet rset = con.consulta("select F_Juris from tb_usuarios where F_Acceso='ALMACEN' AND F_Usu = '" + usua + "'");
         while (rset.next()) {
             UsuaJuris = rset.getString("F_Juris");
         }
@@ -214,11 +214,7 @@ System.out.println(FechaHoy);
                                 String F_NomCli = "", F_Fecha = "", UbicaDesc2 = "", FechaExc = "";
                                 int F_PiezasReq = 0, TotalSur = 0, UbicaModu2 = 0, uniex = 0;
 
-                                ResultSet rsetuniex = con.consulta("SELECT COUNT(*), uae.FechaSurtido FROM tb_uniatnexclu uae WHERE uae.Clacli BETWEEN '" + Unidad1 + "' AND '" + Unidad2 + "' AND uae.StsClaCli = 1;  ");
-                                while (rsetuniex.next()) {
-                                    FechaExc = rsetuniex.getString(2);
-                                    uniex = rsetuniex.getInt(1);
-                                }
+                                // Ya no hay unidades con fecha de surtido exclusiva (tabla tb_uniatnexclu, vacía, eliminada): uniex = 0.
                                 
                                 System.out.println("siaqui:" +FechaExc+ " "+ uniex + " "+FechaHoy);
 

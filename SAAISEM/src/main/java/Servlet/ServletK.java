@@ -134,7 +134,7 @@ public class ServletK extends HttpServlet {
 
             switch (ban) {
                 case 1:
-                    Query = "SELECT F_Usu,F_Nombre,F_TipUsu FROM tb_usuario WHERE F_Usu='" + Usuario + "' AND F_Pass=PASSWORD('" + Pass + "') AND F_Status='A'";
+                    Query = "SELECT F_Usu,F_Nombre,F_TipUsu FROM tb_usuarios WHERE F_Acceso = 'ALMACEN' AND F_Usu='" + Usuario + "' AND F_Pass=PASSWORD('" + Pass + "') AND F_Status='A'";
                     System.out.println(Query);
                     Consultas = ObjMySQL.consulta(Query);
                     if (Consultas.next()) {
@@ -300,7 +300,7 @@ public class ServletK extends HttpServlet {
 
                     } else {
                         System.out.println(Diferencia + "/" + Folio + "/" + Ubinew + "/" + CantidadM);
-                        ObjMySQL.actualizar("insert into tb_lote values(0,'" + Clave + "','" + Lote + "','" + Caducidad + "','" + CantidadM + "','" + Folio + "','" + Org + "','" + Ubinew + "','" + Fabricacion + "','" + CB + "','" + Marca + "')");
+                        ObjMySQL.actualizar("insert into tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar) values(0,'" + Clave + "','" + Lote + "','" + Caducidad + "','" + CantidadM + "','" + Folio + "','" + Org + "','" + Ubinew + "','" + Fabricacion + "','" + CB + "','" + Marca + "')");
 
                         QueryDatos = "select F_ExiLot as EXI,F_IdLote from tb_lote where F_FolLot='" + Folio + "' AND F_Ubica='" + Ubinew + "'";
                         Consulta = ObjMySQL.consulta(QueryDatos);
@@ -523,7 +523,7 @@ public class ServletK extends HttpServlet {
                             ObjMySQL.actualizar("INSERT INTO tb_movinv values(0,curdate(),'0','2','" + Clave + "','" + RestoM + "','" + Costo + "','" + MontoT + "','1','" + FolioL + "','" + Ubinew + "','" + Provee + "',CURTIME(),'" + sesion.getAttribute("nombre") + "','')");
                             out.println(Resultado);
                         } else {
-                            ObjMySQL.actualizar("INSERT INTO tb_lote VALUES (0,'" + Clave + "','" + Lote + "','" + Caducidad + "','" + RestoM + "','" + FolioL + "','" + Provee + "','" + Ubinew + "','" + Fabricacion + "','" + CBM + "','" + MarcaM + "')");
+                            ObjMySQL.actualizar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar) VALUES (0,'" + Clave + "','" + Lote + "','" + Caducidad + "','" + RestoM + "','" + FolioL + "','" + Provee + "','" + Ubinew + "','" + Fabricacion + "','" + CBM + "','" + MarcaM + "')");
                             ObjMySQL.actualizar("INSERT INTO tb_movinv values(0,curdate(),'0','2','" + Clave + "','" + RestoM + "','" + Costo + "','" + MontoT + "','1','" + FolioL + "','" + Ubinew + "','" + Provee + "',CURTIME(),'" + sesion.getAttribute("nombre") + "','')");
                         }
                     } else {
@@ -534,7 +534,7 @@ public class ServletK extends HttpServlet {
                         }
                         FolioLote = FolioL + 1;
                         ObjMySQL.actualizar("update tb_indice set F_IndLote='" + FolioLote + "'");
-                        ObjMySQL.actualizar("INSERT INTO tb_lote VALUES (0,'" + Clave + "','" + Lote + "','" + Caducidad + "','" + RestoM + "','" + FolioL + "','" + Provee + "','" + Ubinew + "','" + Fabricacion + "','" + CBM + "','" + MarcaM + "')");
+                        ObjMySQL.actualizar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar) VALUES (0,'" + Clave + "','" + Lote + "','" + Caducidad + "','" + RestoM + "','" + FolioL + "','" + Provee + "','" + Ubinew + "','" + Fabricacion + "','" + CBM + "','" + MarcaM + "')");
                         ObjMySQL.actualizar("INSERT INTO tb_movinv values(0,curdate(),'0','2','" + Clave + "','" + RestoM + "','" + Costo + "','" + MontoT + "','1','" + FolioL + "','" + Ubinew + "','" + Provee + "',CURTIME(),'" + sesion.getAttribute("nombre") + "','')");
 
                     }
@@ -603,7 +603,7 @@ public class ServletK extends HttpServlet {
                 case 13:
                     String usuariomodifica2 = (String) Session.getAttribute("nombre");
                     System.out.println(usuariomodifica2);
-                    QueryDatos = "select F_Usu, F_nombre, F_Status, F_TipUsu from tb_usuario where F_Usu = '" + Nombren + "' and F_Pass = MD5('" + Passn + "' ) and f_tipusu='6'";
+                    QueryDatos = "select F_Usu, F_nombre, F_Status, F_TipUsu from tb_usuarios where F_Acceso = 'ALMACEN' and F_Usu = '" + Nombren + "' and F_Pass = MD5('" + Passn + "' ) and f_tipusu='6'";
                     Consulta = ObjMySQL.consulta(QueryDatos);
                     if (Consulta.next()) {
                         banusu = 1;

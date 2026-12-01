@@ -104,7 +104,7 @@ public class AbasteceModula extends HttpServlet {
                                 con.insertar("update tb_lote set F_ExiLot = '" + (CantAnterior + cantMod) + "' where F_IdLote = '" + idLoteMod + "'");
                             } else {
                                 //SI no existe
-                                con.insertar("insert into tb_lote values (0,'" + ClaPro + "','" + ClaLot + "','" + FecCad + "','" + (cantMod) + "','" + objDev.devuelveIndLote() + "','" + Provee + "','MODULA','" + FecFab + "','" + CB + "','" + Marca + "')");
+                                con.insertar("insert into tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar) values (0,'" + ClaPro + "','" + ClaLot + "','" + FecCad + "','" + (cantMod) + "','" + objDev.devuelveIndLote() + "','" + Provee + "','MODULA','" + FecFab + "','" + CB + "','" + Marca + "')");
                             }
                             con.insertar("update tb_lote set F_ExiLot = '" + (cantLote - cantMod) + "' where F_IdLote='" + idLote + "' ");
                             con.insertar("update tb_abasmodtemp set F_Sts=1 where F_Id='" + rset.getInt("F_Id") + "' ");
@@ -256,11 +256,7 @@ public class AbasteceModula extends HttpServlet {
                                 Clave = rset_cantidad.getString("F_ClaPro");
                                 int cajasReq = Integer.parseInt(rset_cantidad.getString("cajas"));
                                 int piezasReq = Integer.parseInt(rset_cantidad.getString("piezas"));
-                                int pzxCaja = 0;
-                                ResultSet rsetCP = con.consulta("select F_Pzs from tb_pzxcaja where F_ClaPro = '" + Clave + "' ");
-                                while (rsetCP.next()) {
-                                    pzxCaja = rsetCP.getInt(1);
-                                }
+                                int pzxCaja = 0; // tb_pzxcaja (piezas por caja, vacía) se eliminó: solo cuentan las piezas.
                                 piezas = (pzxCaja * cajasReq) + piezasReq;
                                 //piezas = Integer.parseInt(rset_cantidad.getString("CANTIDAD"));
 

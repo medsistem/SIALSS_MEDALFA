@@ -25,9 +25,9 @@ public class AbastoService {
             + "AND F.F_ClaPro = L.F_ClaPro AND F.F_Ubicacion = L.F_Ubica INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro "
             + "WHERE F.F_Proyecto = ? AND F_ClaDoc = ? AND F_CantSur > 0 AND F_StsFact = 'A' GROUP BY F.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen;";
 
-    private final String queryEliminaAbasto = "DELETE FROM tb_abastoweb WHERE F_Sts = 0 AND F_Proyecto = ? AND F_ClaDoc = ?;";
+    private final String queryEliminaAbasto = "DELETE FROM tb_abastos WHERE F_Sts = 0 AND F_Proyecto = ? AND F_ClaDoc = ?;";
 
-    private final String queryInserta = "INSERT INTO tb_abastoweb VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0,?);";
+    private final String queryInserta = "INSERT INTO tb_abastos VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0,?);";
 
     private final String getFactorEmpaque = "SELECT IFNULL(F_FactorEmpaque, 0) as factor FROM tb_compra where F_Lote = ? order by F_IdCom DESC";
 

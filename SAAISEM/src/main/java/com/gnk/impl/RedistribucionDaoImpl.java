@@ -41,7 +41,7 @@ public class RedistribucionDaoImpl implements RedistribucionDao {
     public static String VALIDA_UBICACIONACOPIO = "SELECT COUNT(F_ClaUbi) FROM tb_ubica WHERE F_ClaUbi = ? AND F_ClaUbi NOT LIKE '%ACOPIO%';";
     public static final String INSERTAR_KARDEX = "INSERT INTO tb_movinv VALUES(0,CURDATE(),0,1000,?,?,'0.00','0.00',?,?,?,?,CURTIME(),?,'');";
     public static String BUSCA_LOTE = "SELECT * FROM tb_lote AS l INNER JOIN tb_proyectos AS p ON l.F_Proyecto = p.F_Id WHERE F_IdLote = ?;";
-    public static final String INSERTAR_LOTE = "INSERT INTO tb_lote VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+    public static final String INSERTAR_LOTE = "INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
    // public static String BUSCA_DATOLOTE = "SELECT F_ExiLot, F_FolLot FROM tb_lote WHERE F_FolLot =? AND F_Ubica =? AND F_ClaPrv =? AND F_Proyecto =?;";
    public static String BUSCA_DATOLOTE = "SELECT l.F_ExiLot, l.F_FolLot, p.F_DesProy, l.F_ClaPro FROM tb_lote AS l INNER JOIN tb_proyectos AS p ON l.F_Proyecto = p.F_Id WHERE l.F_FolLot =? AND l.F_Ubica =? AND l.F_ClaPrv =? AND l.F_Proyecto =?;";
    

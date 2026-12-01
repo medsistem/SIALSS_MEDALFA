@@ -144,7 +144,7 @@ $(function () {
                     usuario: usuario, costo: costo, factorEmpaque: factorEmpaque, pesoPieza: pesoPieza, unidadPesoPieza: unidadPesoPieza, pesoCaja: pesoCaja,
                     unidadPesoCaja: unidadPesoCaja, pesoConcentrada: pesoConcentrada, unidadPesoConcentrada: unidadPesoConcentrada, pesoTarima: pesoTarima, unidadPesoTarima: unidadPesoTarima, altoPieza: altoPieza, anchoPieza: anchoPieza,
                     largoPieza: largoPieza, unidadVolPieza: unidadVolPieza, altoCaja: altoCaja, anchoCaja: anchoCaja, largoCaja: largoCaja, unidadVolCaja: unidadVolCaja, altoConcentrada: altoConcentrada, anchoConcentrada: anchoConcentrada,
-                    largoConcentrada: largoConcentrada, unidadVolConcentrada: unidadVolConcentrada, altoTarima: altoTarima, anchoTarima: anchoTarima, largoTarima: largoTarima, unidadVolTarima: unidadVolTarima, idVolumetria: idVolumetria, cartaCanje: cartaCanje, unidadFonsabi: unidadFonsabi},
+                    largoConcentrada: largoConcentrada, unidadVolConcentrada: unidadVolConcentrada, altoTarima: altoTarima, anchoTarima: anchoTarima, largoTarima: largoTarima, unidadVolTarima: unidadVolTarima, idVolumetria: idVolumetria, cartaCanje: cartaCanje, unidadFonsabi: unidadFonsabi, estatus: $("#estatusNuevo").val()},
                 type: 'POST',
                 dataType: 'JSON',
                 async: true,

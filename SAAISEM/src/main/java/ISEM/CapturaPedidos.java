@@ -182,13 +182,7 @@ public class CapturaPedidos extends HttpServlet {
                                     sesion.setAttribute("descripcion", rset.getString(2));
                                 }
 
-                                ps = con.getConn().prepareStatement("SELECT o.F_DesOri FROM tb_origen AS o, tb_prodprov2017 AS pp WHERE o.F_ClaOri = pp.F_Origen AND pp.F_ClaPro=? AND pp.F_ClaProve=?");
-                                ps.setString(1, request.getParameter("Clave"));
-                                ps.setString(2, request.getParameter("Proveedor"));
-                                rset = ps.executeQuery();
-                                while (rset.next()) {
-                                    sesion.setAttribute("origen", rset.getString(1));
-                                }
+                                // El origen se leía del catálogo producto-proveedor (tb_prodprov2017, vacío y eliminado).
                                 sesion.setAttribute("proveedor", request.getParameter("Proveedor"));
                                 sesion.setAttribute("fec_entrega", request.getParameter("Fecha"));
                                 sesion.setAttribute("hor_entrega", request.getParameter("Hora"));

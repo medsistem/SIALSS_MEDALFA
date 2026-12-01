@@ -51,7 +51,7 @@ public class CancelaCompra {
             String user = "";
             try {
                 obj.conectar();
-                ResultSet rset = obj.consulta("select F_Usu from tb_usuario where F_IdUsu = '" + usuario + "' ");
+                ResultSet rset = obj.consulta("select F_Usu from tb_usuarios where F_IdUsu = '" + usuario + "' or (F_Acceso = 'COMPRAS' and F_Usu = '" + usuario + "') order by F_Acceso = 'COMPRAS' desc limit 1");
                 while (rset.next()) {
                     user = rset.getString(1);
                 }

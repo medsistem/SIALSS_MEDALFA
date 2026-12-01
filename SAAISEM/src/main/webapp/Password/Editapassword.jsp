@@ -72,11 +72,11 @@
                         Estatus
                     </label>
                     <div class="col-sm-4">                        
-                        <div class="bootstrap-switch bootstrap-switch-wrapper bootstrap-switch-id-switch-offText bootstrap-switch-animate bootstrap-switch-on">
-                            <div class="bootstrap-switch-container">
-                                <input id="estadoSwitch" name="stadoSwitch" type="checkbox" data-on-text="Activo" data-off-text="Suspendido" <c:if test="${usuario.sts=='A'}">checked="true"</c:if>>
-                                </div>
-                            </div>
+                        <%-- Estatus de tb_estatus_usuario: solo Activo inicia sesión. --%>
+                        <select class="form-control" name="estatus" id="estatus" aria-label="Estatus del usuario">
+                            <%=mx.medalfa.sialss.usuarios.EstatusUsuario.opciones(((modelos.Usuarios) request.getAttribute("usuario")) == null ? "A" : ((modelos.Usuarios) request.getAttribute("usuario")).getSts())%>
+                        </select>
+                        <small class="text-muted">Acceso: <c:out value="${usuario.acceso}" />. Solo un usuario Activo puede iniciar sesión.</small>
                     </div>
                         <div class="col-sm-2">
                             <input type="hidden" class="form-control" name="Id" id="Id" value="${usuario.id}" />
@@ -165,7 +165,7 @@
         <script src="js/bootstrap-switch.js" type="text/javascript"></script>
         <script>
             $(document).ready(function () {
-                $('#estadoSwitch').bootstrapSwitch();
+                // Estatus: lista (antes interruptor Activo/Suspendido).
             });
                         $("#usuario").select2();
                         function valida_alta() {

@@ -847,45 +847,8 @@
             json = new JSONObject();
         }
         out.println(jsona);
-    }else if (ban == 51) {
-        QueryDatos = "SELECT l.F_ClaPro FROM	tb_facttemp f,	tb_lote l,	tb_uniatn u,	tb_pzxcaja p WHERE	f.F_IdLot = l.F_IdLote AND f.F_ClaCli = u.F_ClaCli AND p.F_ClaPro = l.F_ClaPro AND f.F_ClaCli = '" + text + "' GROUP BY l.F_ClaPro";
-        Consulta = Obj.consulta(QueryDatos);
-        while (Consulta.next()) {
-            json.put("clave", Consulta.getString("l.F_ClaPro"));            
-            
-            jsona.add(json);
-            json = new JSONObject();
-        }
-        out.println(jsona);
-    }else if (ban == 52) {
-        QueryDatos = "SELECT	l.F_ClaLot FROM	tb_facttemp f,	tb_lote l,	tb_uniatn u,	tb_pzxcaja p WHERE	f.F_IdLot = l.F_IdLote AND f.F_ClaCli = u.F_ClaCli AND p.F_ClaPro = l.F_ClaPro AND f.F_ClaCli = '"+text+"' GROUP BY	l.F_ClaLot";
-        Consulta = Obj.consulta(QueryDatos);
-        while (Consulta.next()) {
-            json.put("lote", Consulta.getString("l.F_ClaLot"));            
-            
-            jsona.add(json);
-            json = new JSONObject();
-        }
-        out.println(jsona);
-    }else if (ban == 53) {
-        QueryDatos = "SELECT DATE_FORMAT(l.F_FecCad, '%d/%m/%Y') as fecha FROM	tb_facttemp f,	tb_lote l,	tb_uniatn u,	tb_pzxcaja p WHERE	f.F_IdLot = l.F_IdLote AND f.F_ClaCli = u.F_ClaCli AND p.F_ClaPro = l.F_ClaPro AND f.F_ClaCli = '"+text+"' GROUP BY l.F_FecCad";
-        Consulta = Obj.consulta(QueryDatos);
-        while (Consulta.next()) {
-            json.put("fecha", Consulta.getString("fecha"));            
-            
-            jsona.add(json);
-            json = new JSONObject();
-        }
-        out.println(jsona);
-    }else if (ban == 54) {
-        QueryDatos = "SELECT	l.F_ClaLot FROM	tb_facttemp f,	tb_lote l,	tb_uniatn u,	tb_pzxcaja p WHERE	f.F_IdLot = l.F_IdLote AND f.F_ClaCli = u.F_ClaCli AND p.F_ClaPro = l.F_ClaPro AND f.F_ClaCli = '"+Provee+"' and  l.F_ClaPro = '"+text+"' GROUP BY	l.F_ClaLot";
-        Consulta = Obj.consulta(QueryDatos);
-        while (Consulta.next()) {
-            json.put("fecha", Consulta.getString("fecha"));            
-            
-            jsona.add(json);
-            json = new JSONObject();
-        }
+    }else if (ban >= 51 && ban <= 54) {
+        // Claves, lotes y caducidades por piezas por caja: tb_pzxcaja (vacía) se eliminó, la respuesta sigue siendo una lista vacía.
         out.println(jsona);
     }else if (ban == 55) {
         QueryDatos = "select F_DesPro FROM tb_medica WHERE F_DesPro like '%" + text + "%' order by F_DesPro ASC LIMIT 0,10";

@@ -68,6 +68,28 @@ Opciones para mover, consultar y ubicar el inventario.
 
 **Notas:** La tabla muestra proyecto, clave, descripción, tipo de insumo, lote, caducidad, cantidad, origen, estatus, orden de suministro y ubicación. "Disponible" significa que no se incluyen las ubicaciones que el sistema tiene marcadas como excluidas; no se encontró que se descuente lo apartado por remisiones en proceso.
 
+## Estado de Lote
+
+**Para qué sirve:** Cambiar el estado de un lote ya ingresado (por ejemplo, de **VIGENTE** a **CUARENTENA**, **CADUCADO** o **MERMA**; en equipos, de **DISPONIBLE** a **MANTENIMIENTO** u **OPERATIVO**).
+
+**Quién la ve:** Perfiles 100, 1 y 5.
+
+**Cómo llegar:** Menú › Inventario › Estado de Lote.
+
+**Paso a paso:**
+1. Escribe la **clave**, el **lote** o el **folio** y da clic en **Buscar**. Se muestran hasta 200 lotes, primero los que tienen existencia.
+2. En la columna **Estado del lote**, elige el nuevo estado. Se guarda al elegirlo y arriba aparece la confirmación.
+
+**Estados:**
+- Medicamentos: VIGENTE (por defecto), CADUCADO, MERMA, CUARENTENA, DESTRUCCIÓN, RED FRÍA, APE, CONTROLADO, PRÓXIMO A CADUCAR, PRORROGADO, EN TRÁMITE, MODIFICADO, REVOCADO, CANCELADO, DAÑADO, OBSOLETO, MANTENIMIENTO y OPERATIVO.
+- Equipos: DISPONIBLE (por defecto), OPERATIVO, MANTENIMIENTO, DAÑADO, OBSOLETO, EN TRÁMITE, CANCELADO y REVOCADO.
+
+**Mensajes y errores frecuentes:**
+- "Ese estado no aplica a un lote de medicamento." (o de equipo): elige un estado de su lista.
+- "La página caducó. Recárguela e intente de nuevo.": recarga la pantalla.
+
+**Notas:** El estado se captura al ingresar (Entrada Manual, Verificar OC y Entrada de Equipos) y se ve en la verificación y en Kardex Claves. Se registra y se muestra; no impide surtir el lote. Cada renglón es el lote en una ubicación.
+
 ## Existencias por Proyecto
 
 **Para qué sirve:** Consultar las existencias por proyecto, clave y lote.

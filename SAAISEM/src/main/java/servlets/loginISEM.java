@@ -11,7 +11,7 @@ import mx.medalfa.sialss.seguridad.Acceso;
 import mx.medalfa.sialss.seguridad.ServicioAcceso;
 
 /**
- * Inicio de sesión de Compras (indexCompras.jsp e indexMedalfa.jsp), usuarios de tb_usuariocompra.
+ * Inicio de sesión de Compras (indexCompras.jsp e indexMedalfa.jsp), usuarios de tb_usuarios con acceso COMPRAS.
  * Mismas reglas que antes (proyecto asignado, cambio de contraseña a los 90 días) con las reglas
  * comunes de {@link ServicioAcceso} (bloqueo a los 3 intentos, consultas parametrizadas).
  */

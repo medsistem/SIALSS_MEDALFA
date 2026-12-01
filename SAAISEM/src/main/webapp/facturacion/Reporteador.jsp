@@ -93,7 +93,7 @@
 
         con.conectar();
         String F_Juris = "";
-        ResultSet rset = con.consulta("select F_Juris from tb_usuario where F_Usu = '" + usua + "'");
+        ResultSet rset = con.consulta("select F_Juris from tb_usuarios where F_Acceso = 'ALMACEN' and F_Usu = '" + usua + "'");
         while (rset.next()) {
             F_Juris = rset.getString("F_Juris");
         }

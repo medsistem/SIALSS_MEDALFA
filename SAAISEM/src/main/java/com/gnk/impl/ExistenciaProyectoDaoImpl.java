@@ -54,12 +54,9 @@ public class ExistenciaProyectoDaoImpl implements ExistenciaProyectoDao {
 
     public static String ExistenciaProyectoConsulta = "SELECT P.F_DesProy, L.F_ClaPro, SUBSTR(M.F_DesPro,1,40) AS F_DesPro, L.F_ClaLot, DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(L.F_ExiLot) AS F_ExiLot, O.F_DesOri FROM tb_lote L INNER JOIN tb_medica M ON L.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen O ON L.F_Origen = O.F_ClaOri INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id WHERE L.F_ExiLot>0 AND L.F_Proyecto IN ( %d )   GROUP BY L.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen, L.F_Proyecto;";
 
-//    public static String BuscaUbiNomostrar = "SELECT CONCAT(GROUP_CONCAT(\"'\",ue.ubicacion,\"'\"),\"'\") AS cadena_ubicacion FROM ubicaciones_excluidas AS ue ;";
-    public static String BuscaUbiNomostrar = "SELECT ubicacion FROM ubicaciones_excluidas;";
 
 public static String BuscaclavePrograma = "SELECT F_ClaPro FROM tb_medicaprograma;";
 
-    public static String BuscaUbiNomostrarContar = "SELECT COUNT(*) FROM ubicaciones_excluidas;";
 
     public static String BuscaTipoUnidad = "SELECT F_Tipo FROM tb_uniatn GROUP BY F_Tipo;";
 
@@ -523,19 +520,7 @@ public static String BuscaclavePrograma = "SELECT F_ClaPro FROM tb_medicaprogram
                     break;
             }
 
-            psConsulta = con.getConn().prepareStatement(BuscaUbiNomostrar);
-            rs = psConsulta.executeQuery();
-            while (rs.next()) {
-                for (int i = 0; i < 1; i++) {
-                    for (int j = 0; j < 1; j++) {
-                        Ubicaciones = rs.getString(1);
-//                            System.out.println(Ubicaciones);
-                        lista.add(i, "'" + Ubicaciones + "'");
-                    }
-
-                }
-            }
-            Ubicaciones = lista.toString().replace("[", "").replace("]", "");
+            Ubicaciones = UbicacionesNoMostrar.EXCLUIDAS; // antes: tabla ubicaciones_excluidas
 //                }
 
             System.out.println(Ubicaciones);
@@ -649,19 +634,7 @@ public static String BuscaclavePrograma = "SELECT F_ClaPro FROM tb_medicaprogram
                     break;
             }
 
-            psConsulta = con.getConn().prepareStatement(BuscaUbiNomostrar);
-            rs = psConsulta.executeQuery();
-            while (rs.next()) {
-                for (int i = 0; i < 1; i++) {
-                    for (int j = 0; j < 1; j++) {
-                        Ubicaciones = rs.getString(1);
-//                            System.out.println(Ubicaciones);
-                        lista.add(i, "'" + Ubicaciones + "'");
-                    }
-
-                }
-            }
-            Ubicaciones = lista.toString().replace("[", "").replace("]", "");
+            Ubicaciones = UbicacionesNoMostrar.EXCLUIDAS; // antes: tabla ubicaciones_excluidas
 //                }
 
             System.out.println(Ubicaciones);
@@ -746,19 +719,7 @@ System.out.println("tipo" + Tipo);
                     break;
             }
 
-            psConsulta = con.getConn().prepareStatement(BuscaUbiNomostrar);
-            rs = psConsulta.executeQuery();
-            while (rs.next()) {
-                for (int i = 0; i < 1; i++) {
-                    for (int j = 0; j < 1; j++) {
-                        Ubicaciones = rs.getString(1);
-//                            System.out.println(Ubicaciones);
-                        lista.add(i, "'" + Ubicaciones + "'");
-                    }
-
-                }
-            }
-            Ubicaciones = lista.toString().replace("[", "").replace("]", "");
+            Ubicaciones = UbicacionesNoMostrar.EXCLUIDAS; // antes: tabla ubicaciones_excluidas
 //                }
 
             
@@ -844,18 +805,7 @@ System.out.println("tipo" + Tipo);
                     break;
             }
 
-            psConsulta = con.getConn().prepareStatement(BuscaUbiNomostrar);
-            rs = psConsulta.executeQuery();
-            while (rs.next()) {
-                for (int i = 0; i < 1; i++) {
-                    for (int j = 0; j < 1; j++) {
-                        Ubicaciones = rs.getString(1);
-                        lista.add(i, "'" + Ubicaciones + "'");
-                    }
-
-                }
-            }
-            Ubicaciones  = lista.toString().replace("[", "").replace("]", "");
+            Ubicaciones = UbicacionesNoMostrar.EXCLUIDAS; // antes: tabla ubicaciones_excluidas
 
 
           //  System.out.println(Ubicaciones );
@@ -1202,19 +1152,7 @@ System.out.println("tipo" + Tipo);
                     break;
             }
 
-            psConsulta = con.getConn().prepareStatement(BuscaUbiNomostrar);
-            rs = psConsulta.executeQuery();
-            
-            while (rs.next()) {
-                for (int i = 0; i < 1; i++) {
-                    for (int j = 0; j < 1; j++) {
-                        Ubicaciones = rs.getString(1);
-                        lista.add(i, "'" + Ubicaciones + "'");
-                    }
-
-                }
-            }
-            Ubicaciones = lista.toString().replace("[", "").replace("]", "");
+            Ubicaciones = UbicacionesNoMostrar.EXCLUIDAS; // antes: tabla ubicaciones_excluidas
 
             System.out.println(Ubicaciones);
 

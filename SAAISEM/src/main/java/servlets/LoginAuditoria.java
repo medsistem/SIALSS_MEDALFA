@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpSession;
 import mx.medalfa.sialss.seguridad.Acceso;
 
 /**
- * Inicio de sesión de Auditoría (indexAuditoria.jsp): usuarios de tb_usuario con perfil 28 AUDITORIA,
+ * Inicio de sesión de Auditoría (indexAuditoria.jsp): usuarios de Almacén (tb_usuarios) con perfil 28 AUDITORIA,
  * 1 ADMINISTRADOR o 100 SUPERUSUARIO ({@link Acceso#AUDITORIA}). Hereda de {@link login} las reglas de Almacén:
  * bloqueo a los 3 intentos (cuentan junto con Almacén), sesión única, cambio de contraseña a los 90 días.
  */

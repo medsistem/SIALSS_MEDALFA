@@ -157,7 +157,7 @@ public class Ubicaciones extends HttpServlet {
                         }
                     }
                 } else {//No existe insumo en el destino
-                    con.insertar("insert into tb_lote values(0,'" + F_ClaPro + "','" + F_ClaLot + "','" + F_FecCad + "','" + CantMov + "','" + F_FolLot + "','" + F_ClaOrg + "','" + UbicaMov + "','" + F_FecFab + "','" + F_Cb + "','" + F_ClaMar + "', '" + F_Origen + "','" + F_ClaOrg + "','" + F_UniMed + "');");
+                    con.insertar("insert into tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima) values(0,'" + F_ClaPro + "','" + F_ClaLot + "','" + F_FecCad + "','" + CantMov + "','" + F_FolLot + "','" + F_ClaOrg + "','" + UbicaMov + "','" + F_FecFab + "','" + F_Cb + "','" + F_ClaMar + "', '" + F_Origen + "','" + F_ClaOrg + "','" + F_UniMed + "');");
                     if ((CBUbica.equals("MODULA")) || (CBUbica.equals("MODULA2"))) {
                         try {
                             System.out.println("Entra a Módula");

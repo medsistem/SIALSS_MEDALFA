@@ -88,7 +88,7 @@
                             <%
                                 try {
                             con.conectar();
-                            ResultSet Consult = con.consulta("SELECT F_IdUsu,CONCAT(F_Nombre,' ',F_Apellido,' ',F_ApellidoM) AS F_Nombre FROM tb_usuario WHERE F_Area='"+Area+"';");
+                            ResultSet Consult = con.consulta("SELECT F_IdUsu,CONCAT(F_Nombre,' ',F_Apellido,' ',F_ApellidoM) AS F_Nombre FROM tb_usuarios WHERE F_Acceso = 'ALMACEN' AND F_Area='"+Area+"';");
                             while(Consult.next()){
                             %>
                             <option value="<%=Consult.getString(1)%>"><%=Consult.getString(2)%></option>

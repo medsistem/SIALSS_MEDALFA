@@ -54,9 +54,9 @@ public class ListaUsuario extends HttpServlet {
             if (Accion.equals("Listausuario")) {
                 // Solo superusuario, ADMINISTRADOR y ADMIN ALMACEN ven a todos; los demás, solo su propio usuario.
                 if (!mx.medalfa.sialss.seguridad.PoliticaSesion.esAdministrador(sesion)) {
-                     Consulta = "SELECT F_IdUsu,F_Usu,F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Status FROM tb_usuario where F_IdUsu = "+ Integer.parseInt(String.valueOf(IdUsu).trim()) +";";
+                     Consulta = "SELECT F_IdUsu,F_Usu,F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Status,F_Acceso FROM tb_usuarios where F_IdUsu = "+ Integer.parseInt(String.valueOf(IdUsu).trim()) +";";
                 } else {
-                     Consulta = "SELECT F_IdUsu,F_Usu,F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Status FROM tb_usuario;";
+                     Consulta = "SELECT F_IdUsu,F_Usu,F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Status,F_Acceso FROM tb_usuarios ORDER BY F_Acceso, F_Usu;";
                 }
                
                 ps = con.getConn().prepareStatement(Consulta);
@@ -70,13 +70,14 @@ public class ListaUsuario extends HttpServlet {
                     usuario.setAmaterno(rs.getString(5));
                     usuario.setCorreo(rs.getString(6));
                     usuario.setSts(rs.getString(7));
+                    usuario.setAcceso(rs.getString(8));
                     listaUsuario.add(usuario);
                 }
                 request.setAttribute("listaUsuario", listaUsuario);
                 request.getRequestDispatcher("/Password/ListaUsuario.jsp").forward(request, response);
 
             } else if (Accion.equals("ListaSuspendido")) {
-                Consulta = "SELECT US.F_id, CONCAT( U.F_Nombre, ' ', U.F_Apellido, ' ', F_ApellidoM ) AS F_Nombre, DATE_FORMAT(US.F_FechaSusp, '%d/%m/%Y') AS F_FechaSusp, DATE_FORMAT(US.F_FechaAct, '%d/%m/%Y') AS F_FechaAct FROM tb_usuariosuspendidos US INNER JOIN tb_usuario U ON US.F_Usuario = U.F_Usu;";
+                Consulta = "SELECT US.F_id, CONCAT( U.F_Nombre, ' ', U.F_Apellido, ' ', F_ApellidoM ) AS F_Nombre, DATE_FORMAT(US.F_FechaSusp, '%d/%m/%Y') AS F_FechaSusp, DATE_FORMAT(US.F_FechaAct, '%d/%m/%Y') AS F_FechaAct FROM tb_usuariosuspendidos US INNER JOIN tb_usuarios U ON US.F_Usuario = U.F_Usu AND U.F_Acceso = 'ALMACEN';";
                 ps = con.getConn().prepareStatement(Consulta);
                 rs = ps.executeQuery();
                 while (rs.next()) {

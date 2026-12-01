@@ -29,7 +29,7 @@ public class LoginDao {
     public Usuario buscar(String usuario, String contrasena) throws SQLException {
         // La contraseña se compara en Java (no en el SQL con MD5) para aceptar las guardadas en MD5 y en PBKDF2,
         // y migrar a PBKDF2 la primera vez que el usuario entra con una contraseña vieja. Ver mx...seguridad.Contrasena.
-        String sql = "SELECT " + columnasUsuario() + ", F_Pass FROM " + acceso.tabla + " WHERE F_Usu = ?";
+        String sql = "SELECT " + columnasUsuario() + ", F_Pass FROM " + acceso.tabla + " WHERE " + acceso.condicion() + " AND F_Usu = ?";
         try (PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, usuario);
             try (ResultSet rs = ps.executeQuery()) {
@@ -63,7 +63,7 @@ public class LoginDao {
 
     /** Usuario con ese PIN y su estatus, o null si no tiene PIN o no coincide (el PIN se compara cifrado, en Java). */
     public Usuario buscarConPin(String usuario, String pin) throws SQLException {
-        String sql = "SELECT " + columnasUsuario() + ", F_Pin FROM " + acceso.tabla + " WHERE F_Usu = ? AND F_Pin IS NOT NULL";
+        String sql = "SELECT " + columnasUsuario() + ", F_Pin FROM " + acceso.tabla + " WHERE " + acceso.condicion() + " AND F_Usu = ? AND F_Pin IS NOT NULL";
         try (PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, usuario);
             try (ResultSet rs = ps.executeQuery()) {
@@ -80,7 +80,7 @@ public class LoginDao {
     /** Para el desbloqueo de pantalla con PIN: el PIN es del usuario de la sesión y sigue activo. */
     public boolean pinCorrecto(int idUsuario, String pin) throws SQLException {
         try (PreparedStatement ps = c.prepareStatement(
-                "SELECT F_Pin FROM " + acceso.tabla + " WHERE F_IdUsu = ? AND F_Status = 'A' AND F_Pin IS NOT NULL")) {
+                "SELECT F_Pin FROM " + acceso.tabla + " WHERE " + acceso.condicion() + " AND F_IdUsu = ? AND F_Status = 'A' AND F_Pin IS NOT NULL")) {
             ps.setInt(1, idUsuario);
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() && mx.medalfa.sialss.seguridad.Pin.verificar(pin, rs.getString(1));
@@ -91,7 +91,7 @@ public class LoginDao {
     /** Fecha (dd/mm/aaaa) en que el usuario creó su PIN, o null si no tiene. */
     public String fechaPin(int idUsuario) throws SQLException {
         try (PreparedStatement ps = c.prepareStatement("SELECT DATE_FORMAT(COALESCE(F_PinFecha, NOW()), '%d/%m/%Y') FROM "
-                + acceso.tabla + " WHERE F_IdUsu = ? AND F_Pin IS NOT NULL")) {
+                + acceso.tabla + " WHERE " + acceso.condicion() + " AND F_IdUsu = ? AND F_Pin IS NOT NULL")) {
             ps.setInt(1, idUsuario);
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? rs.getString(1) : null;
@@ -136,7 +136,7 @@ public class LoginDao {
     /** Para el desbloqueo de pantalla: la contraseña corresponde al usuario de la sesión y sigue activo. */
     public boolean contrasenaCorrecta(int idUsuario, String contrasena) throws SQLException {
         try (PreparedStatement ps = c.prepareStatement(
-                "SELECT F_Pass FROM " + acceso.tabla + " WHERE F_IdUsu = ? AND F_Status = 'A'")) {
+                "SELECT F_Pass FROM " + acceso.tabla + " WHERE " + acceso.condicion() + " AND F_IdUsu = ? AND F_Status = 'A'")) {
             ps.setInt(1, idUsuario);
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) {
@@ -156,7 +156,7 @@ public class LoginDao {
 
     /** Días desde el último cambio de contraseña; null si nunca se ha registrado. */
     public Integer diasDesdeCambioContrasena(int idUsuario) throws SQLException {
-        try (PreparedStatement ps = c.prepareStatement("SELECT DATEDIFF(CURDATE(), F_FecMod) FROM " + acceso.tabla + " WHERE F_IdUsu = ?")) {
+        try (PreparedStatement ps = c.prepareStatement("SELECT DATEDIFF(CURDATE(), F_FecMod) FROM " + acceso.tabla + " WHERE " + acceso.condicion() + " AND F_IdUsu = ?")) {
             ps.setInt(1, idUsuario);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -190,7 +190,7 @@ public class LoginDao {
 
     /** true si el usuario existe en la tabla de este acceso (para no bloquear nombres inventados). */
     public boolean existe(String usuario) throws SQLException {
-        try (PreparedStatement ps = c.prepareStatement("SELECT 1 FROM " + acceso.tabla + " WHERE F_Usu = ?")) {
+        try (PreparedStatement ps = c.prepareStatement("SELECT 1 FROM " + acceso.tabla + " WHERE " + acceso.condicion() + " AND F_Usu = ?")) {
             ps.setString(1, usuario);
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next();
@@ -198,9 +198,9 @@ public class LoginDao {
         }
     }
 
-    /** Bloquea (F_Status = 'S') y, en tb_usuario, abre su registro de suspensión si no tiene uno abierto. */
+    /** Bloquea (F_Status = 'S') y, en Almacén, abre su registro de suspensión si no tiene uno abierto. */
     public void suspender(String usuario) throws SQLException {
-        try (PreparedStatement ps = c.prepareStatement("UPDATE " + acceso.tabla + " SET F_Status = 'S' WHERE F_Usu = ?")) {
+        try (PreparedStatement ps = c.prepareStatement("UPDATE " + acceso.tabla + " SET F_Status = 'S' WHERE " + acceso.condicion() + " AND F_Usu = ?")) {
             ps.setString(1, usuario);
             ps.executeUpdate();
         }

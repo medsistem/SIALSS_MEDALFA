@@ -143,7 +143,7 @@ public class EntradaEquiposServlet extends HttpServlet {
                 serie, texto(r, "cb", 255), texto(r, "categoria", 80), costo, condicion, compra, garantia,
                 texto(r, "accesorios", 500), texto(r, "notas", 1000), proyecto, origen, proveedor,
                 ubicacion, texto(r, "tarima", 100), texto(r, "remision", 40), texto(r, "ordenCompra", 40),
-                empaque(r));
+                empaque(r), texto(r, "estatus", 10));
     }
 
     /** Tarimas, cajas y piezas como en la Entrada Manual; todo vacío = 1 pieza. */

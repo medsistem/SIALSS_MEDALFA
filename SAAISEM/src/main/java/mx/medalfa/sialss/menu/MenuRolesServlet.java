@@ -151,7 +151,7 @@ public class MenuRolesServlet extends HttpServlet {
             r.put("usuarios", MenuDao.usuarios(acceso));
         } catch (SQLException e) {
             r.put("usuarios", List.of());
-            r.put("errorUsuarios", "Este acceso no tiene tabla de usuarios en la base (" + acceso.tabla + ").");
+            r.put("errorUsuarios", "No se encontró la tabla de usuarios " + acceso.tabla + " (¿ya se aplicó despliegue/usuarios_unificar.sql?).");
         }
         r.put("yo", Map.of("acceso", String.valueOf(PoliticaSesion.acceso(s)), "perfil", String.valueOf(PoliticaSesion.perfil(s)),
                 "id", String.valueOf(s.getAttribute("IdUsu"))));

@@ -794,11 +794,11 @@ public class ModificarFolio extends HttpServlet {
                             Listaremisiones.add(remisiones);
                         }
 
-                       String queryElimina = "DELETE FROM tb_abastoweb WHERE F_Sts = 0 AND F_Proyecto = ? AND F_ClaDoc = ?;";
+                       String queryElimina = "DELETE FROM tb_abastos WHERE F_Sts = 0 AND F_Proyecto = ? AND F_ClaDoc = ?;";
 
-                        String ValidaAbasto = "SELECT COUNT(*) FROM tb_abastoweb WHERE F_Sts = 1 AND F_Proyecto = ? AND F_ClaDoc = ?;";
+                        String ValidaAbasto = "SELECT COUNT(*) FROM tb_abastos WHERE F_Sts = 1 AND F_Proyecto = ? AND F_ClaDoc = ?;";
 
-                        String queryInserta = "INSERT INTO tb_abastoweb VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0,?);";
+                        String queryInserta = "INSERT INTO tb_abastos VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0,?);";
 
                         String queryDatosCsV = "SELECT F.F_ClaCli, F.F_Proyecto, F.F_ClaDoc, LTRIM(RTRIM(F.F_ClaPro)), M.F_DesPro, LTRIM(RTRIM(L.F_ClaLot))  , DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(F.F_CantSur), CASE WHEN ORI.F_DesOri LIKE 'SC%' THEN '2' WHEN ORI.F_TipOri = 'AR' THEN '1' ELSE '0' END AS ORIGEN, SUBSTR(L.F_Cb, 1, 13) AS F_Cb, NOW(), F.F_Lote as LOTE FROM tb_factura F INNER JOIN tb_lote L ON F.F_Lote = L.F_FolLot AND F.F_ClaPro = L.F_ClaPro AND F.F_Ubicacion = L.F_Ubica INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen ORI ON ORI.F_ClaOri = L.F_Origen WHERE F_ClaDoc = ? AND F_CantSur > 0 AND F_StsFact = 'A' AND F.F_Proyecto = ? GROUP BY F.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen;";
 

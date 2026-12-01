@@ -47,7 +47,7 @@ public interface CargaArchivo {
         }
     }
 
-    /** Usuario de la sesión que carga. {@code usuario} es F_Usu (tb_movinv.F_User es llave de tb_usuario.F_Usu). */
+    /** Usuario de la sesión que carga. {@code usuario} es F_Usu (tb_movinv.F_User es llave de tb_usuarios.F_Usu). */
     record Usuario(String usuario, int idUsuario, String perfil, Acceso acceso) {
         public static Usuario de(HttpSession s) {
             if (s == null) {

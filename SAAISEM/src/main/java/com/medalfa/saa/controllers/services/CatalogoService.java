@@ -153,6 +153,7 @@ public class CatalogoService {
                     // Un mismo folio de lote puede estar en varias ubicaciones: se juntan sus proyectos y tarimas.
                     informacion.put("proyecto", rs.getString("proyecto"));
                     informacion.put("tarima", rs.getString("tarima"));
+                    informacion.put("estatus", rs.getString("estatus"));
                 }
             }
 

@@ -87,6 +87,7 @@
                     <h4>Caducidad: <span id="caducidadResult" ></span></h4>
                     <h4>Proyecto: <span id="proyectoResult" ></span></h4>
                     <h4>Tarima: <span id="tarimaResult" ></span></h4>
+                    <h4>Estado del lote: <span id="estatusResult" ></span></h4>
                     <h4><span id="descripcionResult" ></span></h4>
                     <br/>
                     <h4>Existencia Actual: <span id="existenciaResult" ></span></h4>
@@ -365,6 +366,7 @@
                         $("#origenKardexId").val(data.idOrigen);
                         $("#proyectoResult").text(data.proyecto || "Sin proyecto");
                         $("#tarimaResult").text(data.tarima || "Sin tarima");
+                        $("#estatusResult").text(data.estatus || "Sin estado");
 
                     }, error: function (jqXHR, textStatus, errorThrown) {
 

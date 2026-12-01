@@ -34,7 +34,7 @@ public class ConsultaDevoDaoImpl implements ConsultaDevoDao {
     public static String BuscaDatosLote = "SELECT F_IdLote, F_ExiLot, F_ClaOrg, F_Proyecto FROM tb_lote WHERE F_ClaPro = ? AND F_FolLot = ? AND F_Ubica = ?;";
     public static String BuscaRegistroLote = "SELECT F_IdLote, F_ExiLot, F_ClaLot, F_FecCad, F_FecFab, F_Cb, F_ClaMar, F_Origen, F_ClaOrg, F_Proyecto FROM tb_lote WHERE F_ClaPro = ? AND F_FolLot = ?;";
     public final String ActualizaExiLote = "UPDATE tb_lote SET F_ExiLot = ? WHERE F_IdLote = ? AND F_ClaPro = ? AND F_FolLot = ? AND F_Ubica = ? AND F_Proyecto = ?;";
-    public final String InsertarLote = "INSERT INTO tb_lote VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,'131',?);";
+    public final String InsertarLote = "INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,'131',?);";
     public final String InsertarMovimiento = "INSERT INTO tb_movinv VALUES(0,CURDATE(),?,?,?,?,?,?,'1',?,?,?,CURTIME(),?,'');";
     public final String InsertarFactura = "INSERT INTO tb_factura VALUES(0,?,?,'C',CURDATE(),?,'0',?,?,?,?,?,?,CURTIME(),?,?,?,?,?,?,?,?);";
     public final String EliminaRegDevGlobal = "DELETE FROM tb_devoglobalfact WHERE F_IdFact=? AND F_ClaDoc=?;";
@@ -44,15 +44,14 @@ public class ConsultaDevoDaoImpl implements ConsultaDevoDao {
     public final String InsertDevolucion = "INSERT INTO tb_devoluciones VALUES(CURRENT_TIMESTAMP(),?,?,?,?,?,0);";
     public final String ActualizaIndice = "UPDATE tb_indice SET F_IndDev=?";
 
-    public final String queryElimina = "DELETE FROM tb_abastoweb WHERE F_Sts = 0 AND F_Proyecto = ? AND F_ClaDoc = ?;";
-    public static String ValidaAbasto = "SELECT COUNT(*) FROM tb_abastoweb WHERE F_Proyecto = ? AND F_ClaDoc = ?;";
-//  public final String queryInserta = "INSERT INTO tb_abastoweb VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0);";
-    public final String queryInsertabasto = "INSERT INTO tb_abastoweb VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0,?);";
+    public final String queryElimina = "DELETE FROM tb_abastos WHERE F_Sts = 0 AND F_Proyecto = ? AND F_ClaDoc = ?;";
+    public static String ValidaAbasto = "SELECT COUNT(*) FROM tb_abastos WHERE F_Proyecto = ? AND F_ClaDoc = ?;";
+//  public final String queryInserta = "INSERT INTO tb_abastos VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0);";
+    public final String queryInsertabasto = "INSERT INTO tb_abastos VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0,?);";
     public static String getFactorEmpaque = "SELECT IFNULL(F_FactorEmpaque, 0) as factor FROM tb_compra where F_Lote = ? order by F_IdCom DESC";
     public static String DatosAbastoByFacturaId = "SELECT F.F_ClaCli, F.F_Proyecto, F.F_ClaDoc, LTRIM(RTRIM(F.F_ClaPro)), M.F_DesPro, LTRIM(RTRIM(L.F_ClaLot)), DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(F.F_CantSur), L.F_Origen, SUBSTR(L.F_Cb, 1, 13) AS F_Cb, NOW(), CASE WHEN ORI.F_DesOri LIKE 'SC%' THEN '2' WHEN ORI.F_TipOri = 'AR' THEN '1' ELSE '0' END AS ORIGEN,F.F_Lote as LOTE FROM tb_factura F INNER JOIN tb_lote L ON F.F_Lote = L.F_FolLot AND F.F_ClaPro = L.F_ClaPro AND F.F_Ubicacion = L.F_Ubica INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen ORI ON ORI.F_ClaOri = L.F_Origen WHERE F.F_IdFact = ? GROUP BY F.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen;";
 //  public static String queryDatosCsV = "SELECT F.F_ClaCli, F.F_Proyecto, F.F_ClaDoc, LTRIM(RTRIM(F.F_ClaPro)), M.F_DesPro, LTRIM(RTRIM(L.F_ClaLot)), DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(F.F_CantSur), CASE WHEN ORI.F_TipOri = 'AR' THEN '1' ELSE '0' END AS ORIGEN, SUBSTR(L.F_Cb, 1, 13) AS F_Cb, NOW(), F.F_Lote as LOTE FROM tb_factura F INNER JOIN tb_lote L ON F.F_Lote = L.F_FolLot AND F.F_ClaPro = L.F_ClaPro AND F.F_Ubicacion = L.F_Ubica INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen ORI ON ORI.F_ClaOri = L.F_Origen WHERE F_ClaDoc = ? AND F_CantSur > 0 AND F_StsFact = 'A' AND F.F_Proyecto = ? GROUP BY F.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen;";
     public static String queryDatosCsV = "SELECT F.F_ClaCli, F.F_Proyecto, F.F_ClaDoc, LTRIM(RTRIM(F.F_ClaPro)), M.F_DesPro, LTRIM(RTRIM(L.F_ClaLot)), DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(F.F_CantSur), L.F_Origen, SUBSTR(L.F_Cb, 1, 13) AS F_Cb, NOW(), CASE WHEN ORI.F_DesOri LIKE 'SC%' THEN '2' WHEN ORI.F_TipOri = 'AR' THEN '1' ELSE '0' END AS ORIGEN, F.F_Lote as LOTE FROM tb_factura F INNER JOIN tb_lote L ON F.F_Lote = L.F_FolLot AND F.F_ClaPro = L.F_ClaPro AND F.F_Ubicacion = L.F_Ubica INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen ORI ON ORI.F_ClaOri = L.F_Origen WHERE F.F_Proyecto = ? AND F_ClaDoc = ? AND F_CantSur > 0 AND F_StsFact = 'A' GROUP BY F.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen;";
-    public static String queryUbicaDevfact = "SELECT ud.id, ud.F_ClaUbi, ud.estatus FROM tb_ubicadevfactura AS ud WHERE ud.estatus = 1 AND ud.id = ? ORDER BY ud.id ASC";
     private final ConectionDBTrans con = new ConectionDBTrans();
     PreparedStatement ps;
     PreparedStatement psInsertarLote;
@@ -153,11 +152,9 @@ public class ConsultaDevoDaoImpl implements ConsultaDevoDao {
                         if (ubicaDevFact.equals("1")) {
                             UbicaDes = Ubicacion;
                         } else {
-                            ps = con.getConn().prepareStatement(queryUbicaDevfact);
-                            ps.setString(1, ubicaDevFact);
-                            rsD2 = ps.executeQuery();
-                            while (rsD2.next()) {
-                                UbicaDes = rsD2.getString(2);
+                            String claveDevolucion = UbicacionesDevolucion.claveUbicacion(ubicaDevFact); // antes: tabla tb_ubicadevfactura
+                            if (claveDevolucion != null) {
+                                UbicaDes = claveDevolucion;
                             }
                         }
                     } else {
@@ -794,7 +791,7 @@ save = web;*/
                             ps.clearParameters();
 
                             if (IdLote1 > 0) {
-                                Consulta2 = "INSERT INTO tb_lote VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,'131',?);";
+                                Consulta2 = "INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,'131',?);";
                                 ps2 = con.getConn().prepareStatement(Consulta2);
                                 ps2.setString(1, ClaPro);
                                 ps2.setString(2, ClaLot);
@@ -930,7 +927,7 @@ save = web;*/
                             ps2.clearParameters();
 
                             if (IdLote1 > 0) {
-                                Consulta = "INSERT INTO tb_lote VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,'131',?);";
+                                Consulta = "INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,'131',?);";
                                 ps = con.getConn().prepareStatement(Consulta);
                                 ps.setString(1, ClaPro);
                                 ps.setString(2, ClaLot);

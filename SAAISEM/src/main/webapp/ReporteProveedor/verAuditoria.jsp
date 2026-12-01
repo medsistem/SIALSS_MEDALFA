@@ -39,7 +39,7 @@
     try {
         con.conectar();
 
-        ResultSet rset = con.consulta("SELECT V.F_Oc, V.F_FolRemi, V.F_Folio, P.F_NomPro, CONCAT( U.F_Nombre, ' ', U.F_Apellido, ' ', U.F_ApellidoM ) AS F_Nombre FROM tb_validaauditor V INNER JOIN tb_compra C ON V.F_Oc = C.F_OrdCom AND V.F_FolRemi = C.F_FolRemi AND V.F_Folio = C.F_ClaDoc INNER JOIN tb_proveedor P ON C.F_ProVee = P.F_ClaProve INNER JOIN tb_usuario U ON V.F_User = U.F_Usu WHERE V.F_Id = '" + Id + "' GROUP BY V.F_Oc, V.F_FolRemi, V.F_Folio;");
+        ResultSet rset = con.consulta("SELECT V.F_Oc, V.F_FolRemi, V.F_Folio, P.F_NomPro, CONCAT( U.F_Nombre, ' ', U.F_Apellido, ' ', U.F_ApellidoM ) AS F_Nombre FROM tb_validaauditor V INNER JOIN tb_compra C ON V.F_Oc = C.F_OrdCom AND V.F_FolRemi = C.F_FolRemi AND V.F_Folio = C.F_ClaDoc INNER JOIN tb_proveedor P ON C.F_ProVee = P.F_ClaProve INNER JOIN tb_usuarios U ON V.F_User = U.F_Usu AND U.F_Acceso = 'ALMACEN' WHERE V.F_Id = '" + Id + "' GROUP BY V.F_Oc, V.F_FolRemi, V.F_Folio;");
         if (rset.next()) {
             F_Oc = rset.getString(1);
             FolRemi = rset.getString(2);

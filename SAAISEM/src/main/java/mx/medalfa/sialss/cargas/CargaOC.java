@@ -25,7 +25,7 @@ import mx.medalfa.sialss.seguridad.Acceso;
  * Ya no se reemplaza la orden (pedido del usuario, noviembre 2026): una orden + clave que ya está en tb_pedido_sialss,
  * o repetida en el archivo, se omite y solo se agregan las claves nuevas. Se guarda confirmada
  * (F_StsPed 1), entrega a 7 días, moneda 1 (MXM, F_Tipo como la captura de OC) y el usuario de compras
- * (tb_usuariocompra) de quien carga. El tipo "LP" / "CC/LP" de la carga anterior ya no tiene columna (F_Tipo ahora es
+ * (tb_usuarios, acceso Compras) de quien carga. El tipo "LP" / "CC/LP" de la carga anterior ya no tiene columna (F_Tipo ahora es
  * la moneda) y no se guarda; la observación "LPN-44064003-030-20" de las órdenes CCISEM/OCISEM-AR-2020 sí.
  * Diferencias: antes se insertaba un renglón por fila del Excel; ahora se suman las filas repetidas de la misma
  * clave. El INSERT lleva nombres de columna (el anterior fallaba porque tb_pedido_sialss ya tiene más columnas).
@@ -81,7 +81,7 @@ public final class CargaOC implements CargaArchivo {
         Integer idCompra = idUsuarioCompra(c, u);
         if (idCompra == null) {
             return Revision.conError("Su usuario (" + u.usuario() + ") no está dado de alta en los usuarios de compras "
-                    + "(tb_usuariocompra), que es donde la orden guarda quién la capturó. Pida al administrador que lo dé de alta.");
+                    + "(tb_usuarios, acceso Compras), que es donde la orden guarda quién la capturó. Pida al administrador que lo dé de alta.");
         }
         List<Excel.Renglon> crudos;
         try {
@@ -246,13 +246,13 @@ public final class CargaOC implements CargaArchivo {
         return g;
     }
 
-    /** tb_pedido_sialss.F_IdUsu es el id de tb_usuariocompra. En Compras es el de la sesión; en Almacén, por nombre. */
+    /** tb_pedido_sialss.F_IdUsu es el id del usuario de Compras (tb_usuarios). En Compras es el de la sesión; en Almacén, por nombre. */
     private static Integer idUsuarioCompra(Connection c, Usuario u) throws SQLException {
         if (u.acceso() == Acceso.COMPRAS) {
             return u.idUsuario();
         }
         List<Fila> f = Consultas.lista(c,
-                "SELECT F_IdUsu FROM tb_usuariocompra WHERE F_Usu = ? OR F_Nombre = ? ORDER BY F_Usu = ? DESC LIMIT 1",
+                "SELECT F_IdUsu FROM tb_usuarios WHERE F_Acceso = 'COMPRAS' AND (F_Usu = ? OR F_Nombre = ?) ORDER BY F_Usu = ? DESC LIMIT 1",
                 u.usuario(), u.usuario(), u.usuario());
         return f.isEmpty() ? null : f.get(0).entero(1);
     }

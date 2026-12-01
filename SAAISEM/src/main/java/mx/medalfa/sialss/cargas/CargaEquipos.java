@@ -49,7 +49,7 @@ public final class CargaEquipos implements CargaArchivo {
 
         EquipoDao.Equipo equipo() {
             return new EquipoDao.Equipo(clave, marca, null, modelo, null, serie, cb, categoria, costo, condicion, compra,
-                    garantia, accesorios, notas, proyecto, origen, proveedor, ubicacion, tarima, remision, oc, empaque());
+                    garantia, accesorios, notas, proyecto, origen, proveedor, ubicacion, tarima, remision, oc, empaque(), null);
         }
     }
 
@@ -74,7 +74,7 @@ public final class CargaEquipos implements CargaArchivo {
 
     @Override
     public Set<Acceso> accesos() {
-        return Set.of(Acceso.ALMACEN); // tb_movinv.F_User es llave de tb_usuario
+        return Set.of(Acceso.ALMACEN); // tb_movinv.F_User es llave de tb_usuarios
     }
 
     @Override

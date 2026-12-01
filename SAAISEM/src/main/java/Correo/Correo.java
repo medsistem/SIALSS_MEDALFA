@@ -116,7 +116,7 @@ public class Correo extends HttpServlet {
 
             String F_NomCli = "", Medico = "", CorreoNotifica = "", CorreoUnidad = "", CorreoSol = "", Justificacion = "";
             int Pzas = 0, Clave = 0;
-            ResultSet rset = con.consulta("SELECT CONCAT( u.F_Usu, ' ', u.F_Apellido, ' ', u.F_ApellidoM ) AS F_NomCli, F_Correo FROM tb_usuario u WHERE F_Usu= '" + Solicitante + "';");
+            ResultSet rset = con.consulta("SELECT CONCAT( u.F_Usu, ' ', u.F_Apellido, ' ', u.F_ApellidoM ) AS F_NomCli, F_Correo FROM tb_usuarios u WHERE F_Usu= '" + Solicitante + "' ORDER BY u.F_Acceso = 'ALMACEN' DESC LIMIT 1;");
             while (rset.next()) {
                 F_NomCli = rset.getString(1);
                 CorreoUnidad = rset.getString(2);
@@ -186,7 +186,7 @@ public class Correo extends HttpServlet {
 
             String F_NomCli = "", Medico = "", CorreoNotifica = "", CorreoUnidad = "", CorreoSol = "", Justificacion = "";
             int Pzas = 0, Clave = 0;
-            ResultSet rset = con.consulta("SELECT CONCAT( u.F_Usu, ' ', u.F_Apellido, ' ', u.F_ApellidoM ) AS F_NomCli, F_Correo FROM tb_usuario u WHERE F_Usu= '" + Solicitante + "';");
+            ResultSet rset = con.consulta("SELECT CONCAT( u.F_Usu, ' ', u.F_Apellido, ' ', u.F_ApellidoM ) AS F_NomCli, F_Correo FROM tb_usuarios u WHERE F_Usu= '" + Solicitante + "' ORDER BY u.F_Acceso = 'COMPRAS' DESC LIMIT 1;");
             while (rset.next()) {
                 F_NomCli = rset.getString(1);
                 CorreoUnidad = rset.getString(2);
@@ -256,7 +256,7 @@ public class Correo extends HttpServlet {
 
             String F_NomCli = "", Medico = "", CorreoNotifica = "", CorreoUnidad = "", CorreoSol = "", Justificacion = "";
             int Pzas = 0, Clave = 0;
-            ResultSet rset = con.consulta("SELECT CONCAT( u.F_Usu, ' ', u.F_Apellido, ' ', u.F_ApellidoM ) AS F_NomCli, F_Correo FROM tb_usuariocompra u WHERE F_IdUsu = '" + Solicitante + "';");
+            ResultSet rset = con.consulta("SELECT CONCAT( u.F_Usu, ' ', u.F_Apellido, ' ', u.F_ApellidoM ) AS F_NomCli, F_Correo FROM tb_usuarios u WHERE F_IdUsu = '" + Solicitante + "';");
             while (rset.next()) {
                 F_NomCli = rset.getString(1);
                 CorreoUnidad = rset.getString(2);

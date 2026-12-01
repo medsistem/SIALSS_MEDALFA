@@ -576,11 +576,7 @@ public class Facturacion extends HttpServlet {
                         Clave = rset_cantidad.getString("F_ClaPro");
                         int cajasReq = Integer.parseInt(rset_cantidad.getString("cajas"));
                         int piezasReq = Integer.parseInt(rset_cantidad.getString("piezas"));
-                        int pzxCaja = 0;
-                        ResultSet rsetCP = con.consulta("select F_Pzs from tb_pzxcaja where F_ClaPro = '" + Clave + "' ");
-                        while (rsetCP.next()) {
-                            pzxCaja = rsetCP.getInt(1);
-                        }
+                        int pzxCaja = 0; // tb_pzxcaja (piezas por caja, vacía) se eliminó: solo cuentan las piezas.
                         piezas = (pzxCaja * cajasReq) + piezasReq;
 
                         String IdLote = "";
@@ -740,11 +736,7 @@ public class Facturacion extends HttpServlet {
                             Clave = rset_cantidad.getString("F_ClaPro");
                             int cajasReq = Integer.parseInt(rset_cantidad.getString("cajas"));
                             int piezasReq = Integer.parseInt(rset_cantidad.getString("piezas"));
-                            int pzxCaja = 0;
-                            ResultSet rsetCP = con.consulta("select F_Pzs from tb_pzxcaja where F_ClaPro = '" + Clave + "' ");
-                            while (rsetCP.next()) {
-                                pzxCaja = rsetCP.getInt(1);
-                            }
+                            int pzxCaja = 0; // tb_pzxcaja (piezas por caja, vacía) se eliminó: solo cuentan las piezas.
                             piezas = (pzxCaja * cajasReq) + piezasReq;
                             //piezas = Integer.parseInt(rset_cantidad.getString("CANTIDAD"));
 
@@ -1217,7 +1209,7 @@ public class Facturacion extends HttpServlet {
                                             }
                                             IndiceLote = FolioL + 1;
                                             con.actualizar("update tb_indice set F_IndLote='" + IndiceLote + "'");
-                                            con.insertar("INSERT INTO tb_lote VALUES(0,'" + Clave + "','X','2015-01-01','0','" + FolioL + "','900000000','NUEVA','2013-01-01','111','14','2','900000000','131')");
+                                            con.insertar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima) VALUES(0,'" + Clave + "','X','2015-01-01','0','" + FolioL + "','900000000','NUEVA','2013-01-01','111','14','2','900000000','131')");
                                             con.insertar("insert into tb_factura values(0,'" + FolioFactura + "','" + ClaUni + "','A',curdate(),'" + Clave + "','" + F_Solicitado + "','0','0','0','0','" + FolioL + "','" + FechaE + "',curtime(),'" + sesion.getAttribute("nombre") + "','NUEVA','','" + existencia + "')");
                                         } else {
                                             con.insertar("insert into tb_factura values(0,'" + FolioFactura + "','" + ClaUni + "','A',curdate(),'" + Clave + "','" + F_Solicitado + "','0','" + Costo + "','0','0','" + FolioL + "','" + FechaE + "',curtime(),'" + sesion.getAttribute("nombre") + "','" + Ubicacion + "','','" + existencia + "')");
@@ -1240,7 +1232,7 @@ public class Facturacion extends HttpServlet {
                                         }
                                         IndiceLote = FolioL + 1;
                                         con.actualizar("update tb_indice set F_IndLote='" + IndiceLote + "'");
-                                        con.insertar("INSERT INTO tb_lote VALUES(0,'" + Clave + "','X','2015-01-01','0','" + FolioL + "','900000000','NUEVA','2013-01-01','111','14','2','900000000','131')");
+                                        con.insertar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima) VALUES(0,'" + Clave + "','X','2015-01-01','0','" + FolioL + "','900000000','NUEVA','2013-01-01','111','14','2','900000000','131')");
                                         con.insertar("insert into tb_factura values(0,'" + FolioFactura + "','" + ClaUni + "','A',curdate(),'" + Clave + "','" + F_Solicitado + "','0','0','0','0','" + FolioL + "','" + FechaE + "',curtime(),'" + sesion.getAttribute("nombre") + "','NUEVA','','" + existencia + "')");
                                     } else {
                                         con.insertar("insert into tb_factura values(0,'" + FolioFactura + "','" + ClaUni + "','A',curdate(),'" + Clave + "','" + F_Solicitado + "','0','" + Costo + "','0','0','" + FolioL + "','" + FechaE + "',curtime(),'" + sesion.getAttribute("nombre") + "','" + Ubicacion + "','','" + existencia + "')");
@@ -1266,7 +1258,7 @@ public class Facturacion extends HttpServlet {
                                     }
                                     IndiceLote = FolioL + 1;
                                     con.actualizar("update tb_indice set F_IndLote='" + IndiceLote + "'");
-                                    con.insertar("INSERT INTO tb_lote VALUES(0,'" + Clave + "','X','2015-01-01','0','" + FolioL + "','900000000','NUEVA','2013-01-01','111','14','2','900000000','131')");
+                                    con.insertar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima) VALUES(0,'" + Clave + "','X','2015-01-01','0','" + FolioL + "','900000000','NUEVA','2013-01-01','111','14','2','900000000','131')");
                                     con.insertar("insert into tb_factura values(0,'" + FolioFactura + "','" + ClaUni + "','A',curdate(),'" + Clave + "','" + F_Solicitado + "','0','0','0','0','" + FolioL + "','" + FechaE + "',curtime(),'" + sesion.getAttribute("nombre") + "','NUEVA','','" + existencia + "')");
                                 } else {
                                     con.insertar("insert into tb_factura values(0,'" + FolioFactura + "','" + ClaUni + "','A',curdate(),'" + Clave + "','" + F_Solicitado + "','0','" + Costo + "','0','0','" + FolioL + "','" + FechaE + "',curtime(),'" + sesion.getAttribute("nombre") + "','" + Ubicacion + "','','" + existencia + "')");

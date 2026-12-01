@@ -95,7 +95,7 @@
                                 con.conectar();
                                 ResultSet rset = null;
                                 if (tipo.equals("13") || tipo.equals("14")) {
-                                    rset = con.consulta("SELECT c.F_OrdCom, p.F_NomPro, c.F_FolRemi, c.F_Origen FROM tb_compratemp c INNER JOIN tb_proveedor p ON c.F_Provee = p.F_ClaProve INNER JOIN tb_usuariocompra uc ON uc.F_Usu = c.F_User WHERE c.F_Estado = '2' GROUP BY c.F_OrdCom, c.F_FolRemi;");
+                                    rset = con.consulta("SELECT c.F_OrdCom, p.F_NomPro, c.F_FolRemi, c.F_Origen FROM tb_compratemp c INNER JOIN tb_proveedor p ON c.F_Provee = p.F_ClaProve INNER JOIN tb_usuarios uc ON uc.F_Usu = c.F_User AND uc.F_Acceso = 'COMPRAS' WHERE c.F_Estado = '2' GROUP BY c.F_OrdCom, c.F_FolRemi;");
 
                                 } else {
                                     rset = con.consulta("SELECT c.F_OrdCom, p.F_NomPro, c.F_FolRemi, c.F_Origen FROM tb_compratemp c, tb_proveedor p WHERE c.F_Provee = p.F_ClaProve and c.F_Estado = '2' GROUP BY c.F_OrdCom, c.F_FolRemi;");
@@ -255,6 +255,7 @@
                         <th class="text-center">IVA</th>
                         <th class="text-center">Importe</th>
                         <th class="text-center">Caducidad</th>
+                        <th class="text-center">Estado del lote</th>
                         <!--  <th class="text-center">Carta Canje</th>
                           <th class="text-center">Fuente Financiamiento</th>
                           <th class="text-center">Orden de Suministro</th> -->
@@ -270,7 +271,7 @@
                             try {
                                 con.conectar();
 
-                                query = "SELECT C.F_Cb,C.F_ClaPro,M.F_DesPro,C.F_Lote,C.F_FecCad,C.F_Pz,F_IdCom,C.F_Costo,C.F_ImpTo,C.F_ComTot,C.F_FolRemi,C.F_Obser,C.F_Origen,IFNULL(C.F_OrdenSuministro,'') as F_OrdenSuministro,MAR.F_ClaMar,MAR.F_DesMar, o.F_DesOri, IFNULL(C.F_CartaCanje,'') AS cartaCanje, C.F_FuenteFinanza,IFNULL(C.F_MarcaComercial,'') as F_MarcaComercial, C.F_unidadFonsabi FROM tb_compratemp C INNER JOIN tb_medica M  ON C.F_ClaPro=M.F_ClaPro INNER JOIN tb_marca MAR ON C.F_Marca = MAR.F_ClaMar INNER JOIN tb_origen as o on C.F_Origen = o.F_ClaOri WHERE F_OrdCom='" + vOrden + "' and F_FolRemi = '" + vRemi + "'  and F_Estado = '2';";
+                                query = "SELECT C.F_Cb,C.F_ClaPro,M.F_DesPro,C.F_Lote,C.F_FecCad,C.F_Pz,F_IdCom,C.F_Costo,C.F_ImpTo,C.F_ComTot,C.F_FolRemi,C.F_Obser,C.F_Origen,IFNULL(C.F_OrdenSuministro,'') as F_OrdenSuministro,MAR.F_ClaMar,MAR.F_DesMar, o.F_DesOri, IFNULL(C.F_CartaCanje,'') AS cartaCanje, C.F_FuenteFinanza,IFNULL(C.F_MarcaComercial,'') as F_MarcaComercial, C.F_unidadFonsabi, IFNULL(EL.F_Estatus, '') AS estatusLote FROM tb_compratemp C INNER JOIN tb_medica M  ON C.F_ClaPro=M.F_ClaPro LEFT JOIN tb_estatus_lote EL ON EL.F_IdEstatus = C.F_IdEstatus INNER JOIN tb_marca MAR ON C.F_Marca = MAR.F_ClaMar INNER JOIN tb_origen as o on C.F_Origen = o.F_ClaOri WHERE F_OrdCom='" + vOrden + "' and F_FolRemi = '" + vRemi + "'  and F_Estado = '2';";
 
                                 System.out.println(query);
                                 ResultSet rset = con.consulta(query);
@@ -347,6 +348,7 @@
                                 }
                             %>
                         </td>
+                        <td style="text-align: center; vertical-align: middle;"><span class="label label-info" id="estatus<%=rset.getString("F_IdCom")%>"><%=mx.medalfa.sialss.seguridad.Html.escapar(rset.getString("estatusLote"))%></span></td>
                         <!--<td style="text-align: center; vertical-align: middle;">
                             <input value="<%=rset.getString("cartaCanje")%>" class="form-control" name="F_CartaCanje<%=rset.getString("F_IdCom")%>" readonly/>
                         </td>
@@ -445,6 +447,8 @@
                                 <input class="form-control" id="loteNuevo">
                                 <label  for="CaducidadNuevo" >Caducidad</label>
                                 <input class="form-control" min="<%= LocalDate.now().plusDays(30)%>" id="CaducidadNuevo" type="date" onchange="validaCad()">
+                                <label  for="estatusNuevo" >Estado del lote</label>
+                                <select class="form-control" id="estatusNuevo"><%=mx.medalfa.sialss.inventario.EstatusLote.opciones(mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO, null)%></select>
                                 <br/>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
@@ -812,7 +816,7 @@
     <script src="js/jquery-ui.js" type="text/javascript"></script>
     <script src="js/bootstrap.js"></script>
     <script src="js/dataTables.bootstrap.js"></script>
-    <script src="js/recepcion/recepcionEdit.js"></script>
+    <script src="js/recepcion/recepcionEdit.js?v=2"></script>
     <script src="js/select2.js" type="text/javascript"></script>        
     <script src="js/sweetalert.min.js" type="text/javascript"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
@@ -938,6 +942,9 @@
                     $("#CantidadNuevo").val(data.cantidad);
                     $("#CbNuevo").val(data.cb);
                     $("#CaducidadNuevo").val(data.caducidad);
+                    if (data.estatus) {
+                        $("#estatusNuevo").val(String(data.estatus));
+                    }
                     $("#ordenSuministroNuevo").val(data.ordenSuministro);
                     $("#origen").val(data.origen);
                     $("#marcaNuevo").val(data.marca);

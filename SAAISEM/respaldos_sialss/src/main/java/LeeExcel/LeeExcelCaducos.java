@@ -233,7 +233,7 @@ public class LeeExcelCaducos {
                                 }
                                 else{
                                     System.out.println("no esta ubi");
-                                con.insertar("INSERT INTO tb_lote VALUES(0, '" + Consulta.getString(2) + "', '" + Consulta.getString(3) + "', '" + Consulta.getString(4) + "', '" + Consulta.getString(5) + "', '" + FolioLote + "', '900000000', 'CADUCADOSFARMACIA', '" + Consulta.getString(4) + "', '1010101010100', '100', '1', '900000000', '150', '1');");
+                                con.insertar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES(0, '" + Consulta.getString(2) + "', '" + Consulta.getString(3) + "', '" + Consulta.getString(4) + "', '" + Consulta.getString(5) + "', '" + FolioLote + "', '900000000', 'CADUCADOSFARMACIA', '" + Consulta.getString(4) + "', '1010101010100', '100', '1', '900000000', '150', '1');");
                                 con.insertar("INSERT INTO tb_movinv VALUES(0, CURDATE(), '" + FolioMov + "', 30, '" + Consulta.getString(2) + "', '" + Consulta.getString(5) + "', '0.00', '0.00', 1, '" + FolioLote + "', 'CADUCADOSFARMACIA', '900000000',CURTIME(), '" + User + "','INGRESO DE CADUCADOS');");
                           
                                 }
@@ -249,7 +249,7 @@ public class LeeExcelCaducos {
                             }
                             con.actualizar("UPDATE tb_indice SET F_IndLote = '" + (FolioLote + 1) + "'");
 
-                            con.insertar("INSERT INTO tb_lote VALUES(0, '" + Consulta.getString(2) + "', '" + Consulta.getString(3) + "', '" + Consulta.getString(4) + "', '" + Consulta.getString(5) + "', '" + FolioLote + "', '900000000', 'CADUCADOSFARMACIA', '" + Consulta.getString(4) + "', '1010101010100', '100', '1', '900000000', '150', '1');");
+                            con.insertar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES(0, '" + Consulta.getString(2) + "', '" + Consulta.getString(3) + "', '" + Consulta.getString(4) + "', '" + Consulta.getString(5) + "', '" + FolioLote + "', '900000000', 'CADUCADOSFARMACIA', '" + Consulta.getString(4) + "', '1010101010100', '100', '1', '900000000', '150', '1');");
 
                             con.insertar("INSERT INTO tb_movinv VALUES(0, CURDATE(), '" + FolioMov + "', 30, '" + Consulta.getString(2) + "', '" + Consulta.getString(5) + "', '0.00', '0.00', 1, '" + FolioLote + "', 'CADUCADOSFARMACIA', '900000000',CURTIME(), '" + User + "','INGRESO DE CADUCADOS');");
 

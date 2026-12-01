@@ -9,17 +9,17 @@
 **Cómo llegar:** Menú › Usuario › Cambio Contraseña.
 
 **Paso a paso:**
-1. Abre la opción; se muestra la lista de usuarios con **Id**, **Nombre**, **Sts** (estatus) y **Acciones**. Si tu perfil no es 100, 1 o 5, solo ves tu propio usuario.
+1. Abre la opción; se muestra la lista de usuarios con **Id**, **Acceso** (Almacén o Compras), **Nombre**, **Sts** (estatus) y **Acciones**. Los usuarios de Almacén y de Compras están en la misma lista. Si tu perfil no es 100, 1 o 5, solo ves tu propio usuario.
 2. Da clic en el lápiz (**Modificar Password**) del usuario que quieres cambiar. Se abre la pantalla **Editar Usuario**.
 3. Para cambiar la contraseña, captura **Ingrese Contraseña** y repítela en **Repita Contraseña**. Si hace falta, corrige el **Correo**.
 4. Da clic en **Actualizar**.
-5. Para suspender o reactivar al usuario (solo perfiles 100, 1 y 5), mueve el interruptor **Estatus** entre **Activo** y **Suspendido** y da clic en **Modificar Sts**.
+5. Para cambiar el estatus del usuario (solo perfiles 100, 1 y 5), elige en **Estatus** entre **Activo**, **Suspendido**, **Baja**, **Vacaciones** o **Revisión** y da clic en **Modificar Sts**.
 
 **Campos:**
 
 | Campo | Qué capturar | Obligatorio |
 |---|---|---|
-| Estatus | **Activo** o **Suspendido** (solo perfiles 100, 1 y 5) | No |
+| Estatus | **Activo**, **Suspendido**, **Baja**, **Vacaciones** o **Revisión** (solo perfiles 100, 1 y 5). Solo un usuario **Activo** puede iniciar sesión | No |
 | Nombre, Apellido Paterno, Apellido Materno | Solo se muestran; no se pueden cambiar | No |
 | Ingrese Correo | Correo electrónico del usuario | Sí |
 | Ingrese Contraseña | Contraseña nueva: de 8 a 16 caracteres, con una mayúscula y un número | Sí |
@@ -31,7 +31,7 @@
 - "Usuario Modificado Password" o "Usuario Modificado Estatus": el cambio se guardó (aparece en la lista).
 - "Solo puede modificar su propio usuario.": con tu perfil solo puedes cambiar tu propia contraseña y no el estatus.
 
-**Notas:** Al reactivar a un usuario suspendido se limpian sus intentos fallidos de entrada. La contraseña del alta de usuario lleva hasta 8 caracteres (ver **Nuevo Usuario**); aquí al cambiarla se aceptan de 8 a 16.
+**Notas:** Al regresar a un usuario a **Activo** se limpian sus intentos fallidos de entrada. La contraseña del alta de usuario lleva hasta 8 caracteres (ver **Nuevo Usuario**); aquí al cambiarla se aceptan de 8 a 16.
 
 ## Nuevo Usuario
 
@@ -69,6 +69,9 @@
 **Notas:**
 - Los perfiles **ADMINISTRADOR** y **SUPERUSUARIO** solo los asigna el superusuario.
 - No aparecen perfiles suspendidos.
+- Los perfiles 13, 14 y 15 crean el usuario en el acceso de **Compras**; los demás, en **Almacén**. Un mismo nombre de usuario puede existir una vez en cada acceso.
+- El usuario nuevo queda con estatus **Activo**.
+- El usuario solo admite letras, números, punto, guion y guion bajo (máximo 60).
 - El cuadro "Requerimiento del password" te muestra qué falta (mayúscula, número, 8 caracteres, contraseña igual).
 
 ## Parámetro Facturación

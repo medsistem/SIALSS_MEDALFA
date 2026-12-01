@@ -13,7 +13,21 @@ package modelos;
  */
 public class Usuarios {
 
-    String id, usuario, nombre, apaterno, amaterno, correo, sts, fechasusp, fechaact;
+    String id, usuario, nombre, apaterno, amaterno, correo, sts, fechasusp, fechaact, acceso;
+
+    /** tb_usuarios.F_Acceso: ALMACEN o COMPRAS. */
+    public String getAcceso() {
+        return acceso;
+    }
+
+    public void setAcceso(String acceso) {
+        this.acceso = acceso;
+    }
+
+    /** Descripción del estatus (Activo, Suspendido, Baja, Vacaciones, Revisión). */
+    public String getStsDescripcion() {
+        return mx.medalfa.sialss.usuarios.EstatusUsuario.descripcion(sts);
+    }
 
     public String getId() {
         return id;

@@ -320,7 +320,7 @@ public class CargaExcelInvIni {
                             F_UniMed = ConsulUbi.getString(7);
                         }
                         if (F_FolLot > 0) {
-                            con.insertar("INSERT INTO tb_lote VALUES(0,'" + F_ClaPro + "','" + F_ClaLot + "','" + F_FecCad + "','" + F_Cantidad + "','" + F_FolLot + "','" + F_ClaOrg + "','" + F_Ubica + "','" + F_FecFab + "','" + F_Cb + "','" + F_ClaMar + "','" + F_Origen + "','" + F_ClaOrg + "','" + F_UniMed + "');");
+                            con.insertar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima) VALUES(0,'" + F_ClaPro + "','" + F_ClaLot + "','" + F_FecCad + "','" + F_Cantidad + "','" + F_FolLot + "','" + F_ClaOrg + "','" + F_Ubica + "','" + F_FecFab + "','" + F_Cb + "','" + F_ClaMar + "','" + F_Origen + "','" + F_ClaOrg + "','" + F_UniMed + "');");
                             con.insertar("INSERT INTO tb_movinv VALUES(0,CURDATE(),'" + Documento + "','11','" + F_ClaPro + "','" + F_Cantidad + "','0.00','0.00','1','" + F_FolLot + "','" + F_Ubica + "','3000',CURTIME(),'" + User + "','');");
                             F_FolLot = 0;
                             F_ClaOrg = "";
@@ -356,7 +356,7 @@ public class CargaExcelInvIni {
                                 c1.add(Calendar.YEAR, -5);
                             }
                             F_FecFab = (df2.format(c1.getTime()));
-                            con.insertar("INSERT INTO tb_lote VALUES(0,'" + F_ClaPro + "','" + F_ClaLot + "','" + F_FecCad + "','" + F_Cantidad + "','" + F_FolLot + "','3000','" + F_Ubica + "','" + F_FecFab + "','0','329','" + F_Origen1 + "','3000','131');");
+                            con.insertar("INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima) VALUES(0,'" + F_ClaPro + "','" + F_ClaLot + "','" + F_FecCad + "','" + F_Cantidad + "','" + F_FolLot + "','3000','" + F_Ubica + "','" + F_FecFab + "','0','329','" + F_Origen1 + "','3000','131');");
                             con.insertar("INSERT INTO tb_movinv VALUES(0,CURDATE(),'" + Documento + "','11','" + F_ClaPro + "','" + F_Cantidad + "','0.00','0.00','1','" + F_FolLot + "','" + F_Ubica + "','3000',CURTIME(),'" + User + "','');");
                             F_FolLot = 0;
                             F_Origen1 = 0;

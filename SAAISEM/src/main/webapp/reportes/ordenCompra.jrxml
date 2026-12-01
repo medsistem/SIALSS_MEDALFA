@@ -44,7 +44,7 @@ FROM
 	( SELECT @isum := 0 ) i,
 	tb_pedido_sialss o,
 	tb_proveedor p,
-	tb_usuariocompra u,
+	tb_usuarios u,
 	tb_medica m,
 	tb_proyectos w
 WHERE

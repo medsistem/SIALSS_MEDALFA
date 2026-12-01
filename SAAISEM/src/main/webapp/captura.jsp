@@ -596,7 +596,7 @@
                                         ResultSet rset3 = null;
                                         if (tipo.equals("14")) {
                                             String Proyecto = "";
-                                            ResultSet rset = con.consulta("SELECT * FROM tb_usuariocompra WHERE F_Usu LIKE '%" + usua + "%' ");
+                                            ResultSet rset = con.consulta("SELECT F_IdUsu, F_Usu, F_Pass, F_Nombre, F_Apellido, F_ApellidoM, F_Status, F_TipUsu, F_Proyecto FROM tb_usuarios WHERE F_Acceso = 'COMPRAS' AND F_Usu LIKE '%" + usua + "%' ");
                                             System.out.println(" rset = " + rset);
                                             if (rset.next()) {
                                                 Proyecto = rset.getString(9);
@@ -811,6 +811,15 @@
                     <br/>
 
                     <div class="row">
+                        <label for="F_IdEstatus" class="col-sm-2 control-label">Estado del lote</label>
+                        <div class="col-sm-3">
+                            <select class="form-control" name="F_IdEstatus" id="F_IdEstatus" title="Por defecto VIGENTE; cámbielo solo si el lote llega en otro estado">
+                                <%=mx.medalfa.sialss.inventario.EstatusLote.opciones(mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO, null)%>
+                            </select>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
                         <label for="Cajas" class="col-sm-2 control-label">Observaciones</label>
                         <div class="col-sm-10">
                             <textarea class="form-control" name="Observaciones" id="Observaciones" rows="3"></textarea>
@@ -850,6 +859,7 @@
                     <td>Origen</td>                       
                     <td>Lote</td>
                     <td>Caducidad</td>                        
+                    <td>Estado</td>
                     <td>Cantidad</td>                      
                     <td>Costo U</td>                     
                     <td>IVA</td>                       
@@ -861,7 +871,7 @@
                     String obser = "";
                     try {
                         con.conectar();
-                        ResultSet rset = con.consulta("SELECT C.F_Cb,C.F_ClaPro,M.F_DesPro,C.F_Lote,C.F_FecCad,C.F_Pz,F_IdCom, C.F_Costo, C.F_ImpTo, C.F_ComTot, C.F_FolRemi, C.F_Origen FROM tb_compratemp C INNER JOIN tb_medica M ON C.F_ClaPro=M.F_ClaPro WHERE F_OrdCom='" + orden + "' and F_Estado = '1'");
+                        ResultSet rset = con.consulta("SELECT C.F_Cb,C.F_ClaPro,M.F_DesPro,C.F_Lote,C.F_FecCad,C.F_Pz,F_IdCom, C.F_Costo, C.F_ImpTo, C.F_ComTot, C.F_FolRemi, C.F_Origen, IFNULL(EL.F_Estatus, '') AS estatusLote FROM tb_compratemp C INNER JOIN tb_medica M ON C.F_ClaPro=M.F_ClaPro LEFT JOIN tb_estatus_lote EL ON EL.F_IdEstatus = C.F_IdEstatus WHERE F_OrdCom='" + orden + "' and F_Estado = '1'");
                         while (rset.next()) {
                             banCompra = 1;
 
@@ -874,6 +884,7 @@
                     <td><%=rset.getString("F_Origen")%></td>
                     <td><%=rset.getString(4)%></td>
                     <td><%=df3.format(df2.parse(rset.getString(5)))%></td>
+                    <td><%=mx.medalfa.sialss.seguridad.Html.escapar(rset.getString("estatusLote"))%></td>
                     <td><%=formatter.format(rset.getDouble(6))%></td>           
                     <td><%=formatterDecimal.format(rset.getDouble("C.F_Costo"))%></td>
                     <td><%=formatterDecimal.format(rset.getDouble("C.F_ImpTo"))%></td>          

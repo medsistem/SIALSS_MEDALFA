@@ -14,7 +14,7 @@ import java.util.List;
  * <ul>
  * <li>{@link #deSesion}: el proyecto del "Parámetro Facturación" del usuario (tb_parametrousuario.F_Proyecto, el mismo que
  * usa la facturación). Se guarda en la sesión ({@link #SESION}) y {@code ParametroCsrd} lo cambia al actualizar el
- * parámetro. Si el usuario no tiene parámetro: su proyecto de tb_usuario (ProyectoCL) y, si tampoco, el primer
+ * parámetro. Si el usuario no tiene parámetro: su proyecto de tb_usuarios (ProyectoCL) y, si tampoco, el primer
  * proyecto del catálogo.</li>
  * <li>{@link #elegido}: para consultas y reportes; el proyecto que eligió en el selector (parámetro {@code proyecto},
  * solo si existe en tb_proyectos) o, si no eligió, el de su parámetro.</li>

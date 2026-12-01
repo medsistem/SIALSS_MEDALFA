@@ -509,61 +509,7 @@
                             </div>
                         </div>
 
-                        <%
-                            try {
-                                con.conectar();
-                                ResultSet rset = con.consulta("select pp.F_CantMax, pp.F_CantMin, m.F_PrePro from tb_prodprov pp, tb_medica m where m.F_ClaPro = pp.F_ClaPro and pp.F_ClaPro = '" + claPro + "'and pp.F_ClaProve = '" + proveedor + "' ");
-                                if (rset.next()) {
-                                    int cantUsada = 0;
-                                    int cantMax = 0;
-                                    cantMax = rset.getInt(1);
-                                    ResultSet rset2 = con.consulta("select sum(F_Cant) from tb_pedido_sialss where F_Clave='" + claPro + "' and F_StsPed !='2'  AND F_Provee='" + proveedor + "'");
-                                    while (rset2.next()) {
-                                        cantUsada = rset2.getInt(1);
-                                    }
-                                    int cantRestante = cantMax - cantUsada;
-                        %>
-                        <div class="row">
-                            <label class="col-sm-2 text-right">
-                                <h4>Cantidad Enviada:</h4>
-                            </label>
-                            <div class="col-sm-2">
-                                <input type="numer" class="form-control" readonly value="<%=formatter.format(cantUsada)%>" name="" id="" min="1" />
-                            </div>
-                            <label class="col-sm-2">
-                                <h4>Cantidad Máxima:</h4>
-                            </label>
-                            <div class="col-sm-2">
-                                <input type="number" class="form-control" readonly value="<%=formatter.format(cantMax)%>" name="" id="" min="1"/>
-                            </div>
-                            <label class="col-sm-2 text-right">
-                                <h4>Cantidad Restante:</h4>
-                            </label>
-                            <div class="col-sm-2">
-                                <input type="text" class="form-control" readonly value="<%=formatter.format(cantRestante)%>" name="CantRest" min="1"/>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <label class="col-sm-2">
-                                <h4>Presentación</h4>
-                            </label>
-                            <div class="col-sm-10">
-                                <input type="text" class="form-control" readonly value="<%=rset.getString(3)%>" name="" id=""/>
-                            </div>
-                        </div>
-                        <%
-                                }
-                                con.cierraConexion();
-                            } catch (Exception e) {
-                                Logger.getLogger("capturaMedalfaCosto.jsp").log(Level.SEVERE, null, e);
-                            } finally {
-                                try {
-                                    con.cierraConexion();
-                                } catch (SQLException ex) {
-                                    Logger.getLogger("capturaMedalfaCosto.jsp").log(Level.SEVERE, null, ex);
-                                }
-                            }
-                        %>
+                        <%-- Se quitó el bloque de cantidad enviada, máxima y restante por proveedor: leía tb_prodprov, tabla vacía que se eliminó (nunca se mostraba). --%>
                         <div class="row">
                             <%
                                 String cantidad = "0";

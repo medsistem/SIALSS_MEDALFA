@@ -13,6 +13,7 @@ ALMACEN;REMISIÓN;Facturación Manual;facturacionManual.jsp;0;100,1,2,3,5
 ALMACEN;REMISIÓN;Modificar Folio;ModificarFolio?Accion=ListaRemision;0;100,1,2,3,5
 ALMACEN;INVENTARIO;Captura Movimiento;facturacion/CapturaMovi.jsp;0;100,1,2,3,5
 ALMACEN;INVENTARIO;Existencia Disponible;hh/ExistenciaProyectoCompraDis.jsp;0;17
+ALMACEN;INVENTARIO;Estado de Lote;EstadoLote.jsp;0;100,1,5
 ALMACEN;INVENTARIO;Existencias por Proyecto;hh/ExistenciaProyecto.jsp;0;100,1,2,3,4,5,6,17
 ALMACEN;INVENTARIO;Kardex Claves;kardex/kardex.jsp;0;100,1,2,3,5,6,17
 ALMACEN;INVENTARIO;Kardex por día;kardex/kardexPorDia.jsp;0;100,1,2,3,5,6

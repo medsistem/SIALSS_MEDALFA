@@ -33,7 +33,7 @@ public class LoteDAOImpl {
     
     public void create(Lote l){
         try{
-            String qry= "INSERT INTO tb_lote VALUES (0,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+            String qry= "INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES (0,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
             PreparedStatement ps = this.con.prepareStatement(qry);
             ps.setString(1, l.getClaPro());
             ps.setString(2, l.getClaLot());

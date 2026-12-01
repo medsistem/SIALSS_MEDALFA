@@ -58,6 +58,8 @@ public class EquipoDao {
         }
         m.put("categorias", cat);
         m.put("condiciones", CONDICIONES);
+        m.put("estatus", EstatusLote.lista(c, EstatusLote.EQUIPO));
+        m.put("estatusDefecto", EstatusLote.DISPONIBLE);
         return m;
     }
 
@@ -97,16 +99,17 @@ public class EquipoDao {
         for (Fila f : Consultas.lista(c,
                 "SELECT DATE_FORMAT(e.F_FecAlta, '%d/%m/%Y %H:%i') AS fecha, e.F_ClaPro AS clave, m.F_DesPro AS descripcion, "
                 + "l.F_ClaLot AS serie, l.F_Cb AS cb, ma.F_DesMar AS marca, mo.F_DesModelo AS modelo, e.F_Categoria AS categoria, "
-                + "e.F_Condicion AS condicion, e.F_Costo AS costo, l.F_Ubica AS ubicacion, e.F_FolLot AS folio, e.F_Usuario AS usuario, "
+                + "e.F_Condicion AS condicion, IFNULL(el.F_Estatus, '') AS estatus, e.F_Costo AS costo, l.F_Ubica AS ubicacion, e.F_FolLot AS folio, e.F_Usuario AS usuario, "
                 + "COALESCE(co.F_CanCom, 1) AS piezas, co.F_ClaDoc AS compra, co.F_OrdCom AS oc, co.F_FolRemi AS remision, "
                 + "DATE_FORMAT(co.F_FecApl, '%Y-%m-%d') AS fechaCompra "
                 + "FROM tb_equipo e JOIN tb_lote l ON l.F_IdLote = e.F_IdLoteAlta JOIN tb_medica m ON m.F_ClaPro = e.F_ClaPro "
                 + "LEFT JOIN tb_marca ma ON ma.F_ClaMar = l.F_ClaMar LEFT JOIN tb_modelo mo ON mo.F_ClaModelo = l.F_Modelo "
+                + "LEFT JOIN tb_estatus_lote el ON el.F_IdEstatus = l.F_IdEstatus "
                 + "LEFT JOIN tb_compra co ON co.F_Lote = e.F_FolLot AND co.F_ClaPro = e.F_ClaPro "
                 + "ORDER BY e.F_IdEquipo DESC LIMIT 20")) {
             Map<String, String> p = new LinkedHashMap<>();
             for (String k : List.of("fecha", "clave", "descripcion", "serie", "cb", "marca", "modelo", "categoria",
-                    "condicion", "costo", "ubicacion", "folio", "usuario", "piezas", "compra", "oc", "remision", "fechaCompra")) {
+                    "condicion", "estatus", "costo", "ubicacion", "folio", "usuario", "piezas", "compra", "oc", "remision", "fechaCompra")) {
                 p.put(k, f.get(k));
             }
             l.add(p);
@@ -119,7 +122,7 @@ public class EquipoDao {
                          String serie, String cb, String categoria, BigDecimal costo, String condicion,
                          LocalDate fechaCompra, LocalDate garantiaHasta, String accesorios, String notas,
                          int proyecto, int origen, int proveedor, String ubicacion, String tarima, String remision,
-                         String ordenCompra, Empaque empaque) {
+                         String ordenCompra, Empaque empaque, String estatus) {
     }
 
     /**
@@ -208,6 +211,11 @@ public class EquipoDao {
             if (e.marca() != null && !existe("SELECT 1 FROM tb_marca WHERE F_ClaMar = ?", marca)) {
                 throw new Rechazo("La marca no existe.");
             }
+            // Estado del lote: DISPONIBLE salvo que el usuario elija otro de la lista de equipos.
+            Integer estatus = EstatusLote.elegido(c, e.estatus(), EstatusLote.EQUIPO);
+            if (estatus == null) {
+                throw new Rechazo("El estado del lote no es válido para equipos.");
+            }
             Integer modelo = e.modelo() != null ? e.modelo()
                     : (e.modeloNuevo() == null ? null : alta("tb_modelo", "F_DesModelo", e.modeloNuevo()));
 
@@ -260,8 +268,8 @@ public class EquipoDao {
             int idLote;
             try (PreparedStatement ps = c.prepareStatement(
                     "INSERT INTO tb_lote (F_ClaPro, F_ClaLot, F_FecCad, F_ExiLot, F_FolLot, F_ClaOrg, F_Ubica, F_FecFab, F_Cb, "
-                    + "F_ClaMar, F_Origen, F_ClaPrv, F_tarima, F_Proyecto, F_Modelo, F_observacion) "
-                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+                    + "F_ClaMar, F_Origen, F_ClaPrv, F_tarima, F_Proyecto, F_Modelo, F_observacion, F_IdEstatus) "
+                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
                 int i = 1;
                 ps.setString(i++, e.clave());
                 ps.setString(i++, serie);
@@ -282,7 +290,8 @@ public class EquipoDao {
                 } else {
                     ps.setInt(i++, modelo);
                 }
-                ps.setString(i, "Entrada de equipos");
+                ps.setString(i++, "Entrada de equipos");
+                ps.setInt(i, estatus);
                 ps.executeUpdate();
                 try (ResultSet k = ps.getGeneratedKeys()) {
                     k.next();

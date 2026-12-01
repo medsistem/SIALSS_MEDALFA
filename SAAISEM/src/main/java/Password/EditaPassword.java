@@ -63,7 +63,7 @@ public class EditaPassword extends HttpServlet {
             con.conectar();
             if (accion.equals("Modifica")) {
                 IdUsuario = request.getParameter("Id");
-                Consulta = "SELECT F_IdUsu,F_Usu,F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Status FROM tb_usuario WHERE F_IdUsu=?;";
+                Consulta = "SELECT F_IdUsu,F_Usu,F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Status,F_Acceso FROM tb_usuarios WHERE F_IdUsu=?;";
                 ps = con.getConn().prepareStatement(Consulta);
                 ps.setString(1, IdUsuario);
                 rs = ps.executeQuery();
@@ -74,7 +74,8 @@ public class EditaPassword extends HttpServlet {
                     usuario.setApaterno(rs.getString(4));
                     usuario.setAmaterno(rs.getString(5));
                     usuario.setCorreo(rs.getString(6));
-                    usuario.setSts((!rs.getString(7).equals("S")) ? "A" : rs.getString(7));
+                    usuario.setSts(rs.getString(7));
+                    usuario.setAcceso(rs.getString(8));
                 }
 
                 request.setAttribute("usuario", usuario);
@@ -84,19 +85,20 @@ public class EditaPassword extends HttpServlet {
             if (accion.equals("ModificaSts")) {
                 IdUsuario = request.getParameter("Id");
                 Usuarios = request.getParameter("Usuarios");
-                Sts = request.getParameter("stadoSwitch");
                 StsActual = request.getParameter("StsActual");
-                if (Sts == null) {
-                    Sts = "off";
+                // Estatus elegido (A Activo, S Suspendido, B Baja, V Vacaciones, R Revisión). Sin él, el interruptor anterior.
+                String nuevo = request.getParameter("estatus");
+                if (!mx.medalfa.sialss.usuarios.EstatusUsuario.valido(nuevo)) {
+                    nuevo = "on".equals(request.getParameter("stadoSwitch")) ? "A" : "S";
                 }
-                //System.out.println("stsff"+Sts);
-                Consulta = "UPDATE tb_usuario SET F_Status=? WHERE F_IdUsu=?;";
+                Sts = "A".equals(nuevo) ? "on" : "off";
+                Consulta = "UPDATE tb_usuarios SET F_Status=? WHERE F_IdUsu=?;";
                 ps = con.getConn().prepareStatement(Consulta);
-                ps.setString(1, (Sts.equals("on")) ? "A" : "S");
+                ps.setString(1, nuevo);
                 ps.setString(2, IdUsuario);
                 ps.execute();
                 ps.clearParameters();
-                if ((StsActual.equals("S")) && (Sts.equals("on"))) {
+                if (!"A".equals(StsActual) && (Sts.equals("on"))) {
                     Consulta = "";
                     Consulta = "SELECT COUNT(F_id) FROM tb_usuariosuspendidos WHERE F_FechaAct = '0000-00-00' AND F_Usuario = ?;";
                     ps = con.getConn().prepareStatement(Consulta);
@@ -138,7 +140,7 @@ public class EditaPassword extends HttpServlet {
                 String ApellidoM = request.getParameter("ApellidoM");
                 String Correo = request.getParameter("Correo");
                 String pswd = request.getParameter("pswd");
-                Consulta = "UPDATE tb_usuario SET F_Pass=?,F_ApellidoM=?,F_Correo=? WHERE F_IdUsu=? AND F_Usu=?";
+                Consulta = "UPDATE tb_usuarios SET F_Pass=?,F_ApellidoM=?,F_Correo=? WHERE F_IdUsu=? AND F_Usu=?";
                 ps = con.getConn().prepareStatement(Consulta);
                 ps.setString(1, mx.medalfa.sialss.seguridad.Contrasena.cifrar(pswd));  // antes MD5(?); ahora PBKDF2 con sal
                 ps.setString(2, ApellidoM);
@@ -154,12 +156,21 @@ public class EditaPassword extends HttpServlet {
                 request.getRequestDispatcher("/ListaUsuario?Accion=Listausuario").forward(request, response);
             }
 
-            if (accion.equals("ActualizarPass")) {
+            // Cambio de contraseña propio (a los 90 días): Almacén y, con tb_usuarios, también Compras.
+            if (accion.equals("ActualizarPass") || accion.equals("ActualizarPassCompras")) {
+                String pagina = accion.equals("ActualizarPassCompras") ? "EditaPasswordUsuarioCompras.jsp" : "EditaPasswordUsuario.jsp";
                 String Id = request.getParameter("Id");
+                // Solo la propia contraseña: el Id del formulario debe ser el de la sesión.
+                Object idSesion = request.getSession().getAttribute("IdUsu");
+                if (Id == null || idSesion == null || !Id.trim().equals(String.valueOf(idSesion).trim())) {
+                    con.cierraConexion();
+                    response.sendError(HttpServletResponse.SC_FORBIDDEN, "Solo puede cambiar su propia contraseña.");
+                    return;
+                }
                 String pswd = request.getParameter("pswd");
                 String Correo = request.getParameter("Correo");
                 String Usu = request.getParameter("Usuarios");
-                Consulta = "SELECT F_Pass from tb_usuario where F_IdUsu = ?";
+                Consulta = "SELECT F_Pass from tb_usuarios where F_IdUsu = ?";
                 ps = con.getConn().prepareStatement(Consulta);
                 ps.setString(1, Id);
                 ResultSet comparaPassRs = ps.executeQuery();
@@ -167,9 +178,9 @@ public class EditaPassword extends HttpServlet {
                 String actual = comparaPassRs.getString(1);
                 if (mx.medalfa.sialss.seguridad.Contrasena.verificar(pswd, actual)) {
                     // La nueva contraseña es igual a la actual.
-                    response.sendRedirect("Password/EditaPasswordUsuario.jsp?error=samePass");
+                    response.sendRedirect("Password/" + pagina + "?error=samePass");
                 } else {
-                    Consulta = "UPDATE tb_usuario SET F_Pass=?, F_FecMod = curdate() WHERE F_IdUsu=?";
+                    Consulta = "UPDATE tb_usuarios SET F_Pass=?, F_FecMod = curdate() WHERE F_IdUsu=?";
                     ps = con.getConn().prepareStatement(Consulta);
                     ps.setString(1, mx.medalfa.sialss.seguridad.Contrasena.cifrar(pswd));  // antes MD5(?); ahora PBKDF2 con sal
                     ps.setString(2, Id);

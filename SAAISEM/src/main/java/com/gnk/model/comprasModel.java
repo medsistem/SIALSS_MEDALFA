@@ -46,6 +46,8 @@ public class comprasModel {
     private int PzaCajas;
     private int CajasI;
     private int proyecto;
+    /** tb_estatus_lote.F_IdEstatus (0 = sin dato, se usa VIGENTE). */
+    private int estatusLote;
     private String clavess;
     private String hora;
     private Integer factorEmpaque;
@@ -370,6 +372,14 @@ public class comprasModel {
 
     public void setCajasI(int CajasI) {
         this.CajasI = CajasI;
+    }
+
+    public int getEstatusLote() {
+        return estatusLote;
+    }
+
+    public void setEstatusLote(int estatusLote) {
+        this.estatusLote = estatusLote;
     }
 
     public int getProyecto() {

@@ -283,7 +283,7 @@ public class LeeExcelReciboContrato {
 
                         ResultSet Claves = con.consulta("SELECT F_NoOc, P.F_ClaProve, F_Clave, F_Clavess, SUM(F_Cant) AS F_Cant,F_Proyecto, O.F_FuenteFinanza,O.F_Contratos FROM tb_cargaoc O INNER JOIN tb_proveedor P ON O.F_Proveedor = P.F_ClaProve INNER JOIN tb_proyectos PR ON O.F_Proyecto=PR.F_Id INNER JOIN tb_medica M ON O.F_Clave = M.F_ClaPro AND  M.F_StsPro != 'S' WHERE F_Usu = '" + User + "' AND F_NoOc ='" + Consulta.getString(1) + "' AND P.F_ClaProve = '" + Consulta.getString(2) + "' AND F_Proyecto='" + Consulta.getString(10) + "' AND o.F_Cant > 0 GROUP BY O.F_Id");
                         while (Claves.next()) {
-                            ResultSet usuarioc = con.consulta("SELECT usu.F_IdUsu FROM tb_usuariocompra AS usu WHERE usu.F_Nombre = '" + User + "';");
+                            ResultSet usuarioc = con.consulta("SELECT usu.F_IdUsu FROM tb_usuarios AS usu WHERE usu.F_Acceso = 'COMPRAS' AND usu.F_Nombre = '" + User + "';");
                             while (usuarioc.next()) {
                                 usuc = Integer.toString(usuarioc.getInt(1));
 

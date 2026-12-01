@@ -71,6 +71,10 @@
                             <select class="form-control" id="eq-condicion" name="condicion"><option value="">-- Seleccione --</option></select>
                         </div>
                         <div class="sialss-filtros__campo">
+                            <label for="eq-estatus">Estado del lote</label>
+                            <select class="form-control" id="eq-estatus" name="estatus" title="Por defecto DISPONIBLE"></select>
+                        </div>
+                        <div class="sialss-filtros__campo">
                             <label for="eq-serie" id="eq-serie-etiqueta">No. de serie</label>
                             <input type="text" class="form-control" id="eq-serie" name="serie" maxlength="30" autocomplete="off"
                                    aria-describedby="eq-serie-ayuda">
@@ -194,13 +198,13 @@
                 <caption class="sr-only">Últimas 20 entradas de equipos</caption>
                 <thead><tr><th scope="col">Fecha</th><th scope="col">Clave</th><th scope="col">Equipo</th><th scope="col">Serie</th>
                         <th scope="col">CB</th><th scope="col">Marca</th><th scope="col">Modelo</th><th scope="col">Categoría</th>
-                        <th scope="col">Condición</th><th scope="col">Costo</th><th scope="col">Piezas</th><th scope="col">Ubicación</th><th scope="col">Folio</th>
+                        <th scope="col">Condición</th><th scope="col">Estado</th><th scope="col">Costo</th><th scope="col">Piezas</th><th scope="col">Ubicación</th><th scope="col">Folio</th>
                         <th scope="col">Formatos</th></tr></thead>
                 <tbody id="eq-recientes"><tr><td colspan="14" class="sialss-mr__vacio">Cargando…</td></tr></tbody>
             </table>
             </div>
         </div>
-        <script src="<%=request.getContextPath()%>/js/sialss-entrada-equipos.js?v=4" defer data-ctx="<%=request.getContextPath()%>"></script>
+        <script src="<%=request.getContextPath()%>/js/sialss-entrada-equipos.js?v=5" defer data-ctx="<%=request.getContextPath()%>"></script>
         <%@include file="jspf/piePagina.jspf" %>
     </body>
 </html>

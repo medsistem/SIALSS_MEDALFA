@@ -57,6 +57,13 @@
     filtrarUbicaciones();
     var cond = $('eq-condicion');
     c.condiciones.forEach(function (x) { var o = document.createElement('option'); o.value = x; o.textContent = x; cond.appendChild(o); });
+    // Estado del lote: DISPONIBLE por defecto (también al limpiar el formulario).
+    var est = $('eq-estatus');
+    (c.estatus || []).forEach(function (x) {
+      var o = document.createElement('option'); o.value = x.id; o.textContent = x.nombre;
+      if (String(x.id) === String(c.estatusDefecto)) { o.selected = true; o.defaultSelected = true; }
+      est.appendChild(o);
+    });
     var dl = $('eq-categorias');
     c.categorias.forEach(function (x) { var o = document.createElement('option'); o.value = x; dl.appendChild(o); });
   }).catch(function (e) { estado(e.message, 'error'); });
@@ -179,12 +186,12 @@
       tb.innerHTML = '';
       if (!r.equipos.length) {
         var tr = document.createElement('tr'); var td = celda('Todavía no hay entradas de equipos.');
-        td.colSpan = 14; td.className = 'sialss-mr__vacio'; tr.appendChild(td); tb.appendChild(tr);
+        td.colSpan = 15; td.className = 'sialss-mr__vacio'; tr.appendChild(td); tb.appendChild(tr);
         return;
       }
       r.equipos.forEach(function (x) {
         var tr = document.createElement('tr');
-        [x.fecha, x.clave, x.descripcion, x.serie, x.cb, x.marca, x.modelo, x.categoria, x.condicion, x.costo, x.piezas, x.ubicacion, x.folio]
+        [x.fecha, x.clave, x.descripcion, x.serie, x.cb, x.marca, x.modelo, x.categoria, x.condicion, x.estatus, x.costo, x.piezas, x.ubicacion, x.folio]
           .forEach(function (v) { tr.appendChild(celda(v)); });
         var td = document.createElement('td');
         if (x.compra) {

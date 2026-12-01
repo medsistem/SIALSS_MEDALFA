@@ -216,16 +216,7 @@ public class DevolucionesFacturas extends HttpServlet {
                     remisiones.setProyecto(Proyectos);
                     Listaremisiones.add(remisiones);
                 }
-                ubicaDev = "SELECT ud.id, ud.F_ClaUbi, ud.estatus FROM tb_ubicadevfactura AS ud WHERE ud.estatus = 1 ORDER BY ud.id ASC;";
-                ps3 = con.getConn().prepareStatement(ubicaDev);
-                rs3 = ps3.executeQuery();
-                while (rs3.next()) {
-                    ubicaDevFact = new UbicaDevFactura();
-                    ubicaDevFact.setId(rs3.getInt(1));
-                    ubicaDevFact.setF_claUbi(rs3.getString(2));
-                    ubicaDevFact.setEstatus(rs3.getString(3));
-                    ListaUbicaDev.add(ubicaDevFact);
-                }
+                ListaUbicaDev.addAll(UbicacionesDevolucion.lista()); // antes: tabla tb_ubicadevfactura
                 request.setAttribute("ListaUbicaDev", ListaUbicaDev);
                 request.setAttribute("DatosUnidad", DatosUnidad);
                 request.setAttribute("listaRemision", Listaremisiones);
@@ -330,16 +321,7 @@ public class DevolucionesFacturas extends HttpServlet {
                                 remisiones.setProyecto(Integer.parseInt(proyecto));
                                 Listaremisiones.add(remisiones);
                             }
-                            ubicaDev = "SELECT ud.id, ud.F_ClaUbi, ud.estatus FROM tb_ubicadevfactura AS ud WHERE ud.estatus = 1 ORDER BY ud.id ASC;";
-                            ps3 = con.getConn().prepareStatement(ubicaDev);
-                            rs3 = ps3.executeQuery();
-                            while (rs3.next()) {
-                                ubicaDevFact = new UbicaDevFactura();
-                                ubicaDevFact.setId(rs3.getInt(1));
-                                ubicaDevFact.setF_claUbi(rs3.getString(2));
-                                ubicaDevFact.setEstatus(rs3.getString(3));
-                                ListaUbicaDev.add(ubicaDevFact);
-                            }
+                            ListaUbicaDev.addAll(UbicacionesDevolucion.lista()); // antes: tabla tb_ubicadevfactura
                             request.setAttribute("ListaUbicaDev", ListaUbicaDev);
                             request.setAttribute("DatosUnidad", DatosUnidad);
                             request.setAttribute("listaRemision", Listaremisiones);
@@ -416,16 +398,7 @@ public class DevolucionesFacturas extends HttpServlet {
                                 Listaremisiones.add(remisiones);
                             }
 
-                            ubicaDev = "SELECT ud.id, ud.F_ClaUbi, ud.estatus FROM tb_ubicadevfactura AS ud WHERE ud.estatus = 1 ORDER BY ud.id ASC;";
-                            ps3 = con.getConn().prepareStatement(ubicaDev);
-                            rs3 = ps3.executeQuery();
-                            while (rs3.next()) {
-                                ubicaDevFact = new UbicaDevFactura();
-                                ubicaDevFact.setId(rs3.getInt(1));
-                                ubicaDevFact.setF_claUbi(rs3.getString(2));
-                                ubicaDevFact.setEstatus(rs3.getString(3));
-                                ListaUbicaDev.add(ubicaDevFact);
-                            }
+                            ListaUbicaDev.addAll(UbicacionesDevolucion.lista()); // antes: tabla tb_ubicadevfactura
                             request.setAttribute("ListaUbicaDev", ListaUbicaDev);
                             request.setAttribute("DatosUnidad", DatosUnidad);
                             request.setAttribute("listaRemision", Listaremisiones);
@@ -480,16 +453,7 @@ public class DevolucionesFacturas extends HttpServlet {
                     Listaremisiones.add(remisiones);
                 }
 
-                ubicaDev = "SELECT ud.id, ud.F_ClaUbi, ud.estatus FROM tb_ubicadevfactura AS ud WHERE ud.estatus = 1 ORDER BY ud.id ASC;";
-                ps3 = con.getConn().prepareStatement(ubicaDev);
-                rs3 = ps3.executeQuery();
-                while (rs3.next()) {
-                    ubicaDevFact = new UbicaDevFactura();
-                    ubicaDevFact.setId(rs3.getInt(1));
-                    ubicaDevFact.setF_claUbi(rs3.getString(2));
-                    ubicaDevFact.setEstatus(rs3.getString(3));
-                    ListaUbicaDev.add(ubicaDevFact);
-                }
+                ListaUbicaDev.addAll(UbicacionesDevolucion.lista()); // antes: tabla tb_ubicadevfactura
                 request.setAttribute("ListaUbicaDev", ListaUbicaDev);
                 request.setAttribute("DatosUnidad", DatosUnidad);
                 request.setAttribute("listaRemision", Listaremisiones);
@@ -577,16 +541,7 @@ public class DevolucionesFacturas extends HttpServlet {
                     remisiones.setProyecto(Proyectos);
                     Listaremisiones.add(remisiones);
                 }
-                ubicaDev = "SELECT ud.id, ud.F_ClaUbi, ud.estatus FROM tb_ubicadevfactura AS ud WHERE ud.estatus = 1 ORDER BY ud.id ASC;";
-                ps3 = con.getConn().prepareStatement(ubicaDev);
-                rs3 = ps3.executeQuery();
-                while (rs3.next()) {
-                    ubicaDevFact = new UbicaDevFactura();
-                    ubicaDevFact.setId(rs3.getInt(1));
-                    ubicaDevFact.setF_claUbi(rs3.getString(2));
-                    ubicaDevFact.setEstatus(rs3.getString(3));
-                    ListaUbicaDev.add(ubicaDevFact);
-                }
+                ListaUbicaDev.addAll(UbicacionesDevolucion.lista()); // antes: tabla tb_ubicadevfactura
 
                 request.setAttribute("ListaUbicaDev", ListaUbicaDev);
                 request.setAttribute("DatosUnidad", DatosUnidad);
@@ -636,16 +591,7 @@ public class DevolucionesFacturas extends HttpServlet {
                     Listaremisiones.add(remisiones);
                 }
                 
-                ubicaDev = "SELECT ud.id, ud.F_ClaUbi, ud.estatus FROM tb_ubicadevfactura AS ud WHERE ud.estatus = 1 ORDER BY ud.id ASC;";
-                ps3 = con.getConn().prepareStatement(ubicaDev);
-                rs3 = ps3.executeQuery();
-                while (rs3.next()) {
-                    ubicaDevFact = new UbicaDevFactura();
-                    ubicaDevFact.setId(rs3.getInt(1));
-                    ubicaDevFact.setF_claUbi(rs3.getString(2));
-                    ubicaDevFact.setEstatus(rs3.getString(3));
-                    ListaUbicaDev.add(ubicaDevFact);
-                }
+                ListaUbicaDev.addAll(UbicacionesDevolucion.lista()); // antes: tabla tb_ubicadevfactura
 
                 request.setAttribute("ListaUbicaDev", ListaUbicaDev);
                 request.setAttribute("DatosUnidad", DatosUnidad);

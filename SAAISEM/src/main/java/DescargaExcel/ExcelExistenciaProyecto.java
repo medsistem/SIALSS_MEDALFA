@@ -5,6 +5,8 @@
  */
 package DescargaExcel;
 
+import com.gnk.impl.UbicacionesNoMostrar;
+
 import conn.ConectionDB;
 import java.io.File;
 import java.io.FileInputStream;
@@ -220,14 +222,8 @@ public class ExcelExistenciaProyecto extends HttpServlet {
 
             String AND = "", Ubicaciones = "";
             if (Tipo.equals("Compra")) {
-                qry = "SELECT F_ClaUbi FROM tb_ubicanomostrar;";
-                ps = con.getConn().prepareStatement(qry);
-                rsTemp = ps.executeQuery();
-                while (rsTemp.next()) {
-                    Ubicaciones = rsTemp.getString(1);
-                }
-                AND = " AND L.F_Ubica NOT IN (" + Ubicaciones + ") ";
-                ps.clearParameters();
+                // Antes se leían de la tabla tb_ubicanomostrar (eliminada); mismos valores en UbicacionesNoMostrar.
+                AND = " AND L.F_Ubica NOT IN (" + UbicacionesNoMostrar.NO_MOSTRAR + ") ";
             } else {
                 AND = "";
             }

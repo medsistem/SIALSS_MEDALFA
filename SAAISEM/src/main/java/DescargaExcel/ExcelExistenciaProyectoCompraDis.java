@@ -1,6 +1,8 @@
 
 package DescargaExcel;
 
+import com.gnk.impl.UbicacionesNoMostrar;
+
 import conn.ConectionDB;
 import java.io.File;
 import java.io.FileInputStream;
@@ -116,20 +118,8 @@ public class ExcelExistenciaProyectoCompraDis extends HttpServlet {
             String AND = "", Ubicaciones = "";
             ArrayList lista=new ArrayList();
             if (Tipo.equals("Compra")) {
-                qry = "SELECT ubicacion FROM ubicaciones_excluidas;";
-                ps = con.getConn().prepareStatement(qry);
-                rsTemp = ps.executeQuery();
-                while (rsTemp.next()) {
-                     for (int i = 0; i < 1; i++) {
-                            for (int j = 0; j < 1; j++) {
-                                Ubicaciones = rsTemp.getString(1);
-                        lista.add(i, "'"+Ubicaciones+"'");
-                            }
-                        }
-                }
-                 Ubicaciones = lista.toString().replace("[", "").replace("]", "");
-                AND = " AND v.F_Ubica NOT IN (" + Ubicaciones + ") ";
-                ps.clearParameters();
+                // Antes se leían de la tabla ubicaciones_excluidas (eliminada); mismos valores en UbicacionesNoMostrar.
+                AND = " AND v.F_Ubica NOT IN (" + UbicacionesNoMostrar.EXCLUIDAS + ") ";
             } else {
                 AND = "";
             }
