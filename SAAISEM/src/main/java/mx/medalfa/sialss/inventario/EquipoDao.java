@@ -39,6 +39,12 @@ public class EquipoDao {
     static final String UBICACIONES_INGRESO =
             "SELECT DescUbi, F_ClaCli FROM tb_ubicanueva WHERE Status = 'A' ORDER BY F_ClaCli <> '-', DescUbi";
 
+    /** Modelos activos: id, «MODELO · MARCA», marca (F_ClaMar) y categoría. También lo usa la Carga de Equipos. */
+    public static final String MODELOS =
+            "SELECT mo.F_ClaModelo, CONCAT(mo.F_DesModelo, IFNULL(CONCAT(' · ', ma.F_DesMar), '')), mo.F_ClaMar, mo.F_Categoria "
+            + "FROM tb_modelo mo LEFT JOIN tb_marca ma ON ma.F_ClaMar = mo.F_ClaMar WHERE mo.F_Activo = 1 "
+            + "ORDER BY mo.F_DesModelo, ma.F_DesMar";
+
     /** Catálogos de la pantalla. Ubicaciones: las de ingreso de tb_ubicanueva (como el Alta de Proyecto las crea). */
     public Map<String, Object> catalogos() throws SQLException {
         Map<String, Object> m = new LinkedHashMap<>();
@@ -46,14 +52,26 @@ public class EquipoDao {
         m.put("origenes", pares("SELECT F_ClaOri, F_DesOri FROM tb_origen ORDER BY F_ClaOri"));
         m.put("proveedores", pares("SELECT F_ClaProve, F_NomPro FROM tb_proveedor ORDER BY F_NomPro"));
         m.put("marcas", pares("SELECT F_ClaMar, F_DesMar FROM tb_marca ORDER BY F_DesMar"));
-        m.put("modelos", pares("SELECT F_ClaModelo, F_DesModelo FROM tb_modelo ORDER BY F_DesModelo"));
+        // Modelos activos con su marca (tb_modelo.F_ClaMar): la pantalla muestra solo los de la marca elegida y los
+        // que no tienen marca; el nombre lleva la marca porque un mismo modelo puede existir en dos marcas.
+        List<Map<String, String>> modelos = new ArrayList<>();
+        for (Fila f : Consultas.lista(c, MODELOS)) {
+            Map<String, String> p = new LinkedHashMap<>();
+            p.put("id", f.get(1));
+            p.put("nombre", f.get(2));
+            p.put("marca", f.get(3) == null ? "" : f.get(3));
+            p.put("categoria", f.get(4) == null ? "" : f.get(4));
+            modelos.add(p);
+        }
+        m.put("modelos", modelos);
         List<Map<String, String>> ubicaciones = new ArrayList<>();
         for (Fila f : Consultas.lista(c, UBICACIONES_INGRESO)) {
             ubicaciones.add(Map.of("id", f.get(1), "nombre", f.get(1), "proyecto", f.get(2) == null ? "-" : f.get(2).trim()));
         }
         m.put("ubicaciones", ubicaciones);
         List<String> cat = new ArrayList<>();
-        for (Fila f : Consultas.lista(c, "SELECT DISTINCT F_Categoria FROM tb_equipo WHERE F_Categoria <> '' ORDER BY F_Categoria")) {
+        for (Fila f : Consultas.lista(c, "SELECT F_Categoria FROM tb_equipo WHERE F_Categoria <> '' "
+                + "UNION SELECT F_Categoria FROM tb_modelo WHERE F_Categoria <> '' ORDER BY 1")) {
             cat.add(f.get(1));
         }
         m.put("categorias", cat);
@@ -217,7 +235,10 @@ public class EquipoDao {
                 throw new Rechazo("El estado del lote no es válido para equipos.");
             }
             Integer modelo = e.modelo() != null ? e.modelo()
-                    : (e.modeloNuevo() == null ? null : alta("tb_modelo", "F_DesModelo", e.modeloNuevo()));
+                    : (e.modeloNuevo() == null ? null : altaModelo(e.modeloNuevo(), marca, e.categoria()));
+            if (e.modelo() != null && !existe("SELECT 1 FROM tb_modelo WHERE F_ClaModelo = ?", modelo)) {
+                throw new Rechazo("El modelo no existe.");
+            }
 
             Empaque emp = e.empaque() == null || e.empaque().vacio() ? Empaque.UNA_PIEZA : e.empaque();
             if (emp.tarimasCompletas() > 0 && emp.cajasPorTarima() == 0) {
@@ -379,7 +400,30 @@ public class EquipoDao {
         return !Consultas.lista(c, sql, valor).isEmpty();
     }
 
-    /** Da de alta una marca o un modelo por nombre (o devuelve el que ya existe con ese nombre). */
+    /**
+     * Da de alta un modelo de esa marca (o devuelve el que ya existe con ese nombre en la marca, o sin marca).
+     * El mismo nombre en otra marca es otro modelo.
+     */
+    private int altaModelo(String nombre, int marca, String categoria) throws SQLException {
+        List<Fila> ya = Consultas.lista(c, "SELECT F_ClaModelo FROM tb_modelo WHERE UPPER(F_DesModelo) = UPPER(?) "
+                + "AND (F_ClaMar = ? OR F_ClaMar IS NULL) ORDER BY F_ClaMar IS NULL LIMIT 1", nombre, marca);
+        if (!ya.isEmpty()) {
+            return ya.get(0).entero(1);
+        }
+        try (PreparedStatement ps = c.prepareStatement(
+                "INSERT INTO tb_modelo (F_DesModelo, F_ClaMar, F_Categoria) VALUES (?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, nombre.toUpperCase());
+            ps.setInt(2, marca);
+            ps.setString(3, categoria);
+            ps.executeUpdate();
+            try (ResultSet k = ps.getGeneratedKeys()) {
+                k.next();
+                return k.getInt(1);
+            }
+        }
+    }
+
+    /** Da de alta una marca por nombre (o devuelve la que ya existe con ese nombre). */
     private int alta(String tabla, String columna, String nombre) throws SQLException, Rechazo {
         if (nombre == null) {
             throw new Rechazo(tabla.equals("tb_marca") ? "Elija la marca." : "Elija el modelo.");

@@ -49,7 +49,8 @@
   // Catálogos ----------------------------------------------------------------------
   pedir({ accion: 'catalogos' }).then(function (c) {
     opciones($('eq-marca'), c.marcas, '-- Seleccione --', true);
-    opciones($('eq-modelo'), c.modelos, '-- Sin modelo --', true);
+    modelos = c.modelos || [];
+    filtrarModelos();
     opciones($('eq-proyecto'), c.proyectos, '-- Seleccione --');
     opciones($('eq-origen'), c.origenes, '-- Seleccione --');
     opciones($('eq-proveedor'), c.proveedores, '-- Seleccione --');
@@ -77,6 +78,25 @@
     else if (lista.length) { sel.value = lista[0].id; }
   }
   $('eq-proyecto').addEventListener('change', filtrarUbicaciones);
+  // Modelos (tb_modelo): los de la marca elegida y los que no tienen marca; con «Otra» marca, solo los sin marca.
+  var modelos = [];
+  function filtrarModelos() {
+    var sel = $('eq-modelo'), antes = sel.value, marca = $('eq-marca').value;
+    var lista = modelos.filter(function (m) {
+      if (!marca) { return true; }
+      if (marca === OTRA) { return !m.marca; }
+      return !m.marca || m.marca === marca;
+    });
+    opciones(sel, lista, '-- Sin modelo --', true);
+    if (antes === OTRA || lista.some(function (m) { return m.id === antes; })) { sel.value = antes; }
+  }
+  $('eq-marca').addEventListener('change', filtrarModelos);
+  // Al elegir un modelo con categoría, la propone si el campo está vacío.
+  $('eq-modelo').addEventListener('change', function () {
+    var id = $('eq-modelo').value, cat = $('eq-categoria');
+    var m = modelos.filter(function (x) { return x.id === id; })[0];
+    if (m && m.categoria && !cat.value.trim()) { cat.value = m.categoria; }
+  });
   enlazarOtra($('eq-marca'), $('eq-marca-nueva'));
   enlazarOtra($('eq-modelo'), $('eq-modelo-nuevo'));
 

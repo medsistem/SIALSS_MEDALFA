@@ -204,7 +204,7 @@
             </table>
             </div>
         </div>
-        <script src="<%=request.getContextPath()%>/js/sialss-entrada-equipos.js?v=5" defer data-ctx="<%=request.getContextPath()%>"></script>
+        <script src="<%=request.getContextPath()%>/js/sialss-entrada-equipos.js?v=6" defer data-ctx="<%=request.getContextPath()%>"></script>
         <%@include file="jspf/piePagina.jspf" %>
     </body>
 </html>

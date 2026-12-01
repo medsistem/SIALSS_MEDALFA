@@ -87,10 +87,13 @@ public final class CargaEquipos implements CargaArchivo {
                         new Excel.Bloque("Proveedor (columna E)", Consultas.lista(c, "SELECT F_ClaProve, F_NomPro FROM tb_proveedor ORDER BY F_ClaProve")),
                         new Excel.Bloque("Ubicación de ingreso (columna F) · proyecto (- = todos)",
                                 Consultas.lista(c, "SELECT DescUbi, F_ClaCli FROM tb_ubicanueva WHERE Status = 'A' ORDER BY F_ClaCli <> '-', DescUbi")),
-                        new Excel.Bloque("Modelo (columna I: número o nombre, opcional)", Consultas.lista(c, "SELECT F_ClaModelo, F_DesModelo FROM tb_modelo ORDER BY F_DesModelo")),
+                        new Excel.Bloque("Modelo · marca (columna I: número o nombre, opcional)", Consultas.lista(c,
+                                "SELECT mo.F_ClaModelo, CONCAT(mo.F_DesModelo, IFNULL(CONCAT(' · ', ma.F_DesMar), '')) FROM tb_modelo mo "
+                                + "LEFT JOIN tb_marca ma ON ma.F_ClaMar = mo.F_ClaMar WHERE mo.F_Activo = 1 ORDER BY mo.F_DesModelo, ma.F_DesMar")),
                         new Excel.Bloque("Condición (columna K, opcional)", condiciones(c))),
                 List.of("Carga de equipos SIALSS: igual que la pantalla Entrada de Equipos, un renglón por entrada. Los marcados con * son obligatorios.",
-                        "Marca y Modelo: el número o el nombre exacto de la hoja Catálogos (no se dan de alta desde el archivo).",
+                        "Marca y Modelo: el número o el nombre exacto de la hoja Catálogos (no se dan de alta desde el archivo). "
+                                + "Por nombre, el modelo se busca en la marca del renglón (un mismo modelo puede existir en dos marcas).",
                         "Ubicación: una de ingreso (tb_ubicanueva) general o del mismo proyecto del renglón.",
                         "Empaque (como Entrada Manual): cajas = tarimas completas × cajas por tarima + cajas incompletas; piezas = cajas × piezas por caja + resto. Sin empaque entra 1 pieza.",
                         "Con 1 pieza la columna G es el número de serie; con varias es el lote (hasta 30 caracteres). Vacía = se usa el código de barras (se genera si también va vacío).",
@@ -121,11 +124,16 @@ public final class CargaEquipos implements CargaArchivo {
             marcas.put(f.get(1), f.get(2));
             marcaPorNombre.putIfAbsent(clave(f.get(2)), f.get(1));
         }
+        // Modelos: por número, o por nombre dentro de la marca del renglón (nombre|marca), sin marca (nombre|)
+        // o con la etiqueta «MODELO · MARCA» de la hoja Catálogos.
         Map<String, String> modelos = new HashMap<>();
         Map<String, String> modeloPorNombre = new HashMap<>();
-        for (Fila f : Consultas.lista(c, "SELECT F_ClaModelo, F_DesModelo FROM tb_modelo")) {
+        for (Fila f : Consultas.lista(c, "SELECT mo.F_ClaModelo, mo.F_DesModelo, IFNULL(mo.F_ClaMar, ''), "
+                + "CONCAT(mo.F_DesModelo, IFNULL(CONCAT(' · ', ma.F_DesMar), '')) FROM tb_modelo mo "
+                + "LEFT JOIN tb_marca ma ON ma.F_ClaMar = mo.F_ClaMar")) {
             modelos.put(f.get(1), f.get(2));
-            modeloPorNombre.putIfAbsent(clave(f.get(2)), f.get(1));
+            modeloPorNombre.putIfAbsent(clave(f.get(2)) + "|" + f.get(3), f.get(1));
+            modeloPorNombre.putIfAbsent("etiqueta|" + clave(f.get(4)), f.get(1));
         }
         Map<String, String> proyectos = mapa(c, "SELECT F_Id, F_DesProy FROM tb_proyectos");
         Set<String> origenes = mapa(c, "SELECT F_ClaOri, F_DesOri FROM tb_origen").keySet();
@@ -193,7 +201,7 @@ public final class CargaEquipos implements CargaArchivo {
             String cb = texto(v[7], 255, "el código de barras", mal);
             String modelo = null;
             if (!v[8].isEmpty()) {
-                modelo = catalogo(v[8], modelos, modeloPorNombre);
+                modelo = modelo(v[8], marca, modelos, modeloPorNombre);
                 if (modelo == null) {
                     mal.add("el modelo " + v[8] + " no existe (hoja Catálogos)");
                 }
@@ -378,6 +386,20 @@ public final class CargaEquipos implements CargaArchivo {
         }
         String id = Excel.sinDecimalCero(v);
         return porId.containsKey(id) ? id : porNombre.get(clave(v));
+    }
+
+    /** Modelo por número, por nombre en la marca del renglón, por nombre sin marca o por «MODELO · MARCA»; null si no existe. */
+    private static String modelo(String v, String marca, Map<String, String> porId, Map<String, String> porNombre) {
+        String id = Excel.sinDecimalCero(v);
+        if (porId.containsKey(id)) {
+            return id;
+        }
+        String k = clave(v);
+        String m = marca == null ? null : porNombre.get(k + "|" + marca);
+        if (m == null) {
+            m = porNombre.get(k + "|");
+        }
+        return m != null ? m : porNombre.get("etiqueta|" + k);
     }
 
     private static String clave(String t) {
