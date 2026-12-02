@@ -37,141 +37,109 @@
         <!---->
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.48" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.58" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body>
         <% String catTitulo = "Catálogo de unidades"; String catDescripcion = "Unidades de atención (tb_uniatn): alta, consulta y cambios."; %>
+        <% request.setAttribute("catCargaUrl", "CargaArchivoUnidades.jsp"); %>
         <%@include file="jspf/catalogoEncabezado.jspf" %>
-        <div class="container sialss-catv">
+<%-- Alta (perfiles 1 y 7) y lista en un mismo contenedor, con el diseño del alta de insumo (sialss-insumo__*).
+             Los nombres de los campos son los que lee AltaUnidad. --%>
+        <% boolean puedeEditarUnidad = tipo.equals("1") || tipo.equals("7"); %>
+        <div class="container sialss-catv sialss-insumo">
+            <% if (puedeEditarUnidad) { %>
             <div class="panel panel-success">
-
-                <% if (tipo.equals("1") || tipo.equals("7")) { %>
-                <div class="panel-body ">
-                    <form class="form-horizontal" name="form1" method="get" action="AltaUnidad">
-                        <div class="form-group">
-                            <label for="Clave" class="col-xs-1 control-label">Clave*</label>
-                            <div class="col-xs-4">
-                                <input type="text" class="form-control" id="Clave" name="Clave" placeholder="Clave" onKeyPress="return tabular(event, this)" required="" autofocus >
+                <div class="panel-heading"><h3 class="panel-title">Nueva unidad</h3></div>
+                <div class="panel-body">
+                    <form name="form1" method="get" action="AltaUnidad">
+                        <div class="sialss-insumo__rejilla">
+                            <div class="sialss-insumo__campo">
+                                <label for="Clave">Clave *</label>
+                                <input type="text" class="form-control" id="Clave" name="Clave" onKeyPress="return tabular(event, this)" required autofocus>
                             </div>
-                            <label for="juris" class="col-xs-2 control-label">Juris - Muni*</label>
-                            <div class="col-xs-4">
-                                <select name="juris" id="juris" class="form-control" required="">
-                                    <option value="">--Seleccione--</option>
-                                    <%
-                                        try {
-                                            con.conectar();
-                                            ResultSet rsetJM = con.consulta("SELECT F_ClaMunIS,CONCAT(j.F_DesJurIS,' - ',m.F_DesMunIS) AS F_DesMunIS FROM tb_muniis m INNER JOIN tb_juriis j ON m.F_JurMunIS=j.F_ClaJurIS;");
-                                            while (rsetJM.next()) {
-                                    %>
-
-                                    <option value="<%=rsetJM.getString(1)%>"><%=rsetJM.getString(2)%></option>
-                                    <%
-                                            }
-                                            con.cierraConexion();
-                                        } catch (Exception e) {
+                            <div class="sialss-insumo__campo sialss-insumo__campo--doble">
+                                <label for="Nombre">Nombre *</label>
+                                <input type="text" class="form-control" id="Nombre" name="Nombre" maxlength="60" required onKeyPress="return tabular(event, this)" />
+                            </div>
+                            <div class="sialss-insumo__campo">
+                                <label for="IdReporte">Id de reporte</label>
+                                <input class="form-control" type="number" name="IdReporte" id="IdReporte" min="1" step="1"/>
+                            </div>
+                            <div class="sialss-insumo__campo sialss-insumo__campo--doble">
+                                <label for="juris">Jurisdicción - municipio *</label>
+                                <select name="juris" id="juris" class="form-control" required>
+                                    <option value="">Seleccione</option>
+                                <%
+                                    try {
+                                        con.conectar();
+                                        ResultSet rsetJM = con.consulta("SELECT F_ClaMunIS,CONCAT(j.F_DesJurIS,' - ',m.F_DesMunIS) AS F_DesMunIS FROM tb_muniis m INNER JOIN tb_juriis j ON m.F_JurMunIS=j.F_ClaJurIS;");
+                                        while (rsetJM.next()) {
+                                %>
+                                <option value="<%=rsetJM.getString(1)%>"><%=rsetJM.getString(2)%></option>
+                                <%
                                         }
-                                    %>
+                                        con.cierraConexion();
+                                    } catch (Exception e) {
+                                    }
+                                %>
                                 </select>
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="Nombre" class="col-xs-1 control-label">Nombre*</label>
-                            <div class="col-xs-4">
-                                <input type="text" class="form-control" id="Nombre" name="Nombre" maxlength="60" placeholder="Nombre" required="" onKeyPress="return tabular(event, this)" />
-                            </div>
-                            <label for="TipUnidad" class="col-xs-2 control-label">Tipo Unidad*</label>
-                            <div class="col-xs-4">
-                                <select name="tipo" id="tipo" class="form-control" required="">
-                                    <option value="">--Seleccione--</option>
-                                    <%
-                                        try {
-                                            con.conectar();
-                                            ResultSet rsetProy = con.consulta("SELECT F_idTipUni,F_NomUni,F_NomeUnidad FROM tb_tipunidad order by F_NomUni;");
-                                            while (rsetProy.next()) {
-                                    %>
-
-                                    <option value="<%=rsetProy.getString(1)%>"><%=rsetProy.getString(2)%></option>
-                                    <%
-                                            }
-                                            con.cierraConexion();
-                                        } catch (Exception e) {
+                            <div class="sialss-insumo__campo sialss-insumo__campo--doble">
+                                <label for="tipo">Tipo de unidad *</label>
+                                <select name="tipo" id="tipo" class="form-control" required>
+                                    <option value="">Seleccione</option>
+                                <%
+                                    try {
+                                        con.conectar();
+                                        ResultSet rsetProy = con.consulta("SELECT F_idTipUni,F_NomUni,F_NomeUnidad FROM tb_tipunidad order by F_NomUni;");
+                                        while (rsetProy.next()) {
+                                %>
+                                <option value="<%=rsetProy.getString(1)%>"><%=rsetProy.getString(2)%></option>
+                                <%
                                         }
-                                    %>
+                                        con.cierraConexion();
+                                    } catch (Exception e) {
+                                    }
+                                %>
                                 </select>
                             </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="Direccion" class="col-xs-1 control-label">Dirección*</label>
-                            <div class="col-xs-4">
-                                <input type="text" class="form-control" id="Direccion" maxlength="100" name="Direccion" placeholder="Dirección" required="" onKeyPress="return tabular(event, this)" />
+                            <div class="sialss-insumo__campo sialss-insumo__campo--ancho">
+                                <label for="Direccion">Dirección *</label>
+                                <input type="text" class="form-control" id="Direccion" maxlength="100" name="Direccion" required onKeyPress="return tabular(event, this)" />
                             </div>
-                            <!--
-                            <label for="Regsa" class="col-xs-2 control-label">Registro Sanitario</label>
-                            <div class="col-xs-4">
-                                <input class="form-control" type="text" name="Regsa" id="Regsa" maxlength="40" max="40" />
-                            </div>
-                            -->
                         </div>
-
-
-                        <div class="form-group">
-                            <label for="IdReporte" class="col-xs-1 control-label">IdReporte</label>
-                            <div class="col-xs-4">
-                                <input class="form-control" type="number" name="IdReporte" id="IdReporte"  min="1"  step="1"/>
-                            </div>                            
-                            <!--
-                                                        <label for="Respsa" class="col-xs-2 control-label">Responsable sanitario</label>
-                                                        <div class="col-xs-4">
-                                                            <select class="form-control" name="Respsa" id="Respsa">
-                                                                <option value="0">No</option>
-                                                                <option value="1">SI</option>                                                                       
-                                                            </select>                                
-                                                        </div>
-                            -->
-                        </div>    
-                        <div class="panel-group col-xs-11">
-                            <div class="col-xs-3 navbar-right" >
-                                <button class="btn btn-block btn-success" type="submit" name="accion" value="guardar" >Guardar <span class="glyphicon glyphicon-floppy-save"></span> </button>
-                            </div> 
+                        <div class="sialss-insumo__botones">
+                            <button class="btn btn-success" type="submit" name="accion" value="guardar">Guardar unidad</button>
                         </div>
                     </form>
-                    <div class="panel-footer col-lg-12">
-                        <h6>Los campos marcados con * son obligatorios</h6>
-                    </div>
+                    <p class="sialss-insumo__nota">Los campos marcados con * son obligatorios.</p>
                 </div>
             </div>
-        </div>
-        <% } %>
-        <div class="container">
-            <div class="container-fluid">    
-                <div class="panel-footer">
+            <% } %>
+            <div class="panel panel-default">
+                <div class="panel-heading"><h3 class="panel-title">Unidades registradas</h3></div>
+                <div class="panel-body">
                     <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datosProv">
                         <thead>
                             <tr>
                                 <th>Clave</th>
                                 <th>Nombre</th>
-                                <th>Sts</th>
-                                <th>Clues   </th>
+                                <th>Estatus</th>
+                                <th>CLUES</th>
                                 <th>Dirección</th>
-                                <th>Tipo Unidad</th>
+                                <th>Tipo de unidad</th>
                                 <th>Dispensador</th>
-
-                                <!--th>Registro Sanitario</th>
-                                <th>Responsable Sanitario</th-->
-                                <% if (tipo.equals("1")) { %>
+                                <% if (puedeEditarUnidad) { %>
                                 <th>Modificar</th>
-                                    <% } %>
+                                <% } %>
                             </tr>
                         </thead>
                         <tbody>
                             <%
                                 try {
                                     con.conectar();
-                                    //ResultSet rset = con.consulta("SELECT F_ClaCli, F_NomCli, F_StsCli, F_ClaJur, F_ClaJurNum, F_Tipo, F_ClaMun, F_Direc, F_Ruta, F_Dispen, F_Razon, F_Clues, F_Proyecto, F_IdReporte, IFNULL(F_RegSan, ''), CASE WHEN F_RespSan = '1' THEN 'SI' ELSE 'NO' END 'F_RespSan' FROM tb_uniatn ORDER BY F_ClaCli ASC");
                                     ResultSet rset = con.consulta("SELECT F_ClaCli, F_NomCli, F_StsCli, F_ClaJur, F_ClaJurNum, F_Tipo, F_ClaMun, F_Direc, F_Ruta, F_Dispen, F_Razon, F_Clues, F_Proyecto, F_IdReporte FROM tb_uniatn ORDER BY F_ClaCli ASC");
-                                    System.out.println(rset);
                                     while (rset.next()) {
                             %>
                             <tr class="odd gradeX">
@@ -182,12 +150,9 @@
                                 <td class="Direc"><small><%=rset.getString(8)%></small></td>
                                 <td class="Tipo"><small><%=rset.getString(6)%></small></td>
                                 <td class="Dispen"><small><%=rset.getString(10)%></small></td>
-
-                                <!--td class="RegSa"><small>< %=rset.getString(15)%></small></td>
-                                <td class="ResSa"><small>< %=rset.getString(16)%></small></td-->
-                                <% if (tipo.equals("1") || tipo.equals("7")) { %>
+                                <% if (puedeEditarUnidad) { %>
                                 <td>
-                                    <a class="btn btn-block btn-warning rowButton" data-toggle="modal" data-target="#Devolucion"><span class="glyphicon glyphicon-pencil"></span></a>
+                                    <a class="btn btn-block btn-warning rowButton" data-toggle="modal" data-target="#Devolucion" title="Modificar unidad" aria-label="Modificar unidad"><span class="glyphicon glyphicon-pencil"></span></a>
                                 </td>
                                 <% } %>
                             </tr>
@@ -202,103 +167,69 @@
                 </div>
             </div>
         </div>
-        <!-- Modal de modificar el tipo de unidad  -->
+        <!-- Modal para modificar la unidad -->
         <div id="Devolucion" class="modal fade" role="dialog">
             <div class="modal-dialog">
                 <div class="modal-content">
-                    <div class="modal-header" style="background: #7aba7b">
-                        <h4 style="align-content: center">
-                            Modificar Unidad
-                        </h4>
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">&times;</button>
+                        <h4 class="modal-title">Modificar unidad</h4>
                     </div>
                     <form name="AltaUni" action="AltaUnidad" method="Post">
-                        <div class="modal-body">
-                            <div class="form-group col-lg-12">
-                                <label class="col-sm-3">Clave unidad:</label>
-                                <div class="col-sm-4">
-                                    <input class="form-control" name="claveMod" id="claveMod" type="text" value="" readonly="" required="">
-                                </div>                                
-                            </div>
-
-                            <div class="form-group col-lg-12">
-                                <label class="col-sm-3">Nombre unidad:</label>
-                                <div class="col-sm-9">
-                                    <input class="form-control" name="nombreMod" id="nombreMod" type="text" value="" required="">
-                                </div>                                
-                            </div>
-                            <div class="form-group col-lg-12 ">
-                                <label class="col-sm-3">Dirección:</label>
-                                <div class="col-sm-9">
-                                    <input class="form-control" name="direccionMod" id="direccionMod" type="text" required="">
-                                </div>                                
-                            </div>
-                            <div class="form-group col-lg-12">                                
-                                <label for="estatus" class="control-label col-lg-3">Estatus:</label>                                
-                                <div class="col-sm-6">
-                                    <select name="estatusMod" id="estatusMod" class="form-control col-sm-4">
+                        <div class="modal-body sialss-insumo">
+                            <div class="sialss-insumo__rejilla">
+                                <div class="sialss-insumo__campo">
+                                    <label for="claveMod">Clave de la unidad</label>
+                                    <input class="form-control" name="claveMod" id="claveMod" type="text" value="" readonly required>
+                                </div>
+                                <div class="sialss-insumo__campo">
+                                    <label for="estatusMod">Estatus</label>
+                                    <select name="estatusMod" id="estatusMod" class="form-control">
                                         <option value="A">Activo</option>
                                         <option value="C">Suspendido</option>
                                     </select>
-                                </div>                                
-                            </div>  
-                            <div class="form-group col-lg-12">
-                                <label for="clues" class="control-label col-lg-3">Clues</label>
-                                <div class="col-lg-6">
+                                </div>
+                                <div class="sialss-insumo__campo sialss-insumo__campo--ancho">
+                                    <label for="nombreMod">Nombre de la unidad *</label>
+                                    <input class="form-control" name="nombreMod" id="nombreMod" type="text" value="" required>
+                                </div>
+                                <div class="sialss-insumo__campo sialss-insumo__campo--ancho">
+                                    <label for="direccionMod">Dirección *</label>
+                                    <input class="form-control" name="direccionMod" id="direccionMod" type="text" required>
+                                </div>
+                                <div class="sialss-insumo__campo">
+                                    <label for="cluesMod">CLUES</label>
                                     <input class="form-control" name="cluesMod" id="cluesMod" type="text">
                                 </div>
-                            </div>
-                            <div class="form-group col-lg-12">
-                                <label class="col-lg-3">Tipo Unidad:</label>                                
-                                <div class="col-lg-6">
+                                <div class="sialss-insumo__campo">
+                                    <label for="tipoMod">Tipo de unidad</label>
                                     <select name="tipoMod" id="tipoMod" class="form-control">
-                                        <option value="">--Seleccione--</option>
-                                        <%
-                                            try {
-                                                con.conectar();
-                                                ResultSet rsetProy = con.consulta("SELECT F_idTipUni,F_NomUni,F_NomeUnidad FROM tb_tipunidad order by F_NomUni;");
-                                                while (rsetProy.next()) {
-                                        %>
-
-                                        <option value="<%=rsetProy.getString(3)%>"><%=rsetProy.getString(2)%></option>
-                                        <%
-                                                }
-                                                con.cierraConexion();
-                                            } catch (Exception e) {
-                                            }
-                                        %>
+                                        <option value="">Seleccione</option>
+                                    <%
+                                    try {
+                                        con.conectar();
+                                        ResultSet rsetProy = con.consulta("SELECT F_idTipUni,F_NomUni,F_NomeUnidad FROM tb_tipunidad order by F_NomUni;");
+                                        while (rsetProy.next()) {
+                                %>
+                                <option value="<%=rsetProy.getString(3)%>"><%=rsetProy.getString(2)%></option>
+                                <%
+                                        }
+                                        con.cierraConexion();
+                                    } catch (Exception e) {
+                                    }
+                                %>
                                     </select>
                                 </div>
                             </div>
-                            <!--<div class="form-group col-lg-12">
-                                <label class="col-lg-3">Registro Sanitario:</label>
-                                <div class="col-lg-6">
-                                    <input class="form-control" id="regSaMod" name="regSaMod" type="text">                                            
-                                </div>
-                            </div>
-                            <div class="form-group col-lg-12">
-                                <label class="col-lg-3">Responsable Sanitario:</label>
-                                <div class="col-lg-6">
-                                    <select class="form-control" id="resSaMod" name="resSaMod" type="text">                                            
-                                        <option value="1">SI</option>
-                                        <option value="0">NO</option>
-                                    </select>
-                                </div>
-                            </div>
-                            -->
                         </div>
                         <div class="modal-footer">
-                            <div class="navbar-right col-lg-4">          
-                                <button type="submit" class="btn btn-block btn-success" name="accion" value="Modificar">Guardar <span class="glyphicon glyphicon-floppy-saved"></span></button>
-
-                            </div>
-                            <div class="col-lg-4">
-                                <button type="submit" class="btn btn-block btn-primary" data-dismiss="modal">Cancelar <span class="glyphicon glyphicon-floppy-remove"></span></button>
-                            </div>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-success" name="accion" value="Modificar">Guardar cambios</button>
                         </div>
                     </form>
                 </div>
-            </div>            
-        </div>                
+            </div>
+        </div>
         <%@include file="jspf/piePagina.jspf" %>
 
         <!-- 

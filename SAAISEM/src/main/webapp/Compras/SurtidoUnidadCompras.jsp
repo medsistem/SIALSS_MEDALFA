@@ -97,14 +97,17 @@
                                     <input class="form-control" id="clave" name="clave" type="text" value=""  />
                                 </div-->                    
                                 <div class="col-lg-2">
+                                    <label for="fecha_ini">Fecha inicial</label>
                                     <input class="form-control" id="fecha_ini" name="fecha_ini" type="date" />
                                 </div>
                                 <div class="col-lg-2">
+                                    <label for="fecha_fin">Fecha final</label>
                                     <input class="form-control" id="fecha_fin" name="fecha_fin" type="date"/>
                                 </div>
                                 <div class="col-sm-3">
+                                    <label for="Proyecto">Proyecto</label>
                                     <select class="form-control" name="Proyecto" id="Proyecto">
-                                        <option value="0">-Seleccione Proyecto-</option>
+                                        <option value="0">Todos los proyectos</option>
                                         <%
                                             try {
                                                 con.conectar();
@@ -122,8 +125,9 @@
                                     </select>
                                 </div>
                                 <div class="col-sm-2">
+                                    <label for="Origen">Origen</label>
                                     <select class="form-control" name="Origen" id="Origen">
-                                        <option value="0">-Selec Origen-</option>
+                                        <option value="0">Todos los orígenes</option>
                                         <%
                                             try {
                                                 con.conectar();
@@ -142,7 +146,7 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="Clave" class="col-xs-1 control-label">Unidad</label>
+                                <label for="SelectUnidad" class="col-xs-1 control-label">Unidad</label>
                                 <div class="col-sm-6">
                                     <select name="SelectUnidad" id="SelectUnidad" class="form-control">
                                         <option value="0">--Seleccione--</option>
@@ -164,11 +168,11 @@
                                     </select>
                                 </div>
                                 <div class="col-sm-2">
-                                    <button name="btnUnidad" id="btnUnidad" class="btn btn-block btn-warning form-control glyphicon glyphicon-search">  Buscar</button>
+                                    <button name="btnUnidad" id="btnUnidad" class="btn btn-block btn-success"><span class="glyphicon glyphicon-search"></span> Buscar</button>
                                 </div>
                                 <%if (!(SelectUnidad.equals("0"))) {%>
                                 <div class="col-sm-2">
-                                    <a href="gnrUnidadGlobal.jsp?Unidad=<%=SelectUnidad%>&Origen=<%=Origen%>&fecha_ini=<%=fecha_ini%>&fecha_fin=<%=fecha_fin%>&Proyecto=<%=Proyecto%>" target="_black" class="btn btn-block btn-success form-control glyphicon glyphicon-file"> Exportar</a>
+                                    <a href="gnrUnidadGlobal.jsp?Unidad=<%=SelectUnidad%>&Origen=<%=Origen%>&fecha_ini=<%=fecha_ini%>&fecha_fin=<%=fecha_fin%>&Proyecto=<%=Proyecto%>" target="_black" class="btn btn-block btn-default"><span class="glyphicon glyphicon-file"></span> Exportar</a>
                                 </div>
 
                                 <%}%>

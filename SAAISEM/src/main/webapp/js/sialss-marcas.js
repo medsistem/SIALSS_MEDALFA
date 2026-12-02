@@ -57,7 +57,7 @@
 
   /* Salir: si la abrió otra pantalla (ventana aparte), la cierra; si no, regresa al menú. */
   var salir = $('mc-salir');
-  if (window.opener && !window.opener.closed) {
+  if (salir && window.opener && !window.opener.closed) {
     $('mc-salir-texto').textContent = 'Cerrar ventana';
     salir.addEventListener('click', function (ev) { ev.preventDefault(); window.close(); });
   }

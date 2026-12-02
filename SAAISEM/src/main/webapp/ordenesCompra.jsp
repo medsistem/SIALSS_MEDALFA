@@ -60,7 +60,7 @@
         <link rel="stylesheet" type="text/css" href="css/dataTables.bootstrap.css">
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.48" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.58" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body class="sialss-clasica">
@@ -136,13 +136,7 @@
 
                         </select>
                     </div>
-
-                    <!--a href="http://189.194.249.164:8080/adminAlmacenes/Procesos/comparativaClavesOC2016.jsp" class="btn btn-success">Comparativa Pendiente x Recibir</a>
-                    <a href="http://189.194.249.164:8080/adminAlmacenes/Procesos/ordenNoEntrega2016.jsp" class="btn btn-success">Global Ordenes Recibidas</a-->
-                </div>
-                <br/>
-                <div class="row">
-                    <div class="col-sm-12">
+                    <div class="col-sm-2 col-sm-offset-3">
                         <button class="btn btn-success btn-block" name="accion" value="fecha">Buscar</button>
                     </div>
                 </div>
@@ -372,10 +366,6 @@
                                 %>
                             </form>
                             <div class="row">
-                                <div class="col-sm-1">
-                                    <a class="btn btn-default" target="_blank" href="imprimeOrdenCompra.jsp?ordenCompra=<%=NoCompra%>"><span class="glyphicon glyphicon-print"></span></a>
-                                </div>
-                                <br/>
                                 <table class="table table-bordered table-condensed table-striped">
                                     <tr>
                                         <td><strong>Clave</strong></td>

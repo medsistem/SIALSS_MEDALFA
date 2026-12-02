@@ -1,0 +1,68 @@
+<%-- Volumetría opcional del lote que entra (tabla volumetria; despliegue/volumetria.sql). La usan la Entrada manual
+     (captura.jsp → Altas) y la Entrada automática (hh/compraAuto3.jsp → CompraAutomaticaHH). Va dentro del <form>.
+     Si no se marca "Agregar volumetría" no se envía nada; si se marca, cada dato es opcional (vacío = no se registra).
+     Lo lee mx.medalfa.sialss.inventario.VolumetriaCaptura (mismos nombres de campo que la versión anterior). --%>
+<%@ page pageEncoding="UTF-8" %>
+<%
+    String[][] volNiveles = {{"Pieza", "Pieza"}, {"Caja", "Caja"}, {"Concentrada", "Caja concentrada"}, {"Tarima", "Tarima"}};
+%>
+<fieldset class="sialss-vol">
+    <legend class="sialss-vol__titulo">
+        <label for="volumetriaCheck">
+            <input type="checkbox" id="volumetriaCheck" name="conVolumetria" value="1" onclick="sialssVolumetria(this)">
+            Agregar volumetría <span class="sialss-vol__opcional">(opcional)</span>
+        </label>
+    </legend>
+    <div class="sialss-vol__cuerpo" id="volumetriaCuerpo" hidden>
+        <p class="sialss-vol__ayuda">Peso y medidas del empaque. Llena solo lo que tengas; los campos vacíos no se registran.</p>
+        <div class="sialss-vol__desplaza">
+            <table class="sialss-vol__tabla">
+                <caption class="sr-only">Volumetría por nivel de empaque</caption>
+                <thead>
+                    <tr><th scope="col">Empaque</th><th scope="col">Peso</th><th scope="col">Unidad de peso</th>
+                        <th scope="col">Alto</th><th scope="col">Ancho</th><th scope="col">Largo</th><th scope="col">Unidad de medida</th></tr>
+                </thead>
+                <tbody>
+                    <% for (String[] n : volNiveles) { String k = n[0]; %>
+                    <tr>
+                        <th scope="row"><%=n[1]%></th>
+                        <td><input type="number" min="0" step="any" inputmode="decimal" class="form-control input-sm" id="peso<%=k%>" name="peso<%=k%>" aria-label="Peso por <%=n[1].toLowerCase()%>"></td>
+                        <td><select class="form-control input-sm" id="unidadPeso<%=k%>" name="unidadPeso<%=k%>" aria-label="Unidad de peso por <%=n[1].toLowerCase()%>">
+                                <option value="kgr">Kilogramos (kg)</option><option value="gr">Gramos (g)</option><option value="t">Toneladas (t)</option>
+                            </select></td>
+                        <td><input type="number" min="0" step="any" inputmode="decimal" class="form-control input-sm" id="alto<%=k%>" name="alto<%=k%>" aria-label="Alto de <%=n[1].toLowerCase()%>"></td>
+                        <td><input type="number" min="0" step="any" inputmode="decimal" class="form-control input-sm" id="ancho<%=k%>" name="ancho<%=k%>" aria-label="Ancho de <%=n[1].toLowerCase()%>"></td>
+                        <td><input type="number" min="0" step="any" inputmode="decimal" class="form-control input-sm" id="largo<%=k%>" name="largo<%=k%>" aria-label="Largo de <%=n[1].toLowerCase()%>"></td>
+                        <td><select class="form-control input-sm" id="unidadVol<%=k%>" name="unidadVol<%=k%>" aria-label="Unidad de medida de <%=n[1].toLowerCase()%>">
+                                <option value="cm">Centímetros (cm)</option><option value="mm">Milímetros (mm)</option><option value="m">Metros (m)</option>
+                            </select></td>
+                    </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</fieldset>
+<style>
+    .sialss-vol { margin: 14px 0; padding: 10px 14px; border: 1px solid var(--s-borde, #d5e0de); border-radius: var(--s-radio, 6px); background: var(--s-superficie, #fff); min-width: 0; }
+    .sialss-vol__titulo { width: auto; margin: 0; padding: 0 6px; border: 0; font-size: 15px; }
+    .sialss-vol__titulo label { display: inline-flex; gap: 8px; align-items: center; margin: 0; font-weight: 600; cursor: pointer; }
+    .sialss-vol__titulo input { width: 18px; height: 18px; margin: 0; accent-color: var(--s-turquesa-osc, #0f7b6c); }
+    .sialss-vol__opcional { font-weight: 400; color: var(--s-texto-2, #5b6b6a); }
+    .sialss-vol__ayuda { margin: 8px 0; color: var(--s-texto-2, #5b6b6a); font-size: 13px; }
+    .sialss-vol__desplaza { overflow-x: auto; }
+    .sialss-vol__tabla { width: 100%; border-collapse: collapse; min-width: 720px; }
+    .sialss-vol__tabla th, .sialss-vol__tabla td { padding: 6px 8px; border-bottom: 1px solid var(--s-borde, #d5e0de); text-align: left; vertical-align: middle; }
+    .sialss-vol__tabla thead th { font-size: 12.5px; font-weight: 600; color: var(--s-texto-2, #5b6b6a); }
+    .sialss-vol__tabla tbody th { font-weight: 600; white-space: nowrap; }
+</style>
+<script>
+    function sialssVolumetria(c) {
+        var cuerpo = document.getElementById('volumetriaCuerpo');
+        cuerpo.hidden = !c.checked;
+        if (c.checked) {
+            var p = document.getElementById('pesoPieza');
+            if (p) { p.focus(); }
+        }
+    }
+</script>

@@ -106,6 +106,15 @@
 .sialss-login input:focus-visible, .sialss-boton:focus-visible, .sialss-boton-texto:focus-visible {
   outline: 3px solid var(--s-lima); outline-offset: 2px; border-color: var(--s-turquesa-osc);
 }
+/* Código de verificación del login: imagen y campo en un renglón; en pantallas angostas, uno debajo del otro. */
+.sialss-captcha { display: flex; gap: 10px; align-items: center; }
+.sialss-captcha img { flex: none; width: 150px; height: 47px; border: 1px solid var(--s-borde-campo); border-radius: var(--s-radio); background: var(--s-superficie-2); }
+.sialss-captcha input[type=text] { flex: 1 1 auto; min-width: 0; text-transform: uppercase; letter-spacing: 4px; font-weight: 600; text-align: center; }
+.sialss-captcha__pie { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 4px 0 0; }
+.sialss-captcha__ayuda { margin: 0; font-size: 12.5px; color: var(--s-texto-2); line-height: 1.3; }
+.sialss-captcha__pie .sialss-boton-texto { flex: none; }
+@media (max-width: 360px) { .sialss-captcha { flex-wrap: wrap; } .sialss-captcha img { width: 100%; height: auto; } }
+@media (max-height: 760px) { .sialss-login label { margin: 10px 0 5px; } .sialss-login .sialss-secundario { margin-bottom: 12px; } }
 .sialss-campo-contrasena { position: relative; }
 .sialss-campo-contrasena input { padding-right: 84px; }
 .sialss-campo-contrasena .sialss-boton-texto { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
@@ -434,6 +443,10 @@ body.sialss-bloqueada { overflow: hidden; }
 .sialss-cat__cabeza h1 { margin: 0 0 4px; }
 .sialss-cat__cabeza .sialss-secundario { margin: 0; max-width: 80ch; }
 .sialss-cat__salir { flex: none; margin-top: 4px; }
+.sialss-cat__acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: none; }
+.sialss-cat__carga { flex: none; margin-top: 4px; background: var(--s-turquesa-osc); color: var(--s-blanco); border-color: transparent; }
+.sialss-cat__carga:hover, .sialss-cat__carga:focus { background: var(--s-accion-hover); color: var(--s-blanco); text-decoration: none; }
+.sialss-cat__carga:focus-visible { outline: 3px solid var(--s-lima); outline-offset: 2px; }
 .sialss-cat__salir:hover { background: var(--s-superficie-2); }
 .sialss-cat__salir:focus-visible, .sialss-cat__buscar input:focus-visible, .sialss-cat input[type=text]:focus-visible { outline: 3px solid var(--s-lima); outline-offset: 2px; }
 .sialss-cat__columnas { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
@@ -658,6 +671,8 @@ body.sialss-bloqueada { overflow: hidden; }
 .sialss-insumo__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 18px; margin-bottom: 16px; }
 .sialss-insumo__campo { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .sialss-insumo__campo--ancho { grid-column: 1 / -1; }
+.sialss-insumo__campo--doble { grid-column: span 2; }
+@media (max-width: 767px) { .sialss-insumo__campo--doble { grid-column: 1 / -1; } }
 .sialss-insumo__campo > label, .sialss-insumo__campo > legend {
   margin: 0; padding: 0; border: 0; font-size: 13.5px; font-weight: 600; color: var(--s-texto);
 }
@@ -1131,4 +1146,209 @@ body.sialss-clasica .panel-title i, body.sialss-clasica .panel-title em { font-s
   .sialss-tablero__campo, .sialss-tablero__campo .form-control { width: 100%; min-width: 0; }
   .sialss-tablero__filtros .sialss-boton { width: 100%; }
   .sialss-tablero__kpi-valor { font-size: 24px; }
+}
+
+/* ====================== Formularios responsivos de pantallas anteriores (.sialss-responsiva) ======================
+   Para formularios Bootstrap 3 con "label.col-sm-1 control-label + div.col-sm-N + botón" (p. ej. captura.jsp) sin
+   reescribir su HTML. Agregar class="sialss-responsiva" al <form> y cargar js/sialss-responsiva.js, que agrupa cada
+   etiqueta con su campo y su botón en .sialss-par. Cada fila se vuelve flex: las parejas se acomodan al ancho, la
+   etiqueta queda a la izquierda (ancho fijo, sin cortar el texto) y en celular arriba; los botones no cortan su texto. */
+.sialss-responsiva :is(.row, .form-horizontal .form-group) { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 0 0 14px; }
+.sialss-responsiva :is(.row, .form-horizontal .form-group)::before, .sialss-responsiva :is(.row, .form-horizontal .form-group)::after { display: none; }
+.sialss-responsiva .row > .form-group { flex: 1 1 100%; width: 100%; }
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > [class*="col-"] { float: none; width: auto; padding: 0; flex: 1 1 260px; min-width: 0; }
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > .col-md-6, .sialss-responsiva :is(.row, .form-horizontal .form-group) > .col-sm-6 { flex: 1 1 320px; }
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > .col-sm-1, .sialss-responsiva :is(.row, .form-horizontal .form-group) > .col-sm-2, .sialss-responsiva :is(.row, .form-horizontal .form-group) > .col-sm-3,
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > .col-md-1, .sialss-responsiva :is(.row, .form-horizontal .form-group) > .col-md-2, .sialss-responsiva :is(.row, .form-horizontal .form-group) > .col-md-3 { flex-basis: 180px; }
+/* Columna sin campos (solo botón o enlace "Alta"): ancho de su contenido, junto al campo anterior. */
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > [class*="col-"]:not(:has(input, select, textarea)) { flex: 0 0 auto; min-width: 44px; align-self: flex-end; }
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > .col-md-12, .sialss-responsiva :is(.row, .form-horizontal .form-group) > .col-sm-12, .sialss-responsiva :is(.row, .form-horizontal .form-group) > .col-lg-12 { flex: 1 1 100%; }
+.sialss-par { display: flex; align-items: center; gap: 8px 10px; flex: 1 1 280px; min-width: 0; }
+.sialss-par--ancho { flex: 3 1 420px; }
+.sialss-par > label { flex: 0 0 120px; width: 120px; max-width: 120px; padding: 0 !important; margin: 0; text-align: left !important;
+  white-space: normal; overflow: visible; line-height: 1.25; float: none; }
+.sialss-par > [class*="col-"] { float: none; width: auto; padding: 0; flex: 1 1 140px; min-width: 0; }
+.sialss-par > [class*="col-"]:has(> .btn):not(:has(input, select, textarea)),
+.sialss-par > [class*="col-"]:not(:has(input, select, textarea)) { flex: 0 0 auto; min-width: 44px; }
+.sialss-par > [class*="col-"]:has(> .btn:not(.glyphicon)):not(:has(input, select, textarea)) { min-width: 130px; }
+.sialss-responsiva .btn { white-space: normal; min-height: 36px; }
+.sialss-responsiva .btn-block { width: 100%; min-width: 0; }
+.sialss-responsiva .form-control { width: 100%; max-width: 100%; }
+/* Columnas con su etiqueta adentro (Marca, Lote...): etiqueta arriba. */
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > [class*="col-"] > label { display: block; text-align: left; white-space: normal; margin: 0 0 4px; padding: 0; float: none; width: auto; }
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > [class*="col-"] .row { margin: 0; gap: 8px; }
+/* Columna con etiqueta y varias subcolumnas (Caducidad: día, mes, año): etiqueta arriba y campos repartidos. */
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > [class*="col-"]:has(> label + [class*="col-"]) { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > [class*="col-"]:has(> label + [class*="col-"]) > label { flex: 1 1 100%; }
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > [class*="col-"]:has(> label + [class*="col-"]) > [class*="col-"] { float: none; width: auto; padding: 0; flex: 1 1 70px; max-width: 120px; }
+/* Filas "form-inline" con text-align:right (cantidades): etiqueta + campo en cada celda. */
+.sialss-responsiva .form-inline { text-align: left !important; }
+.sialss-responsiva .form-inline .form-group { display: flex; align-items: center; gap: 8px; margin: 0; width: 100%; }
+.sialss-responsiva .form-inline .form-group > label { flex: 0 0 120px; margin: 0; white-space: normal; text-align: left; }
+.sialss-responsiva .form-inline .form-group > .form-control { flex: 1 1 auto; width: auto; min-width: 0; }
+@media (max-width: 767px) {
+  .sialss-par { flex-wrap: wrap; flex-basis: 100%; }
+  .sialss-responsiva .sialss-par > label { flex: 1 1 100% !important; width: auto !important; max-width: none !important; margin-bottom: -4px; }
+  .sialss-par > [class*="col-"] { flex: 1 1 160px; }
+  .sialss-responsiva :is(.row, .form-horizontal .form-group) > [class*="col-"] { flex-basis: 100%; }
+  .sialss-responsiva .form-inline .form-group { flex-wrap: wrap; }
+  .sialss-responsiva .form-inline .form-group > label { flex-basis: 100%; }
+}
+
+/* Etiqueta vacía de relleno (label.col-sm-1 sin texto): no ocupa lugar. */
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > label:empty { display: none; }
+
+/* Crear OC: proyectos en cuadrícula de tarjetas. */
+.sialss-proyectos-oc { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 16px 0 24px; }
+.sialss-proyecto-oc { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--s-borde); border-left: 4px solid var(--s-turquesa-osc);
+  border-radius: var(--s-radio); background: var(--s-superficie); box-shadow: var(--s-sombra); color: var(--s-texto); text-decoration: none; }
+.sialss-proyecto-oc:hover, .sialss-proyecto-oc:focus { border-color: var(--s-turquesa-osc); color: var(--s-texto); text-decoration: none; background: var(--s-superficie-2); }
+.sialss-proyecto-oc:focus-visible { outline: 3px solid var(--s-lima); outline-offset: 2px; }
+.sialss-proyecto-oc__nombre { font-size: 16px; font-weight: 700; color: var(--s-barra); overflow-wrap: anywhere; }
+.sialss-proyecto-oc__accion { font-size: 13px; font-weight: 600; color: var(--s-turquesa-osc); }
+/* Columnas que solo tienen botones: el texto del botón en un renglón (no "Buscar" arriba y la lupa abajo). */
+.sialss-responsiva :is(.row, .form-horizontal .form-group) > [class*="col-"]:not(:has(input, select, textarea)) > .btn { white-space: nowrap; }
+
+/* Pestañas de las entradas bloqueadas hasta elegir clave (js/sialss-pestanas.js). */
+.sialss-pestanas__aviso { margin: 10px 0; padding: 12px 16px; border: 1px dashed var(--s-borde, #d5e0de); border-left: 4px solid var(--s-aviso-borde, #e0a800); border-radius: 6px; background: var(--s-aviso-fondo, #fff8e1); color: var(--s-aviso-texto, #7a5a00); font-weight: 600; }
+.sialss-pestanas__aviso[hidden] { display: none; }
+.nav-tabs > li.disabled > a, .nav-tabs > li.disabled > a:hover, .nav-tabs > li.disabled > a:focus { color: #9aa5a4 !important; cursor: not-allowed; background: transparent; }
+.sialss-pestanas__panel--bloqueado, .sialss-pestanas__contenido--bloqueado { display: none !important; }
+
+/* Acciones al pie de la Entrada automática (hh/compraAuto3.jsp): Cancelar compra e Ingresar OC. */
+.sialss-compra-acciones { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 16px 0 8px; padding: 14px 16px; background: var(--s-superficie, #fff); border: 1px solid var(--s-borde, #d5e0de); border-radius: 8px; }
+.sialss-compra-acciones form { margin: 0; }
+.sialss-compra-acciones .btn.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 190px; height: auto; min-height: 42px; padding: 9px 24px; border-radius: 6px; font-weight: 600; font-size: 15px; white-space: nowrap; transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s; }
+.sialss-compra-acciones .glyphicon { top: 0; }
+.sialss-compra-acciones__cancelar { background: var(--s-blanco, #fff); color: var(--s-error, #a94442); border: 1px solid var(--s-error, #a94442); }
+.sialss-compra-acciones__cancelar:hover, .sialss-compra-acciones__cancelar:focus { background: var(--s-error, #a94442); color: var(--s-blanco, #fff); }
+.sialss-compra-acciones__ingresar { background: var(--s-turquesa-osc, #0f7b6c); color: var(--s-blanco, #fff); border: 1px solid var(--s-turquesa-osc, #0f7b6c); box-shadow: 0 2px 6px rgba(15, 123, 108, .25); }
+.sialss-compra-acciones__ingresar:hover, .sialss-compra-acciones__ingresar:focus { background: var(--s-accion-hover, #0b5f54); border-color: var(--s-accion-hover, #0b5f54); color: var(--s-blanco, #fff); }
+.sialss-compra-acciones .btn:focus-visible { outline: 3px solid var(--s-lima, #b5d334); outline-offset: 2px; }
+@media (max-width: 575px) { .sialss-compra-acciones form, .sialss-compra-acciones .btn { width: 100%; } .sialss-compra-acciones { flex-direction: column-reverse; } }
+
+/* PDF de la remisión o factura en la Entrada automática (js/sialss-documento-ingreso.js). */
+.sialss-docing { margin: 16px 0 0; padding: 14px 16px; background: var(--s-superficie, #fff); border: 1px solid var(--s-borde, #d5e0de); border-left: 4px solid var(--s-turquesa-osc, #0f7b6c); border-radius: 8px; }
+.sialss-docing__cabeza h5 { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--s-barra, #0b5450); display: flex; align-items: center; gap: 8px; }
+.sialss-docing__cabeza p { margin: 0 0 10px; color: var(--s-texto-2, #5b6b6a); font-size: 13px; }
+.sialss-docing__form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 12px; align-items: end; }
+.sialss-docing__form label { display: flex; flex-direction: column; gap: 4px; margin: 0; font-weight: 600; font-size: 13px; }
+.sialss-docing__archivo { grid-column: span 2; }
+.sialss-docing__form .btn.sialss-docing__cargar { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; font-weight: 600; background: var(--s-blanco, #fff); color: var(--s-turquesa-osc, #0f7b6c); border: 1px solid var(--s-turquesa-osc, #0f7b6c); border-radius: 6px; }
+.sialss-docing__form .btn.sialss-docing__cargar:hover, .sialss-docing__form .btn.sialss-docing__cargar:focus { background: var(--s-turquesa-osc, #0f7b6c); color: var(--s-blanco, #fff); }
+.sialss-docing__estado { min-height: 20px; margin: 10px 0 4px; font-weight: 600; }
+.sialss-docing__estado--ok { color: var(--s-turquesa-osc, #0f7b6c); }
+.sialss-docing__estado--error { color: var(--s-error, #a94442); }
+.sialss-docing__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sialss-docing__item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; background: var(--s-fondo, #f5f7f7); font-size: 14px; }
+.sialss-docing__item--ok { color: var(--s-turquesa-osc, #0f7b6c); background: var(--s-activo-fondo, #e8f5ef); }
+.sialss-docing__item--falta { color: var(--s-aviso-texto, #7a5a00); background: var(--s-aviso-fondo, #fff8e1); }
+.sialss-docing__item a { margin-left: auto; font-weight: 600; }
+.sialss-compra-acciones .btn.btn:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+@media (max-width: 575px) { .sialss-docing__archivo { grid-column: auto; } }
+
+/* Tipo de remisión del parámetro de facturación (jspf/tipoRemision.jspf, ParametrofacturaU.jsp) */
+.sialss-tiporemi {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+    margin: 0 0 14px; padding: 10px 14px;
+    border: 1px solid var(--s-borde); border-left: 4px solid var(--s-turquesa);
+    border-radius: var(--s-radio); background: var(--s-superficie); color: var(--s-texto);
+    font-size: 14px; line-height: 1.4;
+}
+.sialss-tiporemi > span:nth-child(2) { flex: 1 1 260px; }
+.sialss-tiporemi a { font-weight: 600; white-space: nowrap; }
+.sialss-tiporemi--caducados { border-left-color: var(--s-error); background: var(--s-error-fondo); }
+.sialss-tiporemi--proximos { border-left-color: var(--s-aviso-borde); background: var(--s-aviso-fondo); }
+.sialss-tiporemi--destruccion { border-left-color: var(--s-neutro-texto); background: var(--s-neutro-fondo); }
+.sialss-tiporemi__ayuda { display: block; margin-top: 4px; color: var(--s-neutro-texto); }
+.sialss-tiporemi__nota { margin: 10px 0 0; color: var(--s-neutro-texto); font-size: 13px; }
+
+/* ---- Agenda de citas de proveedores (CitasEntrega.jsp, js/sialss-citas.js) ---- */
+.sialss-citas h2 { font-size: 18px; margin: 0 0 12px; color: var(--s-barra); }
+.sialss-citas h3 { font-size: 16px; margin: 18px 0 8px; color: var(--s-barra); }
+.sialss-citas__rejilla { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
+.sialss-citas__panel { background: var(--s-superficie); border: 1px solid var(--s-borde); border-radius: var(--s-radio); box-shadow: var(--s-sombra); padding: 18px; }
+.sialss-citas__inhabiles { display: block; width: 100%; box-sizing: border-box; margin-top: 20px; }
+.sialss-citas__inhabiles summary { cursor: pointer; font-weight: 600; color: var(--s-barra); font-size: 16px; }
+.sialss-citas__inhabiles[open] summary { margin-bottom: 10px; }
+.sialss-citas__ayuda { display: block; margin: 6px 0 0; color: var(--s-texto-2); font-size: 13px; }
+.sialss-citas__opcional { font-weight: 400; color: var(--s-texto-2); }
+.sialss-citas__resumen { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 16px 0 0; padding: 12px 14px;
+  background: var(--s-superficie-2); border-radius: var(--s-radio); font-size: 14px; }
+.sialss-citas__resumen dt { color: var(--s-texto-2); font-weight: 600; }
+.sialss-citas__resumen dd { margin: 0; }
+.sialss-citas__recomendacion { margin: 16px 0 0; padding: 12px 14px; border-left: 4px solid var(--s-turquesa-osc); background: var(--s-activo-fondo);
+  border-radius: 0 var(--s-radio) var(--s-radio) 0; }
+.sialss-citas__recomendacion h3 { margin: 0 0 6px; }
+.sialss-citas__recomendacion p { margin: 0 0 10px; }
+.sialss-citas__opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.sialss-citas__opcion { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 150px; padding: 8px 12px; font: inherit; font-size: 13px;
+  text-align: left; background: var(--s-superficie); color: var(--s-texto); border: 1px solid var(--s-borde-campo); border-radius: var(--s-radio); cursor: pointer; }
+.sialss-citas__opcion strong:first-letter { text-transform: uppercase; }
+.sialss-citas__opcion em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--s-turquesa-osc); }
+.sialss-citas__opcion:hover { border-color: var(--s-turquesa-osc); }
+.sialss-citas__opcion[aria-pressed="true"] { border: 2px solid var(--s-turquesa-osc); padding: 7px 11px; background: var(--s-superficie-2); }
+.sialss-citas__opcion:focus-visible, .sialss-citas__d:focus-visible { outline: 3px solid var(--s-foco); outline-offset: 1px; }
+.sialss-citas__avisos { margin: 10px 0 0; padding-left: 18px; color: var(--s-aviso-texto); font-size: 13px; }
+.sialss-citas__avisos:empty { display: none; }
+.sialss-citas__form { margin-top: 20px; }
+.sialss-citas__campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.sialss-citas__campos label { font-weight: 600; margin-bottom: 4px; }
+.sialss-citas__ancho { grid-column: 1 / -1; }
+.sialss-citas__acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; grid-column: 1 / -1; }
+.sialss-citas__cruce-aviso { margin: 12px 0 0; padding: 8px 12px; border-left: 4px solid var(--s-aviso-borde); background: var(--s-aviso-fondo);
+  color: var(--s-aviso-texto); font-size: 13px; }
+.sialss-citas__hora-ocupada { color: var(--s-aviso-texto); background: var(--s-aviso-fondo); }
+#ci-citas-oc { margin-top: 20px; }
+.sialss-citas__celda-acciones { white-space: nowrap; }
+.sialss-citas__celda-acciones .sialss-boton { padding: 4px 10px; font-size: 13px; margin-right: 6px; }
+.sialss-citas__peligro { color: var(--s-error); border-color: var(--s-error); }
+.sialss-citas__peligro:hover { background: var(--s-error-fondo); }
+.sialss-citas__cancelada td { color: var(--s-neutro-texto); }
+.sialss-citas__cancelada td:nth-child(2), .sialss-citas__cancelada td:nth-child(3) { text-decoration: line-through; }
+/* Calendario */
+.sialss-citas__cal-cabeza { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.sialss-citas__cal-cabeza h2 { flex: 1; margin: 0; text-align: center; }
+.sialss-citas__cal-cabeza .sialss-boton { padding: 4px 12px; }
+.sialss-citas__cal { display: flex; flex-direction: column; gap: 4px; }
+.sialss-citas__semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.sialss-citas__dsem { text-align: center; font-size: 12px; font-weight: 600; color: var(--s-texto-2); padding: 2px 0; }
+.sialss-citas__d { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 62px; padding: 4px 6px 10px;
+  font: inherit; font-size: 12px; text-align: left; background: var(--s-superficie); color: var(--s-texto); border: 1px solid var(--s-borde);
+  border-radius: 6px; cursor: pointer; overflow: hidden; }
+.sialss-citas__d:hover { border-color: var(--s-turquesa-osc); }
+.sialss-citas__d--inhabil { background: var(--s-neutro-fondo); color: var(--s-neutro-texto); }
+.sialss-citas__d--hoy .sialss-citas__num { background: var(--s-turquesa-osc); color: var(--s-blanco); border-radius: 50%; }
+.sialss-citas__d--sel { border: 2px solid var(--s-barra); padding: 3px 5px 9px; background: var(--s-activo-fondo); }
+.sialss-citas__num { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; font-weight: 600; font-size: 13px; }
+.sialss-citas__motivo { font-size: 11px; line-height: 1.2; }
+.sialss-citas__cuenta { font-weight: 600; color: var(--s-barra); }
+.sialss-citas__ocupa { position: absolute; left: 6px; right: 6px; bottom: 4px; height: 4px; background: var(--s-borde); border-radius: 2px; }
+.sialss-citas__ocupa span { display: block; height: 100%; background: var(--s-turquesa-osc); border-radius: 2px; }
+.sialss-citas__leyenda { margin: 10px 0 0; font-size: 12px; color: var(--s-texto-2); }
+.sialss-citas__muestra { display: inline-block; width: 12px; height: 12px; margin: 0 4px 0 8px; vertical-align: -2px; border: 1px solid var(--s-borde);
+  border-radius: 3px; background: var(--s-superficie); }
+.sialss-citas__muestra:first-child { margin-left: 0; }
+.sialss-citas__muestra--inhabil { background: var(--s-neutro-fondo); }
+.sialss-citas__muestra--sel { background: var(--s-activo-fondo); border: 2px solid var(--s-barra); }
+.sialss-citas__vacio { min-height: 62px; }
+/* Agenda del día, de 8:00 a 17:00 (9 horas) */
+.sialss-citas__linea { position: relative; height: 720px; border: 1px solid var(--s-borde); border-radius: var(--s-radio); background-color: var(--s-superficie);
+  background-image: linear-gradient(to bottom, var(--s-borde) 1px, transparent 1px); background-size: 100% calc(100% / 9); }
+.sialss-citas__hora { position: absolute; left: 6px; font-size: 12px; color: var(--s-texto-2); transform: translateY(2px); }
+.sialss-citas__bloque { position: absolute; overflow: hidden; padding: 3px 6px; font-size: 12px; line-height: 1.25; color: var(--s-texto);
+  background: var(--s-superficie-2); border: 1px solid var(--s-turquesa-osc); border-left-width: 4px; border-radius: 4px; }
+.sialss-citas__bloque strong, .sialss-citas__bloque span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sialss-citas__bloque--propia { background: var(--s-activo-fondo); border-color: var(--s-barra); }
+.sialss-citas__bloque--cruce { border-color: var(--s-aviso-borde); background: var(--s-aviso-fondo); }
+.sialss-citas__dialogo { max-width: 520px; width: calc(100% - 32px); border: 1px solid var(--s-borde); border-radius: var(--s-radio); padding: 20px;
+  box-shadow: var(--s-sombra); color: var(--s-texto); }
+.sialss-citas__dialogo::backdrop { background: var(--s-velo); }
+.sialss-citas__dialogo ul { padding-left: 18px; }
+@media (max-width: 991px) { .sialss-citas__rejilla { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .sialss-citas__campos { grid-template-columns: 1fr; }
+  .sialss-citas__d { min-height: 48px; padding: 3px 3px 9px; }
+  .sialss-citas__motivo { display: none; }
+  .sialss-citas__resumen { grid-template-columns: 1fr; }
 }

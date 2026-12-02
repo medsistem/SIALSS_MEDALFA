@@ -36,6 +36,13 @@ public class login extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
+        // Código de verificación (no soy un robot): se revisa antes de la contraseña y no cuenta como intento fallido.
+        if (mx.medalfa.sialss.seguridad.Captcha.activo()
+                && !mx.medalfa.sialss.seguridad.Captcha.verificar(request.getSession(false), request.getParameter("captcha"))) {
+            request.getSession(true).setAttribute("mensaje", "El código de verificación no coincide o ya venció. Escriba el de la imagen nueva.");
+            response.sendRedirect(acceso().paginaLogin);
+            return;
+        }
         ServicioAcceso.Resultado r = ServicioAcceso.autenticar(request, acceso(),
                 nombreUsuario(request), request.getParameter("pass"));
 

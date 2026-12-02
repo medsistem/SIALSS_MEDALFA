@@ -276,23 +276,23 @@ public class recepcionTransaccional extends HttpServlet {
         }
         Volumetria v = new Volumetria();
         String altoCaja = request.getParameter("altoCaja");
-        v.setAltoCaja(Double.parseDouble(request.getParameter("altoCaja")));
-        v.setAltoConcentrada(Double.parseDouble(request.getParameter("altoConcentrada")));
-        v.setAltoPieza(Double.parseDouble(request.getParameter("altoPieza")));
-        v.setAltoTarima(Double.parseDouble(request.getParameter("altoTarima")));
-        v.setAnchoCaja(Double.parseDouble(request.getParameter("anchoCaja")));
-        v.setAnchoConcentrada(Double.parseDouble(request.getParameter("anchoConcentrada")));
-        v.setAnchoPieza(Double.parseDouble(request.getParameter("anchoPieza")));
-        v.setAnchoTarima(Double.parseDouble(request.getParameter("anchoTarima")));
+        v.setAltoCaja(numeroVolumetria(request.getParameter("altoCaja")));
+        v.setAltoConcentrada(numeroVolumetria(request.getParameter("altoConcentrada")));
+        v.setAltoPieza(numeroVolumetria(request.getParameter("altoPieza")));
+        v.setAltoTarima(numeroVolumetria(request.getParameter("altoTarima")));
+        v.setAnchoCaja(numeroVolumetria(request.getParameter("anchoCaja")));
+        v.setAnchoConcentrada(numeroVolumetria(request.getParameter("anchoConcentrada")));
+        v.setAnchoPieza(numeroVolumetria(request.getParameter("anchoPieza")));
+        v.setAnchoTarima(numeroVolumetria(request.getParameter("anchoTarima")));
         v.setId(Integer.parseInt(request.getParameter("idVolumetria")));
-        v.setLargoCaja(Double.parseDouble(request.getParameter("largoCaja")));
-        v.setLargoConcentrada(Double.parseDouble(request.getParameter("largoConcentrada")));
-        v.setLargoPieza(Double.parseDouble(request.getParameter("largoPieza")));
-        v.setLargoTarima(Double.parseDouble(request.getParameter("largoTarima")));
-        v.setPesoCaja(Double.parseDouble(request.getParameter("pesoCaja")));
-        v.setPesoConcentrada(Double.parseDouble(request.getParameter("pesoConcentrada")));
-        v.setPesoPieza(Double.parseDouble(request.getParameter("pesoPieza")));
-        v.setPesoTarima(Double.parseDouble(request.getParameter("pesoTarima")));
+        v.setLargoCaja(numeroVolumetria(request.getParameter("largoCaja")));
+        v.setLargoConcentrada(numeroVolumetria(request.getParameter("largoConcentrada")));
+        v.setLargoPieza(numeroVolumetria(request.getParameter("largoPieza")));
+        v.setLargoTarima(numeroVolumetria(request.getParameter("largoTarima")));
+        v.setPesoCaja(numeroVolumetria(request.getParameter("pesoCaja")));
+        v.setPesoConcentrada(numeroVolumetria(request.getParameter("pesoConcentrada")));
+        v.setPesoPieza(numeroVolumetria(request.getParameter("pesoPieza")));
+        v.setPesoTarima(numeroVolumetria(request.getParameter("pesoTarima")));
         v.setUnidadPesoCaja(request.getParameter("unidadPesoCaja"));
         v.setUnidadPesoConcentrada(request.getParameter("unidadPesoConcentrada"));
         v.setUnidadPesoPieza(request.getParameter("unidadPesoPieza"));
@@ -303,5 +303,18 @@ public class recepcionTransaccional extends HttpServlet {
         v.setUnidadVolTarima(request.getParameter("unidadVolTarima"));
         
         return v;
+    }
+
+    /** Peso o medida de la volumetría: vacío = sin dato (antes un campo vacío hacía fallar todo el guardado). */
+    private static Double numeroVolumetria(String t) {
+        if (t == null || t.isBlank() || "null".equals(t)) {
+            return null;
+        }
+        try {
+            double d = Double.parseDouble(t.trim().replace(",", ""));
+            return d < 0 ? null : d;
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 }

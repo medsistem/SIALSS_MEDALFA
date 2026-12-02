@@ -11,7 +11,7 @@ $(document).ready(function () {
     $('#Mostrar').click(function () {
         var Consulta = $('#Consulta').val();
         $.ajax({
-            url: "../ExistenciaProyectoCompras",
+            url: "../ExistenciaProyecto",
             data: {accion: "MostrarTodosCompra", Tipo: Consulta},
             type: 'GET',
             async: false,
@@ -41,7 +41,7 @@ function ObtenerProyecto() {
     $("#Nombre").append("<option value=0>Seleccione</option>").select2();
     $('#Nombre option:gt(0)').remove();
     $.ajax({
-        url: "../ExistenciaProyectoCompra",
+        url: "../ExistenciaProyecto",
         data: {accion: "obtenerProyectosConsulta"},
         type: 'GET',
         dataType: 'JSON',
@@ -59,7 +59,7 @@ function MostrarRegistros() {
     var Proyecto = $("#Nombre").val();
     if (Consulta && Proyecto !== "0") {
         $.ajax({
-            url: "../ExistenciaProyectoCompra",
+            url: "../ExistenciaProyecto",
             data: {accion: "MostrarRegistrosCompra", Proyecto: Proyecto, Tipo: Consulta},
             type: 'GET',
             async: false,

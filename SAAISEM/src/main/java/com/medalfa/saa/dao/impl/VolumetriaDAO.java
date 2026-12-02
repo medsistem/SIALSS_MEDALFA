@@ -56,29 +56,29 @@ public class VolumetriaDAO {
                     + "unidadVolTarima = ? "
                     + "WHERE id = ?;";
             PreparedStatement ps = this.c.prepareStatement(queryString);
-            ps.setDouble(1, v.getPesoPieza());
+            ps.setObject(1, v.getPesoPieza(), java.sql.Types.DOUBLE);
             ps.setString(2, v.getUnidadPesoPieza());
-            ps.setDouble(3, v.getPesoCaja());
+            ps.setObject(3, v.getPesoCaja(), java.sql.Types.DOUBLE);
             ps.setString(4, v.getUnidadPesoCaja());
-            ps.setDouble(5, v.getPesoConcentrada());
+            ps.setObject(5, v.getPesoConcentrada(), java.sql.Types.DOUBLE);
             ps.setString(6, v.getUnidadPesoConcentrada());
-            ps.setDouble(7, v.getPesoTarima());
+            ps.setObject(7, v.getPesoTarima(), java.sql.Types.DOUBLE);
             ps.setString(8, v.getUnidadPesoTarima());
-            ps.setDouble(9, v.getAltoPieza());
-            ps.setDouble(10, v.getAnchoPieza());
-            ps.setDouble(11, v.getLargoPieza());
+            ps.setObject(9, v.getAltoPieza(), java.sql.Types.DOUBLE);
+            ps.setObject(10, v.getAnchoPieza(), java.sql.Types.DOUBLE);
+            ps.setObject(11, v.getLargoPieza(), java.sql.Types.DOUBLE);
             ps.setString(12, v.getUnidadVolPieza());
-            ps.setDouble(13, v.getAltoCaja());
-            ps.setDouble(14, v.getAnchoCaja());
-            ps.setDouble(15, v.getLargoCaja());
+            ps.setObject(13, v.getAltoCaja(), java.sql.Types.DOUBLE);
+            ps.setObject(14, v.getAnchoCaja(), java.sql.Types.DOUBLE);
+            ps.setObject(15, v.getLargoCaja(), java.sql.Types.DOUBLE);
             ps.setString(16, v.getUnidadVolCaja());
-            ps.setDouble(17, v.getAltoConcentrada());
-            ps.setDouble(18, v.getAnchoConcentrada());
-            ps.setDouble(19, v.getLargoConcentrada());
+            ps.setObject(17, v.getAltoConcentrada(), java.sql.Types.DOUBLE);
+            ps.setObject(18, v.getAnchoConcentrada(), java.sql.Types.DOUBLE);
+            ps.setObject(19, v.getLargoConcentrada(), java.sql.Types.DOUBLE);
             ps.setString(20, v.getUnidadVolConcentrada());
-            ps.setDouble(21, v.getAltoTarima());
-            ps.setDouble(22, v.getAnchoTarima());
-            ps.setDouble(23, v.getLargoTarima());
+            ps.setObject(21, v.getAltoTarima(), java.sql.Types.DOUBLE);
+            ps.setObject(22, v.getAnchoTarima(), java.sql.Types.DOUBLE);
+            ps.setObject(23, v.getLargoTarima(), java.sql.Types.DOUBLE);
             ps.setString(24, v.getUnidadVolTarima());
             ps.setInt(25, v.getId());
             System.out.println(ps);
@@ -90,41 +90,10 @@ public class VolumetriaDAO {
         return false;
     }
 
+    /** Inserta con columnas explícitas (la versión anterior insertaba por posición en columnas equivocadas). */
     public Volumetria save(Volumetria v) {
         try {
-            String queryString = "INSERT INTO volumetria values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-            PreparedStatement ps = this.c.prepareStatement(queryString, Statement.RETURN_GENERATED_KEYS);
-            ps.setInt(1, v.getId());
-            ps.setDouble(2, v.getPesoPieza());
-            ps.setString(3, v.getUnidadPesoPieza());
-            ps.setDouble(4, v.getPesoCaja());
-            ps.setString(5, v.getUnidadPesoCaja());
-            ps.setDouble(6, v.getPesoConcentrada());
-            ps.setString(7, v.getUnidadPesoConcentrada());
-            ps.setDouble(8, v.getPesoTarima());
-            ps.setString(9, v.getUnidadPesoTarima());
-            ps.setDouble(10, v.getAltoPieza());
-            ps.setDouble(11, v.getAnchoPieza());
-            ps.setDouble(12, v.getLargoPieza());
-            ps.setString(13, v.getUnidadVolPieza());
-            ps.setDouble(14, v.getAltoCaja());
-            ps.setDouble(15, v.getAnchoCaja());
-            ps.setDouble(16, v.getLargoCaja());
-            ps.setString(17, v.getUnidadVolCaja());
-            ps.setDouble(18, v.getAltoConcentrada());
-            ps.setDouble(19, v.getAnchoConcentrada());
-            ps.setDouble(20, v.getLargoConcentrada());
-            ps.setString(21, v.getUnidadVolConcentrada());
-            ps.setDouble(22, v.getAltoTarima());
-            ps.setDouble(23, v.getAnchoTarima());
-            ps.setDouble(24, v.getLargoTarima());
-            ps.setString(25, v.getUnidadVolTarima());
-
-            Integer id = ps.executeUpdate();
-            ResultSet rs = ps.getGeneratedKeys();
-            if (rs.next()) {
-                v.setId(rs.getInt(1));
-            }
+            v.setId(mx.medalfa.sialss.inventario.VolumetriaCaptura.guardar(this.c, v, null, null, null, null));
             return v;
         } catch (SQLException ex) {
             Logger.getLogger(VolumetriaDAO.class.getName()).log(Level.SEVERE, null, ex);
@@ -151,29 +120,29 @@ public class VolumetriaDAO {
         try {
             Volumetria v = new Volumetria();
             v.setId(rs.getInt("id"));
-            v.setPesoPieza(rs.getDouble("pesoPieza"));
+            v.setPesoPieza(rs.getObject("pesoPieza", Double.class));
             v.setUnidadPesoPieza(rs.getString("unidadPesoPieza"));
-            v.setPesoCaja(rs.getDouble("pesoCaja"));
+            v.setPesoCaja(rs.getObject("pesoCaja", Double.class));
             v.setUnidadPesoCaja(rs.getString("unidadPesoCaja"));
-            v.setPesoConcentrada(rs.getDouble("pesoConcentrada"));
+            v.setPesoConcentrada(rs.getObject("pesoConcentrada", Double.class));
             v.setUnidadPesoConcentrada(rs.getString("unidadPesoConcentrada"));
-            v.setPesoTarima(rs.getDouble("pesoTarima"));
+            v.setPesoTarima(rs.getObject("pesoTarima", Double.class));
             v.setUnidadPesoTarima(rs.getString("unidadPesoTarima"));
-            v.setAltoPieza(rs.getDouble("altoPieza"));
-            v.setAnchoPieza(rs.getDouble("anchoPieza"));
-            v.setLargoPieza(rs.getDouble("largoPieza"));
+            v.setAltoPieza(rs.getObject("altoPieza", Double.class));
+            v.setAnchoPieza(rs.getObject("anchoPieza", Double.class));
+            v.setLargoPieza(rs.getObject("largoPieza", Double.class));
             v.setUnidadVolPieza(rs.getString("unidadVolPieza"));
-            v.setAnchoCaja(rs.getDouble("anchoCaja"));
-            v.setAltoCaja(rs.getDouble("altoCaja"));
-            v.setLargoCaja(rs.getDouble("largoCaja"));
+            v.setAnchoCaja(rs.getObject("anchoCaja", Double.class));
+            v.setAltoCaja(rs.getObject("altoCaja", Double.class));
+            v.setLargoCaja(rs.getObject("largoCaja", Double.class));
             v.setUnidadVolCaja(rs.getString("unidadVolCaja"));
-            v.setAltoConcentrada(rs.getDouble("altoConcentrada"));
-            v.setAnchoConcentrada(rs.getDouble("anchoConcentrada"));
-            v.setLargoConcentrada(rs.getDouble("largoConcentrada"));
+            v.setAltoConcentrada(rs.getObject("altoConcentrada", Double.class));
+            v.setAnchoConcentrada(rs.getObject("anchoConcentrada", Double.class));
+            v.setLargoConcentrada(rs.getObject("largoConcentrada", Double.class));
             v.setUnidadVolConcentrada(rs.getString("unidadVolConcentrada"));
-            v.setAltoTarima(rs.getDouble("altoTarima"));
-            v.setAnchoTarima(rs.getDouble("anchoTarima"));
-            v.setLargoTarima(rs.getDouble("largoTarima"));
+            v.setAltoTarima(rs.getObject("altoTarima", Double.class));
+            v.setAnchoTarima(rs.getObject("anchoTarima", Double.class));
+            v.setLargoTarima(rs.getObject("largoTarima", Double.class));
             v.setUnidadVolTarima(rs.getString("unidadVolTarima"));
 
             return v;

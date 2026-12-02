@@ -64,7 +64,9 @@ Opciones para surtir a las unidades: generar, modificar y devolver remisiones.
 - "Favor de Seleccionar Unidad Activa": elige una unidad que esté activa.
 - "Favor de Seleccionar Catálogo": elige el catálogo.
 
-**Notas:** La pantalla muestra el proyecto con el que estás trabajando.
+**Notas:**
+- La pantalla muestra el proyecto con el que estás trabajando.
+- Arriba aparece el **Tipo de remisión** de tu parámetro (Normal, Caducados, Próximos a caducar o Para destrucción) con su regla. Las existencias y los lotes que se surten son solo los que cumplen esa regla; para cambiarlo da clic en **Cambiar** (Menú › Usuario › Parámetro Facturación).
 
 ## Facturación Manual
 
@@ -78,7 +80,7 @@ Opciones para surtir a las unidades: generar, modificar y devolver remisiones.
 1. Da clic en **Nuevo Folio**.
 2. Captura la **Unidad** (al escribir se sugieren unidades) y elige la **Fecha de entrega**. El **Proyecto** se muestra solo para consulta.
 3. Captura la clave en **Ingrese CLAVE** y da clic en **Buscar**.
-4. Captura la **Cantidad a Facturar** y da clic en **Seleccionar** para elegir el lote.
+4. Captura la **Cantidad a Facturar** y da clic en **Seleccionar** para elegir el lote. Solo se listan los lotes que cumplen el **Tipo de remisión** de tu parámetro (se muestra arriba); si eliges otro, el sistema responde "Datos no aplicados".
 5. Repite con cada clave. Para quitar una clave, da clic en el botón de eliminar del renglón y confirma.
 6. Captura las **Observaciones**, el número de **OC** (si lo tienes) y elige el **Tipo** (Ordinario, Complemento, Apoyo, Urgente, etcétera).
 7. Da clic en **Confirmar Factura** para terminar, o en **Cancelar Factura** para anularla.

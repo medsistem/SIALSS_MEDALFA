@@ -76,29 +76,43 @@
 
 ## Parámetro Facturación
 
-**Para qué sirve:** Cambiar el parámetro de facturación y el proyecto con los que trabaja tu usuario.
+**Para qué sirve:** Cambiar el parámetro de facturación, el proyecto y el tipo de remisión con los que trabaja tu usuario.
 
 **Quién la ve:** Perfiles 100, 1, 2, 3, 4, 5, 6 y 17.
 
 **Cómo llegar:** Menú › Usuario › Parámetro Facturación.
 
 **Paso a paso:**
-1. Revisa el **Parámetro actual** y el **Proyecto actual**.
-2. Elige el **Nuevo parámetro** y el **Nuevo proyecto**.
-3. Da clic en **ACTUALIZAR** y confirma.
+1. Revisa el **Parámetro actual**, el **Proyecto actual** y el **Tipo de remisión** (abajo del campo se lee su regla).
+2. Elige el **Nuevo parámetro**, el **Nuevo proyecto** y el **Tipo de remisión**. Parámetro y proyecto son obligatorios aunque no cambien: vuelve a elegir el actual si solo cambias el tipo de remisión.
+3. Da clic en **ACTUALIZAR**. El sistema muestra lo que va a cambiar (antes → después) y pide confirmar; con **Cancelar** no se guarda nada.
 
 **Campos:**
 
 | Campo | Qué capturar | Obligatorio |
 |---|---|---|
 | Parámetro actual | Solo lectura | No |
-| Nuevo parámetro | Parámetro de facturación (lista de ubicaciones con las que se surte) | Sí; con **-- Seleccione --** el parámetro no cambia |
+| Nuevo parámetro | Parámetro de facturación (lista de ubicaciones con las que se surte) | Sí; **-- Seleccione --** no es válido |
 | Proyecto actual | Solo lectura | No |
-| Nuevo proyecto | Proyecto de trabajo | Sí |
+| Nuevo proyecto | Proyecto de trabajo | Sí; **-- Seleccione --** no es válido |
+| Tipo de remisión | Normal, Caducados, Próximos a caducar o Para destrucción | Sí (trae **Normal** de inicio) |
+
+
+**Tipo de remisión** (qué lotes se remisionan en la Facturación Automática y en la Manual; la caducidad se cuenta desde hoy):
+
+| Tipo | Lotes que se toman |
+|---|---|
+| Normal (por defecto) | Caducidad mayor a 3 meses |
+| Caducados | Caducidad hasta 7 días (incluye los ya caducados) |
+| Próximos a caducar | Caducidad entre 1 día y 3 meses |
+| Para destrucción | Sin rango de fecha; solo los lotes que están en una ubicación de destrucción |
+
+En Normal, Caducados y Próximos nunca se toman lotes de una ubicación de destrucción. Una ubicación es de destrucción si su estatus es **DESTRUCCION** (lo marca sistemas).
 
 **Mensajes y errores frecuentes:**
-- "Datos Actualizados": el cambio se guardó.
-- "Seleccione Proyecto": elige un **Nuevo proyecto** antes de dar clic en **ACTUALIZAR**.
+- "Datos actualizados. Tipo de remisión: …": el cambio se guardó.
+- "Seleccione Proyecto" / "Seleccione el parámetro": la primera vez hay que elegir parámetro y proyecto.
+- "No se pudo guardar el parámetro…": falta aplicar `despliegue/tipo_remision.sql`; avisa a sistemas.
 
 **Notas:** Abajo de la pantalla se listan las ubicaciones que incluye el parámetro actual (con su descripción y código de barras). El cambio es solo para tu usuario.
 

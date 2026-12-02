@@ -143,23 +143,18 @@
                         </div> 
                     </div>               
 
-                    <div class="panel" 
-                         <div class="row">
-                        <div class="col-md-12">
-                            <div class="col-md-10" >
-                                <div class="col-sm-2">
-                                    <button type="submit" class="btn btn-block btn-success">Buscar &nbsp;<label class="glyphicon glyphicon-search"/></button>
-                                </div>
-                                <!--button type="submit" class="btn btn-success" name="todo" value="todo">Todo</button-->
-                                <div class="col-sm-2">
-                                    <a class="btn btn-block btn-success" href="ReporteF_gnrCompraFiltro.jsp?proveedor=<%=Proveedor%>&fechaInicial=<%=fechaInicial%>&fechaFinal=<%=fechaFinal%>&oc=<%=oc%>&remision=<%=remision%>">Descargar&nbsp;<label class="glyphicon glyphicon-download-alt"></label></a>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <a class="btn btn-success" href="ReporteF_gnrCompra.jsp?<%=andString%>">Descargar Todo&nbsp;<label class="glyphicon glyphicon-download-alt"></label></a>
-                            </div>                                
-                        </div>
+                    <%-- Botones en un renglón (antes un <div class="panel" sin cerrar los descuadraba). --%>
+                    <div class="sialss-reporte-botones">
+                        <button type="submit" class="btn btn-success"><span class="glyphicon glyphicon-search"></span> Buscar</button>
+                        <a class="btn btn-default" href="ReporteF_gnrCompraFiltro.jsp?proveedor=<%=Proveedor%>&fechaInicial=<%=fechaInicial%>&fechaFinal=<%=fechaFinal%>&oc=<%=oc%>&remision=<%=remision%>"><span class="glyphicon glyphicon-download-alt"></span> Descargar</a>
+                        <a class="btn btn-default sialss-reporte-botones__fin" href="ReporteF_gnrCompra.jsp?<%=andString%>"><span class="glyphicon glyphicon-download-alt"></span> Descargar todo</a>
                     </div>
+                    <style>
+                        .sialss-reporte-botones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; width: 100%; }
+                        .sialss-reporte-botones .btn { white-space: nowrap; }
+                        .sialss-reporte-botones__fin { margin-left: auto; }
+                        @media (max-width: 560px) { .sialss-reporte-botones .btn { flex: 1 1 100%; } .sialss-reporte-botones__fin { margin-left: 0; } }
+                    </style>
                 </form>
             </div>           
 

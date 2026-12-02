@@ -48,6 +48,7 @@
     }
     ConectionDB con = new ConectionDB();
     String UsuaJuris = "";
+    mx.medalfa.sialss.facturacion.ReglaRemision.Tipo tipoRemisionUsuario = mx.medalfa.sialss.facturacion.ReglaRemision.Tipo.NORMAL;
     try {
         con.conectar();
         ResultSet rset = con.consulta("select F_Juris from tb_usuarios where F_Acceso='ALMACEN' AND F_Usu = '" + usua + "'");
@@ -61,6 +62,7 @@
             Proyecto = UbiMod.getInt(2);
             Desproyecto = UbiMod.getString(3);
         }
+        tipoRemisionUsuario = mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.getConn(), usua);
 
         con.cierraConexion();
     } catch (Exception e) {
@@ -124,6 +126,7 @@ System.out.println(FechaHoy);
                     <h3 class="panel-title">Facturación aútomatica 2 Folios Proyecto : <%=Desproyecto%></h3>
                 </div>
                 <div class="panel-body ">
+                    <%@include file="jspf/tipoRemision.jspf" %>
                     <form class="form-horizontal" role="form" name="formulario1" id="formulario1" method="post" action="facturaAtomatica2Folio.jsp">
 
                         <div class="row">
@@ -331,12 +334,11 @@ while (rset3.next()) {
                                                         controladoDiasCad = 0;
                                                     }
                                                 }
+                                                // Regla del tipo de remisión del parámetro (ver ReglaRemision): caducidad y ubicación de destrucción.
+                                                UbicaDesc = mx.medalfa.sialss.facturacion.ReglaRemision.ubicacion(UbicaDesc, tipoRemisionUsuario);
 
-                                                String caducidad = " F_FecCad >= curdate()";
-
-                                                if (tipoUnidad.equals("RURAL")) {
-                                                    caducidad = " TIMESTAMPDIFF(MONTH, DATE_SUB(curdate(),INTERVAL DAYOFMONTH(curdate())- 1 DAY), F_FecCad) > 1 ";
-                                                }
+                                                // La caducidad la pone el tipo de remisión (UbicaDesc); ya no se usa la regla fija ni la de unidades rurales.
+                                                String caducidad = " 1 = 1 ";
 
                                                 String query = "", queryctr = "";
 
@@ -363,6 +365,8 @@ while (rset3.next()) {
                                                 }
 
                                                
+                                                query = mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(query);
+                                                queryctr = mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(queryctr);
                                                 ResultSet rsetR1 = con.consulta(query);
                                               System.out.println("normal: " +  query);
                                             //    queryctr = "SELECT M.F_ClaPro,SUBSTR(M.F_DesPro,1,80) AS F_DesPro,REQ.F_CajasReq, REQ.F_Solicitado,REPLACE(M.F_ClaPro,'.',''),IFNULL(LOTE.F_ExiLot,0),IFNULL(MOVI.F_CantMov,0),IFNULL(LOTE.F_ExiLot,0) AS EXITLOTE, LOTE.proxCaducar as proxCaducar FROM tb_unireq REQ INNER JOIN tb_medica M ON REQ.F_ClaPro=M.F_ClaPro LEFT JOIN (SELECT F_ClaPro,SUM(F_ExiLot) AS F_ExiLot, SUM(IF(F_FecCad <= DATE_ADD(curdate(),INTERVAL 180 DAY),1,0)) as proxCaducar FROM tb_lote l " + UbicaDesc + " AND F_Proyecto='" + Proyecto + "' AND F_FecCad >= DATE_ADD(curdate(),INTERVAL " + controladoDiasCad + " DAY) AND F_ExiLot > 0 GROUP BY F_ClaPro) AS LOTE ON REQ.F_ClaPro=LOTE.F_ClaPro LEFT JOIN (SELECT F_ProMov,SUM(F_CantMov*F_SigMov) AS F_CantMov FROM tb_movinv M INNER JOIN tb_lote L ON M.F_ProMov=L.F_ClaPro AND M.F_LotMov=L.F_FolLot AND M.F_UbiMov=L.F_Ubica " + UbicaDesc + " AND L.F_Proyecto='" + Proyecto + "' GROUP BY F_ProMov) AS MOVI ON REQ.F_ClaPro=MOVI.F_ProMov WHERE F_ClaUni='" + rset.getString("F_ClaUni") + "' and F_Status =0 and F_Solicitado != 0 AND F_N" + Catalogo + "='1' AND M.F_StsPro='A' AND REQ.F_ClaPro IN (SELECT F_ClaPro from tb_controlados) group by F_IdReq order by M.F_ClaPro+0;";

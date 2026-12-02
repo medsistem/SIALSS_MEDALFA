@@ -1,0 +1,8 @@
+<%@page pageEncoding="UTF-8"%><%-- Aviso del tipo de remisión del parámetro del usuario. La página que lo
+     incluye define mx.medalfa.sialss.facturacion.ReglaRemision.Tipo tipoRemisionUsuario. --%>
+<div class="sialss-tiporemi sialss-tiporemi--<%=tipoRemisionUsuario.name().toLowerCase()%>" role="status">
+    <span class="glyphicon glyphicon-filter" aria-hidden="true"></span>
+    <span>Tipo de remisión: <strong><%=tipoRemisionUsuario.nombre%></strong> &middot; <%=tipoRemisionUsuario.regla%>.
+        Solo se remisionan los lotes que cumplen esta regla.</span>
+    <a href="<%=request.getContextPath()%>/ParametrofacturaU.jsp">Cambiar</a>
+</div>

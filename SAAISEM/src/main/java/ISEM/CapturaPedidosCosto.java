@@ -417,8 +417,10 @@ public class CapturaPedidosCosto extends HttpServlet {
 
                     System.out.println(" / " + Campo + " / " + Proyecto + " / " + DesProyecto + " / " + NomOC + " / " + IdOC + " / " + Priori);
 
-                    if (Priori.isEmpty() || Priori == null) {
-                        Priori = "-";
+                    // Número de entregas: entero de 1 a 10; si no llega o no es válido, 1 (antes "-", y un null fallaba).
+                    Priori = String.valueOf(mx.medalfa.sialss.compras.EntregasOC.entregas(Priori));
+                    if (Priori.isEmpty()) {
+                        Priori = "1";
                     }
                     if (Lote.isEmpty()) {
                         Lote = "-";

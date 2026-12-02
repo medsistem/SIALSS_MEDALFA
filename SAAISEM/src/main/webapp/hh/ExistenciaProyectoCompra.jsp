@@ -59,12 +59,12 @@
                 <div class="panel-body">
                     <div class="row">
                         <h5 class="col-sm-2">Seleccione Proyecto *</h5>
-                        <div class="col-sm-2">
-                            <select id="Nombre" name="Nombre" class="form-control">
+                        <div class="col-sm-4">
+                            <select id="Nombre" name="Nombre" class="form-control" style="width: 100%;">
                             </select>
                         </div>
 
-                        <div class="col-sm-6" >
+                        <div class="col-sm-4" >
                             <div class ="form-group">
                                 <div class="input-group">
                                     <span class="input-group-addon">Consulta *</span>
@@ -117,7 +117,7 @@
         <script src="../js/jquery.dataTables.min_1.js"></script>
         <script src="../js/select2.js" type="text/javascript"></script>
         <script src="../js/sweetalert.min.js" type="text/javascript"></script>
-        <script src="../js/existencia/ExistenciaProyectoCompra.js"></script>
+        <script src="../js/existencia/ExistenciaProyectoCompra.js?v=2"></script>
         <!--script src="js/jquery-1.9.1.js"></script-->
     </body>
 

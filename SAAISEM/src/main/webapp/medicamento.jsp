@@ -44,6 +44,11 @@
     ConectionDB con = new ConectionDB();
     
     boolean editable = true;
+    // Catálogo dividido: medicamento.jsp muestra medicamento y material de curación (tipos 2504 y 2505);
+    // catalogoEquipos.jsp reenvía aquí con catalogoVista=EQUIPOS y muestra los demás tipos (equipos, enseres...).
+    boolean vistaEquipos = "EQUIPOS".equals(request.getAttribute("catalogoVista"));
+    String paginaCatalogo = vistaEquipos ? "catalogoEquipos.jsp" : "medicamento.jsp";
+    String filtroTipo = vistaEquipos ? " AND m.F_TipMed NOT IN (2504, 2505)" : " AND m.F_TipMed IN (2504, 2505)";
 %>
 <html>
     <head>
@@ -58,17 +63,18 @@
         <!---->
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.48" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.58" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body>
-        <% String catTitulo = "Catálogo de medicamento"; String catDescripcion = "Insumos para la salud (tb_medica): consulta por clave o descripción y cambios."; String tipo = (String) session.getAttribute("Tipo"); %>
+        <% String catTitulo = vistaEquipos ? "Catálogo de equipos" : "Catálogo de medicamento"; String catDescripcion = vistaEquipos ? "Equipos, enseres y consumibles (tb_medica, tipos distintos de medicamento y material de curación): consulta por clave o descripción y cambios." : "Medicamento y material de curación (tb_medica): consulta por clave o descripción y cambios."; String tipo = (String) session.getAttribute("Tipo"); %>
+        <% request.setAttribute("catCargaUrl", vistaEquipos ? "CargaArchivoEquipos.jsp" : "CargaArchivoProductos.jsp"); %>
         <%@include file="jspf/catalogoEncabezado.jspf" %>
         <div class="container sialss-catv">
             <div class="panel panel-success">
               
                 <div class="panel-body ">
-                    <form class="form-horizontal" role="form" name="formulario1" id="formulario1" method="post" action="medicamento.jsp">
+                    <form class="form-horizontal" role="form" name="formulario1" id="formulario1" method="post" action="<%=paginaCatalogo%>">
                         <div class="row">
                             <div class="form-group">                                
                                 <label for="Clave" class="col-xs-1 control-label">CLAVE</label>
@@ -89,7 +95,7 @@
                             <% if(tipou.equals("1")){ %>
                             <div class="col-sm-6">
                                 <% if (editable){%>
-                                <a href="AltaClave.jsp" class="btn btn-block btn-success glyphicon glyphicon-saved" > Nuevo Insumo</a> 
+                                <a href="AltaClave.jsp" class="btn btn-block btn-success glyphicon glyphicon-saved" > <%= vistaEquipos ? "Nuevo equipo" : "Nuevo insumo" %></a> 
                                 <% }%>
                             </div>
                             <% } %>
@@ -106,7 +112,7 @@
                                     <th>Descripción</th>
                                     <th>Presentación</th>
                                     <th>Sts</th>
-                                    <th>Tipo Medicamento</th>
+                                    <th>Tipo</th>
                                    
                                     <th>Origen</th>
                                     <% if(tipou.equals("1") || tipou.equals("12")){ %>
@@ -124,23 +130,17 @@
                                         String DesTipo = "";
                                         if (Descripcion != "") {
                                             System.out.println("Descripcion");
-                                            rset = con.consulta("SELECT F_ClaPro, F_ClaProSS, F_DesPro, F_StsPro, F_TipMed, F_Costo, F_DesOri, F_PrePro FROM tb_medica m INNER JOIN tb_origen as o ON F_Origen = F_ClaOri where F_DesPro like '%" + Descripcion + "%' ORDER BY F_ClaPro+0 ASC");
+                                            rset = con.consulta("SELECT F_ClaPro, F_ClaProSS, F_DesPro, F_StsPro, m.F_TipMed, F_Costo, F_DesOri, F_PrePro, IFNULL(t.F_DesMed, m.F_TipMed) AS desTipo FROM tb_medica m INNER JOIN tb_origen as o ON F_Origen = F_ClaOri LEFT JOIN tb_tipmed t ON t.F_TipMed = m.F_TipMed where F_DesPro like '%" + Descripcion + "%'" + filtroTipo + " ORDER BY F_ClaPro+0 ASC");
                                         } else if (Clave != "") {
                                             System.out.println("Clave");
-                                            rset = con.consulta("SELECT F_ClaPro, F_ClaProSS, F_DesPro, F_StsPro, F_TipMed, F_Costo, F_DesOri, F_PrePro FROM tb_medica m INNER JOIN tb_origen as o ON F_Origen = F_ClaOri where F_ClaPro = '" + Clave + "' ORDER BY F_ClaPro+0 ASC");
+                                            rset = con.consulta("SELECT F_ClaPro, F_ClaProSS, F_DesPro, F_StsPro, m.F_TipMed, F_Costo, F_DesOri, F_PrePro, IFNULL(t.F_DesMed, m.F_TipMed) AS desTipo FROM tb_medica m INNER JOIN tb_origen as o ON F_Origen = F_ClaOri LEFT JOIN tb_tipmed t ON t.F_TipMed = m.F_TipMed where F_ClaPro = '" + Clave + "'" + filtroTipo + " ORDER BY F_ClaPro+0 ASC");
                                         } else {
                                             System.out.println("Todos");
-                                            rset = con.consulta("SELECT F_ClaPro, F_ClaProSS, F_DesPro, F_StsPro, F_TipMed, F_Costo, F_DesOri, F_PrePro FROM tb_medica m INNER JOIN tb_origen as o ON F_Origen = F_ClaOri ORDER BY F_ClaPro+0 ASC");
+                                            rset = con.consulta("SELECT F_ClaPro, F_ClaProSS, F_DesPro, F_StsPro, m.F_TipMed, F_Costo, F_DesOri, F_PrePro, IFNULL(t.F_DesMed, m.F_TipMed) AS desTipo FROM tb_medica m INNER JOIN tb_origen as o ON F_Origen = F_ClaOri LEFT JOIN tb_tipmed t ON t.F_TipMed = m.F_TipMed WHERE 1 = 1" + filtroTipo + " ORDER BY F_ClaPro+0 ASC");
                                         }
 
                                         while (rset.next()) {
-                                            tipoInsumo = Integer.parseInt(rset.getString(5));
-                                            
-                                            if (tipoInsumo == 2504) {
-                                                DesTipo = "MEDICAMENTO";
-                                            } else {
-                                                DesTipo = "MAT. CURACIÓN";
-                                            }
+                                            DesTipo = rset.getString("desTipo");
                                 %>
                                 <tr class="odd gradeX">
                                     <td class="text-center"><small><%=rset.getString(1)%></small></td>

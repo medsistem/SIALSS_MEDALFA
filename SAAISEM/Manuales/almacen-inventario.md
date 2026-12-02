@@ -16,6 +16,7 @@ Opciones para mover, consultar y ubicar el inventario.
 3. Captura la clave en **Ingrese CLAVE** y da clic en **Buscar**. Se muestran la **Clave** y su **Descripción**.
 4. Captura la cantidad en **Ingresé Cantidad** y da clic en el segundo **Buscar** para elegir el lote.
 5. Elige el lote; la clave se agrega a la tabla (**Clave**, **Lote**, **Caducidad**, **Ubicación**, **Marca**, **Cantidad**, **Remover**). Repite con cada clave.
+   - Si el lote no existe, da clic en **Nuevo Lote**. Se abre la ventana **Alta de lote** con la clave, su descripción y el proyecto. Captura **Lote**, **Caducidad**, **Fabricación**, **Código de barras** (escríbelo o da clic en **Generar** para tomar el siguiente consecutivo), **Origen**, **Marca**, **Proveedor**, **Ubicación** y **Estado del lote** (VIGENTE por defecto). Da clic en **Guardar lote** y confirma; luego regresa a Captura Movimiento y da clic en **Buscar** para verlo en la lista.
 6. Para quitar una clave, da clic en el botón de eliminar del renglón y confirma.
 7. Captura las **Observaciones**.
 8. Da clic en **Confirmar Movimiento**, o en **Cancelar Movimiento** para anularlo.
@@ -38,6 +39,7 @@ Opciones para mover, consultar y ubicar el inventario.
 - "Favor de agregar Observación": captura las **Observaciones** antes de confirmar.
 - "Seguro que desea eliminar esta clave?" y "Seguro de CANCELAR?": confirma solo si estás seguro.
 - "Movimiento Eliminada Correctamente": se canceló el movimiento.
+- En **Alta de lote**: "Se registró correctamente" (el lote quedó dado de alta); "Ya existe en esa ubicación" (ese lote ya está en la ubicación elegida; úsalo desde la lista); "Falta o no es válido: …" (captura el dato que dice); "Seleccione un estado del lote válido"; "No se pudo generar el código de barras" o "No se pudo registrar el lote" (intenta de nuevo; si sigue, avisa a sistemas).
 - "Error al Generar la remisión, Contacte con el área de Sistemas": repórtalo.
 
 **Notas:** La pantalla muestra el proyecto con el que trabajas. Los conceptos se dan de alta en **Concepto Movimiento** (módulo Consulta).

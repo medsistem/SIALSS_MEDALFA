@@ -388,10 +388,10 @@
                                 <h4>No. de Entrega:</h4>
                             </label>
                             <div class="col-sm-2">
-                                <select  class="form-control" name="Prioridad" id="Prioridad" onchange="document.getElementById('CanPro').focus()" >
-                                    <option selected="">1-2024</option>
-                                    <option>2-2025</option>
-                                    <option>ND</option>
+                                <select class="form-control" name="Prioridad" id="Prioridad" onchange="document.getElementById('CanPro').focus()" title="Número de entregas en que el proveedor surtirá esta orden">
+                                    <% for (int ne = 1; ne <= 10; ne++) { %>
+                                    <option value="<%=ne%>"<%= ne == 1 ? " selected" : "" %>><%=ne%><%= ne == 1 ? " entrega" : " entregas" %></option>
+                                    <% } %>
                                 </select>
                             </div>
                             <label class="hidden">

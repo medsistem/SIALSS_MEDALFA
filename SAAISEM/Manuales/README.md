@@ -10,7 +10,8 @@ SIALSS (Sistema Integral de Administración y Logística para Servicios de Salud
 2. Escribe tu **Usuario**.
 3. En **Entrar con**, elige **Contraseña** o **PIN**.
 4. Escribe tu contraseña o tu PIN. Usa **Mostrar** para ver lo que escribes.
-5. Da clic en **Entrar**.
+5. En **Código de verificación**, escribe las 5 letras o números de la imagen (no importan mayúsculas). Si no se leen, da clic en **Otra imagen**.
+6. Da clic en **Entrar**.
 
 Reglas que debes conocer:
 - Después de varios intentos fallidos (3 de forma predeterminada) tu usuario se **bloquea**. Pide al administrador que lo desbloquee.
@@ -18,6 +19,7 @@ Reglas que debes conocer:
 - Si tu perfil está suspendido no podrás entrar: "Su perfil de usuario está suspendido. Comuníquese con el administrador del sistema."
 - Cada acceso solo deja entrar a ciertos perfiles. Si entras por el acceso equivocado ves "Su usuario no tiene el perfil de este acceso. Entre por el acceso que le corresponde."; usa el selector para cambiar de módulo (no cuenta como intento fallido).
 - Auditoría usa los mismos usuarios que Almacén (solo entran los perfiles 28, 1 y 100): los intentos fallidos cuentan en conjunto, solo se permite una sesión a la vez y la contraseña se cambia cada 90 días.
+- Si el código de verificación no coincide o ya pasaron más de 5 minutos, ves "El código de verificación no coincide o ya venció. Escriba el de la imagen nueva." No cuenta como intento fallido; cada imagen sirve para un solo intento.
 - Para salir, usa la opción de cerrar sesión del menú; la pantalla de inicio de sesión cierra cualquier sesión anterior.
 
 ### Tu PIN

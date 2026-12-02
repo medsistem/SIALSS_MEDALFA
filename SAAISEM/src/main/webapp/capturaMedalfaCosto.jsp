@@ -540,37 +540,15 @@
                                 <input type="text" class="form-control" name="CantAlm" id="CantAlm" readonly="" value="<%=formatter.format(Integer.parseInt(cantidad))%>" />
                             </div>
                             <label class="col-sm-2 text-center">
-                                <h4>No. de Entrega:</h4>
+                                <h4>No. de entregas:</h4>
                             </label>
                             <div class="col-sm-2">
-                                <select  class="form-control" name="Prioridad" id="Prioridad">
-                                    <option value="0" disabled selected> N/A </option>
-                                     <%
-                                        try {
-                                            con.conectar();
-                                            ResultSet rset = con.consulta("SELECT * FROM tb_prioridad;");
-                                            while (rset.next()) {
-                                    %>
-                                    <option value="<%=rset.getString(1)%>"
-                                            <%
-                                                if (proveedor.equals(rset.getString(1))) {
-                                                    out.println("selected");
-                                                }
-                                            %>
-                                            ><%=rset.getString(2)%></option>
-                                    <%
-                                            }
-                                        } catch (Exception e) {
-                                            Logger.getLogger("capturaMedalfaCosto.jsp").log(Level.SEVERE, null, e);
-                                        } finally {
-                                            try {
-                                                con.cierraConexion();
-                                            } catch (SQLException ex) {
-                                                Logger.getLogger("capturaMedalfaCosto.jsp").log(Level.SEVERE, null, ex);
-                                            }
-                                        }
-                                    %>
-
+                                <%-- Número de entregas de la OC (1 a 10, 1 por omisión). Se guarda en tb_pedido_sialss.F_Priori y la
+                                     Entrada automática avisa si se rebasa o si la entrega va con retraso (EntregasOC). --%>
+                                <select class="form-control" name="Prioridad" id="Prioridad" title="Número de entregas en que el proveedor surtirá esta orden">
+                                    <% for (int ne = 1; ne <= 10; ne++) { %>
+                                    <option value="<%=ne%>"<%= ne == 1 ? " selected" : "" %>><%=ne%><%= ne == 1 ? " entrega" : " entregas" %></option>
+                                    <% } %>
                                 </select>
                             </div>
                             <label class="hidden">

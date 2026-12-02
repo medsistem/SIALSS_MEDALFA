@@ -21,7 +21,7 @@ public class SesionFilter extends HttpFilter {
 
     /** Recursos y pantallas que no requieren sesión desbloqueada. */
     private static final Pattern LIBRES = Pattern.compile(
-            "(?i)^/(sesion|login|loginISEM|LoginAuditoria|bloqueo\\.jsp|index[^/]*\\.jsp|)$"
+            "(?i)^/(sesion|login|loginISEM|LoginAuditoria|captcha|bloqueo\\.jsp|index[^/]*\\.jsp|)$"
             + "|(?i)\\.(css|js|map|png|jpe?g|gif|svg|ico|woff2?|ttf|eot|otf)$");
 
     @Override

@@ -2,7 +2,7 @@
 
 ## Parámetro Facturación
 
-**Para qué sirve:** Cambiar el parámetro de facturación y el proyecto con los que trabaja tu usuario.
+**Para qué sirve:** Cambiar el parámetro de facturación, el proyecto y el tipo de remisión con los que trabaja tu usuario.
 
 **Quién la ve:** Perfil 14.
 
@@ -15,18 +15,20 @@
 | Campo | Qué capturar | Obligatorio |
 |---|---|---|
 | Parámetro actual | Solo lectura | No |
-| Nuevo parámetro | Parámetro de facturación (ubicaciones con las que trabajas) | Sí, para que el cambio se aplique |
+| Nuevo parámetro | Parámetro de facturación (ubicaciones con las que trabajas) | Sí; "-- Seleccione --" no es válido |
 | Proyecto actual | Solo lectura | No |
-| Nuevo proyecto | Proyecto de trabajo | Sí |
+| Nuevo proyecto | Proyecto de trabajo | Sí; "-- Seleccione --" no es válido |
+| Tipo de remisión | Normal (por defecto), Caducados, Próximos a caducar o Para destrucción; ver [la tabla de Almacén](almacen-usuario.md#parámetro-facturación) | Sí |
 
 **Mensajes y errores frecuentes:**
-- "Datos Actualizados": el cambio quedó guardado.
-- "Seleccione Proyecto": no elegiste el **Nuevo proyecto**; no se guarda nada.
+- "Datos actualizados. Tipo de remisión: …": el cambio quedó guardado.
+- "Seleccione el nuevo parámetro y el nuevo proyecto. «-- Seleccione --» no es una opción válida.": falta elegir uno o los dos; el campo se marca en rojo.
+- "¿Desea actualizar su parámetro de facturación?": confirma el resumen de lo que cambia (antes → después).
 
 **Notas:**
 - Es la misma pantalla que en Almacén; en Compras solo la ve el perfil 14 y se muestra con el menú de Compras.
-- Si dejas **Nuevo parámetro** en "-- Seleccione --" no se cambia nada, aunque el sistema avise "Datos Actualizados"; elige siempre ambos.
-- Al pulsar **ACTUALIZAR** el sistema no pide confirmación (la pantalla intenta confirmar pero esa validación no funciona).
+- **Nuevo parámetro** y **Nuevo proyecto** son obligatorios; para cambiar solo el tipo de remisión, vuelve a elegir tu parámetro y proyecto actuales.
+- Al pulsar **ACTUALIZAR** el sistema pide confirmación con el resumen del cambio.
 - Debajo se listan las ubicaciones con inventario que corresponden a tu parámetro actual.
 
 ## Mi PIN de Acceso

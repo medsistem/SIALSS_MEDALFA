@@ -25,7 +25,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>SIALSS <%=loginModulo%> · Iniciar sesión</title>
-        <link href="<%=ctxLogin%>/css/sialss-app.css?v=2.0.50" rel="stylesheet">
+        <link href="<%=ctxLogin%>/css/sialss-app.css?v=2.0.58" rel="stylesheet">
     </head>
     <body class="sialss-login-pagina">
         <!-- Fondo animado: cadena de suministro de medicamento y material de curación -->
@@ -65,6 +65,21 @@
                     <input type="password" id="pass" name="pass" autocomplete="current-password" required>
                     <button type="button" class="sialss-boton-texto" id="ver-contrasena" aria-pressed="false" aria-controls="pass">Mostrar</button>
                 </div>
+
+                <% if (mx.medalfa.sialss.seguridad.Captcha.activo()) { %>
+                <%-- Código de verificación (no soy un robot): imagen de /captcha, un solo uso, 5 minutos. --%>
+                <label for="captcha">Código de verificación</label>
+                <div class="sialss-captcha">
+                    <img id="captcha-imagen" src="<%=ctxLogin%>/captcha?t=<%=System.currentTimeMillis()%>" width="180" height="56"
+                         alt="Código de verificación: escriba las letras y números de la imagen">
+                    <input type="text" id="captcha" name="captcha" maxlength="5" autocomplete="off" autocapitalize="characters"
+                           spellcheck="false" required aria-describedby="captcha-ayuda">
+                </div>
+                <div class="sialss-captcha__pie">
+                    <p id="captcha-ayuda" class="sialss-captcha__ayuda">Escriba las 5 letras o números de la imagen.</p>
+                    <button type="button" class="sialss-boton-texto" id="captcha-otro" aria-controls="captcha-imagen">Otra imagen</button>
+                </div>
+                <% } %>
 
                 <% if (mensajeLogin != null) { %>
                 <p class="sialss-mensaje sialss-mensaje--error" role="alert"><%=mensajeLogin%></p>
@@ -116,16 +131,27 @@
                     boton.setAttribute('aria-pressed', mostrar ? 'true' : 'false');
                     campo.focus();
                 });
+                var captcha = document.getElementById('captcha');
+                var otro = document.getElementById('captcha-otro');
+                if (otro) {
+                    otro.addEventListener('click', function () {
+                        document.getElementById('captcha-imagen').src = '<%=ctxLogin%>/captcha?t=' + Date.now();
+                        captcha.value = '';
+                        captcha.focus();
+                    });
+                }
                 document.getElementById('forma-login').addEventListener('submit', function (ev) {
                     var error = document.getElementById('login-error');
                     var faltaPin = modoPin() && campo.value && !new RegExp('^[0-9]{' + digitosPin + '}$').test(campo.value);
-                    if (!usuario.value.trim() || !campo.value || faltaPin) {
+                    var faltaCaptcha = captcha && captcha.value.trim().length !== 5;
+                    if (!usuario.value.trim() || !campo.value || faltaPin || faltaCaptcha) {
                         ev.preventDefault();
                         error.textContent = !usuario.value.trim() ? 'Escriba su usuario.'
                                 : faltaPin ? 'El PIN tiene ' + digitosPin + ' números.'
-                                : (modoPin() ? 'Escriba su PIN.' : 'Escriba su contraseña.');
+                                : !campo.value ? (modoPin() ? 'Escriba su PIN.' : 'Escriba su contraseña.')
+                                : 'Escriba las 5 letras o números de la imagen.';
                         error.hidden = false;
-                        (!usuario.value.trim() ? usuario : campo).focus();
+                        (!usuario.value.trim() ? usuario : !campo.value || faltaPin ? campo : captcha).focus();
                     }
                 });
             })();

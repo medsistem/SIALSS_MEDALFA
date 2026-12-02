@@ -68,6 +68,20 @@ public class ModificacionesHH extends HttpServlet {
             }
             
             if (request.getParameter("accion").equals("verificarCompraAuto")) {
+                // Cada remisión capturada debe tener su remisión o factura en PDF (tb_carta_proveedor REMISION/FACTURA).
+                String faltan;
+                try (java.sql.Connection cd = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion()) {
+                    java.util.List<String> sin = mx.medalfa.sialss.inventario.CartasProveedorServlet
+                            .remisionesSinDocumento(cd, request.getParameter("fol_gnkl"));
+                    faltan = sin.isEmpty() ? null : "Falta cargar el PDF de la remisión o factura de: " + String.join(", ", sin) + ".";
+                } catch (SQLException e) {
+                    java.util.logging.Logger.getLogger(ModificacionesHH.class.getName()).log(java.util.logging.Level.SEVERE, "Documento del ingreso", e);
+                    faltan = "No se pudo revisar el PDF de la remisión o factura. ¿Ya se aplicó despliegue/documento_ingreso.sql?";
+                }
+                if (faltan != null) {
+                    out.println("<script>alert('" + faltan.replace("\\", "\\\\").replace("'", "\\'") + "'); window.location='hh/compraAuto3.jsp';</script>");
+                    return;
+                }
                 try {
                     con.conectar();
                     try {

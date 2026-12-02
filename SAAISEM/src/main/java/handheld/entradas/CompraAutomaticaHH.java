@@ -235,7 +235,22 @@ public class CompraAutomaticaHH extends HttpServlet {
                 String ClaveSS = request.getParameter("ClaProSS");
                 String Proyectos = request.getParameter("F_Proyectos");
                 String CostoI = request.getParameter("F_Costo");
-                Costo = Double.parseDouble(CostoI);
+                // Costo unitario: número de hasta 5 cifras enteras y 2 decimales (máximo 99,999.99).
+                String CostoLimpio = CostoI == null ? "" : CostoI.replace(",", "").trim();
+                String avisoCaptura = null;
+                if (!CostoLimpio.matches("\\d{1,5}(\\.\\d{1,2})?")) {
+                    avisoCaptura = "El costo no es válido: debe ser un número de hasta 5 cifras enteras y 2 decimales (máximo 99,999.99). No se guardó el lote.";
+                } else if (request.getParameter("folioRemi") != null && request.getParameter("folioRemi").trim().length() > 40) {
+                    // tb_compratemp.F_FolRemi y tb_compra.F_FolRemi son VARCHAR(40).
+                    avisoCaptura = "El Folio de Remisión no puede tener más de 40 caracteres. No se guardó el lote.";
+                }
+                if (avisoCaptura != null) {
+                    con.cierraConexion();
+                    sesion.setAttribute("avisoCosto", avisoCaptura);
+                    response.sendRedirect("hh/compraAuto3.jsp");
+                    return;
+                }
+                Costo = Double.parseDouble(CostoLimpio);
                 String cadu = df2.format(df2.parse(request.getParameter("cad")));
                 c1.setTime(df2.parse(request.getParameter("cad")));
                 ResultSet rset_medica = con.consulta("SELECT F_TipMed,F_Costo FROM tb_medica WHERE F_ClaPro='" + Clave + "' AND F_ClaProSS='" + ClaveSS + "';");
@@ -326,7 +341,16 @@ public class CompraAutomaticaHH extends HttpServlet {
                 }
 
 
-                Volumetria volumetria = this.buildVolumetria(request);
+                // Volumetría opcional (jspf/volumetriaCaptura.jspf). Un dato inválido detiene el guardado con aviso.
+                Volumetria volumetria;
+                try {
+                    volumetria = mx.medalfa.sialss.inventario.VolumetriaCaptura.leer(request);
+                } catch (IllegalArgumentException e) {
+                    con.cierraConexion();
+                    response.setContentType("text/html;charset=UTF-8");
+                    response.getWriter().println("<script>alert('" + e.getMessage().replace("'", "\\'") + "'); history.back();</script>");
+                    return;
+                }
                 if (factorEmpaque.equals("")) {
                     factorEmpaque = "1";
                 }
@@ -356,9 +380,9 @@ public class CompraAutomaticaHH extends HttpServlet {
                 MontoIva = Monto + IVAPro;
                 Integer idVolumetria = null;
                 if (volumetria != null) {
-                    VolumetriaDAO volumetriaDao = new VolumetriaDAO(con.getConn());
-                    volumetria = volumetriaDao.save(volumetria);
-                    idVolumetria = volumetria.getId();
+                    idVolumetria = mx.medalfa.sialss.inventario.VolumetriaCaptura.guardar(con.getConn(), volumetria,
+                            mx.medalfa.sialss.inventario.VolumetriaCaptura.entero(Proyectos),
+                            mx.medalfa.sialss.inventario.VolumetriaCaptura.entero(claPro), Clave, lote);
                 }
                 System.out.println("ando en la compra");
 String fuentef = "";
@@ -366,7 +390,7 @@ String fuentef = "";
                 while (rset_fuente.next()) {                    
                     fuentef = rset_fuente.getString(1);
                 }
-              con.insertar("insert into tb_compratemp (F_IdCom,F_FecApl,F_ClaPro,F_Lote,F_FecCad,F_FecFab,F_Marca,F_Provee,F_Cb,F_Tarimas,F_Cajas,F_Pz,F_TarimasI,F_CajasI,F_Resto,F_PzaCaja,F_Costo,F_ImpTo,F_ComTot,F_Obser,F_FolRemi,F_OrdCom,F_ClaOrg,F_User,F_Estado,F_Origen,F_Proyectos,F_Hora,F_FactorEmpaque,F_OrdenSuministro,F_IdVolumetria,F_TipoInsumo,F_CartaCanje,F_FuenteFinanza,F_MarcaComercial,F_unidadFonsabi) values(0,CURDATE(),'" + Clave + "','" + lote + "','" + cadu + "','" + fecFab + "','" + Marca + "','" + claPro + "','" + CodBar + "','" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzaCajas + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "','" + request.getParameter("folioRemi") + "','" + request.getParameter("folio") + "','" + claPro + "','" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "','" + Proyectos + "', curtime(), " + factorEmpaque + ", '" + ordenSuministro + "', " + idVolumetria + ", '" + tipoInsumo + "', '" + cartaCanje + "', '" + fuentef + "','"+ nombrecomercial+"', '" + unidadFonsabi +"');");
+              con.insertar("insert into tb_compratemp (F_IdCom,F_FecApl,F_ClaPro,F_Lote,F_FecCad,F_FecFab,F_Marca,F_Provee,F_Cb,F_Tarimas,F_Cajas,F_Pz,F_TarimasI,F_CajasI,F_Resto,F_PzaCaja,F_Costo,F_ImpTo,F_ComTot,F_Obser,F_FolRemi,F_OrdCom,F_ClaOrg,F_User,F_Estado,F_Origen,F_Proyectos,F_Hora,F_FactorEmpaque,F_OrdenSuministro,F_IdVolumetria,F_TipoInsumo,F_CartaCanje,F_FuenteFinanza,F_MarcaComercial,F_unidadFonsabi,F_IdEstatus) values(0,CURDATE(),'" + Clave + "','" + lote + "','" + cadu + "','" + fecFab + "','" + Marca + "','" + claPro + "','" + CodBar + "','" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzaCajas + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "','" + request.getParameter("folioRemi") + "','" + request.getParameter("folio") + "','" + claPro + "','" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "','" + Proyectos + "', curtime(), " + factorEmpaque + ", '" + ordenSuministro + "', " + idVolumetria + ", '" + tipoInsumo + "', '" + cartaCanje + "', '" + fuentef + "','"+ nombrecomercial+"', '" + unidadFonsabi +"', " + mx.medalfa.sialss.inventario.EstatusLote.elegidoODefecto(request.getParameter("F_IdEstatus"), mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO) + ");");
               //con.insertar("insert into tb_compratemp values(0,CURDATE(),'" + Clave + "','" + lote + "','" + cadu + "','" + fecFab + "','" + Marca + "','" + claPro + "','" + CodBar + "','" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzaCajas + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "','" + request.getParameter("folioRemi") + "','" + request.getParameter("folio") + "','" + claPro + "','" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "','" + Proyectos + "', curtime(), " + factorEmpaque + ", '" + ordenSuministro + "', " + idVolumetria + ")");
                 //con.insertar("insert into tb_compraregistro values(0,CURDATE(),'" + Clave + "','" + lote + "','" + cadu + "','" + fecFab + "','" + Marca + "','" + claPro + "','" + CodBar + "','" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "','" + request.getParameter("folioRemi") + "','" + request.getParameter("folio") + "','" + claPro + "','" + sesion.getAttribute("nombre") + "');");
 //                con.insertar("insert into tb_pzcaja values (0,'" + claPro + "','" + Marca + "','" + request.getParameter("PzsxCC") + "','" + Clave + "')");
@@ -469,7 +493,23 @@ String fuentef = "";
                 response.sendRedirect("hh/compraAuto3.jsp");
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            // Antes solo se imprimía el error y el usuario veía una pantalla en blanco (p. ej. al guardar el lote en una
+            // base sin estatus_lote.sql). Ahora se registra y se avisa, regresando a la captura sin perder lo escrito.
+            java.util.logging.Logger.getLogger(CompraAutomaticaHH.class.getName())
+                    .log(java.util.logging.Level.SEVERE, "Entrada automática, acción " + request.getParameter("accion"), e);
+            try {
+                con.cierraConexion();
+            } catch (Exception ignorada) {
+                // la conexión pudo no abrirse
+            }
+            if (!response.isCommitted()) {
+                String detalle = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                String texto = ("No se pudo completar la operación. " + detalle)
+                        .replace("\\", "\\\\").replace("'", "\\'").replace("\r", " ").replace("\n", " ").replace("</", "<\\/");
+                response.resetBuffer();
+                response.setContentType("text/html;charset=UTF-8");
+                response.getWriter().println("<script>alert('" + texto + "'); history.back();</script>");
+            }
         }
     }
 

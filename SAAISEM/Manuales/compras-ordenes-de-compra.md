@@ -14,7 +14,7 @@
 3. Elige el **Proveedor**, el **Lugar de Entrega**, la **Fecha de Entrega**, la **Hora de Entrega**, la **Fecha de Vencimiento**, la **Moneda**, el **CFDI** y captura la **Condición de pago**.
 4. Da clic en **Validar OC**. El sistema avisa si la orden es nueva ("OC Nueva") o si ya existe ("Ya existe OC"). Si es nueva, los datos generales quedan bloqueados; para empezar de nuevo da clic en **Limpiar NO OC**.
 5. Elige la **Clave** en la lista y da clic en **Clave**. La pantalla muestra la descripción, la **Cantidad Enviada**, la **Cantidad Máxima**, la **Cantidad Restante**, la **Presentación** y las **Exist. en Almacén**.
-6. Elige el **No. de Entrega** (si aplica), captura las **Pzs a Entregar**, el **Precio**, el **Descuento %** y el **IVA %**. El sistema calcula **Subtotal**, **Monto Descuento**, **Monto IVA** y **Total**.
+6. Elige el **No. de entregas** (de 1 a 10; viene en 1), captura las **Pzs a Entregar**, el **Precio**, el **Descuento %** y el **IVA %**. El sistema calcula **Subtotal**, **Monto Descuento**, **Monto IVA** y **Total**.
 7. Da clic en **Capturar**. La clave aparece en la lista de la orden (Clave, Descripción, Fecha, Hora, Cantidad, Precio, Descuento, IVA). Para quitar una clave da clic en la **X** de su renglón.
 8. Repite los pasos 5 a 7 con cada clave.
 9. Si lo necesitas, escribe **Observaciones** (hasta 150 caracteres).
@@ -34,7 +34,7 @@
 | CFDI | Uso de CFDI | Sí |
 | Condición de pago | Días de pago | Sí |
 | Clave | Insumo a comprar | Sí |
-| No. de Entrega | Número de entrega | No |
+| No. de entregas | En cuántas entregas surtirá el proveedor la orden: 1 a 10 (1 por omisión). La Entrada Automática avisa si se rebasan o si la entrega va con retraso | Sí |
 | Pzs a Entregar | Piezas, mínimo 1 | Sí |
 | Precio | Precio unitario | Sí |
 | Descuento % | Porcentaje de descuento (inicia en 0) | No |

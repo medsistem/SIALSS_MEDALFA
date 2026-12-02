@@ -432,6 +432,20 @@ public static String BUSCA_UNIDADFACTURA2FOLIO2ONCORF = "SELECT f.F_ClaPro, SUM(
             psBuscaLote.close();
             rs.close();
 
+            // El lote debe cumplir el tipo de remisión del parámetro del usuario (caducidad / ubicación de destrucción).
+            mx.medalfa.sialss.facturacion.ReglaRemision.Tipo tipoRemision = mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.getConn(), Usuario);
+            try (PreparedStatement psRegla = con.getConn().prepareStatement("SELECT 1 FROM tb_lote L WHERE L.F_IdLote = ? AND "
+                    + mx.medalfa.sialss.facturacion.ReglaRemision.condicionLote(tipoRemision, "L."))) {
+                psRegla.setString(1, IdLote);
+                try (ResultSet rsRegla = psRegla.executeQuery()) {
+                    if (!rsRegla.next()) {
+                        Logger.getLogger(FacturacionTranDaoImpl.class.getName()).log(Level.WARNING,
+                                "Lote {0} rechazado: no cumple el tipo de remisión {1} del usuario {2}", new Object[]{IdLote, tipoRemision, Usuario});
+                        return false;
+                    }
+                }
+            }
+
             if (CantMov > ExiLot) {
                 save = false;
                 return save;
@@ -6787,6 +6801,9 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
                 }
                 psConsulta.close();
                 psConsulta = null;
+                // Tipo de remisión del parámetro (Normal, Caducados, Próximos, Destrucción): caducidad y ubicación de los lotes.
+                UbicaDesc = mx.medalfa.sialss.facturacion.ReglaRemision.ubicacion(UbicaDesc,
+                        mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.getConn(), Usuario));
                 params.setUbicaDesc(UbicaDesc);
 //               
             }
@@ -6814,10 +6831,10 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
                 System.out.println("UbicaModu: "+UbicaModu);
                 if(UbicaModu == 14 || UbicaModu == 40 || UbicaModu == 41) {
                     
-                         query = String.format(BUSCA_DATOSporFACTURARCONTRCADUCA, UbicaDesc, UbicaDesc, Unidad, Catalogo);
+                         query = mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(String.format(BUSCA_DATOSporFACTURARCONTRCADUCA, UbicaDesc, UbicaDesc, Unidad, Catalogo));
                          
                 }else{         
-                        query = String.format(BUSCA_DATOSporFACTURARCONTR, UbicaDesc, UbicaDesc, Unidad, Catalogo);
+                        query = mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(String.format(BUSCA_DATOSporFACTURARCONTR, UbicaDesc, UbicaDesc, Unidad, Catalogo));
                  }
                 System.out.println("PARA CONTROLADOS: "+query );
                 psBuscaDatosFact = con.getConn().prepareStatement(query);
@@ -6835,15 +6852,15 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
                     case 40:
                     case 41:    
                      System.out.println("UbicaModu2: "+UbicaModu);
-                        psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURAR2, UbicaDesc, UbicaDesc, Unidad, Catalogo));
+                        psBuscaDatosFact = con.getConn().prepareStatement(mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(String.format(BUSCA_DATOSporFACTURAR2, UbicaDesc, UbicaDesc, Unidad, Catalogo)));
                         break;
                     
                     case 19: 
-                        psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURAR19, UbicaDesc, UbicaDesc, Unidad, Catalogo));
+                        psBuscaDatosFact = con.getConn().prepareStatement(mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(String.format(BUSCA_DATOSporFACTURAR19, UbicaDesc, UbicaDesc, Unidad, Catalogo)));
                         break;
                     
                     default: 
-                        psBuscaDatosFact = con.getConn().prepareStatement(String.format(BUSCA_DATOSporFACTURAR, UbicaDesc, UbicaDesc, Unidad, Catalogo));
+                        psBuscaDatosFact = con.getConn().prepareStatement(mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(String.format(BUSCA_DATOSporFACTURAR, UbicaDesc, UbicaDesc, Unidad, Catalogo)));
                     
                 }
                 psBuscaDatosFact.setInt(1, Proyecto);
@@ -6937,13 +6954,13 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
             /**remisioanr caducados*/
             if (params.getUbicaModu() == 14 || params.getUbicaModu() == 40 || params.getUbicaModu() == 41) {
                 System.out.println("caduco controlado factura temporal");
-                psContarReg = con.getConn().prepareStatement(String.format(BUSCA_EXITFOLUBI5FOLIO2, params.getUbicaDesc(), params.getUbicaDesc(), params.getCatalogo()));
+                psContarReg = con.getConn().prepareStatement(mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(String.format(BUSCA_EXITFOLUBI5FOLIO2, params.getUbicaDesc(), params.getUbicaDesc(), params.getCatalogo())));
             } else if (params.getUbicaModu() == 19) {
-                String query = String.format(BUSCA_EXITFOLUBI19, params.getUnidad(), params.getUbicaDesc(), params.getUbicaDesc(), params.getCatalogo());
+                String query = mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(String.format(BUSCA_EXITFOLUBI19, params.getUnidad(), params.getUbicaDesc(), params.getUbicaDesc(), params.getCatalogo()));
                 System.out.println(query);
                 psContarReg = con.getConn().prepareStatement(query);
             } else {
-                psContarReg = con.getConn().prepareStatement(String.format(queryExistencia, params.getUbicaDesc(), params.getUbicaDesc(), params.getCatalogo()));
+                psContarReg = con.getConn().prepareStatement(mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(String.format(queryExistencia, params.getUbicaDesc(), params.getUbicaDesc(), params.getCatalogo())));
 
             }
 
@@ -6959,12 +6976,12 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
             if (Contar > 0) {
                 if (params.getUbicaModu() == 14 || params.getUbicaModu() == 40 || params.getUbicaModu() == 41) {
                     System.out.println("caduco normal factura temporal");
-                    psBuscaExiFol = con.getConn().prepareStatement(String.format(BUSCA_EXITFOLUBI5FOLIO2, params.getUbicaDesc(), params.getUbicaDesc(), params.getCatalogo()));
+                    psBuscaExiFol = con.getConn().prepareStatement(mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(String.format(BUSCA_EXITFOLUBI5FOLIO2, params.getUbicaDesc(), params.getUbicaDesc(), params.getCatalogo())));
 
                 } else if (params.getUbicaModu() == 19) {
-                    psBuscaExiFol = con.getConn().prepareStatement(String.format(BUSCA_EXITFOLUBI19, params.getUnidad(), params.getUbicaDesc(), params.getUbicaDesc(), params.getCatalogo()));
+                    psBuscaExiFol = con.getConn().prepareStatement(mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(String.format(BUSCA_EXITFOLUBI19, params.getUnidad(), params.getUbicaDesc(), params.getUbicaDesc(), params.getCatalogo())));
                 } else {
-                    psBuscaExiFol = con.getConn().prepareStatement(String.format(queryExistencia, params.getUbicaDesc(), params.getUbicaDesc(), params.getCatalogo()));
+                    psBuscaExiFol = con.getConn().prepareStatement(mx.medalfa.sialss.facturacion.ReglaRemision.sinCaducidadFija(String.format(queryExistencia, params.getUbicaDesc(), params.getUbicaDesc(), params.getCatalogo())));
                 }
 
                 psBuscaExiFol.setString(1, Clave);

@@ -136,6 +136,36 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 
         <title>SIALSS</title>
+        <style>
+            /* Campo con botones a la derecha (código de barras, marca) */
+            .sialss-campo-botones { display: flex; gap: 8px; align-items: stretch; }
+            .sialss-campo-botones > .form-control, .sialss-campo-botones__campo { flex: 1 1 auto; min-width: 0; }
+            .sialss-campo-botones > .btn { flex: 0 0 auto; white-space: nowrap; }
+            /* Encabezado y filtros de búsqueda */
+            .sialss-entrada-cabeza { margin: 4px 0 14px; }
+            .sialss-entrada-cabeza .sialss-titulo-pagina { margin: 0 0 4px; }
+            .sialss-entrada-desc { margin: 0; color: #5b6b6a; }
+            .sialss-entrada-filtros { margin-bottom: 18px; }
+            .sialss-entrada-filtros label { display: block; font-weight: 600; margin-bottom: 5px; }
+            .sialss-entrada-filtros .form-group { margin-bottom: 12px; }
+            /* Ficha de la clave elegida */
+            .sialss-ficha-clave { background: #e8f5ef; border: 1px solid #c3e3d3; border-left: 4px solid #0f7b6c; border-radius: 6px; padding: 12px 16px; margin: 6px 0 14px; }
+            .sialss-ficha-clave__cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+            .sialss-ficha-clave__clave { background: #0f7b6c; color: #fff; font-weight: 700; font-size: 15px; padding: 3px 10px; border-radius: 4px; letter-spacing: .3px; }
+            .sialss-ficha-clave__nombre { font-size: 16px; font-weight: 700; color: #0b5450; }
+            .sialss-ficha-clave__desc { margin-top: 6px; color: #33504d; }
+            .sialss-ficha-clave__datos { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 10px 0 0; }
+            .sialss-ficha-clave__datos dt { font-size: 12px; font-weight: 600; color: #5b6b6a; text-transform: uppercase; letter-spacing: .3px; }
+            .sialss-ficha-clave__datos dd { margin: 0; font-weight: 600; color: #1d2b2a; }
+            /* Cantidades de la clave */
+            .sialss-cantidad { background: #fff; border: 1px solid #d5e0de; border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; }
+            .sialss-cantidad label, .sialss-cantidad__etiqueta { display: block; font-size: 12px; font-weight: 600; color: #5b6b6a; text-transform: uppercase; letter-spacing: .3px; margin: 0 0 2px; }
+            .sialss-cantidad__valor { display: block; width: 100%; border: 0; background: transparent; padding: 0; font-size: 24px; font-weight: 700; color: #0b5450; line-height: 1.2; }
+            .sialss-cantidad__valor:focus { outline: none; }
+            .sialss-cantidad--pendiente { border-color: #f0c36d; background: #fffaf0; }
+            .sialss-cantidad--pendiente .sialss-cantidad__valor { color: #8a5a00; }
+            .sialss-cantidad--completa { border-color: #9fd6b9; background: #eef8f2; }
+        </style>
     </head>
     <body>
         <div class="container">
@@ -144,14 +174,16 @@
             <% } else {%>
             <%@include file="../jspf/menuPrincipal.jspf" %>
             <% } %>
-            <form action="compraAuto3.jsp" method="post">
-
+            <header class="sialss-entrada-cabeza">
+                <h1 class="sialss-titulo-pagina">Entrada Automática ORI</h1>
+                <p class="sialss-entrada-desc">Busca la orden de compra por proveedor y fecha de entrega, elígela y captura cada clave que llega.</p>
+            </header>
+            <form action="compraAuto3.jsp" method="post" class="panel panel-default sialss-entrada-filtros">
+              <div class="panel-body">
                 <div class="row">
-                    <label class="col-sm-2 text-right">
-                        <h4>Proveedor</h4>
-                    </label>
-                    <div class="col-sm-4">
-                        <select class="form-control" name="Proveedor" id="Proveedor" onchange="document.getElementById('Fecha').focus()">
+                    <div class="col-sm-5 form-group">
+                        <label for="Proveedor">Proveedor</label>
+                        <select class="form-control" name="Proveedor" id="Proveedor" style="width: 100%;" onchange="document.getElementById('Fecha').focus()">
 
                             <option value="">--Proveedor--</option>
                             <%
@@ -179,24 +211,20 @@
 
                         </select>
                     </div>
-                    <label class="col-sm-1 text-right">
-                        <h4>Fecha</h4>
-                    </label>
-                    <div class="col-sm-3">
+                    <div class="col-sm-3 form-group">
+                        <label for="Fecha">Fecha de entrega</label>
                         <input type="date" class="form-control" data-date-format="dd/mm/yyyy" id="Fecha" name="Fecha" value="<%=Fecha%>" onkeypress="return tabular(event, this)" />
                     </div>
-                    <div class="col-sm-2">
+                    <div class="col-sm-2 form-group">
+                        <label class="sialss-etiqueta-vacia" aria-hidden="true">&nbsp;</label>
                         <button class="btn btn-success btn-block" name="accion" value="Buscar">Buscar <span class="glyphicon glyphicon-search"></span></button>
                     </div>
                 </div>
 
-                <br/>
                 <div class="row">
-                    <label class="col-sm-2">
-                        <h4>&Oacute;rdenes de Compra: </h4>
-                    </label>
-                    <div class="col-sm-9">
-                        <select class="form-control" name="NoCompra" id="NoCompra" onchange="this.form.submit();">
+                    <div class="col-sm-10 form-group">
+                        <label for="NoCompra">&Oacute;rdenes de compra</label>
+                        <select class="form-control" name="NoCompra" id="NoCompra" style="width: 100%;" onchange="this.form.submit();">
                             <option value="">-- Proveedor -- Orden de Compra --</option>
                             <%
                                 try {
@@ -227,12 +255,12 @@
                         </select>
                     </div>
                 </div>
-                <br/>
+                <%-- Aquí se coloca el aviso de entregas de la OC elegida (se arma más abajo, con los datos de la orden). --%>
+                <div id="entregasAvisoLugar"></div>
+              </div>
             </form>
 
-
             <form action="../CompraAutomaticaHH" method="get" name="formulario1">
-                <br/>
                 <%
                     try {
                         int fechaActualVen = 0;
@@ -254,22 +282,65 @@
                 <div class="row">
                     <div class="panel panel-default">
                         <div class="panel-heading" style="background-color: #dff0d8">
+                            <%-- Datos de la orden en dos columnas de etiqueta (2/12) y valor; Clave y sus botones en la misma cuadrícula. --%>
                             <div class="row">
-                                <h4 class="col-sm-3">Folio Orden de Compra:</h4>
-                                <div class="col-sm-2"><input class="form-control" value="<%=rset.getString(1)%>" readonly="" name="folio" id="folio" onkeypress="return tabular(event, this)" /></div>
-                                <div class="col-sm-2">
-                                </div>
+                                <label class="col-sm-2 text-right control-label" style="padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--s-barra);">Folio OC</label>
+                                <div class="col-sm-4"><input class="form-control" value="<%=rset.getString(1)%>" readonly="" name="folio" id="folio" onkeypress="return tabular(event, this)" /></div>
+                                <label class="col-sm-2 text-right control-label" style="padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--s-barra);">Proveedor</label>
+                                <div class="col-sm-4"><p class="form-control-static"><strong><%=rset.getString(4)%></strong></p></div>
                             </div>
-                            <div class="row">
-                                <h4 class="col-sm-12">Proveedor: <%=rset.getString(4)%></h4>
-                            </div>                             
-                            <div class="row">
-                                <h4 class="col-sm-12">Fecha y Hora de Entrega: <%=df3.format(df2.parse(rset.getString(2)))%> <%=rset.getString(3)%></h4>
+                            <div class="row" style="margin-top: 8px;">
+                                <label class="col-sm-2 text-right control-label" style="padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--s-barra);">Entrega</label>
+                                <div class="col-sm-4"><p class="form-control-static"><strong><%=df3.format(df2.parse(rset.getString(2)))%> <%=rset.getString(3)%></strong></p></div>
+                                <label class="col-sm-2 text-right control-label" style="padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--s-barra);">Insumos ingresados</label>
+                                <div class="col-sm-4"><p class="form-control-static"><strong id="insumosIngresados"></strong></p></div>
                             </div>
-                            <div class="row">
-                                <h4 class="col-sm-1">CLAVE:</h4>
-                                <div class="col-sm-3">
-                                    <select class="form-control" name="selectClave" id="selectClave">
+                            <%-- Entregas programadas en la OC (Crear OC, 1 a 10) contra remisiones recibidas, y retraso por fecha
+                                 de entrega (mx.medalfa.sialss.compras.EntregasOC). Solo avisa; no bloquea la recepción. --%>
+                            <%
+                                mx.medalfa.sialss.compras.EntregasOC.Estado entregasOC = null;
+                                try (java.sql.Connection cxEntregas = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion()) {
+                                    entregasOC = mx.medalfa.sialss.compras.EntregasOC.estado(cxEntregas, rset.getString(1), folioRemi);
+                                } catch (Exception exEntregas) {
+                                    Logger.getLogger("compraAuto3.jsp").log(Level.WARNING, "Entregas de la OC", exEntregas);
+                                }
+                                if (entregasOC != null) {
+                            %>
+                            <div class="row" style="margin-top: 8px;">
+                                <label class="col-sm-2 text-right control-label" style="padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--s-barra);">Entregas</label>
+                                <div class="col-sm-10"><p class="form-control-static"><strong><%=entregasOC.recibidas()%> de <%=entregasOC.programadas()%> recibidas</strong>
+                                    <% if (!folioRemi.isEmpty()) { %><span class="text-muted"> · remisión actual <%=folioRemi.replace("<", "&lt;")%><%= entregasOC.remisionNueva() ? " (entrega nueva)" : "" %></span><% } %></p></div>
+                            </div>
+                            <% if (!entregasOC.avisos().isEmpty()) { %>
+                            <div class="sialss-entregas-aviso" role="alert" id="entregasAviso" data-oc="<%=rset.getString(1)%>">
+                                <strong>Atención:</strong>
+                                <ul><% for (String av : entregasOC.avisos()) { %><li><%=av%></li><% } %></ul>
+                            </div>
+                            <style>
+                                .sialss-entregas-aviso { margin: 10px 15px 4px; padding: 10px 14px; border-radius: 6px; border-left: 4px solid var(--s-aviso-borde, #e0a800);
+                                    background: var(--s-aviso-fondo, #fff8e1); color: var(--s-aviso-texto, #7a5a00); }
+                                .sialss-entregas-aviso ul { margin: 4px 0 0; padding-left: 18px; }
+                                #entregasAvisoLugar .sialss-entregas-aviso { margin: 0 0 12px; }
+                            </style>
+                            <script>
+                                // El recuadro va debajo del select de órdenes de compra; aviso emergente una vez por OC y sesión del navegador.
+                                (function () {
+                                    var c = document.getElementById('entregasAviso');
+                                    var lugar = document.getElementById('entregasAvisoLugar');
+                                    if (lugar) { lugar.appendChild(c); }
+                                    var llave = 'sialss.entregasAviso.' + c.getAttribute('data-oc') + '.' + c.textContent.length;
+                                    try { if (sessionStorage.getItem(llave)) { return; } sessionStorage.setItem(llave, '1'); } catch (e) { /* sin almacenamiento */ }
+                                    var t = Array.prototype.map.call(c.querySelectorAll('li'), function (li) { return '• ' + li.textContent; }).join('\n');
+                                    setTimeout(function () {
+                                        if (window.swal) { swal({title: 'Atención con las entregas', text: t, type: 'warning'}); } else { alert(t); }
+                                    }, 300);
+                                })();
+                            </script>
+                            <% } } %>
+                            <div class="row" style="margin-top: 8px; margin-bottom: 8px;">
+                                <label class="col-sm-2 text-right control-label" style="padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--s-barra);">Clave</label>
+                                <div class="col-sm-4">
+                                    <select class="form-control" name="selectClave" id="selectClave" style="width: 100%;">
                                         <option>-Seleccione-</option>
                                         <%
                                             /**
@@ -294,10 +365,12 @@
                                         %>
                                     </select>
                                 </div>
-                                <div class="col-sm-1">
+                                <div class="col-sm-2">
                                     <button class="btn btn-success btn-block" name="accion" value="seleccionaClave">Clave</button>
                                 </div>
-                                <div class="col-sm-5">
+                                <div class="col-sm-2 col-sm-offset-2">
+                                    <a href="#" class="btn btn-success btn-block" data-toggle="modal" data-target="#Rechazar">Rechazar</a>
+                                </div>
                                     <%
                                         try {
                                             con.conectar();
@@ -316,12 +389,7 @@
                                         }
                                     %>
 
-                                    <h4>Insumos Ingresados <%=clavesCapturadas%>/<%=totalClaves%></h4>
-
-                                </div>
-                                <div class="col-sm-2">
-                                    <a href="#" class="btn btn-success btn-block" data-toggle="modal" data-target="#Rechazar">Rechazar</a>
-                                </div>
+                                    <script>document.getElementById('insumosIngresados').textContent = '<%=clavesCapturadas%>/<%=totalClaves%>';</script>
 
                             </div>
 
@@ -347,26 +415,44 @@
 
                                 %>
 
-                                <h4 class="bg-success" style="padding: 5px">CLAVE : <%=rset2.getString(2)%>  | <%=rset2.getString(3)%>  | <%=rset2.getString(13)%> |</h4>
-                                <h4 class="bg-success" style="padding: 5px">PRESENTACIÓN : <%=rset2.getString(10)%></h4>
-                                <input name="tipoInsumo" id="tipoInsumo" value="<%=tipoInsumo%>" type="hidden"/> 
-
-                                <% if (TipoMed.contentEquals("2504")) {%>
-                                <h4 class="bg-success" style="padding: 5px">CONCENTRACIÓN | <%=rset2.getString(11)%></h4>        
-                                <h4 class="bg-success" style="padding: 5px">Formula Farmaceutica | <%=rset2.getString(12)%></h4>
-                                <% }
+                                <%-- Ficha de la clave elegida: clave, nombre y descripción (sin repetir si son iguales) y sus datos. --%>
+                                <%
+                                    String nombreClave = rset2.getString(3) == null ? "" : rset2.getString(3).trim();
+                                    String descClave = rset2.getString(13) == null ? "" : rset2.getString(13).trim();
+                                %>
+                                <div class="col-sm-12">
+                                <div class="sialss-ficha-clave">
+                                    <div class="sialss-ficha-clave__cabeza">
+                                        <span class="sialss-ficha-clave__clave"><%=rset2.getString(2)%></span>
+                                        <span class="sialss-ficha-clave__nombre"><%=nombreClave%></span>
+                                        <% if (!"NORMAL".equals(tipoInsumo)) {%><span class="label label-warning"><%=tipoInsumo.replace('_', ' ')%></span><% } %>
+                                    </div>
+                                    <% if (!descClave.isEmpty() && !descClave.equalsIgnoreCase(nombreClave)) {%>
+                                    <div class="sialss-ficha-clave__desc"><%=descClave%></div>
+                                    <% } %>
+                                    <dl class="sialss-ficha-clave__datos">
+                                        <div><dt>Presentación</dt><dd><%=rset2.getString(10)%></dd></div>
+                                        <% if (TipoMed.contentEquals("2504")) {%>
+                                        <div><dt>Concentración</dt><dd><%=rset2.getString(11)%></dd></div>
+                                        <div><dt>Forma farmacéutica</dt><dd><%=rset2.getString(12)%></dd></div>
+                                        <% } %>
+                                    </dl>
+                                </div>
+                                </div>
+                                <input name="tipoInsumo" id="tipoInsumo" value="<%=tipoInsumo%>" type="hidden"/>
+                                <%
                                     }%>
 
-
-
-                                <div class="col-sm-6">
-                                    <strong>Cantidad a Recibir</strong>
-                                    <input type="text" value="<%=formatter.format(rset2.getInt(6))%>" class="form-control" name="cantRecibir" id="cantRecibir" onclick="" readonly=""  onkeypress="return tabular(event, this)"/>
+                                <div class="col-sm-4">
+                                    <div class="sialss-cantidad">
+                                        <label for="cantRecibir">Cantidad a recibir</label>
+                                        <input type="text" value="<%=formatter.format(rset2.getInt(6))%>" class="sialss-cantidad__valor" name="cantRecibir" id="cantRecibir" onclick="" readonly=""  onkeypress="return tabular(event, this)"/>
+                                    </div>
                                 </div>
 
-
-                                <div class="col-sm-6">
-                                    <strong>Cantidad Recibida</strong>
+                                <div class="col-sm-4">
+                                    <div class="sialss-cantidad sialss-cantidad--recibida">
+                                    <label for="cantRecibida">Cantidad recibida</label>
                                     <%
                                         int cantRecibida = 0;
                                         try {
@@ -389,11 +475,19 @@
                                             }
                                         }
                                     %>
-                                    <input type="text" value="<%=formatter.format(cantRecibida)%>" class="form-control" name="cantRecibida" id="cantRecibida" onkeypress="return tabular(event, this)" onclick="" readonly=""/>
+                                    <input type="text" value="<%=formatter.format(cantRecibida)%>" class="sialss-cantidad__valor" name="cantRecibida" id="cantRecibida" onkeypress="return tabular(event, this)" onclick="" readonly=""/>
                                     <input type="text" value="<%=rset2.getString(1)%>" class="hidden" name="ClaPro" id="ClaPro" onclick="" readonly=""  onkeypress="return tabular(event, this)"/>
                                     <input type="text" value="<%=rset2.getString(2)%>" class="hidden" name="ClaProSS" id="ClaProSS" onclick="" readonly=""  onkeypress="return tabular(event, this)"/>
+                                    </div>
                                 </div>
-                            </div>        
+                                <% int cantPendiente = Math.max(rset2.getInt(6) - cantRecibida, 0); %>
+                                <div class="col-sm-4">
+                                    <div class="sialss-cantidad<%= cantPendiente == 0 ? " sialss-cantidad--completa" : " sialss-cantidad--pendiente" %>">
+                                        <span class="sialss-cantidad__etiqueta">Por recibir</span>
+                                        <span class="sialss-cantidad__valor"><%=formatter.format(cantPendiente)%></span>
+                                    </div>
+                                </div>
+                            </div>
 
                         </div>
 
@@ -402,53 +496,35 @@
                         Datos del Insumo 
                         -->            
                         <div class="panel-body">
-                            <!-- <div class="row">
-                                 <div class="col-md-12">
-                                     <label><input type="checkbox" id="volumetriaCheck" onclick="checkVolumetria()"> Volumetría</label>
-                                 </div>
-                             </div>
-                            -->
                             <!--Menu-->
-                            <ul class="nav nav-tabs">
+                            <ul class="nav nav-tabs" data-requiere-clave="ClaPro" data-bloquear="#datos,#cantidadesTab">
                                 <li class="active"><a data-toggle="tab" href="#datos" style="color: black">Datos del Insumo</a></li>
                                 <li><a data-toggle="tab" href="#cantidadesTab" style="color: black">Cantidades</a></li>
-                                <li><a data-toggle="tab" href="#volumetriaTab" id="volumetriaTabSel" style="color: black; display: none">Volumetría Peso</a></li>
-                                <li><a data-toggle="tab" href="#volumetriaVolTab" id ="volumetriaVolTabSel" style="color: black; display: none">Volumetría Dimensiones</a></li>
+                                <li><a data-toggle="tab" href="#volumetriaTab" style="color: black">Volumetría <small>(opcional)</small></a></li>
+                                <li><a data-toggle="tab" href="#cartasTab" style="color: black">Cartas del proveedor <small>(opcional)</small></a></li>
                             </ul>
                             <br>
                             <!--Encabezado-->
-                            <div class="tab-content" style="background-color: #f5f5f5">
+                            <div class="tab-content" style="background-color: #f5f5f5; padding: 16px 16px 4px; border-radius: 6px;">
                                 <div id="datos" class="tab-pane fade in active">
 
                                     <!--
                                    Datos del Insumo
                                     -->    
-                                    <div class ="row">
-                                        <div class="col-md-6">
-                                            <div class="row"><div class="col-md-12">
-                                                    <strong>Código de Barras:</strong>
-                                                    <input type="text" value="<%=CodBar%>" class="form-control" name="codbar" id="codbar" onfocusout="buttonEnable()" onkeypress="return checkKey(event, this);" style="-webkit-text-security: disc;"/>
-                                                </div>
-                                            </div>
-                                            <div class="row"><div class="col-md-6">
-                                                    <button class="btn btn-success btn-block" type="submit" name="accion" id="CodigoBarras" value="CodigoBarras" onclick="">CB</button>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <button class="btn btn-success btn-block" type="submit" name="accion" id="GeneraCodigo" value="GeneraCodigo" onclick=""><span class="glyphicon glyphicon-barcode"></span></button>
-                                                </div>
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
+                                            <strong>Código de Barras</strong>
+                                            <div class="sialss-campo-botones">
+                                                <input type="text" value="<%=CodBar%>" class="form-control" name="codbar" id="codbar" onfocusout="buttonEnable()" onkeypress="return checkKey(event, this);" style="-webkit-text-security: disc;"/>
+                                                <button class="btn btn-success" type="submit" name="accion" id="CodigoBarras" value="CodigoBarras" title="Buscar el código de barras">Buscar CB</button>
+                                                <button class="btn btn-default" type="submit" name="accion" id="GeneraCodigo" value="GeneraCodigo" title="Generar código de barras"><span class="glyphicon glyphicon-barcode"></span> Generar</button>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="row"><div class="col-md-12">
-                                                    <strong>Confirmar Código de Barras:</strong>
-                                                    <input type="text" value="<%=CodBar%>" class="form-control" id="confirm-codbar" onclick="" onkeypress="return checkKey(event, this);" onpaste="return false" onfocusout="confirmaCampo('codbar')"/>
-                                                </div>
-                                            </div>
-
+                                        <div class="col-md-6 form-group">
+                                            <strong>Confirmar Código de Barras</strong>
+                                            <input type="text" value="<%=CodBar%>" class="form-control" id="confirm-codbar" onclick="" onkeypress="return checkKey(event, this);" onpaste="return false" onfocusout="confirmaCampo('codbar')"/>
                                         </div>
-
                                     </div>
-                                    <br>
 
                                     <%
                                         int contadorLotes = 0;
@@ -555,7 +631,7 @@
                                         }
                                     %>
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-md-6 form-group">
                                             <strong>Lote</strong>
                                             <input type="text" value="<%=Lote%>" onfocusout="buttonEnable()" class="form-control" name="lot" id="lot" onkeypress="return tabular(event, this)" style="-webkit-text-security: disc;" autocomplete="off"/>
                                             <%
@@ -578,16 +654,18 @@
                                                 }
                                             %>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-md-6 form-group">
                                             <strong>Confirmar Lote</strong>
                                             <input type="text" class="form-control" name="lot" id="confirm-lot" onkeypress="return tabular(event, this)" onpaste="return false" onfocusout="confirmaCampo('lot')" autocomplete="off"/>
                                         </div>
-                                        <div class="col-md-6">
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
                                             <strong>Caducidad</strong>
                                             <input type="date" value="<%=Cadu%>" onfocusout="buttonEnable()" min="<%=LocalDate.now().plusDays(30)%>" class="form-control" name="cad" id="cad" onpaste="return false" onkeypress="return false;" maxlength="10" style="-webkit-text-security: disc;" autocomplete="off" onchange="validaCad(this.value)"/>
 
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-md-6 form-group">
                                             <strong>Confirmar Caducidad</strong>
                                             <input type="date" min="<%= LocalDate.now().plusDays(30)%>" class="form-control" id="confirm-cad" onpaste="return false"  maxlength="10" onfocusout="confirmaCampo('cad')" autocomplete="off"/>
 
@@ -597,9 +675,11 @@
                                         </div>
                                     </div>
                                     <div class="row" id="marca">
-                                        <div class="col-md-4">
+                                        <div class="col-md-6 form-group">
                                             <strong>Marca</strong>
-                                            <select class="form-control" name="list_marca" onfocusout="buttonEnable()" onKeyPress="return tabular(event, this)" id="list_marca">
+                                            <div class="sialss-campo-botones">
+                                            <div class="sialss-campo-botones__campo">
+                                            <select class="form-control" name="list_marca" onfocusout="buttonEnable()" onKeyPress="return tabular(event, this)" id="list_marca" style="width: 100%;">
                                                 <option value="">Marca</option>
                                                 <%
                                                     try {
@@ -629,20 +709,13 @@
                                                     }
                                                 %>
                                             </select>
-
-                                        </div>
-                                        <div class="col-md-1">
-                                            <strong>Refresh</strong>
-                                            <button class="btn btn-block btn-success glyphicon glyphicon-refresh" type = "submit" value = "refresh" name = "accion" ></button>
-                                        </div>
-                                        <div class="col-md-1">
-                                            <strong>Alta</strong>
-                                            <a href="../marcas.jsp" class="btn btn-block btn-success glyphicon glyphicon-upload" target="_blank"></a>
+                                            </div>
+                                                <button class="btn btn-default" type="submit" value="refresh" name="accion" title="Actualizar la lista de marcas" aria-label="Actualizar la lista de marcas"><span class="glyphicon glyphicon-refresh"></span></button>
+                                                <a href="../marcas.jsp" class="btn btn-success" target="_blank" title="Dar de alta una marca"><span class="glyphicon glyphicon-plus"></span> Alta</a>
+                                            </div>
                                             <input value="<%=rset.getString("p.F_ClaProve")%>" name="claPro" id="claPro" class="hidden" onkeypress="return tabular(event, this)" />
                                         </div>
-
-
-                                        <div class="col-md-6">
+                                        <div class="col-md-6 form-group">
                                             <strong>Confirmar Marca</strong>
                                             <select class="form-control"  onKeyPress="return tabular(event, this)" id="confirm-list_marca" onfocusout="confirmaCampo('list_marca')">
                                                 <option value="">Marca</option>
@@ -684,10 +757,15 @@
                                         <input value="<%=rset.getString("p.F_ClaProve")%>" name="claPro" id="claPro" class="hidden" onkeypress="return tabular(event, this)" />
                                     </div>
 
-                                    <br>
                                     <div class="row">
-                                        <div class="col-sm-3">
-                                            <strong>Origen:</strong>
+                                        <div class="col-sm-3 form-group">
+                                            <strong>Estado del lote</strong>
+                                            <select class="form-control" name="F_IdEstatus" id="F_IdEstatus" title="Por defecto VIGENTE; cámbielo solo si el lote llega en otro estado">
+                                                <%=mx.medalfa.sialss.inventario.EstatusLote.opciones(mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO, null)%>
+                                            </select>
+                                        </div>
+                                        <div class="col-sm-2 form-group">
+                                            <strong>Origen</strong>
                                             <select class="form-control" name="F_Origen" id="F_Origen"  onchange="validaOS(this.value)">
                                                 <%
                                                     try {
@@ -717,14 +795,22 @@
                                                 %>
                                             </select>
                                         </div>
-                                        <div class="col-sm-2">
-                                            <strong>Costo:</strong>
-                                            <input name="F_Costo" id="F_Costo" type="text" class="form-control" />
+                                        <div class="col-sm-2 form-group">
+                                            <strong>Costo</strong>
+                                            <input name="F_Costo" id="F_Costo" type="text" class="form-control" inputmode="decimal" placeholder="0.00"
+                                                   title="Hasta 5 cifras enteras y 2 decimales (máximo 99,999.99)"
+                                                   oninput="this.value = this.value.replace(/[^\d.]/g, ''); var ok = this.value === '' || /^\d{1,5}(\.\d{1,2})?$/.test(this.value); this.parentNode.classList.toggle('has-error', !ok); document.getElementById('F_CostoAyuda').style.display = ok ? 'none' : 'block';" />
+                                            <span id="F_CostoAyuda" class="help-block" style="display: none;">Máximo 99,999.99 (5 cifras enteras y 2 decimales).</span>
+                                            <% Object avisoCosto = sesion.getAttribute("avisoCosto");
+                                               if (avisoCosto != null) { sesion.removeAttribute("avisoCosto"); %>
+                                            <span class="help-block text-danger" role="alert"><%=avisoCosto%></span>
+                                            <script>setTimeout(function () { alert(<%= "\"" + avisoCosto.toString().replace("\"", "\\\"") + "\"" %>); }, 300);</script>
+                                            <% } %>
 
                                         </div>
 
-                                        <div class="col-sm-3">
-                                            <strong>Proyecto:</strong>
+                                        <div class="col-sm-2 form-group">
+                                            <strong>Proyecto</strong>
                                             <select class="form-control" name="F_Proyectos" id="F_Proyectos">
                                                 <%                                            try {
                                                         con.conectar();
@@ -750,8 +836,8 @@
 
 
 
-                                        <div class="col-sm-3">
-                                            <strong>Nombre Comercial:</strong>
+                                        <div class="col-sm-3 form-group">
+                                            <strong>Nombre Comercial</strong>
                                             <%if (nomComercial > 0) {%>
                                             <select class="form-control" name="lMarcaR" onfocusout="buttonEnable()" onKeyPress="return tabular(event, this)" id="lMarcaR" >   
                                                 <option value="">Nombre Comercial</option>
@@ -1007,486 +1093,49 @@
                                         </div>
                                     </div>
                                 </div>
+                                <%-- Volumetría opcional (jspf/volumetriaCaptura.jspf): pestaña propia, igual que en la Entrada manual. --%>
                                 <div id="volumetriaTab" class="tab-pane fade">
-                                    <h4><strong>Volumetría Peso</strong></h4>
-                                    <h5><strong>Peso por pieza</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="pesoPieza">Peso</label>
-                                                <input type="text" class="form-control" id="pesoPieza" name="pesoPieza" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="unidadPieza">Unidad</label>
-                                                <select type="text" class="form-control" id="unidadPesoPieza" onfocusout="buttonEnable()" name="unidadPesoPieza" placeholder="gr" > 
-                                                    <option value="gr">Gramos (gr)</option>
-                                                    <option value="kgr">Kilogramos (kgr)</option>
-                                                    <option value="t">Toneladas (t)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <h5><strong>Confirmaciór peso por pieza</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="pesoPieza">Peso</label>
-                                                <input type="text" class="form-control" id="confirm-pesoPieza" onfocusout="confirmaCampo('pesoPieza')"  placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="unidadPieza">Unidad</label>
-                                                <select type="text" class="form-control" id="confirm-unidadPesoPieza" placeholder="gr" onfocusout="confirmaCampo('unidadPesoPieza')" > 
-                                                    <option value="gr">Gramos (gr)</option>
-                                                    <option value="kgr">Kilogramos (kgr)</option>
-                                                    <option value="t">Toneladas (t)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <hr>
-                                    <h5><strong>Peso por Caja</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="pesoCaja">Peso</label>
-                                                <input type="text" class="form-control" id="pesoCaja" name="pesoCaja" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="unidadCaja">Unidad</label>
-                                                <select type="text" class="form-control" id="unidadPesoCaja" name="unidadPesoCaja" onfocusout="buttonEnable()" placeholder="Unidad" > 
-                                                    <option value="gr">Gramos (gr)</option>
-                                                    <option value="kgr">Kilogramos (kgr)</option>
-                                                    <option value="t">Toneladas (t)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <h5><strong>Confirmar peso por Caja</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="pesoCaja">Peso</label>
-                                                <input type="text" class="form-control" id="confirm-pesoCaja" onfocusout="confirmaCampo('pesoCaja')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="unidadCaja">Unidad</label>
-                                                <select type="text" class="form-control" id="confirm-unidadPesoCaja" onfocusout="confirmaCampo('unidadPesoCaja')" placeholder="Unidad" > 
-                                                    <option value="gr">Gramos (gr)</option>
-                                                    <option value="kgr">Kilogramos (kgr)</option>
-                                                    <option value="t">Toneladas (t)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <hr>
-                                    <h5><strong>Peso por Caja Concentrada</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="pesoConcentrada">Peso</label>
-                                                <input type="text" class="form-control" id="pesoConcentrada" name="pesoConcentrada" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="unidadConcentrada">Unidad</label>
-                                                <select type="text" class="form-control" id="unidadPesoConcentrada" name ="unidadPesoConcentrada" onfocusout="buttonEnable()" placeholder="Unidad" > 
-                                                    <option value="gr">Gramos (gr)</option>
-                                                    <option value="kgr">Kilogramos (kgr)</option>
-                                                    <option value="t">Toneladas (t)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <h5><strong>Confirmar peso por Caja Concentrada</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="pesoConcentrada">Peso</label>
-                                                <input type="text" class="form-control" id="confirm-pesoConcentrada" onfocusout="confirmaCampo('pesoConcentrada')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="unidadConcentrada">Unidad</label>
-                                                <select type="text" class="form-control" id="confirm-unidadPesoConcentrada" onfocusout="confirmaCampo('unidadPesoConcentrada')" placeholder="Unidad" > 
-                                                    <option value="gr">Gramos (gr)</option>
-                                                    <option value="kgr">Kilogramos (kgr)</option>
-                                                    <option value="t">Toneladas (t)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <hr>
-                                    <h5><strong>Peso por Tarima</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="pesoTarima">Peso</label>
-                                                <input type="text" class="form-control" id="pesoTarima" name="pesoTarima" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="unidadTarima">Unidad</label>
-                                                <select type="text" class="form-control" id="unidadPesoTarima" name="unidadPesoTarima" onfocusout="buttonEnable()" placeholder="Unidad" > 
-                                                    <option value="gr">Gramos (gr)</option>
-                                                    <option value="kgr">Kilogramos (kgr)</option>
-                                                    <option value="t">Toneladas (t)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <h5><strong>Confirmar peso por Tarima</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="pesoTarima">Peso</label>
-                                                <input type="text" class="form-control" id="confirm-pesoTarima" onfocusout="confirmaCampo('pesoTarima')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="unidadTarima">Unidad</label>
-                                                <select type="text" class="form-control" id="confirm-unidadPesoTarima" onfocusout="confirmaCampo('unidadPesoTarima')" placeholder="Unidad" > 
-                                                    <option value="gr">Gramos (gr)</option>
-                                                    <option value="kgr">Kilogramos (kgr)</option>
-                                                    <option value="t">Toneladas (t)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
+                                    <%@include file="../jspf/volumetriaCaptura.jspf" %>
                                 </div>
-
-
-                                <!--
-                                Volumetria peso
-                                -->
-
-                                <div id="volumetriaVolTab" class="tab-pane fade">
-                                    <h4><strong>Volumetría Volumen</strong></h4>
-                                    <br>
-                                    <h5><strong>Volúmen por pieza</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="altoPieza">Alto</label>
-                                                <input type="text" class="form-control" id="altoPieza" name="altoPieza" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="anchoPieza">Ancho</label>
-                                                <input type="text" class="form-control" id="anchoPieza" name="anchoPieza" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="largoPieza">Largo</label>
-                                                <input type="text" class="form-control" id="largoPieza" name="largoPieza" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="unidadVolPieza">Unidad</label>
-                                                <select type="text" class="form-control" id="unidadVolPieza" name="unidadVolPieza" onfocusout="buttonEnable()" placeholder="Unidad" > 
-                                                    <option value="mm">Milímetros (mm)</option>
-                                                    <option value="cm">Centímetros (cm)</option>
-                                                    <option value="m">Metros (m)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <br>
-
-                                    <!--
-                                    Volumetria Dimensiones 
-                                    -->
-                                    <h5><strong>Confirmar Volúmen por pieza</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="altoPieza">Alto</label>
-                                                <input type="text" class="form-control" id="confirm-altoPieza" onfocusout="confirmaCampo('altoPieza')"  placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="anchoPieza">Ancho</label>
-                                                <input type="text" class="form-control" id="confirm-anchoPieza" onfocusout="confirmaCampo('anchoPieza')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="largoPieza">Largo</label>
-                                                <input type="text" class="form-control" id="confirm-largoPieza" onfocusout="confirmaCampo('largoPieza')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="unidadVolPieza">Unidad</label>
-                                                <select type="text" class="form-control" id="confirm-unidadVolPieza" onfocusout="confirmaCampo('unidadVolPieza')" placeholder="Unidad" > 
-                                                    <option value="mm">Milímetros (mm)</option>
-                                                    <option value="cm">Centímetros (cm)</option>
-                                                    <option value="m">Metros (m)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <hr>
-                                    <h5><strong>Volúmen por Caja</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="altoCaja">Alto</label>
-                                                <input type="text" class="form-control" id="altoCaja" name="altoCaja" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="anchoCaja">Ancho</label>
-                                                <input type="text" class="form-control" id="anchoCaja" name="anchoCaja" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="largoCaja">Largo</label>
-                                                <input type="text" class="form-control" id="largoCaja" name="largoCaja" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="unidadVolCaja">Unidad</label>
-                                                <select type="text" class="form-control" id="unidadVolCaja" name="unidadVolCaja" onfocusout="buttonEnable()" placeholder="Unidad" > 
-                                                    <option value="mm">Milímetros (mm)</option>
-                                                    <option value="cm">Centímetros (cm)</option>
-                                                    <option value="m">Metros (m)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <br>
-                                    <h5><strong>Confirmar Volúmen por Caja</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="altoCaja">Alto</label>
-                                                <input type="text" class="form-control" id="confirm-altoCaja" onfocusout="confirmaCampo('altoCaja')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="anchoCaja">Ancho</label>
-                                                <input type="text" class="form-control" id="confirm-anchoCaja" onfocusout="confirmaCampo('anchoCaja')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="largoCaja">Largo</label>
-                                                <input type="text" class="form-control" id="confirm-largoCaja" onfocusout="confirmaCampo('largoCaja')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="unidadVolCaja">Unidad</label>
-                                                <select type="text" class="form-control" id="confirm-unidadVolCaja" onfocusout="confirmaCampo('unidadVolCaja')" placeholder="Unidad" > 
-                                                    <option value="mm">Milímetros (mm)</option>
-                                                    <option value="cm">Centímetros (cm)</option>
-                                                    <option value="m">Metros (m)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <hr>
-                                    <h5><strong>Volúmen por Caja Concentrada</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="altoConcentrada">Alto</label>
-                                                <input type="text" class="form-control" id="altoConcentrada" name="altoConcentrada" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="anchoConcentrada">Ancho</label>
-                                                <input type="text" class="form-control" id="anchoConcentrada" name="anchoConcentrada" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="largoConcentrada">Largo</label>
-                                                <input type="text" class="form-control" id="largoConcentrada" name="largoConcentrada" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="unidadVolConcentrada">Unidad</label>
-                                                <select type="text" class="form-control" id="unidadVolConcentrada" name="unidadVolConcentrada" onfocusout="buttonEnable()" placeholder="Unidad" > 
-                                                    <option value="mm">Milímetros (mm)</option>
-                                                    <option value="cm">Centímetros (cm)</option>
-                                                    <option value="m">Metros (m)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <br>
-                                    <h5><strong>Confirmar Volúmen por Caja Concentrada</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="altoConcentrada">Alto</label>
-                                                <input type="text" class="form-control" id="confirm-altoConcentrada" onfocusout="confirmaCampo('altoConcentrada')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="anchoConcentrada">Ancho</label>
-                                                <input type="text" class="form-control" id="confirm-anchoConcentrada" onfocusout="confirmaCampo('anchoConcentrada')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="largoConcentrada">Largo</label>
-                                                <input type="text" class="form-control" id="confirm-largoConcentrada" onfocusout="confirmaCampo('largoConcentrada')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="unidadVolConcentrada">Unidad</label>
-                                                <select type="text" class="form-control" id="confirm-unidadVolConcentrada" onfocusout="confirmaCampo('unidadVolConcentrada')" placeholder="Unidad" > 
-                                                    <option value="mm">Milímetros (mm)</option>
-                                                    <option value="cm">Centímetros (cm)</option>
-                                                    <option value="m">Metros (m)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <hr>
-                                    <h5><strong>Volúmen por Tarima</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="altoTarima">Alto</label>
-                                                <input type="text" class="form-control" id="altoTarima" name="altoTarima" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="anchoTarima">Ancho</label>
-                                                <input type="text" class="form-control" id="anchoTarima" name="anchoTarima" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="largoTarima">Largo</label>
-                                                <input type="text" class="form-control" id="largoTarima" name="largoTarima" onfocusout="buttonEnable()" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="unidadVolTarima">Unidad</label>
-                                                <select type="text" class="form-control" id="unidadVolTarima" name="unidadVolTarima" onfocusout="buttonEnable()" placeholder="Unidad" > 
-                                                    <option value="mm">Milímetros (mm)</option>
-                                                    <option value="cm">Centímetros (cm)</option>
-                                                    <option value="m">Metros (m)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <br>
-                                    <h5><strong>Confirmar Volúmen por Tarima</strong></h5>
-                                    <div class="row form-inline" style="text-align: right;">
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="altoTarima">Alto</label>
-                                                <input type="text" class="form-control" id="confirm-altoTarima" onfocusout="confirmaCampo('altoTarima')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="anchoTarima">Ancho</label>
-                                                <input type="text" class="form-control" id="confirm-anchoTarima" onfocusout="confirmaCampo('anchoTarima')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="largoTarima">Largo</label>
-                                                <input type="text" class="form-control" id="confirm-largoTarima" onfocusout="confirmaCampo('largoTarima')" placeholder="0" onKeyPress="return justNumbers(event);
-                                                        return handleEnter(event);">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="unidadVolTarima">Unidad</label>
-                                                <select type="text" class="form-control" id="confirm-unidadVolTarima" onfocusout="confirmaCampo('unidadVolTarima')" placeholder="Unidad" > 
-                                                    <option value="mm">Milímetros (mm)</option>
-                                                    <option value="cm">Centímetros (cm)</option>
-                                                    <option value="m">Metros (m)</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
+                                <%-- Cartas de vicios ocultos y carta canje (opcionales) con su PDF; ligadas a OC + remisión + proveedor. --%>
+                                <div id="cartasTab" class="tab-pane fade">
+                                    <% request.setAttribute("cartasIdOrden", "folio"); request.setAttribute("cartasIdRemision", "folioRemi");
+                                       request.setAttribute("cartasIdProveedor", "claPro"); request.setAttribute("cartasIdClave", "ClaPro");
+                                       request.setAttribute("cartasIdLote", "lot"); request.setAttribute("cartasIdCaducidad", "cad"); %>
+                                    <%@include file="../jspf/cartasProveedor.jspf" %>
                                 </div>
                             </div>
 
 
                             <h5><strong>Observaciones</strong></h5>
-                            <textarea class="form-control" id="Obser" name="Obser"></textarea>
+                            <%-- Solo lectura (no disabled, para que siempre se envíe) hasta que estén los datos del insumo y las cantidades. --%>
+                            <textarea class="form-control" id="Obser" name="Obser" readonly="" placeholder="Capture primero los datos del insumo y las cantidades."></textarea>
+                            <script>
+                                (function () {
+                                    function val(id) { var e = document.getElementById(id); return e ? String(e.value || '').trim() : ''; }
+                                    function elegido(id) { var v = val(id); return v !== '' && v !== '-'; }
+                                    function numero(id) { var n = parseFloat(val(id).replace(/,/g, '')); return isNaN(n) ? 0 : n; }
+                                    function actualizarObser() {
+                                        var o = document.getElementById('Obser');
+                                        if (!o) { return; }
+                                        var listo = elegido('lot') && elegido('cad') && elegido('list_marca') && elegido('F_Proyectos')
+                                                && /^\d{1,5}(\.\d{1,2})?$/.test(val('F_Costo').replace(/,/g, ''))
+                                                && numero('Piezas') > 0;
+                                        o.readOnly = !listo;
+                                        o.placeholder = listo ? '' : 'Capture primero los datos del insumo y las cantidades.';
+                                        o.style.backgroundColor = listo ? '' : '#eee';
+                                    }
+                                    window.actualizarObser = actualizarObser;
+                                    // Piezas lo calcula totalPiezas() en keyup; por eso se revisa después de cada evento.
+                                    ['input', 'change', 'keyup', 'focusout'].forEach(function (ev) {
+                                        document.addEventListener(ev, function (e) {
+                                            if (e.target && e.target.id !== 'Obser') { setTimeout(actualizarObser, 0); }
+                                        }, true);
+                                    });
+                                    actualizarObser();
+                                    window.addEventListener('load', actualizarObser);
+                                })();
+                            </script>
 
                             <hr/>
                             <div class="row">
@@ -1495,7 +1144,7 @@
                                 %>
 
                                 <h4 class="col-sm-2 text-right">Folio de Remisión:</h4>
-                                <div class="col-sm-4"><input class="form-control" value="<%=folioRemi%>" name="folioRemi" id="folioRemi" onkeypress="return tabular(event, this)" /></div>
+                                <div class="col-sm-4"><input class="form-control" value="<%=folioRemi%>" name="folioRemi" id="folioRemi" maxlength="40" title="Máximo 40 caracteres" onkeypress="return tabular(event, this)" /></div>
 
                                 <div class="col-sm-6">          
                                     <button class="btn btn-block btn-success" name="accion" id="accion" value="guardarLote" onclick="return validaCompra();" >Guardar Lote</button>
@@ -1562,6 +1211,7 @@
                         <th>Presentación</th>
                         <th>Lote</th>
                         <th>Caducidad</th>
+                        <th>Estado del lote</th>
                         <!--<th>Carta canje</th>
                         <th>Orden de suministro</th>-->
                         <th>Nombre comercial</th>
@@ -1575,7 +1225,7 @@
                             int banCompra = 0;
                             try {
                                 con.conectar();
-                                rset = con.consulta("SELECT C.F_Cb,C.F_ClaPro,M.F_DesPro,C.F_Lote,C.F_FecCad,C.F_Pz,F_IdCom, C.F_Costo, C.F_ImpTo, C.F_ComTot, C.F_FolRemi, M.F_PrePro, C.F_OrdenSuministro, C.F_CartaCanje, C.F_MarcaComercial FROM tb_compratemp C INNER JOIN tb_medica M ON C.F_ClaPro=M.F_ClaPro WHERE F_OrdCom='" + noCompra + "' and F_Estado = '1'");
+                                rset = con.consulta("SELECT C.F_Cb,C.F_ClaPro,M.F_DesPro,C.F_Lote,C.F_FecCad,C.F_Pz,F_IdCom, C.F_Costo, C.F_ImpTo, C.F_ComTot, C.F_FolRemi, M.F_PrePro, C.F_OrdenSuministro, C.F_CartaCanje, C.F_MarcaComercial, IFNULL(EL.F_Estatus, '') AS estatusLote FROM tb_compratemp C INNER JOIN tb_medica M ON C.F_ClaPro=M.F_ClaPro LEFT JOIN tb_estatus_lote EL ON EL.F_IdEstatus = C.F_IdEstatus WHERE F_OrdCom='" + noCompra + "' and F_Estado = '1'");
                                 while (rset.next()) {
                                     banCompra = 1;
                         %>
@@ -1587,6 +1237,7 @@
                         <td><%=rset.getString(12)%></td>
                         <td><%=rset.getString(4)%></td>
                         <td><%=df3.format(df2.parse(rset.getString(5)))%></td>
+                        <td><%=rset.getString("estatusLote")%></td>
                          <!--<td><%=rset.getString("C.F_CartaCanje")%></td>
                         <td><%=rset.getString(13)%></td>-->
                         <td><%=rset.getString("C.F_MarcaComercial")%></td>
@@ -1622,21 +1273,37 @@
                 <%                    if (banCompra == 1) {
                 %>
             </div>
-            <hr/>
-            <div class="row">
-                <div class="col-lg-6">
-                    <form action="../nuevoAutomaticaLotes" method="post">
-                        <input name="fol_gnkl" type="text" style="" class="hidden" value="<%=noCompra%>" />
-                        <button  value="Eliminar" name="accion" class="btn btn-success btn-block" onclick="return confirm('¿Seguro que desea eliminar la compra?');">Cancelar Compra</button>
-                    </form>
+            <%-- Acciones de la compra: cancelar (secundaria, a la izquierda) e ingresar la OC (principal, a la derecha). --%>
+            <%-- PDF de la remisión o factura (misma estructura que las cartas: tb_carta_proveedor REMISION/FACTURA, servlet
+                 /CartasProveedor). "Ingresar OC" se habilita cuando cada remisión capturada tiene su PDF; el servidor lo vuelve
+                 a revisar (ModificacionesHH). js/sialss-documento-ingreso.js --%>
+            <section class="sialss-docing" id="docIngreso" data-orden="<%=noCompra%>" aria-labelledby="docIngresoTitulo">
+                <div class="sialss-docing__cabeza">
+                    <h5 id="docIngresoTitulo"><span class="glyphicon glyphicon-file" aria-hidden="true"></span> Remisión o factura (PDF)</h5>
+                    <p>Para ingresar la OC, cada remisión capturada debe tener escaneada su remisión o su factura.</p>
                 </div>
-                <div class="col-lg-6">
-                    <form action="../ModificacionesHH" method="post">
-                        <input name="fol_gnkl" type="text" style="" class="hidden" value="<%=noCompra%>" />
-                        <button  value="verificarCompraAuto" name="accion" class="btn btn-success btn-block" onclick="return confirm('¿Seguro que desea verificar la compra?');">Ingresar OC</button>
-                    </form>
+                <div class="sialss-docing__form">
+                    <label>Remisión<select class="form-control" id="doc-remision"></select></label>
+                    <label>Documento<select class="form-control" id="doc-tipo"><option value="REMISION">Remisión</option><option value="FACTURA">Factura</option></select></label>
+                    <label>Folio <small>(opcional)</small><input type="text" class="form-control" id="doc-folio" maxlength="60"></label>
+                    <label class="sialss-docing__archivo">PDF escaneado (máx. 10 MB)<input type="file" class="form-control" id="doc-archivo" accept="application/pdf,.pdf"></label>
+                    <button type="button" class="btn sialss-docing__cargar" id="doc-cargar"><span class="glyphicon glyphicon-upload" aria-hidden="true"></span> Cargar PDF</button>
                 </div>
-            </div> 
+                <p class="sialss-docing__estado" id="doc-estado" role="status" aria-live="polite"></p>
+                <ul class="sialss-docing__lista" id="doc-lista"></ul>
+            </section>
+            <script src="<%=request.getContextPath()%>/js/sialss-documento-ingreso.js?v=4" defer data-ctx="<%=request.getContextPath()%>"
+                    data-token="<%=mx.medalfa.sialss.inventario.CartasProveedorServlet.token(request.getSession())%>"></script>
+            <div class="sialss-compra-acciones">
+                <form action="../nuevoAutomaticaLotes" method="post">
+                    <input name="fol_gnkl" type="hidden" value="<%=noCompra%>" />
+                    <button value="Eliminar" name="accion" class="btn sialss-compra-acciones__cancelar" onclick="return confirm('¿Seguro que desea eliminar la compra?');"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Cancelar compra</button>
+                </form>
+                <form action="../ModificacionesHH" method="post">
+                    <input name="fol_gnkl" type="hidden" value="<%=noCompra%>" />
+                    <button value="verificarCompraAuto" name="accion" id="btnIngresarOC" class="btn sialss-compra-acciones__ingresar" onclick="return confirm('¿Seguro que desea verificar la compra?');"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Ingresar OC</button>
+                </form>
+            </div>
             <%
                 }
             %>
@@ -2206,6 +1873,11 @@
                                         document.getElementById('folioRemi').focus();
                                         return false;
                                     }
+                                    if (folioRemi.length > 40) {
+                                        alert("El Folio de Remisión no puede tener más de 40 caracteres.");
+                                        document.getElementById('folioRemi').focus();
+                                        return false;
+                                    }
 
                                     var codBar = document.getElementById('codbar').value;
                                     if (codBar === "") {
@@ -2228,12 +1900,19 @@
                                         return false;
                                     }
 
-                                    var F_Costo = document.getElementById('F_Costo').value;
+                                    var F_Costo = document.getElementById('F_Costo').value.replace(/,/g, '').trim();
                                     if (F_Costo === "" || F_Costo === "-") {
                                         alert("Falta Costo");
                                         document.getElementById('F_Costo').focus();
                                         return false;
                                     }
+                                    // Hasta 5 cifras enteras y 2 decimales (máximo 99,999.99); el servidor valida lo mismo.
+                                    if (!/^\d{1,5}(\.\d{1,2})?$/.test(F_Costo)) {
+                                        alert("El costo debe ser un número de hasta 5 cifras enteras y 2 decimales (máximo 99,999.99).");
+                                        document.getElementById('F_Costo').focus();
+                                        return false;
+                                    }
+                                    document.getElementById('F_Costo').value = F_Costo;
                                     var F_Proyectos = document.getElementById('F_Proyectos').value;
                                     if (F_Proyectos === "" || F_Proyectos === "-") {
                                         alert("Seleccione Proyecto");
@@ -2386,10 +2065,7 @@
                                         'unidadPesoPieza', 'pesoCaja', 'unidadPesoCaja', 'pesoConcentrada', 'unidadPesoConcentrada', 'pesoTarima', 'unidadPesoTarima',
                                         'altoPieza', 'largoPieza', 'anchoPieza', 'unidadVolPieza', 'altoCaja', 'largoCaja', 'anchoCaja', 'unidadVolCaja', 'altoConcentrada',
                                         'largoConcentrada', 'anchoConcentrada', 'unidadVolConcentrada', 'altoTarima', 'largoTarima', 'anchoTarima', 'unidadVolTarima'];
-                                    var checkVolumetria = document.getElementById('volumetriaCheck').checked;
-                                    if (checkVolumetria === true) {
-                                        fields = fields.concat(volumetriaFields);
-                                    }
+                                    // La volumetría es opcional y no lleva campos de confirmación (jspf/volumetriaCaptura.jspf).
                                     for (var i = 0; i < fields.length; i++) {
                                         var idCampo = fields[i];
                                         var enable = ($("#" + idCampo).val() === $("#confirm-" + idCampo).val()) && $("#" + idCampo).val();
@@ -2434,22 +2110,11 @@
 
 
 
-                                function checkVolumetria()
-                                {
-                                    var checkbox = document.getElementById('volumetriaCheck');
-                                    if (checkbox.checked !== true)
-                                    {
-                                        document.getElementById("volumetriaTabSel").style.display = "none";
-                                        document.getElementById("volumetriaVolTabSel").style.display = "none";
-                                    } else {
-                                        document.getElementById("volumetriaTabSel").style.display = "block";
-                                        document.getElementById("volumetriaVolTabSel").style.display = "block";
-                                    }
-                                }
                                 $("#accion").prop("disabled", true);
 
 
 
     </script>
 
+    <script src="<%=request.getContextPath()%>/js/sialss-pestanas.js?v=2"></script>
 </html>

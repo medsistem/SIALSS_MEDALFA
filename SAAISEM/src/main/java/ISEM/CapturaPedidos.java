@@ -406,7 +406,7 @@ public class CapturaPedidos extends HttpServlet {
                     String ClaPro, Priori, Lote, Cadu, Cant, Observaciones, WHERE = "", ClaveSS = "";
                     ClaPro = request.getParameter("ClaPro");
                     Proyecto = request.getParameter("Proyecto");
-                    Priori = request.getParameter("Prioridad");
+                    Priori = String.valueOf(mx.medalfa.sialss.compras.EntregasOC.entregas(request.getParameter("Prioridad")));
                     Lote = request.getParameter("LotPro");
                     Cadu = request.getParameter("CadPro");
                     Cant = request.getParameter("CanPro");

@@ -1077,7 +1077,8 @@ private ResultSet rsnom, rsfon;
                 json.put("tarimas", rs.getString("tarimas"));
                 Integer cajas = rs.getInt("cajas");
                 Integer tarimas = rs.getInt("tarimas");
-                cajas = cajas / tarimas;
+                // Cajas por tarima; sin tarimas completas (0) se dejan las cajas tal cual (antes: división entre cero).
+                cajas = tarimas > 0 ? cajas / tarimas : cajas;
                 json.put("cajas", cajas);
                 json.put("pzacajas", rs.getString("pzacajas"));
                 json.put("cajasi", rs.getString("cajasI"));

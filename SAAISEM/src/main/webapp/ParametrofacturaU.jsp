@@ -22,6 +22,7 @@
     String tipo = "";
     int Parametro = 0;
     String Proyecto = "", Parametro1 = "";
+    mx.medalfa.sialss.facturacion.ReglaRemision.Tipo tipoRemisionUsuario = mx.medalfa.sialss.facturacion.ReglaRemision.Tipo.NORMAL;
     if (sesion.getAttribute("nombre") != null) {
         usua = (String) sesion.getAttribute("nombre");
         tipo = (String) sesion.getAttribute("Tipo");
@@ -88,6 +89,7 @@ String ubicaciones = "";
                                         Parametro1 = Consulta.getString(3);
                                         Proyecto = Consulta.getString(2);
                                     }
+                                    tipoRemisionUsuario = mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.getConn(), usua);
 
                             %>   
 
@@ -98,7 +100,7 @@ String ubicaciones = "";
                                 </div>
                                 <div class="sialss-filtros__campo">
                                     <label for="SltParametro">Nuevo parámetro</label>
-                                    <select name="SltParametro" id="SltParametro" class="form-control">
+                                    <select name="SltParametro" id="SltParametro" class="form-control" required aria-required="true" aria-describedby="SltParametro-error">
                                         <option value="0">-- Seleccione --</option>
                                         <%
                                             Consulta = con.consulta("SELECT * FROM tb_ubicafact;");
@@ -111,6 +113,7 @@ String ubicaciones = "";
                                             }
                                         %>
                                     </select>
+                                    <small id="SltParametro-error" class="sialss-campo-error" role="alert" hidden></small>
                                 </div>
                                 <div class="sialss-filtros__campo">
                                     <label for="ProyectoActual">Proyecto actual</label>
@@ -118,7 +121,7 @@ String ubicaciones = "";
                                 </div>
                                 <div class="sialss-filtros__campo">
                                     <label for="SltProyecto">Nuevo proyecto</label>
-                                    <select name="SltProyecto" id="SltProyecto" class="form-control">
+                                    <select name="SltProyecto" id="SltProyecto" class="form-control" required aria-required="true" aria-describedby="SltProyecto-error">
                                         <option value="0">-- Seleccione --</option>
                                         <%
                                             Consulta = con.consulta("SELECT * FROM tb_proyectos;");
@@ -129,8 +132,20 @@ String ubicaciones = "";
                                             }
                                         %>
                                     </select>
+                                    <small id="SltProyecto-error" class="sialss-campo-error" role="alert" hidden></small>
                                 </div>
-                            </div>    
+                                <div class="sialss-filtros__campo">
+                                    <label for="SltTipoRemision">Tipo de remisión</label>
+                                    <select name="SltTipoRemision" id="SltTipoRemision" class="form-control" aria-describedby="tipoRemisionRegla">
+                                        <% for (mx.medalfa.sialss.facturacion.ReglaRemision.Tipo t : mx.medalfa.sialss.facturacion.ReglaRemision.Tipo.values()) { %>
+                                        <option value="<%=t.name()%>" data-regla="<%=t.regla%>" <%=t == tipoRemisionUsuario ? "selected" : ""%>><%=t.nombre%><%=t == mx.medalfa.sialss.facturacion.ReglaRemision.Tipo.NORMAL ? " (por defecto)" : ""%></option>
+                                        <% } %>
+                                    </select>
+                                    <small id="tipoRemisionRegla" class="sialss-tiporemi__ayuda"><%=tipoRemisionUsuario.regla%>.</small>
+                                </div>
+                            </div>
+                            <p class="sialss-tiporemi__nota">El nuevo parámetro y el nuevo proyecto son obligatorios (aunque sean los mismos que el actual). El tipo de remisión
+                                se aplica a la facturación automática y a la manual: solo se remisionan los lotes que cumplen su regla.</p>
                             <%
                                     con.cierraConexion();
                                 } catch (Exception e) {
@@ -218,8 +233,44 @@ String ubicaciones = "";
             
               $(document).ready(function () {
                 $('#tableparametrou').dataTable();
+                $('#SltTipoRemision').on('change', function () {
+                    $('#tipoRemisionRegla').text($(this).find(':selected').data('regla') + '.');
+                });
+                $('#SltTipoRemision').data('inicial', $('#SltTipoRemision').val());
+                $('#SltParametro, #SltProyecto').on('change', function () {
+                    if ($(this).val() !== '0') { marcaError($(this), ''); }
+                });
              });
-          
+
+            // Botón Actualizar: parámetro y proyecto obligatorios; resume lo que cambia y pide confirmación antes de enviar.
+            function marcaError(sel, texto) {
+                var err = $('#' + sel.attr('id') + '-error');
+                sel.attr('aria-invalid', texto ? 'true' : 'false');
+                err.text(texto || '').prop('hidden', !texto);
+            }
+            function confirma() {
+                var param = $('#SltParametro'), proy = $('#SltProyecto'), tipo = $('#SltTipoRemision');
+                var faltan = [];
+                marcaError(param, param.val() === '0' ? 'Seleccione el nuevo parámetro.' : '');
+                marcaError(proy, proy.val() === '0' ? 'Seleccione el nuevo proyecto.' : '');
+                if (param.val() === '0') { faltan.push('el nuevo parámetro'); }
+                if (proy.val() === '0') { faltan.push('el nuevo proyecto'); }
+                if (faltan.length) {
+                    alert('Seleccione ' + faltan.join(' y ') + '. «-- Seleccione --» no es una opción válida.');
+                    (param.val() === '0' ? param : proy).focus();
+                    return false;
+                }
+                var nuevoParam = $.trim(param.find(':selected').text()), nuevoProy = $.trim(proy.find(':selected').text());
+                var tipoAntes = $.trim(tipo.find('option[value="' + tipo.data('inicial') + '"]').text());
+                var lineas = [
+                    '- Parámetro: ' + ($('#ParametroActual').val() || 'sin parámetro') + ' → ' + nuevoParam,
+                    '- Proyecto: ' + ($('#ProyectoActual').val() || 'sin proyecto') + ' → ' + nuevoProy,
+                    '- Tipo de remisión: ' + (tipo.val() === tipo.data('inicial') ? tipoAntes + ' (sin cambio)'
+                            : tipoAntes + ' → ' + $.trim(tipo.find(':selected').text()))
+                ];
+                return confirm('¿Desea actualizar su parámetro de facturación?\n\n' + lineas.join('\n'));
+            }
+
              
         </script>
     </body>

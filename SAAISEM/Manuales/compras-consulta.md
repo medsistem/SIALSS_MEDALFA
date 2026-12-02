@@ -9,18 +9,18 @@
 **Cómo llegar:** Menú › Consulta › Acuse de Recibo.
 
 **Paso a paso:**
-1. Captura en **Nombre** parte del nombre del archivo (mínimo 4 caracteres).
-2. Da clic en la lupa. Aparece la lista **Documentos**, con **Nombre** y **Descargar**.
+1. Escribe en **Nombre del documento** al menos 3 letras del nombre o folio: aparecen sugerencias; elige una o presiona Enter.
+2. También puedes dar clic en **Buscar**. Aparece la lista **Documentos**, con **Nombre** y **Descargar**.
 3. Da clic en el botón de descarga del documento que necesitas. Mientras se prepara, verás una ventana de espera.
 
 **Campos:**
 
 | Campo | Qué capturar | Obligatorio |
 |---|---|---|
-| Nombre | Parte del nombre del documento, mínimo 4 caracteres | Sí |
+| Nombre del documento | Parte del nombre o folio, mínimo 3 caracteres (con autocompletar) | Sí |
 
 **Mensajes y errores frecuentes:**
-- "Favor de ingresar un nombre válido (longitud mínima de 4)": captura al menos 4 caracteres.
+- "Escriba al menos 3 letras del nombre del documento.": captura al menos 3 caracteres.
 - "Error Contactar al departamento de sistemas": falló la búsqueda o la descarga; inténtalo de nuevo y, si persiste, avisa a sistemas.
 
 **Notas:** Es la misma pantalla que usa Almacén, con el menú de Compras. La lista se arma con los archivos que ya están cargados en el servidor; si no aparece el que buscas, pide que lo carguen.

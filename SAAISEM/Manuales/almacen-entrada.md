@@ -2,6 +2,47 @@
 
 Opciones para registrar la mercancía que llega al almacén y para cerrar órdenes de compra.
 
+## Agenda de Citas de Proveedores
+
+**Para qué sirve:** Agendar el día y la hora en que el proveedor entregará cada entrega de una orden de compra, sin que se crucen las entregas de varios proveedores.
+
+**Quién la ve:** Perfiles 100, 1, 2, 3, 5 y 6.
+
+**Cómo llegar:** Menú › Entrada › Agenda de Citas de Proveedores.
+
+**Paso a paso:**
+1. En **Orden de compra abierta** elige la orden. Aparecen las órdenes no cerradas con piezas pendientes o con citas, de la fecha de entrega más próxima a la más lejana.
+2. Revisa el resumen: proveedor, fecha de la OC, fecha de entrega, vencimiento, entregas programadas, con cita y recibidas, y piezas pendientes.
+3. En **Recomendación** el sistema indica qué entrega toca, el día que le corresponde, el vehículo sugerido y la duración. Da clic en uno de los horarios propuestos; el primero es el recomendado.
+4. Si hace falta, cambia **Día**, **Hora de llegada**, **Vehículo**, **Duración estimada** o **Piezas estimadas**. En la lista de horas, los que se cruzan con otra cita dicen "se cruza con…".
+5. Da clic en **Agendar cita**. Si el horario se cruza con otra entrega, el sistema muestra con cuál y pregunta si quieres agendarla así; solo se guarda cruzada si das clic en **Agendar aunque se cruce**.
+6. En **Citas de esta orden** puedes **Reprogramar** (cambia día u hora y da clic en **Guardar cambios**) o **Cancelar** (pide el motivo).
+
+**Cómo calcula la recomendación:**
+
+| Regla | Detalle |
+|---|---|
+| Días | Lunes a viernes, sin feriados oficiales (1 de enero, primer lunes de febrero, tercer lunes de marzo, 1 de mayo, 16 de septiembre, tercer lunes de noviembre, 25 de diciembre) ni los días inhábiles que se agreguen. |
+| Horario | De 8:00 a 17:00, en bloques de 30 minutos. La cita debe terminar a más tardar a las 17:00 (un tráiler puede llegar a más tardar a las 15:00). |
+| Fecha de cada entrega | Las entregas de la OC se reparten entre la fecha de la OC y su fecha de entrega; la última cae en la fecha de entrega. Si ese día no es hábil, pasa al siguiente hábil, o al anterior si con eso rebasaría el vencimiento. Si la fecha ya pasó, se propone desde hoy. |
+| Duración | Por vehículo: camioneta de hasta 1 tonelada 30 min, camioneta de 3.5 toneladas 1 hora, camión rabón o tórton 1 h 30 min, tráiler 2 horas. |
+| Vehículo sugerido | Por las piezas pendientes entre las entregas que faltan: hasta 1,500 piezas camioneta de 1 tonelada, hasta 5,000 camioneta de 3.5 toneladas, hasta 15,000 rabón o tórton, más de 15,000 tráiler. |
+| Hora | Si la hora de entrega de la OC está libre, esa; si no, el primer horario libre del día. Si el día está lleno, el siguiente día hábil. |
+
+**Calendario:** a la derecha está el mes con los días inhábiles en gris y, en cada día, cuántas citas tiene y una barra con qué tanto del horario está ocupado. Al dar clic en un día se ve su **Agenda del día** de 8:00 a 17:00; las citas que se cruzan se ven lado a lado y en amarillo.
+
+**Días inhábiles:** abre **Días inhábiles** al final de la pantalla para ver los del año y agregar otros días sin recepción (por ejemplo inventario o Jueves y Viernes Santo) con su motivo. Los feriados oficiales no se pueden quitar. No se puede marcar inhábil un día que ya tiene citas: primero reprográmalas.
+
+**Mensajes y errores frecuentes:**
+- "El … no es día hábil": elige un día de lunes a viernes que no sea feriado ni inhábil.
+- "La cita de … minutos debe empezar en punto o a la media hora y terminar a más tardar a las 17:00": elige una hora más temprana o un vehículo más chico.
+- "El horario … se cruza con otra cita": elige otro horario o confirma que se agende cruzada.
+- "Ya están agendadas las … entregas de la orden": la orden ya tiene una cita por cada entrega programada; reprograma o cancela una.
+- "La cita queda después de la fecha de entrega (o del vencimiento) de la orden": se guardó, pero fuera del plazo de la OC.
+- "Faltan las tablas de la agenda": avisa a sistemas para que ejecute despliegue/citas_entrega.sql.
+
+**Notas:** El número de entregas es el que se capturó al crear la OC (1 a 10). Los vehículos, sus minutos y sus piezas se ajustan en la tabla tb_cita_vehiculo. Cancelar una cita no borra el registro: queda con el motivo, el usuario y la fecha.
+
 ## Cerrar OC Manual
 
 **Para qué sirve:** Cerrar una orden de compra que ya no recibirá más mercancía.
@@ -43,13 +84,15 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 
 **Paso a paso:**
 1. Da clic en **Buscar** para localizar la orden de compra.
-2. Elige la clave que vas a recibir (botón **CLAVE**).
+2. Elige la clave que vas a recibir (botón **CLAVE**). Mientras no elijas una clave, las pestañas **Datos del Insumo** y **Cantidades** quedan bloqueadas con el aviso "Seleccione una clave…"; Volumetría y Cartas del proveedor sí se pueden abrir.
 3. Captura el lote, la caducidad, la marca, el código de barras, el folio de remisión, la orden de suministro y el costo.
 4. Captura el empaque: tarimas, cajas por tarima, piezas por caja, cajas incompletas y resto. El sistema calcula cajas y piezas.
-5. Da clic en **Guardar Lote**.
-6. Repite para cada lote. Revisa la lista de lo capturado (Remisión, Clave, Lote, Caducidad, Cantidad, Costo U., IVA, Importe).
-7. Da clic en **Ingresar OC** para pasar la compra a verificación, o en **Cancelar Compra** para borrarla.
-8. Si no vas a aceptar la entrega, da clic en **Rechazar OC**, captura las observaciones, la nueva fecha y hora de recepción y el correo del proveedor.
+5. Elige el **Estado del lote** (entra como **VIGENTE**) y, si quieres, marca **Agregar volumetría (opcional)** y captura el peso y las medidas de pieza, caja, caja concentrada o tarima.
+6. Da clic en **Guardar Lote**.
+7. Repite para cada lote. Revisa la lista de lo capturado (Remisión, Clave, Lote, Caducidad, Cantidad, Costo U., IVA, Importe).
+8. En **Remisión o factura (PDF)**, abajo de la tabla, carga el PDF escaneado de cada remisión capturada: elige la **Remisión**, el **Documento** (Remisión o Factura), el **Folio** si es factura (opcional) y el **PDF escaneado** (máx. 10 MB), y da clic en **Cargar PDF**. La lista muestra cada remisión con "falta el PDF" o con su documento cargado y **Ver PDF**.
+9. Da clic en **Ingresar OC** para pasar la compra a verificación, o en **Cancelar compra** para borrarla. **Ingresar OC** se habilita solo cuando todas las remisiones tienen su PDF; si falta alguno, el sistema dice de cuáles remisiones.
+9. Si no vas a aceptar la entrega, da clic en **Rechazar OC**, captura las observaciones, la nueva fecha y hora de recepción y el correo del proveedor.
 
 **Campos:**
 
@@ -65,6 +108,8 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 | Carta canje | Dato de carta canje, cuando aplica | Según el caso |
 | Proyecto y unidad | Proyecto y unidad de destino | Sí |
 | Tarimas, Cajas x Tarima, Piezas x Caja, Resto, Factor de Empaque | Datos de empaque, con confirmación | Sí |
+| Estado del lote | VIGENTE por defecto; se puede elegir otro estado de medicamento | No |
+| Volumetría | Peso (kg, g o t) y alto, ancho y largo (cm, mm o m) de pieza, caja, caja concentrada y tarima | No |
 
 **Mensajes y errores frecuentes:**
 - "Falta Caducidad", "Caducidad Incorrecta", "Verifique la caducidad": revisa la fecha de caducidad.
@@ -77,7 +122,7 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 - "Favor de llenar todos los datos": hay campos vacíos.
 - "Ingrese las observaciones del rechazo", "Ingrese nueva fecha de recepción", "Ingrese nueva hora de recepción", "Ingrese correo de proveedor": completa los datos al rechazar.
 
-**Notas:** Después de **Ingresar OC**, valida la remisión en **Verificar OC (ORI)**. En esta pantalla las pestañas de peso y dimensiones (volumetría) existen pero están desactivadas, por lo que no se captura peso ni medidas aquí.
+**Notas:** Arriba, **Entregas** muestra cuántas remisiones de la orden ya se recibieron contra las entregas programadas en Crear OC. Si con la remisión actual se rebasan, o si ya pasó la fecha de entrega, aparece un aviso amarillo (y una ventana de aviso la primera vez); solo avisa, no impide recibir. Después de **Ingresar OC**, valida la remisión en **Verificar OC (ORI)**. La volumetría es opcional: solo se registra si marcas **Agregar volumetría** y llenas al menos un dato; los campos vacíos no se guardan. Un peso o medida negativo o que no sea número muestra "Volumetría: …" y no se guarda el lote. La volumetría capturada se ve y se corrige en **Verificar OC (ORI)**.
 
 ## Entrada Manual
 
@@ -88,13 +133,15 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 **Cómo llegar:** Menú › Entrada › Entrada Manual.
 
 **Paso a paso:**
-1. Captura el **Folio Remisión**, la **Orden de Compra** y el **Proveedor**.
-2. Captura **Recibido por**.
-3. Busca el producto por **C.B**, **CLAVE** o **Descripción**.
-4. Captura **Código de Barras** (y su confirmación), **Lote** y **Caducidad** (día, mes, año; y su confirmación).
-5. Captura el empaque (Tarimas, Cajas x Tarima, Piezas x Caja, Resto, Factor de Empaque) y confírmalo.
-6. Revisa el **Estado del lote**: entra como **VIGENTE**; cámbialo solo si el lote llega en otro estado (por ejemplo **CUARENTENA** o **PRÓXIMO A CADUCAR**).
-7. Escribe **Observaciones** si hace falta y guarda la captura.
+1. Captura el **Folio Remisión**, la **Orden de Compra** y el **Proveedor**. Abajo aparece si la orden es nueva o si la remisión es nueva. La búsqueda del producto y las pestañas de captura aparecen solo cuando la remisión queda validada.
+2. Si la remisión ya se había ingresado (en esa orden o en otra) o el proveedor no es el de la orden, aparece un aviso amarillo: elige en **Autoriza** a un administrador con PIN, que escribe su **PIN del autorizador**, y da clic en **Autorizar**. Sin esa autorización no se puede capturar.
+3. Captura **Recibido por**.
+4. Busca el producto por **C.B**, **CLAVE** o **Descripción**. Las pestañas **Datos del Insumo** y **Cantidades** se desbloquean cuando ya hay una clave elegida.
+5. En la pestaña **Datos del Insumo** captura **Código de Barras** (y su confirmación), **Lote** y **Caducidad** (día, mes, año; y su confirmación).
+6. En la pestaña **Cantidades** captura el empaque (Tarimas, Cajas x Tarima, Piezas x Caja, Resto, Factor de Empaque) y confírmalo.
+7. Revisa el **Estado del lote** (pestaña Datos del Insumo): entra como **VIGENTE**; cámbialo solo si el lote llega en otro estado (por ejemplo **CUARENTENA** o **PRÓXIMO A CADUCAR**).
+8. Si quieres, en la pestaña **Volumetría (opcional)** marca **Agregar volumetría** y captura el peso y las medidas de pieza, caja, caja concentrada o tarima.
+9. Escribe **Observaciones** si hace falta y guarda la captura.
 
 **Campos:**
 
@@ -111,6 +158,7 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 | Caducidad y Confirmar Caducidad | Día, mes y año, dos veces | Sí |
 | Tarimas, Cajas x Tarima, Piezas x Caja, Resto, Factor de Empaque | Empaque, con confirmación | Sí |
 | Estado del lote | VIGENTE por defecto; se puede elegir otro estado de medicamento | No |
+| Volumetría | Peso y medidas del empaque; cada dato es opcional | No |
 | Observaciones | Comentarios | No |
 
 **Mensajes y errores frecuentes:**
@@ -121,7 +169,38 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 - "Falta Orden de Suministro" / "No coinciden los datos de la orden de suministro": revisa la orden de suministro.
 - "Falta seleccionar unidad": elige la unidad.
 
-**Notas:** Los datos de confirmación (código de barras, caducidad, empaque) deben coincidir con los primeros.
+**Notas:** Los datos de confirmación (código de barras, caducidad, empaque) deben coincidir con los primeros. Si al guardar falta un dato de otra pestaña, el sistema abre esa pestaña. Autorizan los perfiles 100, 1 y 5 que tienen PIN (Menú › Usuario › Mi PIN de Acceso); tres PIN incorrectos bloquean la autorización 10 minutos. Cada autorización queda registrada con quién autorizó, quién capturaba y el motivo.
+
+## Cartas del proveedor (vicios ocultos y carta canje)
+
+**Para qué sirve:** Registrar, si el proveedor las entrega, la **carta de vicios ocultos** (garantía contra defectos de fabricación que no se ven al recibir) y la **carta canje** (compromiso de reponer sin costo las piezas próximas a caducar), con su PDF escaneado. Es opcional.
+
+**Dónde está:** En **Entrada Manual** y en **Entrada Automática ORI**, pestaña **Cartas del proveedor (opcional)**, junto a Datos del Insumo, Cantidades y Volumetría.
+
+**Paso a paso:**
+1. Captura primero la orden de compra, la remisión y el proveedor de la entrada (las cartas se ligan a ellos).
+2. Abre la pestaña **Cartas del proveedor**.
+3. **Carta de vicios ocultos:** captura el folio, la fecha de emisión, **Vigente hasta**, quién firma y observaciones; elige el **PDF escaneado** y da clic en **Guardar carta de vicios ocultos**.
+4. **Carta canje:** la clave, el lote y la caducidad se toman del insumo que estás capturando (puedes cambiarlos); captura folio, fecha de emisión, **Plazo de canje (días hábiles)**, si el canje no genera costo, quién firma; elige el PDF y da clic en **Guardar carta canje**.
+5. Abajo aparecen las **Cartas registradas de esta remisión**, con **Ver PDF** y **Eliminar**.
+
+**Campos:**
+
+| Campo | Qué capturar | Obligatorio |
+|---|---|---|
+| Folio, fecha de emisión, firma, observaciones | Datos de la carta | No |
+| Vigente hasta (vicios ocultos) | Hasta cuándo responde el proveedor; posterior a la emisión | No |
+| Clave (carta canje) | Clave del insumo | Sí |
+| Lote, caducidad, plazo de canje (carta canje) | Lote y caducidad del insumo; plazo de 1 a 365 días hábiles | No |
+| PDF escaneado | Archivo PDF de hasta 10 MB | No |
+
+**Mensajes y errores frecuentes:**
+- "Primero capture la orden de compra, la remisión y el proveedor de la entrada.": faltan esos datos arriba.
+- "La carta canje necesita la clave del insumo.": captura la clave.
+- "El archivo debe ser un PDF escaneado.": el archivo no es PDF.
+- "La vigencia debe ser posterior a la fecha de emisión." / "El plazo de canje debe ser de 1 a 365 días hábiles.": corrige el dato.
+
+**Notas:** Los PDF se guardan en el servidor en la carpeta de cartas (`CARTAS_DIR`, por omisión `C:/Proyecto sialss`), en `cartas_vicios_ocultos` o `cartas_canje`, con el nombre `OC_remisión[_clave_lote]_fecha.pdf`. Eliminar una carta la quita de la lista; el PDF se conserva.
 
 ## Entrada de Equipos
 

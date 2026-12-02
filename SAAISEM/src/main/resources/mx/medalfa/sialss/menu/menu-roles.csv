@@ -2,6 +2,7 @@
 # El orden de módulos y opciones lo pone MenuSialss (igual para todos los perfiles); aquí el orden no importa.
 # ventana=1 abre la opción en una ventana aparte. Generado con el skill menu-roles-sialss (extraer_menu.py).
 acceso;modulo;opcion;url;ventana;perfiles
+ALMACEN;ENTRADA;Agenda de Citas de Proveedores;CitasEntrega.jsp;0;100,1,2,3,5,6
 ALMACEN;ENTRADA;Cerrar OC Manual;ordenesCompra/cerrarOrden.jsp;0;100,1,2,3,5,6
 ALMACEN;ENTRADA;Entrada Automática ORI;hh/compraAuto3.jsp;0;100,1,2,3,5
 ALMACEN;ENTRADA;Entrada Manual;captura.jsp;0;100,1,2,3,5
@@ -55,6 +56,8 @@ ALMACEN;CATÁLOGOS;Catálogo;medicamentoCliente.jsp;0;17
 ALMACEN;CATÁLOGOS;Catálogo de CB;modula/catalogoCB.jsp;1;100,1,2,3,4,5,6
 ALMACEN;CATÁLOGOS;Catálogo de Marcas;marcas.jsp;1;100,1,2,3,5,6
 ALMACEN;CATÁLOGOS;Catálogo de Medicamento;medicamento.jsp;1;100,1,2,3,4,5,6
+ALMACEN;CATÁLOGOS;Catálogo de Equipos;catalogoEquipos.jsp;1;100,1,2,3,4,5,6
+ALMACEN;CATÁLOGOS;Catálogo por Unidad;CatalogoPorUnidad.jsp;0;100,1,5
 ALMACEN;CATÁLOGOS;Catálogo de Proveedores;catalogo.jsp;1;100,1,2,3,4,5,6
 ALMACEN;CATÁLOGOS;Catálogo de Unidades;catalogoUnidades.jsp;1;100,1,2,3,4,5,6
 ALMACEN;USUARIO;Cambio Contraseña;ListaUsuario?Accion=Listausuario;0;100,1,2,3,4,5,6,17
@@ -86,6 +89,7 @@ COMPRAS;CONSULTA;Semaforización;semaforoCompras.jsp;0;13
 COMPRAS;CATÁLOGOS;Alta Proveedor;catalogoProveedor.jsp;0;13,14
 COMPRAS;CATÁLOGOS;Catálogo de Marcas;marcas.jsp;1;13,14
 COMPRAS;CATÁLOGOS;Catálogo de Medicamento;medicamento.jsp;1;13,14
+COMPRAS;CATÁLOGOS;Catálogo de Equipos;catalogoEquipos.jsp;1;13,14
 COMPRAS;CATÁLOGOS;Puntos de Entregas;catalogoUnidadesCompras.jsp;0;13
 COMPRAS;USUARIO;Parámetro Facturación;ParametrofacturaU.jsp;0;14
 ALMACEN;CONFIGURACIÓN;Menús por Perfil y Usuario;MenuRoles.jsp;0;100

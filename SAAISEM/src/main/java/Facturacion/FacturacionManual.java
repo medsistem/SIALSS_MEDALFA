@@ -1534,72 +1534,19 @@ response.setContentType("text/html;charset=UTF-8");
                 }
             }
 
+            if (request.getParameter("accion").equals("GeneraCodigoLote")) {
+                // Botón "Generar" del código de barras en Alta de lote: mismo consecutivo de tb_gencb que la Entrada
+                // Automática (GeneraCodigo); responde JSON {"cb":"..."} o {"error":"..."}.
+                response.setContentType("application/json;charset=UTF-8");
+                String cb = generaCodigoBarras();
+                out.print(cb != null ? "{\"cb\":\"" + cb + "\"}" : "{\"error\":\"No se pudo generar el código de barras.\"}");
+                return;
+            }
+
             if (request.getParameter("accion").equals("NuevoLote")) {
-                 System.out.println("alta de nuevo lote");
-                 try {
-                 con.conectar();
-                    String Clave = "", Fec_Fac = "", Marca = "", Lote = "", Caducidad = "", Origen = "", Proveedor = "", Cb = "", Proyecto = "", DesProyecto = "", Ubicacion = "";
-                    int F_FolLot = 0, F_FolLotU = 0, FolioLot = 0, FolioLote = 0;
-                    Clave = request.getParameter("clave");
-                    System.out.println("Clave: "+ Clave);
-                    Lote = request.getParameter("lote");
-                    Caducidad = request.getParameter("caducidad");
-                    Origen = request.getParameter("origen");
-                    Proveedor = request.getParameter("proveedor");
-                    Proyecto = request.getParameter("Proyecto");
-                    DesProyecto = request.getParameter("DesProyecto");
-                    Ubicacion = request.getParameter("UbicaNueva");
-                    Fec_Fac = request.getParameter("Fec_Fac");
-                    Marca = request.getParameter("Marca");
-                    Cb = request.getParameter("cb");
-                    String cadu = df3.format(df2.parse(Caducidad));
-                    String fabri = df3.format(df2.parse(Fec_Fac));
-
-                   ResultSet rsetClave = con.consulta("SELECT m.F_ClaPro FROM tb_medica as m where m.F_ClaPro = '" + Clave + "'");
-
-                    if (rsetClave.next()) {
-
-                        ResultSet rset = con.consulta("SELECT F_FolLot FROM tb_lote WHERE F_ClaPro = '" + Clave + "' AND F_ClaLot = '" + Lote + "' AND F_FecCad = '" + Caducidad + "' AND F_Origen = '" + Origen + "' AND F_ClaOrg = '" + Proveedor + "' AND F_Cb = '" + Cb + "' AND F_Proyecto = '" + Proyecto + "';");
-                        if (rset.next()) {
-                            F_FolLot = rset.getInt(1);
-                        }
-
-                        if (F_FolLot > 0) {
-                            ResultSet rsetUbica = con.consulta("SELECT F_FolLot FROM tb_lote WHERE F_Ubica='" + Ubicacion + "' AND F_FolLot='" + F_FolLot + "'");
-                            if (rsetUbica.next()) {
-                                F_FolLotU = rsetUbica.getInt(1);
-                                System.out.println(F_FolLotU + "foloubi");
-                            }
-                            if (F_FolLotU > 0) {
-                                out.println("<script>alert ('La clave:  " + Clave + "  \\nlote:  " + Lote + "  \\nUbicacion:  " + Ubicacion + " \\n\\n\\tDato existente')</script>");
-                                out.println("<script>window.history.back()</script>");
-                            }
-
-                        } else {
-
-                            ResultSet Folio = con.consulta("SELECT F_IndLote FROM tb_indice");
-                            if (Folio.next()) {
-                                FolioLot = Folio.getInt(1);
-                            }
-                            FolioLote = FolioLot;
-                            FolioLot = FolioLot + 1;
-                            con.actualizar("UPDATE tb_indice SET F_IndLote='" + FolioLot + "'");
-
-                            con.actualizar("INSERT INTO TB_LOTE (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES (0,'" + Clave + "','" + Lote + "','" + cadu + "','0','" + FolioLote + "','" + Proveedor + "','" + Ubicacion + "','" + fabri + "','" + Cb + "','" + Marca + "','" + Origen + "','" + Proveedor + "','131','" + Proyecto + "')");
-                            out.println("<script>alert ('La clave:  " + Clave + "  \\nlote:  " + Lote + "  \\nUbicacion:  " + Ubicacion + "  \\n\\n\\tFue registrada con existo')</script>");
-                            out.println("<script>window.location='facturacion/AltaLote.jsp?DesProyecto=" + DesProyecto + "&Proyecto=" + Proyecto + "'</script>");
-                        }
-                    } else {
-                        out.println("<script>alert ('La clave no existe en catalogo')</script>");
-                    out.println("<script>window.location='facturacion/AltaLote.jsp?DesProyecto=" + DesProyecto + "&Proyecto=" + Proyecto + "'</script>");
-                        
-                    }
-
-                    con.cierraConexion();
-
-                } catch (SQLException | ParseException e) {
-                     e.getMessage();
-                }
+                // Alta de lote desde Captura Movimiento (facturacion/AltaLote.jsp). Siempre responde con un mensaje:
+                // antes, cualquier error (proyecto vacío, fecha en otro formato, error de SQL) dejaba la página en blanco.
+                nuevoLote(request, out, sesion);
             }
 
             if (request.getParameter("accion").equals("Refresh")) {
@@ -1616,6 +1563,213 @@ response.setContentType("text/html;charset=UTF-8");
             // botones captura movimientos
         } catch (Exception e) {
         }
+    }
+
+    /**
+     * Alta de un lote nuevo (Captura Movimiento › Nuevo Lote). Valida los datos, reutiliza el folio si el lote ya existe en
+     * otra ubicación, avisa si ya existe en la misma y responde siempre con un mensaje (nunca una página en blanco).
+     */
+    private void nuevoLote(HttpServletRequest request, PrintWriter out, HttpSession sesion) {
+        String clave = texto(request.getParameter("clave"));
+        String lote = texto(request.getParameter("lote"));
+        String cb = texto(request.getParameter("cb"));
+        String ubicacion = texto(request.getParameter("UbicaNueva"));
+        String desProyecto = texto(request.getParameter("DesProyecto"));
+        int origen = entero(request.getParameter("origen"));
+        int marca = entero(request.getParameter("Marca"));
+        int proveedor = entero(request.getParameter("proveedor"));
+        int proyecto = entero(request.getParameter("Proyecto"));
+        if (proyecto <= 0) {
+            // Sin proyecto en la página: el del parámetro de facturación del usuario.
+            proyecto = mx.medalfa.sialss.config.ProyectoUsuario.deSesion(sesion);
+        }
+        LocalDate caducidad = fecha(request.getParameter("caducidad"));
+        LocalDate fabricacion = fecha(request.getParameter("Fec_Fac"));
+        String regreso = "<script>window.history.back()</script>";
+
+        String falta = clave.isEmpty() ? "la clave (búsquela de nuevo en Captura Movimiento)"
+                : lote.isEmpty() ? "el lote"
+                : caducidad == null ? "la caducidad (dd/mm/aaaa)"
+                : fabricacion == null ? "la fecha de fabricación (dd/mm/aaaa)"
+                : origen <= 0 ? "el origen"
+                : marca <= 0 ? "la marca"
+                : proveedor <= 0 ? "el proveedor"
+                : cb.isEmpty() ? "el código de barras"
+                : ubicacion.isEmpty() ? "la ubicación"
+                : proyecto <= 0 ? "el proyecto (revise su Parámetro de Facturación)" : null;
+        if (falta != null) {
+            out.println("<script>alert('Falta o no es válido: " + js(falta) + ".')</script>" + regreso);
+            return;
+        }
+
+        ConectionDB con = new ConectionDB();
+        java.sql.Connection c = null;
+        try {
+            con.conectar();
+            c = con.getConn();
+            // Estado del lote (tb_estatus_lote): vacío = VIGENTE; uno que no exista o no aplique a medicamento se rechaza.
+            Integer estatus = mx.medalfa.sialss.inventario.EstatusLote.elegido(c, request.getParameter("F_IdEstatus"),
+                    mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO);
+            if (estatus == null) {
+                out.println("<script>alert('Seleccione un estado del lote válido.')</script>" + regreso);
+                return;
+            }
+            try (java.sql.PreparedStatement ps = c.prepareStatement("SELECT 1 FROM tb_medica WHERE F_ClaPro = ?")) {
+                ps.setString(1, clave);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (!rs.next()) {
+                        out.println("<script>alert('La clave " + js(clave) + " no existe en el catálogo.')</script>" + regreso);
+                        return;
+                    }
+                }
+            }
+            c.setAutoCommit(false);
+            // ¿El mismo lote ya existe? Se compara con la caducidad ya convertida a fecha (antes se comparaba dd/mm/aaaa
+            // contra la columna DATE y nunca coincidía, así que siempre creaba otro folio).
+            int folio = 0;
+            boolean enUbicacion = false;
+            try (java.sql.PreparedStatement ps = c.prepareStatement(
+                    "SELECT F_FolLot, MAX(F_Ubica = ?) FROM tb_lote WHERE F_ClaPro = ? AND F_ClaLot = ? AND F_FecCad = ?"
+                    + " AND F_Origen = ? AND F_ClaOrg = ? AND F_Cb = ? AND F_Proyecto = ? GROUP BY F_FolLot ORDER BY F_FolLot LIMIT 1")) {
+                ps.setString(1, ubicacion);
+                ps.setString(2, clave);
+                ps.setString(3, lote);
+                ps.setDate(4, java.sql.Date.valueOf(caducidad));
+                ps.setInt(5, origen);
+                ps.setInt(6, proveedor);
+                ps.setString(7, cb);
+                ps.setInt(8, proyecto);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        folio = rs.getInt(1);
+                        enUbicacion = rs.getInt(2) == 1;
+                    }
+                }
+            }
+            String datos = "La clave: " + clave + "\\nLote: " + lote + "\\nUbicación: " + ubicacion;
+            if (enUbicacion) {
+                c.rollback();
+                out.println("<script>alert('" + js(datos) + "\\n\\nYa existe en esa ubicación.')</script>" + regreso);
+                return;
+            }
+            if (folio == 0) {
+                // Folio nuevo: se toma y se aumenta el índice bloqueando el renglón.
+                try (java.sql.PreparedStatement ps = c.prepareStatement("SELECT F_IndLote FROM tb_indice FOR UPDATE");
+                        ResultSet rs = ps.executeQuery()) {
+                    folio = rs.next() ? rs.getInt(1) : 0;
+                }
+                try (java.sql.PreparedStatement ps = c.prepareStatement("UPDATE tb_indice SET F_IndLote = ?")) {
+                    ps.setInt(1, folio + 1);
+                    ps.executeUpdate();
+                }
+            }
+            try (java.sql.PreparedStatement ps = c.prepareStatement(
+                    "INSERT INTO tb_lote (F_ClaPro, F_ClaLot, F_FecCad, F_ExiLot, F_FolLot, F_ClaOrg, F_Ubica, F_FecFab, F_Cb,"
+                    + " F_ClaMar, F_Origen, F_ClaPrv, F_tarima, F_Proyecto, F_IdEstatus) VALUES (?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, '131', ?, ?)")) {
+                ps.setString(1, clave);
+                ps.setString(2, lote);
+                ps.setDate(3, java.sql.Date.valueOf(caducidad));
+                ps.setInt(4, folio);
+                ps.setInt(5, proveedor);
+                ps.setString(6, ubicacion);
+                ps.setDate(7, java.sql.Date.valueOf(fabricacion));
+                ps.setString(8, cb);
+                ps.setInt(9, marca);
+                ps.setInt(10, origen);
+                ps.setInt(11, proveedor);
+                ps.setInt(12, proyecto);
+                ps.setInt(13, estatus);
+                ps.executeUpdate();
+            }
+            c.commit();
+            out.println("<script>alert('" + js(datos) + "\\n\\nSe registró correctamente.')</script>");
+            out.println("<script>window.location='facturacion/AltaLote.jsp?DesProyecto="
+                    + java.net.URLEncoder.encode(desProyecto, java.nio.charset.StandardCharsets.UTF_8)
+                    + "&Proyecto=" + proyecto + "'</script>");
+        } catch (Exception e) {
+            if (c != null) {
+                try {
+                    c.rollback();
+                } catch (SQLException ignorada) {
+                    // la conexión ya no sirve; se cierra abajo
+                }
+            }
+            Logger.getLogger(FacturacionManual.class.getName()).log(Level.SEVERE, "Alta de lote nuevo", e);
+            out.println("<script>alert('No se pudo registrar el lote. Revise los datos e intente de nuevo; si sigue, avise a sistemas.')</script>" + regreso);
+        } finally {
+            try {
+                if (c != null) {
+                    c.setAutoCommit(true);
+                }
+                con.cierraConexion();
+            } catch (Exception ignorada) {
+                // conexión ya cerrada
+            }
+        }
+    }
+
+    /** Siguiente código de tb_gencb (el mayor + 1), apartado al insertarlo. Reintenta si otro usuario tomó el mismo. */
+    private String generaCodigoBarras() {
+        ConectionDB con = new ConectionDB();
+        try {
+            con.conectar();
+            java.sql.Connection c = con.getConn();
+            for (int intento = 0; intento < 5; intento++) {
+                long siguiente;
+                try (java.sql.PreparedStatement ps = c.prepareStatement(
+                        "SELECT IFNULL(MAX(CAST(F_IdCb AS UNSIGNED)), 0) + 1 FROM tb_gencb WHERE F_IdCb REGEXP '^[0-9]+$'");
+                        ResultSet rs = ps.executeQuery()) {
+                    siguiente = rs.next() ? rs.getLong(1) : 1;
+                }
+                try (java.sql.PreparedStatement ps = c.prepareStatement("INSERT INTO tb_gencb (F_IdCb, F_Nom) VALUES (?, 'MEDALFA')")) {
+                    ps.setString(1, String.valueOf(siguiente));
+                    ps.executeUpdate();
+                    return String.valueOf(siguiente);
+                } catch (java.sql.SQLIntegrityConstraintViolationException repetido) {
+                    // otro usuario lo tomó al mismo tiempo: se intenta con el siguiente
+                }
+            }
+        } catch (Exception e) {
+            Logger.getLogger(FacturacionManual.class.getName()).log(Level.SEVERE, "Generar código de barras", e);
+        } finally {
+            try {
+                con.cierraConexion();
+            } catch (Exception ignorada) {
+                // conexión ya cerrada
+            }
+        }
+        return null;
+    }
+
+    private static String texto(String valor) {
+        return valor == null ? "" : valor.trim();
+    }
+
+    private static int entero(String valor) {
+        try {
+            return Integer.parseInt(texto(valor));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    /** Acepta dd/mm/aaaa (la del calendario) o aaaa-mm-dd; devuelve null si no es una fecha real. */
+    static LocalDate fecha(String valor) {
+        String v = texto(valor);
+        for (String patron : new String[]{"dd/MM/uuuu", "uuuu-MM-dd"}) {
+            try {
+                return LocalDate.parse(v, DateTimeFormatter.ofPattern(patron)
+                        .withResolverStyle(java.time.format.ResolverStyle.STRICT));
+            } catch (java.time.format.DateTimeParseException e) {
+                // probar el siguiente formato
+            }
+        }
+        return null;
+    }
+
+    /** Texto seguro dentro de un alert('...'). Deja pasar los \n ya escritos. */
+    private static String js(String s) {
+        return s.replace("'", "\\'").replace("<", "\\x3C").replace("\r", " ").replace("\n", " ");
     }
 
     public int dameIndGlobal() throws SQLException {

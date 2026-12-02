@@ -35,76 +35,62 @@
         <!---->
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.48" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.58" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body>
         <% String catTitulo = "Catálogo de proveedores"; String catDescripcion = "Proveedores dados de alta (tb_proveedor)."; %>
+        <% request.setAttribute("catCargaUrl", "CargaArchivoProveedores.jsp"); %>
         <%@include file="jspf/catalogoEncabezado.jspf" %>
         <div class="container sialss-catv">
             <div class="panel panel-success">
                    <% if(tipo.equals("1") || tipo.equals("11") || tipo.equals("13")){ %>
-                <div class="panel-body ">
-                    <form class="form-horizontal" role="form" name="formulario1" id="formulario1" method="post" action="Proveedores">
-                        <div class="form-group">
-                            <div class="form-group">
-                                <!--label for="Clave" class="col-xs-2 control-label">Clave*</label>
-                                <div class="col-xs-2">
-                                    <input type="text" class="form-control" id="Clave" name="Clave" placeholder="Clave" onKeyPress="return tabular(event, this)" autofocus >
-                                </div-->
-                                <label for="Nombre" class="col-xs-1 control-label">Nombre*</label>
-                                <div class="col-xs-3">
-                                    <input type="text" class="form-control" id="Nombre" name="Nombre" maxlength="60" placeholder="Nombre" onKeyPress="return tabular(event, this)" />
-                                </div>
-                                <label for="Telefono" class="col-xs-1 control-label">Teléfono* </label>
-                                <div class="col-xs-2">
-                                    <input name="Telefono" type="text" class="form-control" id="Telefono" placeholder="Telefono" onKeyPress="LP_data();
-                                            anade(this);
-                                            return isNumberKey(event, this);" maxlength="14" /><h6>(XXX) XXX-XXXX</h6></div>
+                <div class="panel-body sialss-insumo">
+                    <form role="form" name="formulario1" id="formulario1" method="post" action="Proveedores">
+                        <%-- Mismo diseño que el alta de insumo (sialss-insumo__*); nombres de campos sin cambio. --%>
+                        <div class="sialss-insumo__rejilla">
+                            <div class="sialss-insumo__campo sialss-insumo__campo--doble">
+                                <label for="Nombre">Nombre *</label>
+                                <input type="text" class="form-control" id="Nombre" name="Nombre" maxlength="60" onKeyPress="return tabular(event, this)" required />
                             </div>
-
-                        </div>
-                        <div class="form-group">
-                            <div class="form-group">
-                                <label for="Direccion" class="col-xs-1 control-label">Dirección</label>
-                                <div class="col-xs-3">
-                                    <input type="text" class="form-control" id="Direccion" maxlength="50" name="Direccion" placeholder="Direccion" onKeyPress="return tabular(event, this)" />
-                                </div>
-                                <label for="Colonia" class="col-xs-1 control-label">Colonia</label>
-                                <div class="col-xs-2">
-                                    <input type="text" class="form-control" id="Colonia" name="Colonia" maxlength="40" placeholder="Colonia" onKeyPress="return tabular(event, this)" />
-                                </div>
-                                <label for="CP" class="col-xs-2 control-label">C.P.</label>
-                                <div class="col-xs-2">
-                                    <input type="text" class="form-control" id="CP" name="CP" placeholder="CP" maxlength="5" onKeyPress="return isNumberKey(event, this);" />
-                                </div>
+                            <div class="sialss-insumo__campo">
+                                <label for="RFC">RFC</label>
+                                <input type="text" class="form-control" id="RFC" name="RFC" maxlength="15" onKeyPress="return tabular(event, this)" />
                             </div>
-
-                        </div>
-                        <div class="form-group">
-                            <div class="form-group">
-                                <label for="RFC" class="col-xs-1 control-label">RFC</label>
-                                <div class="col-xs-3">
-                                    <input type="text" class="form-control" id="RFC" name="RFC" maxlength="15" placeholder="RFC" onKeyPress="return tabular(event, this)" />
-                                </div>      
-                                <label for="FAX" class="col-xs-1 control-label">FAX</label>
-                                <div class="col-xs-3">
-                                    <input type="text" class="form-control" id="FAX" name="FAX" placeholder="FAX" maxlength="14" onKeyPress="LP_data();
-                                            anade(this);
-                                            return isNumberKey(event, this);" />
-                                </div>
-                                <label for="Mail" class="col-xs-1 control-label">Mail</label>
-                                <div class="col-xs-2">
-                                    <input type="text" class="form-control" id="Mail" name="Mail" placeholder="Mail" maxlength="60" onKeyPress="return tabular(event, this)" />
-                                </div>
+                            <div class="sialss-insumo__campo">
+                                <label for="Telefono">Teléfono *</label>
+                                <input name="Telefono" type="text" class="form-control" id="Telefono" placeholder="(XXX) XXX-XXXX" inputmode="tel" onKeyPress="LP_data();
+                                        anade(this);
+                                        return isNumberKey(event, this);" maxlength="14" required />
+                            </div>
+                            <div class="sialss-insumo__campo sialss-insumo__campo--doble">
+                                <label for="Direccion">Dirección</label>
+                                <input type="text" class="form-control" id="Direccion" maxlength="50" name="Direccion" onKeyPress="return tabular(event, this)" />
+                            </div>
+                            <div class="sialss-insumo__campo">
+                                <label for="Colonia">Colonia</label>
+                                <input type="text" class="form-control" id="Colonia" name="Colonia" maxlength="40" onKeyPress="return tabular(event, this)" />
+                            </div>
+                            <div class="sialss-insumo__campo">
+                                <label for="CP">C.P.</label>
+                                <input type="text" class="form-control" id="CP" name="CP" maxlength="5" inputmode="numeric" onKeyPress="return isNumberKey(event, this);" />
+                            </div>
+                            <div class="sialss-insumo__campo sialss-insumo__campo--doble">
+                                <label for="Mail">Correo electrónico</label>
+                                <input type="email" class="form-control" id="Mail" name="Mail" maxlength="60" onKeyPress="return tabular(event, this)" />
+                            </div>
+                            <div class="sialss-insumo__campo">
+                                <label for="FAX">Fax</label>
+                                <input type="text" class="form-control" id="FAX" name="FAX" placeholder="(XXX) XXX-XXXX" maxlength="14" onKeyPress="LP_data();
+                                        anade(this);
+                                        return isNumberKey(event, this);" />
                             </div>
                         </div>
-                        <button class="btn btn-block btn-success" type="submit" name="accion" value="guardar" onclick="return valida_alta();"> Guardar</button> 
-
+                        <div class="sialss-insumo__botones">
+                            <button class="btn btn-success" type="submit" name="accion" value="guardar" onclick="return valida_alta();">Guardar proveedor</button>
+                        </div>
                     </form>
-                    <div>
-                        <h6>Los campos marcados con * son obligatorios</h6>
-                    </div>
+                    <p class="sialss-insumo__nota">Los campos marcados con * son obligatorios.</p>
                 </div>
                 <% } %>
                 <div class="panel-footer">

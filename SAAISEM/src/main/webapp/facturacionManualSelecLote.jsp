@@ -59,6 +59,15 @@
         Proyecto = "";
     }
     claveUnidad = ClaCli.split("-")[0].trim();
+    // Tipo de remisión del parámetro del usuario (Normal, Caducados, Próximos, Destrucción).
+    mx.medalfa.sialss.facturacion.ReglaRemision.Tipo tipoRemisionUsuario = mx.medalfa.sialss.facturacion.ReglaRemision.Tipo.NORMAL;
+    try {
+        con.conectar();
+        tipoRemisionUsuario = mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.getConn(), usua);
+        con.cierraConexion();
+    } catch (Exception e) {
+        try { con.cierraConexion(); } catch (Exception ignorada) { }
+    }
 %>
 <html>
     <head>
@@ -78,6 +87,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <h2>Facturación Manual</h2>
+                    <%@include file="jspf/tipoRemision.jspf" %>
                 </div>
             </div>
             <hr/>
@@ -195,18 +205,20 @@
                             Ubicaciones = rsetR2.getString(2);
                            // int idParametro = rsetR2.getInt(3);
                         }
+                        // La caducidad y la ubicación de destrucción las pone el tipo de remisión (ReglaRemision).
+                        Ubicaciones = mx.medalfa.sialss.facturacion.ReglaRemision.ubicacion(Ubicaciones, tipoRemisionUsuario);
 
                         System.out.println("parametr: "+ id);
                         String fecCadControlado = "0";
                         String queryIsControlado = "Select * from tb_controlados where F_ClaPro = '" + ClaPro + "'";
                         rsetR2 = con.consulta(queryIsControlado);
-                        String caducidad = " AND F_FecCad >= curdate()";
+                        String caducidad = "";
                         boolean isControlado = rsetR2.next();
                         
                         if (isControlado) {
                             System.out.println("es controlado");
                             fecCadControlado = "CASE WHEN con.F_ClaPro IS NOT NULL AND l.F_FecCad <= curdate() THEN 2 WHEN con.F_ClaPro IS NOT NULL AND l.F_FecCad <= curdate() THEN 1 ELSE 0 END";
-                            caducidad = " AND F_FecCad >= curdate()";
+                            caducidad = "";
                         }
 
                         Ubicaciones = Ubicaciones;
@@ -216,7 +228,7 @@
                         }else
                         if (id.equals("14") || id.equals("40") || id.equals("41")) {
                             System.out.println("aqui estoy CADUCO");
-                            caducidad = " AND F_FecCad < curdate()";
+                            caducidad = "";
                             //  rset = con.consulta("SELECT l.F_ClaPro, l.F_ClaLot, DATE_FORMAT(l.F_FecCad, '%d/%m/%Y'), l.F_Ubica, l.F_ExiLot, l.F_IdLote, l.F_FolLot, m.F_DesMar, o.F_DesOri, p.F_DesProy FROM tb_lote l INNER JOIN tb_marca m ON l.F_ClaMar = m.F_ClaMar INNER JOIN tb_medica me ON me.F_ClaPro = l.F_ClaPro INNER JOIN tb_proyectos p ON l.F_Proyecto = p.F_Id INNER JOIN tb_origen o ON l.F_Origen = o.F_ClaOri " + Ubicaciones + " and l.F_ClaPro = '" + ClaPro + "' AND F_ExiLot != 0 AND l.F_Proyecto = '" + Proyecto + "' AND F_FecCad < curdate()  ORDER BY l.F_Origen, F_FecCad ASC;");
                             rset = con.consulta("SELECT l.F_ClaPro, l.F_ClaLot, DATE_FORMAT(l.F_FecCad, '%d/%m/%Y'), l.F_Ubica, l.F_ExiLot, l.F_IdLote, l.F_FolLot, m.F_DesMar, o.F_DesOri, p.F_DesProy, " + fecCadControlado + " as cadControlado FROM tb_lote l INNER JOIN tb_marca m ON l.F_ClaMar = m.F_ClaMar INNER JOIN tb_medica me ON me.F_ClaPro = l.F_ClaPro INNER JOIN tb_proyectos p ON l.F_Proyecto = p.F_Id INNER JOIN tb_origen o ON l.F_Origen = o.F_ClaOri LEFT JOIN tb_controlados con on l.F_ClaPro = con.F_ClaPro " + Ubicaciones + " AND l.F_ClaPro = '" + ClaPro + "' AND F_ExiLot != 0 AND l.F_Proyecto = '"+Proyecto+"' " + caducidad + " ORDER BY l.F_Origen, F_FecCad ASC;");
 

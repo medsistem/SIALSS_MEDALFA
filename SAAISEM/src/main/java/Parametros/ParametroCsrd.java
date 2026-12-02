@@ -62,69 +62,65 @@ public class ParametroCsrd extends HttpServlet {
 //
 //            }
 
-            if (request.getParameter("accion").equals("ActualizarU")) {
-                int Contar = 0;
-                String Datos = "";
-                int radio = Integer.parseInt(request.getParameter("SltParametro"));
-                int Proyecto = Integer.parseInt(request.getParameter("SltProyecto"));
-                if (Proyecto > 0) {
-                    ResultSet Consulta = con.consulta("SELECT COUNT(*) FROM tb_parametrousuario WHERE F_Usuario='" + sesion.getAttribute("nombre") + "';");
-                    if (Consulta.next()) {
-                        Contar = Consulta.getInt(1);
+            if ("ActualizarU".equals(request.getParameter("accion"))) {
+                // Ubicación (tb_ubicafact), proyecto y tipo de remisión del usuario. Parámetro y proyecto son obligatorios.
+                String usuario = (String) sesion.getAttribute("nombre");
+                int radio = entero(request.getParameter("SltParametro"));
+                int Proyecto = entero(request.getParameter("SltProyecto"));
+                mx.medalfa.sialss.facturacion.ReglaRemision.Tipo tipoRemision =
+                        mx.medalfa.sialss.facturacion.ReglaRemision.Tipo.de(request.getParameter("SltTipoRemision"));
+                java.sql.Connection c = con.getConn();
+                boolean existe = false;
+                try (java.sql.PreparedStatement ps = c.prepareStatement("SELECT 1 FROM tb_parametrousuario WHERE F_Usuario = ? LIMIT 1")) {
+                    ps.setString(1, usuario);
+                    try (ResultSet rs = ps.executeQuery()) {
+                        existe = rs.next();
                     }
-                    if (Contar > 0) {
-                        ResultSet Conp = con.consulta("Select * from tb_ubicafact where F_idUbicaFac = '"+radio+"'");
-                        
-                        if (Conp.next()) {
-                            Datos = Conp.getString(2);
-                            
-                            con.insertar("UPDATE tb_parametrousuario SET F_Id='" + radio + "', F_Parametro='" + Datos + "', F_Usuario='" + sesion.getAttribute("nombre") + "', F_Proyecto='" + Proyecto + "', F_Date=NOW() WHERE F_Usuario='" + sesion.getAttribute("nombre") + "';");
-                        } 
-//                        else if (radio == 2) {
-//                            Datos = "MODULA2,A0S,APE,DENTAL";
-//                            con.insertar("UPDATE tb_parametrousuario SET F_Id='" + radio + "', F_Parametro='" + Datos + "', F_Usuario='" + sesion.getAttribute("nombre") + "', F_Proyecto='" + Proyecto + "', F_Date=NOW() WHERE F_Usuario='" + sesion.getAttribute("nombre") + "';");
-//                        } else if (radio == 3) {
-//                            Datos = "AF,A0S,APE,DENTAL";
-//                            con.insertar("UPDATE tb_parametrousuario SET F_Id='" + radio + "', F_Parametro='" + Datos + "', F_Usuario='" + sesion.getAttribute("nombre") + "', F_Proyecto='" + Proyecto + "', F_Date=NOW() WHERE F_Usuario='" + sesion.getAttribute("nombre") + "';");
-//                        } else if (radio == 4) {
-//                            Datos = "TODAS LAS UBICACIONES";
-//                            con.insertar("UPDATE tb_parametrousuario SET F_Id='" + radio + "', F_Parametro='" + Datos + "', F_Usuario='" + sesion.getAttribute("nombre") + "', F_Proyecto='" + Proyecto + "', F_Date=NOW() WHERE F_Usuario='" + sesion.getAttribute("nombre") + "';");
-//                        }else if (radio == 5)  {
-//                            Datos = "AF2";
-//                            con.insertar("UPDATE tb_parametrousuario SET F_Id='" + radio + "', F_Parametro='" + Datos + "', F_Usuario='" + sesion.getAttribute("nombre") + "', F_Proyecto='" + Proyecto + "', F_Date=NOW() WHERE F_Usuario='" + sesion.getAttribute("nombre") + "';");                      
-//                        }else if (radio == 6)  {
-//                            Datos = "AF3";
-//                            con.insertar("UPDATE tb_parametrousuario SET F_Id='" + radio + "', F_Parametro='" + Datos + "', F_Usuario='" + sesion.getAttribute("nombre") + "', F_Proyecto='" + Proyecto + "', F_Date=NOW() WHERE F_Usuario='" + sesion.getAttribute("nombre") + "';");
-//                        }
-                        System.out.println("m: " + Datos);
-                        Datos = "";
-                    } else {
-                        ResultSet Conp = con.consulta("Select * from tb_ubicafact where F_idUbicaFac = '"+radio+"'");
-                        
-                        if (Conp.next()) {
-                            Datos = Conp.getString(2);
-                           con.insertar("INSERT INTO tb_parametrousuario VALUES( '" + radio + "', '" + Datos + "', '" + sesion.getAttribute("nombre") + "','" + Proyecto + "', NOW());");
-                     } 
-//                        if (radio == 1) {
-//                            Datos = "MODULA,A0S,APE,DENTAL";
-//                        } else if (radio == 2) {
-//                            Datos = "MODULA2,A0S,APE,DENTAL";
-//                        } else if (radio == 3) {
-//                            Datos = "AF,A0S,APE,DENTAL";
-//                        } else if (radio == 4){
-//                            Datos = "TODAS LAS UBICACIONES";
-//                        } else if (radio == 5){
-//                            Datos = "AF2";
-//                        } else if (radio == 6){
-//                            Datos = "AF3";
-//                        }
-                         }
+                }
+                // Parámetro y proyecto son obligatorios: "-- Seleccione --" (0) o un id que no exista se rechazan.
+                boolean proyectoValido = false;
+                if (Proyecto > 0) {
+                    try (java.sql.PreparedStatement ps = c.prepareStatement("SELECT 1 FROM tb_proyectos WHERE F_Id = ?")) {
+                        ps.setInt(1, Proyecto);
+                        try (ResultSet rs = ps.executeQuery()) {
+                            proyectoValido = rs.next();
+                        }
+                    }
+                }
+                String Datos = null;
+                try (java.sql.PreparedStatement ps = c.prepareStatement("SELECT F_UbicaFact FROM tb_ubicafact WHERE F_idUbicaFac = ?")) {
+                    ps.setInt(1, radio);
+                    try (ResultSet rs = ps.executeQuery()) {
+                        if (rs.next()) {
+                            Datos = rs.getString(1);
+                        }
+                    }
+                }
+                if (Datos == null) {
+                    out.println("<script>alert('Seleccione el nuevo parámetro (ubicación de facturación).')</script>");
+                } else if (!proyectoValido) {
+                    out.println("<script>alert('Seleccione el nuevo proyecto.')</script>");
+                } else {
+                    String sql = existe
+                            ? "UPDATE tb_parametrousuario SET F_Id = ?, F_Parametro = ?, F_Proyecto = ?, F_TipoRemision = ?, F_Date = NOW() WHERE F_Usuario = ?"
+                            : "INSERT INTO tb_parametrousuario (F_Id, F_Parametro, F_Proyecto, F_TipoRemision, F_Usuario, F_Date) VALUES (?, ?, ?, ?, ?, NOW())";
+                    try (java.sql.PreparedStatement ps = c.prepareStatement(sql)) {
+                        ps.setInt(1, radio);
+                        ps.setString(2, Datos);
+                        ps.setInt(3, Proyecto);
+                        ps.setString(4, tipoRemision.name());
+                        ps.setString(5, usuario);
+                        ps.executeUpdate();
+                    } catch (java.sql.SQLException e) {
+                        java.util.logging.Logger.getLogger(ParametroCsrd.class.getName()).log(java.util.logging.Level.SEVERE, "Parámetro de facturación", e);
+                        out.println("<script>alert('No se pudo guardar el parámetro. ¿Ya se aplicó despliegue/tipo_remision.sql?'); window.location='ParametrofacturaU.jsp';</script>");
+                        con.cierraConexion();
+                        return;
+                    }
                     sesion.setAttribute("F_IndGlobal", null);
                     // Las consultas toman este proyecto como el del usuario (mx.medalfa.sialss.config.ProyectoUsuario).
                     mx.medalfa.sialss.config.ProyectoUsuario.guardar(sesion, Proyecto);
-                    out.println("<script>alert('Datos Actualizados')</script>");
-                } else {
-                    out.println("<script>alert('Seleccione Proyecto')</script>");
+                    out.println("<script>alert('Datos actualizados. Tipo de remisión: " + tipoRemision.nombre + "')</script>");
                 }
                 out.println("<script>window.location='ParametrofacturaU.jsp'</script>");
 
@@ -137,6 +133,14 @@ public class ParametroCsrd extends HttpServlet {
             System.out.println(e.getMessage());
         }
 
+    }
+
+    private static int entero(String valor) {
+        try {
+            return valor == null ? 0 : Integer.parseInt(valor.trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

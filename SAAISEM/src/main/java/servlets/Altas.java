@@ -139,6 +139,13 @@ public class Altas extends HttpServlet {
                 }
             }
             if (request.getParameter("accion").equals("capturar")) {
+                // OC, remisión y proveedor: si la remisión ya se ingresó o el proveedor no es el de la OC, pide la
+                // autorización con PIN (ValidaRemisionServlet) antes de capturar.
+                String bloqueoRemision = mx.medalfa.sialss.inventario.ValidacionRemision.bloqueo(request);
+                if (bloqueoRemision != null) {
+                    out.println("<script>alert('" + bloqueoRemision.replace("'", "\\'") + "'); history.back();</script>");
+                    return;
+                }
                 ban1 = 1;
                 String cla_pro = request.getParameter("clave1");
                 String Tipo = "", FechaC = "", FechaF = "", CostoCap = "", PzsxCC = "", claveLarga = "";
@@ -243,8 +250,22 @@ public class Altas extends HttpServlet {
 
 //                  con.insertar("insert into tb_compratemp values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + tarimas + "','" + cajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzsxCC + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "', '" + request.getParameter("F_Proyectos") + "', curtime()) ");
                     int estatusLote = mx.medalfa.sialss.inventario.EstatusLote.elegidoODefecto(request.getParameter("F_IdEstatus"), mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO);
+                    // Volumetría opcional (jspf/volumetriaCaptura.jspf); un dato inválido detiene el guardado con aviso.
+                    Integer idVolumetria = null;
+                    try {
+                        com.medalfa.saa.model.Volumetria volumetria = mx.medalfa.sialss.inventario.VolumetriaCaptura.leer(request);
+                        if (volumetria != null) {
+                            idVolumetria = mx.medalfa.sialss.inventario.VolumetriaCaptura.guardar(con.getConn(), volumetria,
+                                    mx.medalfa.sialss.inventario.VolumetriaCaptura.entero(request.getParameter("F_Proyectos")),
+                                    mx.medalfa.sialss.inventario.VolumetriaCaptura.entero(request.getParameter("provee")),
+                                    cla_pro.toUpperCase(), lot_pro);
+                        }
+                    } catch (IllegalArgumentException eVol) {
+                        out.println("<script>alert('" + eVol.getMessage().replace("'", "\\'") + "'); history.back();</script>");
+                        return;
+                    }
                     System.out.println("si estor aqui por clave");
-                    con.insertar("insert into tb_compratemp (F_IdCom,F_FecApl,F_ClaPro,F_Lote,F_FecCad,F_FecFab,F_Marca,F_Provee,F_Cb,F_Tarimas,F_Cajas,F_Pz,F_TarimasI,F_CajasI,F_Resto,F_PzaCaja,F_Costo,F_ImpTo,F_ComTot,F_Obser,F_FolRemi,F_OrdCom,F_ClaOrg,F_User,F_Estado,F_Origen,F_Proyectos,F_Hora,F_FactorEmpaque,F_OrdenSuministro,F_IdVolumetria,F_TipoInsumo,F_CartaCanje,F_FuenteFinanza,F_MarcaComercial,F_unidadFonsabi,F_IdEstatus) values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzsxCC + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "','" + request.getParameter("F_Proyectos") + "',curtime(), '" + factorEmpaque + "', '" + ordenSuministro + "' ,null,'','','','" + nombrecomercial + "', '" + unidadFonsabi + "', " + estatusLote + "); ");
+                    con.insertar("insert into tb_compratemp (F_IdCom,F_FecApl,F_ClaPro,F_Lote,F_FecCad,F_FecFab,F_Marca,F_Provee,F_Cb,F_Tarimas,F_Cajas,F_Pz,F_TarimasI,F_CajasI,F_Resto,F_PzaCaja,F_Costo,F_ImpTo,F_ComTot,F_Obser,F_FolRemi,F_OrdCom,F_ClaOrg,F_User,F_Estado,F_Origen,F_Proyectos,F_Hora,F_FactorEmpaque,F_OrdenSuministro,F_IdVolumetria,F_TipoInsumo,F_CartaCanje,F_FuenteFinanza,F_MarcaComercial,F_unidadFonsabi,F_IdEstatus) values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzsxCC + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "','" + request.getParameter("F_Proyectos") + "',curtime(), '" + factorEmpaque + "', '" + ordenSuministro + "' ," + idVolumetria + ",'','','','" + nombrecomercial + "', '" + unidadFonsabi + "', " + estatusLote + "); ");
                     con.insertar("insert into tb_compraregistro values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "','" + request.getParameter("F_Proyectos") + "', '') ");
 
                     // Piezas por caja: ya se guardan en tb_compratemp.F_PzaCaja (tb_pzcaja se eliminó).
@@ -256,6 +277,13 @@ public class Altas extends HttpServlet {
                 }
             }
             if (request.getParameter("accion").equals("capturarcb")) {
+                // OC, remisión y proveedor: si la remisión ya se ingresó o el proveedor no es el de la OC, pide la
+                // autorización con PIN (ValidaRemisionServlet) antes de capturar.
+                String bloqueoRemision = mx.medalfa.sialss.inventario.ValidacionRemision.bloqueo(request);
+                if (bloqueoRemision != null) {
+                    out.println("<script>alert('" + bloqueoRemision.replace("'", "\\'") + "'); history.back();</script>");
+                    return;
+                }
                 ban1 = 1;
                 String cla_pro = request.getParameter("clave1");
                 String Tipo = "", FechaC = "", FechaF = "", PzsxCC = "";
@@ -333,8 +361,22 @@ public class Altas extends HttpServlet {
 //                  con.insertar("insert into tb_compratemp values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "', curtime()) ");
 //                  con.insertar("insert into tb_compratemp values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + Tarimas + "','" + Cajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzsxCC + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "', '" + request.getParameter("F_Proyectos") + "','','','', curtime(), "+factorEmpaque+") ");
                     int estatusLote = mx.medalfa.sialss.inventario.EstatusLote.elegidoODefecto(request.getParameter("F_IdEstatus"), mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO);
+                    // Volumetría opcional (jspf/volumetriaCaptura.jspf); un dato inválido detiene el guardado con aviso.
+                    Integer idVolumetria = null;
+                    try {
+                        com.medalfa.saa.model.Volumetria volumetria = mx.medalfa.sialss.inventario.VolumetriaCaptura.leer(request);
+                        if (volumetria != null) {
+                            idVolumetria = mx.medalfa.sialss.inventario.VolumetriaCaptura.guardar(con.getConn(), volumetria,
+                                    mx.medalfa.sialss.inventario.VolumetriaCaptura.entero(request.getParameter("F_Proyectos")),
+                                    mx.medalfa.sialss.inventario.VolumetriaCaptura.entero(request.getParameter("provee")),
+                                    cla_pro.toUpperCase(), lot_pro);
+                        }
+                    } catch (IllegalArgumentException eVol) {
+                        out.println("<script>alert('" + eVol.getMessage().replace("'", "\\'") + "'); history.back();</script>");
+                        return;
+                    }
                     System.out.println("si estor aqui");
-                    con.insertar("insert into tb_compratemp (F_IdCom,F_FecApl,F_ClaPro,F_Lote,F_FecCad,F_FecFab,F_Marca,F_Provee,F_Cb,F_Tarimas,F_Cajas,F_Pz,F_TarimasI,F_CajasI,F_Resto,F_PzaCaja,F_Costo,F_ImpTo,F_ComTot,F_Obser,F_FolRemi,F_OrdCom,F_ClaOrg,F_User,F_Estado,F_Origen,F_Proyectos,F_Hora,F_FactorEmpaque,F_OrdenSuministro,F_IdVolumetria,F_TipoInsumo,F_CartaCanje,F_IdEstatus) values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzsxCC + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "','" + request.getParameter("F_Proyectos") + "',curtime(), '" + factorEmpaque + "', '" + ordenSuministro + "', null,'',''" + ", " + estatusLote + ") ");
+                    con.insertar("insert into tb_compratemp (F_IdCom,F_FecApl,F_ClaPro,F_Lote,F_FecCad,F_FecFab,F_Marca,F_Provee,F_Cb,F_Tarimas,F_Cajas,F_Pz,F_TarimasI,F_CajasI,F_Resto,F_PzaCaja,F_Costo,F_ImpTo,F_ComTot,F_Obser,F_FolRemi,F_OrdCom,F_ClaOrg,F_User,F_Estado,F_Origen,F_Proyectos,F_Hora,F_FactorEmpaque,F_OrdenSuministro,F_IdVolumetria,F_TipoInsumo,F_CartaCanje,F_IdEstatus) values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzsxCC + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "','" + request.getParameter("F_Proyectos") + "',curtime(), '" + factorEmpaque + "', '" + ordenSuministro + "', " + idVolumetria + ",'',''" + ", " + estatusLote + ") ");
                     con.insertar("insert into tb_compraregistro values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "') ");
                     // Piezas por caja: ya se guardan en tb_compratemp.F_PzaCaja (tb_pzcaja se eliminó).
 //                     con.insertar("insert into tb_cb values(0,'" + request.getParameter("cb") + "','" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "', '" + request.getParameter("Marca") + ","+factorEmpaque+"')");

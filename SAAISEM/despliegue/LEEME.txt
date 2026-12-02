@@ -21,3 +21,6 @@ Instalar
 Si falla
   logs\catalina.<fecha>.log: busque "Configuración leída de" (ruta del .env que se usó) o
   "Falta BD_..." (dato faltante en el .env).
+- documento_ingreso.sql (reversa: documento_ingreso_reversa.sql): tipos REMISION y FACTURA en tb_carta_proveedor; Ingresar OC de la Entrada automática exige el PDF de la remisión o factura de cada remisión. Requiere cartas_proveedor.sql. PDF en CARTAS_DIR/remisiones y CARTAS_DIR/facturas.
+- tipo_remision.sql (reversa: tipo_remision_reversa.sql): tb_parametrousuario.F_TipoRemision (NORMAL por defecto, CADUCADOS, PROXIMOS, DESTRUCCION) y estatus de ubicación DESTRUCCION en tb_ubicasts. La facturación automática y la manual solo remisionan los lotes que cumplen el tipo del parámetro del usuario (ReglaRemision). Marque las ubicaciones de destrucción con ese estatus.
+- citas_entrega.sql (reversa: citas_entrega_reversa.sql; requiere permiso CREATE, correr con un usuario administrador): tablas tb_cita_entrega, tb_cita_vehiculo (vehículos y minutos de descarga, editables) y tb_cita_inhabil, y la opción ENTRADA › Agenda de Citas de Proveedores (CitasEntrega.jsp, perfiles 100, 1, 2, 3, 5 y 6). Reglas en mx.medalfa.sialss.citas.ReglasCita.

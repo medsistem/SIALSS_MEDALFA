@@ -5,9 +5,9 @@ $(function () {
     {
         var fileName = $("#fileName").val();
 
-        if (fileName.length < 4)
+        if (fileName.trim().length < 3)
         {
-            swal("Atención", "Favor de ingresar un nombre válido (longitud mínima de 4)", "warning");
+            swal("Atención", "Escriba al menos 3 letras del nombre del documento.", "warning");
 
         } else
         {
@@ -18,6 +18,42 @@ $(function () {
     });
 
 
+
+    // Autocompletar: al escribir 3 letras o más sugiere nombres de documentos (misma búsqueda del servidor, sin
+    // ventana de carga); al elegir uno lo busca. Enter busca lo escrito.
+    if ($.fn.autocomplete) {
+        $("#fileName").autocomplete({
+            minLength: 3,
+            delay: 350,
+            source: function (req, responder) {
+                $.ajax({
+                    url: context + "/fileSearch",
+                    data: JSON.stringify({fileName: req.term, action: "searchFile", type: localStorage.getItem("tipo")}),
+                    type: 'POST',
+                    dataType: 'json',
+                    success: function (data) {
+                        if (!Array.isArray(data)) { responder([]); return; }
+                        var vistos = {};
+                        responder(data.filter(function (n) { if (vistos[n]) { return false; } vistos[n] = true; return true; })
+                                .slice(0, 20).map(function (n) { return {label: n, value: n.replace(/\.pdf$/i, '')}; }));
+                    },
+                    error: function () { responder([]); }
+                });
+            },
+            select: function (ev, ui) {
+                $("#fileName").val(ui.item.value);
+                searchFiles(ui.item.value);
+                return false;
+            }
+        });
+    }
+    $("#fileName").on("keydown", function (ev) {
+        if (ev.key === "Enter") {
+            ev.preventDefault();
+            if ($.fn.autocomplete) { $("#fileName").autocomplete("close"); }
+            $("#searchFile").click();
+        }
+    });
 
     $("#downloadKardexByFecha").click(function () {
         var fecha = $("#fechaBusquedaInput").val();

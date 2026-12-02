@@ -1,0 +1,73 @@
+<%-- Cartas del proveedor (opcionales): carta de vicios ocultos y carta canje, con su PDF escaneado. Ligadas al ingreso por
+     OC + remisión + proveedor (la canje también por clave y lote). Servlet /CartasProveedor; js/sialss-cartas-proveedor.js.
+     Va dentro del <form> de la entrada, pero sus campos no tienen "name": no se mandan con la captura del insumo.
+     La página define antes, como atributos del request, los id de sus campos:
+       cartasIdOrden, cartasIdRemision, cartasIdProveedor, cartasIdClave, cartasIdLote (y opcional cartasIdCaducidad). --%>
+<%@ page pageEncoding="UTF-8" %>
+<div class="sialss-cartas" id="cartasProveedor"
+     data-orden="<%=request.getAttribute("cartasIdOrden")%>" data-remision="<%=request.getAttribute("cartasIdRemision")%>"
+     data-proveedor="<%=request.getAttribute("cartasIdProveedor")%>" data-clave="<%=request.getAttribute("cartasIdClave")%>"
+     data-lote="<%=request.getAttribute("cartasIdLote")%>" data-caducidad="<%=request.getAttribute("cartasIdCaducidad") == null ? "" : request.getAttribute("cartasIdCaducidad")%>">
+    <p class="sialss-cartas__ayuda">Registre aquí las cartas que entregue el proveedor con esta remisión. Son opcionales y puede adjuntar el PDF escaneado (máximo 10 MB).</p>
+    <p class="sialss-cartas__ingreso" id="cartas-ingreso"></p>
+    <div class="sialss-cartas__tarjetas">
+        <section class="sialss-cartas__tarjeta" aria-labelledby="cartas-vo-titulo">
+            <h5 id="cartas-vo-titulo">Carta de vicios ocultos</h5>
+            <p class="sialss-cartas__nota">Garantía del proveedor contra defectos de fabricación o vicios ocultos que no se ven al recibir.</p>
+            <div class="sialss-cartas__rejilla">
+                <label>Folio de la carta<input type="text" class="form-control" id="cvo-folio" maxlength="60"></label>
+                <label>Fecha de emisión<input type="date" class="form-control" id="cvo-emision"></label>
+                <label>Vigente hasta<input type="date" class="form-control" id="cvo-vigencia"></label>
+                <label class="sialss-cartas__ancho">Firma (representante legal)<input type="text" class="form-control" id="cvo-firmante" maxlength="150"></label>
+                <label class="sialss-cartas__ancho">Observaciones<input type="text" class="form-control" id="cvo-observaciones" maxlength="500"></label>
+                <label class="sialss-cartas__ancho">PDF escaneado<input type="file" class="form-control" id="cvo-archivo" accept="application/pdf,.pdf"></label>
+            </div>
+            <button type="button" class="btn btn-success" data-cartas-guardar="VICIOS_OCULTOS">Guardar carta de vicios ocultos</button>
+        </section>
+        <section class="sialss-cartas__tarjeta" aria-labelledby="cartas-cc-titulo">
+            <h5 id="cartas-cc-titulo">Carta canje</h5>
+            <p class="sialss-cartas__nota">Compromiso del proveedor de reponer sin costo las piezas próximas a caducar que no se usen.</p>
+            <div class="sialss-cartas__rejilla">
+                <label>Clave<input type="text" class="form-control" id="ccc-clave" maxlength="30"></label>
+                <label>Lote<input type="text" class="form-control" id="ccc-lote" maxlength="60"></label>
+                <label>Caducidad<input type="date" class="form-control" id="ccc-caducidad"></label>
+                <label>Folio de la carta<input type="text" class="form-control" id="ccc-folio" maxlength="60"></label>
+                <label>Fecha de emisión<input type="date" class="form-control" id="ccc-emision"></label>
+                <label>Plazo de canje (días hábiles)<input type="number" class="form-control" id="ccc-plazo" min="1" max="365" step="1"></label>
+                <label class="sialss-cartas__check"><input type="checkbox" id="ccc-sincosto" checked> El canje no genera costo</label>
+                <label class="sialss-cartas__ancho">Firma (representante legal)<input type="text" class="form-control" id="ccc-firmante" maxlength="150"></label>
+                <label class="sialss-cartas__ancho">Observaciones<input type="text" class="form-control" id="ccc-observaciones" maxlength="500"></label>
+                <label class="sialss-cartas__ancho">PDF escaneado<input type="file" class="form-control" id="ccc-archivo" accept="application/pdf,.pdf"></label>
+            </div>
+            <button type="button" class="btn btn-success" data-cartas-guardar="CANJE">Guardar carta canje</button>
+        </section>
+    </div>
+    <p class="sialss-cartas__estado" id="cartas-estado" role="status" aria-live="polite"></p>
+    <h5>Cartas registradas de esta remisión</h5>
+    <div class="sialss-cartas__desplaza">
+        <table class="table table-bordered table-condensed sialss-cartas__tabla">
+            <thead><tr><th>Tipo</th><th>Folio</th><th>Clave / lote</th><th>Vigencia / plazo</th><th>Firma</th><th>Archivo</th><th>Registró</th><th></th></tr></thead>
+            <tbody id="cartas-lista"><tr><td colspan="8" class="text-muted">Capture la orden de compra, la remisión y el proveedor para ver sus cartas.</td></tr></tbody>
+        </table>
+    </div>
+</div>
+<style>
+    .sialss-cartas__ayuda, .sialss-cartas__nota { color: var(--s-texto-2, #5b6b6a); margin: 0 0 8px; }
+    .sialss-cartas__nota { font-size: 13px; }
+    .sialss-cartas__ingreso { font-weight: 600; color: var(--s-barra, #0b5450); margin: 0 0 10px; }
+    .sialss-cartas__tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .sialss-cartas__tarjeta { background: var(--s-superficie, #fff); border: 1px solid var(--s-borde, #d5e0de); border-radius: 6px; padding: 14px 16px; }
+    .sialss-cartas__tarjeta h5 { margin: 0 0 4px; font-weight: 700; font-size: 15px; color: var(--s-barra, #0b5450); }
+    .sialss-cartas__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 12px; margin: 8px 0 12px; }
+    .sialss-cartas__rejilla label { display: flex; flex-direction: column; gap: 4px; margin: 0; font-weight: 600; font-size: 13px; }
+    .sialss-cartas__ancho { grid-column: 1 / -1; }
+    .sialss-cartas__check { flex-direction: row !important; align-items: center; gap: 8px !important; align-self: end; }
+    .sialss-cartas__check input { width: 18px; height: 18px; margin: 0; }
+    .sialss-cartas__estado { min-height: 22px; margin: 12px 0 6px; font-weight: 600; }
+    .sialss-cartas__estado--ok { color: var(--s-turquesa-osc, #0f7b6c); }
+    .sialss-cartas__estado--error { color: var(--s-error, #a94442); }
+    .sialss-cartas__desplaza { overflow-x: auto; }
+    .sialss-cartas__tabla { background: var(--s-superficie, #fff); margin: 0; }
+</style>
+<script src="<%=request.getContextPath()%>/js/sialss-cartas-proveedor.js?v=2" defer data-ctx="<%=request.getContextPath()%>"
+        data-token="<%=mx.medalfa.sialss.inventario.CartasProveedorServlet.token(request.getSession())%>"></script>

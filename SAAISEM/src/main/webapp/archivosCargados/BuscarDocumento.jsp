@@ -43,20 +43,26 @@
                 </div>
 
                 <div class="panel-body" >
-                    <div class="row">
-                        <div class="col-lg-2 col-md-2 col-sm-2" >
-
+                    <%-- Nombre con autocompletar (jQuery UI): sugiere documentos al escribir 3 letras o más. --%>
+                    <div class="sialss-acuse">
+                        <label for="fileName">Nombre del documento</label>
+                        <div class="sialss-acuse__fila">
+                            <input type="text" class="form-control" id="fileName" autocomplete="off" placeholder="Escriba al menos 3 letras del nombre o folio">
+                            <button type="button" class="btn btn-success" id="searchFile" title="Buscar documentos" aria-label="Buscar documentos">
+                                <span class="glyphicon glyphicon-search"></span> Buscar
+                            </button>
                         </div>
-
-                        <label class="col-lg-1 col-md-2 col-sm-2" style="margin-top: 5px" for="fileName">Nombre:</label>
-                        <div class="col-lg-3 col-md-3 col-sm-3" >
-                            <input type="text" class="form-control" id="fileName">
-                        </div>
-                        <div class="col-lg-1 col-md-1 col-sm-1" >
-                            <button type="button" class="btn btn-block btn-primary" id="searchFile" >
-                                <span class="glyphicon glyphicon-search"></span>
-                            </button> 
-                        </div>
+                    </div>
+                    <style>
+                        .sialss-acuse { max-width: 720px; }
+                        .sialss-acuse label { display: block; font-weight: 600; margin: 0 0 6px; }
+                        .sialss-acuse__fila { display: flex; gap: 10px; }
+                        .sialss-acuse__fila .form-control { flex: 1 1 auto; min-width: 0; }
+                        .sialss-acuse__fila .btn { flex: none; }
+                        .ui-autocomplete { max-height: 320px; overflow-y: auto; overflow-x: hidden; z-index: 1050; font-size: 14px; }
+                        .ui-autocomplete .ui-menu-item-wrapper { padding: 6px 10px; }
+                        @media (max-width: 480px) { .sialss-acuse__fila { flex-wrap: wrap; } .sialss-acuse__fila .btn { flex: 1 1 100%; } }
+                    </style>
 <!--                        <div class="col-lg-1 col-md-1 col-sm-1" >
                             <button type="button" class="btn btn-block btn-success" id="downloadKardexByFecha" ><span class="glyphicon glyphicon-save"></span></button>
                         </div>-->
@@ -97,6 +103,6 @@
             $("#fechaBusquedaInput").datepicker({dateFormat: 'yy-mm-dd'});
             var porFecha = <%=StaticText.KARDEX_POR_FECHA%>;
         </script>
-        <script src="${generalContext}/js/archivosCargados/buscarDocumento.js"></script>
+        <script src="${generalContext}/js/archivosCargados/buscarDocumento.js?v=2"></script>
     </body>
 </html>

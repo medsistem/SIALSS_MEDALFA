@@ -71,9 +71,9 @@
                 </header>
                 <div class="sialss-semaforo__filtros" role="group" aria-label="Filtrar por caducidad">
                     <a class="sialss-chip<%= "0".equals(Kardex) ? " sialss-chip--activo" : "" %>" href="semaforo.jsp">Todos</a>
-                    <label class="sialss-chip sialss-chip--rojo<%= Kardex.equals("4") ? " sialss-chip--activo" : "" %>"><input type="checkbox" name="kardex" id="kardex-caducados" value="4" onchange="this.form.submit();" <%= Kardex.equals("4") ? "checked" : "" %> /> Caducados</label>
-                    <label class="sialss-chip sialss-chip--rojo<%= Kardex.equals("1") ? " sialss-chip--activo" : "" %>"><input type="checkbox" name="kardex" id="kardex-menor6" value="1" onchange="this.form.submit();" <%= Kardex.equals("1") ? "checked" : "" %> /> Menor a 6 meses</label>
-                    <label class="sialss-chip sialss-chip--ambar<%= Kardex.equals("2") ? " sialss-chip--activo" : "" %>"><input type="checkbox" name="kardex" id="kardex-mayor6" value="2" onchange="this.form.submit();" <%= Kardex.equals("2") ? "checked" : "" %> /> Mayor a 6 meses</label>
+                    <label class="sialss-chip sialss-chip--rojo<%= Kardex.equals("4") ? " sialss-chip--activo" : "" %>"><input type="radio" name="kardex" id="kardex-caducados" value="4" onchange="this.form.submit();" <%= Kardex.equals("4") ? "checked" : "" %> /> Caducados</label>
+                    <label class="sialss-chip sialss-chip--rojo<%= Kardex.equals("1") ? " sialss-chip--activo" : "" %>"><input type="radio" name="kardex" id="kardex-menor6" value="1" onchange="this.form.submit();" <%= Kardex.equals("1") ? "checked" : "" %> /> Menor a 6 meses</label>
+                    <label class="sialss-chip sialss-chip--ambar<%= Kardex.equals("2") ? " sialss-chip--activo" : "" %>"><input type="radio" name="kardex" id="kardex-mayor6" value="2" onchange="this.form.submit();" <%= Kardex.equals("2") ? "checked" : "" %> /> Mayor a 6 meses</label>
                 </div>
                 <div class="panel">
 

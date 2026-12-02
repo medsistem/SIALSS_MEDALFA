@@ -66,10 +66,10 @@
             SelectProve(FormBusca);">
         <div class="container">
             <%@include file="jspf/menuPrincipalCompra.jspf" %>
-            <h4>Selecciona Proyecto</h4>
-            <hr/>
-            <br/>
-            <div class="row">
+            <h4>Selecciona el proyecto</h4>
+            <p class="sialss-secundario">Elige el proyecto de la nueva orden de compra.</p>
+            <%-- Cuadrícula de proyectos (antes columnas con <br> entre ellas, que los acomodaban en escalera). --%>
+            <div class="sialss-proyectos-oc">
                 <%                    try {
                         con.conectar();
                         String Class = "", IdOC = "";
@@ -103,14 +103,11 @@
                             }
 
                 %>
-                <div class="col-sm-3">
-                    <a href="capturaMedalfaCosto.jsp?Proyecto=<%=rset.getString(1)%>&DesProyecto=<%=rset.getString(2)%>&Campo=<%=rset.getString(3)%>&NomOC=<%=rset.getString(4)%>&IdOC=<%=rset.getString(5)%>&Ban=<%=Ban%>" class="btn btn-block form-control <%=Class%>">
-                        <%=rset.getString(2)%></a>
-                </div>
-                <br />
-                <%if (Contar > 4) {%>
-                <br />
-                <%
+                <a href="capturaMedalfaCosto.jsp?Proyecto=<%=rset.getString(1)%>&DesProyecto=<%=rset.getString(2)%>&Campo=<%=rset.getString(3)%>&NomOC=<%=rset.getString(4)%>&IdOC=<%=rset.getString(5)%>&Ban=<%=Ban%>" class="sialss-proyecto-oc">
+                    <span class="sialss-proyecto-oc__nombre"><%=rset.getString(2)%></span>
+                    <span class="sialss-proyecto-oc__accion">Crear orden de compra →</span>
+                </a>
+                <%if (Contar > 4) {
                                 Contar = 0;
                             }
                         }

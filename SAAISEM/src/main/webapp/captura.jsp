@@ -110,7 +110,7 @@
                     <h3 class="panel-title">Captura de Insumo</h3>
                 </div>
 
-                <form class="form-horizontal" role="form" name="formulario1" id="formulario1" method="post" action="Altas">
+                <form class="form-horizontal sialss-responsiva" role="form" name="formulario1" id="formulario1" method="post" action="Altas">
 
                     <div class="panel-body">
                         <div class="row">
@@ -182,6 +182,40 @@
                             </div>
                         </div>
 
+                        <%-- Validación de OC, remisión y proveedor (como Validar OC de SIALSS IMSS); PIN de autorizador si
+                             la remisión ya se ingresó o el proveedor no es el de la OC. js/sialss-valida-remision.js --%>
+                        <div class="sialss-vr" id="vr" aria-live="polite">
+                            <p class="sialss-vr__estado" id="vr-estado">Al capturar la remisión, la orden de compra y el proveedor se revisa si ya se ingresaron.</p>
+                            <div class="sialss-vr__pin" id="vr-pin" hidden>
+                                <div class="sialss-vr__campo">
+                                    <label for="vr-autorizador">Autoriza</label>
+                                    <select class="form-control" id="vr-autorizador"><option value="">Cargando…</option></select>
+                                </div>
+                                <div class="sialss-vr__campo">
+                                    <label for="vr-pin-campo">PIN del autorizador</label>
+                                    <input type="password" class="form-control" id="vr-pin-campo" inputmode="numeric" autocomplete="off" maxlength="8">
+                                </div>
+                                <button type="button" class="btn btn-success" id="vr-autorizar">Autorizar</button>
+                            </div>
+                        </div>
+                        <style>
+                            .sialss-vr { margin: 6px 0 4px; padding: 10px 14px; border-radius: 6px; border: 1px solid var(--s-borde, #d5e0de); border-left: 4px solid var(--s-borde, #d5e0de); background: var(--s-superficie, #fff); }
+                            .sialss-vr__estado { margin: 0; font-weight: 600; color: var(--s-texto-2, #5b6b6a); }
+                            .sialss-vr--ok { border-left-color: var(--s-turquesa-osc, #0f7b6c); background: var(--s-activo-fondo, #e8f5ef); }
+                            .sialss-vr--ok .sialss-vr__estado { color: var(--s-turquesa-osc, #0f7b6c); }
+                            .sialss-vr--aviso { border-left-color: var(--s-aviso-borde, #e0a800); background: var(--s-aviso-fondo, #fff8e1); }
+                            .sialss-vr--aviso .sialss-vr__estado { color: var(--s-aviso-texto, #7a5a00); }
+                            .sialss-vr--error { border-left-color: var(--s-error, #a94442); }
+                            .sialss-vr--error .sialss-vr__estado { color: var(--s-error, #a94442); }
+                            .sialss-vr__pin { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin-top: 10px; }
+                            .sialss-vr__campo { display: flex; flex-direction: column; gap: 4px; flex: 1 1 220px; min-width: 0; }
+                            .sialss-vr__campo label { margin: 0; font-weight: 600; }
+                            .sialss-vr__espera { margin: 14px 15px; padding: 14px 16px; border: 1px dashed var(--s-borde, #d5e0de); border-radius: 6px; color: var(--s-texto-2, #5b6b6a); text-align: center; }
+                            .sialss-vr__espera[hidden] { display: none; }
+                            #formulario1 > [hidden] { display: none !important; }
+                            .sialss-vr__pin[hidden] { display: none; }
+                        </style>
+
                         <!-- En duda -->
                         <!--button class="btn btn-block btn-info">Guardar</button-->
                         <!-- En duda -->
@@ -242,7 +276,15 @@
                         </div>
                     </div>     
                     <div class="panel-body">
-                        <br/>
+                        <%-- Pestañas como en la Entrada automática: Datos del insumo, Cantidades y Volumetría (opcional). --%>
+                        <ul class="nav nav-tabs" role="tablist" data-requiere-clave="clave1" data-bloquear="#datosManual,#cantidadesManual">
+                            <li class="active"><a data-toggle="tab" href="#datosManual" style="color: black">Datos del Insumo</a></li>
+                            <li><a data-toggle="tab" href="#cantidadesManual" style="color: black">Cantidades</a></li>
+                            <li><a data-toggle="tab" href="#volumetriaManual" style="color: black">Volumetría <small>(opcional)</small></a></li>
+                            <li><a data-toggle="tab" href="#cartasManual" style="color: black">Cartas del proveedor <small>(opcional)</small></a></li>
+                        </ul>
+                        <div class="tab-content" style="background-color: #f5f5f5; padding: 16px 16px 4px; border-radius: 0 0 6px 6px;">
+                        <div id="datosManual" class="tab-pane fade in active">
                         <div class="row">                           
                             <div class="col-md-6">
                                 <strong>Marca</strong>
@@ -391,6 +433,14 @@
                             }
                         %>
                     </div>
+                        <ul class="nav nav-tabs" role="tablist" data-requiere-clave="clave1" data-bloquear="#datosManual,#cantidadesManual">
+                            <li class="active"><a data-toggle="tab" href="#datosManual" style="color: black">Datos del Insumo</a></li>
+                            <li><a data-toggle="tab" href="#cantidadesManual" style="color: black">Cantidades</a></li>
+                            <li><a data-toggle="tab" href="#volumetriaManual" style="color: black">Volumetría <small>(opcional)</small></a></li>
+                            <li><a data-toggle="tab" href="#cartasManual" style="color: black">Cartas del proveedor <small>(opcional)</small></a></li>
+                        </ul>
+                        <div class="tab-content" style="background-color: #f5f5f5; padding: 16px 16px 4px; border-radius: 0 0 6px 6px;">
+                        <div id="datosManual" class="tab-pane fade in active">
                     <br/>
                     <div class="row">
                         <label for="clave1" class="col-sm-1 control-label">Clave</label>
@@ -655,7 +705,18 @@
                         </div>    
                     </div>  
 
-                    <hr/>
+
+                    <div class="row">
+                        <label for="F_IdEstatus" class="col-sm-2 control-label">Estado del lote</label>
+                        <div class="col-sm-3">
+                            <select class="form-control" name="F_IdEstatus" id="F_IdEstatus" title="Por defecto VIGENTE; cámbielo solo si el lote llega en otro estado">
+                                <%=mx.medalfa.sialss.inventario.EstatusLote.opciones(mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO, null)%>
+                            </select>
+                        </div>
+                    </div>
+                    <br/>
+                        </div>
+                        <div id="cantidadesManual" class="tab-pane fade">
                     <h5><strong>Tarimas Completas</strong></h5>
                     <div class="row form-inline" style="text-align: right;">
                         <div class="col-md-4">
@@ -810,15 +871,18 @@
                     </div>
                     <br/>
 
-                    <div class="row">
-                        <label for="F_IdEstatus" class="col-sm-2 control-label">Estado del lote</label>
-                        <div class="col-sm-3">
-                            <select class="form-control" name="F_IdEstatus" id="F_IdEstatus" title="Por defecto VIGENTE; cámbielo solo si el lote llega en otro estado">
-                                <%=mx.medalfa.sialss.inventario.EstatusLote.opciones(mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO, null)%>
-                            </select>
                         </div>
-                    </div>
-                    <br/>
+                        <div id="volumetriaManual" class="tab-pane fade">
+                    <%@include file="jspf/volumetriaCaptura.jspf" %>
+                        </div>
+                        <%-- Cartas de vicios ocultos y carta canje (opcionales) con su PDF; ligadas a OC + remisión + proveedor. --%>
+                        <div id="cartasManual" class="tab-pane fade">
+                    <% request.setAttribute("cartasIdOrden", "orden"); request.setAttribute("cartasIdRemision", "folio_remi");
+                       request.setAttribute("cartasIdProveedor", "provee"); request.setAttribute("cartasIdClave", "clave1");
+                       request.setAttribute("cartasIdLote", "Lote"); %>
+                    <%@include file="jspf/cartasProveedor.jspf" %>
+                        </div>
+                        </div>
                     <div class="row">
                         <label for="Cajas" class="col-sm-2 control-label">Observaciones</label>
                         <div class="col-sm-10">
@@ -936,7 +1000,11 @@
         %>
 
         <%@include file="jspf/piePagina.jspf" %>
+        <script src="<%=request.getContextPath()%>/js/sialss-responsiva.js?v=1"></script>
     </body>
+    <script src="<%=request.getContextPath()%>/js/sialss-pestanas.js?v=2"></script>
+    <script src="<%=request.getContextPath()%>/js/sialss-valida-remision.js?v=2" data-ctx="<%=request.getContextPath()%>"
+            data-token="<%=mx.medalfa.sialss.inventario.ValidaRemisionServlet.token(request.getSession())%>"></script>
 </html>
 
 

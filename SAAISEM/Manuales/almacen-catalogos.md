@@ -97,7 +97,42 @@ La tabla muestra las columnas **CLAVE**, **Descripción** y **Sts** (estatus del
 
 **Mensajes y errores frecuentes:** Esta pantalla no muestra mensajes. Si la tabla sale vacía, no hay insumos con esa clave o descripción.
 
-**Notas:** La **CLAVE** debe ser exacta; la **Descripción** busca por cualquier parte del texto. Si capturas ambas se usa solo la descripción. Sin datos se listan todos los insumos. La tabla muestra **CLAVE**, **CLAVE SS**, **Descripción**, **Presentación**, **Sts**, **Tipo Medicamento** y **Origen**. El perfil 1 también ve el botón **Nuevo Insumo**; los perfiles 1 y 12 ven el **Costo** y el botón de lápiz para modificar cada insumo.
+**Notas:** Muestra solo medicamento y material de curación; los equipos están en **Catálogo de Equipos**. La **CLAVE** debe ser exacta; la **Descripción** busca por cualquier parte del texto. Si capturas ambas se usa solo la descripción. Sin datos se listan todos. La tabla muestra **CLAVE**, **CLAVE SS**, **Descripción**, **Presentación**, **Sts**, **Tipo** y **Origen**. El botón **Carga por Excel** lleva a **Carga de Productos** si tienes esa opción. El perfil 1 también ve el botón **Nuevo Insumo**; los perfiles 1 y 12 ven el **Costo** y el botón de lápiz para modificar cada insumo.
+
+## Catálogo de Equipos
+
+**Para qué sirve:** Buscar los equipos, enseres y consumibles del catálogo general (todo lo que no es medicamento ni material de curación).
+
+**Quién la ve:** Perfiles 100, 1, 2, 3, 4, 5 y 6. Se abre en una ventana aparte.
+
+**Cómo llegar:** Menú › Catálogos › Catálogo de Equipos.
+
+**Paso a paso:** Igual que **Catálogo de Medicamento**: captura la **CLAVE** o la **Descripción** y da clic en **Buscar**.
+
+**Notas:** La columna **Tipo** muestra el tipo real del catálogo (por ejemplo LAPTOP/AIO/CPU o ENSERES). El botón **Carga por Excel**, arriba a la derecha, lleva a **Carga de Equipos** si tienes esa opción en tu menú.
+
+## Catálogo por Unidad
+
+**Para qué sirve:** Asignar a cada unidad las claves del catálogo general que maneja (su catálogo específico).
+
+**Quién la ve:** Perfiles 100, 1 y 5.
+
+**Cómo llegar:** Menú › Catálogos › Catálogo por Unidad.
+
+**Paso a paso:**
+1. Elige la **Unidad**. Arriba ves cuántas claves tiene asignadas.
+2. Filtra por **Clave o descripción**, **Catálogo** (medicamento y material de curación, equipos o todos) y **Mostrar** (todas, solo asignadas o solo sin asignar) y da clic en **Buscar**.
+3. Marca las casillas de las claves y da clic en **Asignar seleccionadas** o **Quitar seleccionadas**. La casilla del encabezado marca toda la página.
+4. Para asignar de una vez todo lo que coincide con la búsqueda, da clic en **Asignar todo lo encontrado**.
+5. En las claves asignadas puedes escribir una **Cantidad máxima** (0 = sin límite); se guarda al salir del campo.
+6. Para empezar con el catálogo de otra unidad, elígela en **Copiar el catálogo de** y da clic en **Copiar** (las claves que ya tenía no cambian).
+
+**Mensajes y errores frecuentes:**
+- "Elija una unidad.": falta elegir la unidad.
+- "La cantidad máxima debe ser un número entero de 0 en adelante": corrige la cantidad.
+- "La página caducó. Recárguela e intente de nuevo.": recarga la pantalla.
+
+**Notas:** La lista se muestra de 100 en 100 con **Anterior** y **Siguiente**. Si se borra una unidad, se borra también su catálogo.
 
 ## Catálogo de Proveedores
 

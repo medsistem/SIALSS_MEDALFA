@@ -37,6 +37,7 @@
     </head>
     <body>
         <% String catTitulo = "Puntos de entrega"; String catDescripcion = "Unidades a las que se entrega (tb_uniatn)."; %>
+        <% request.setAttribute("catCargaUrl", "CargaArchivoUnidades.jsp"); %>
         <%@include file="jspf/catalogoEncabezado.jspf" %>
         <div class="container sialss-catv">
             <div class="panel panel-success">

@@ -34,11 +34,23 @@
                     <p class="sialss-secundario">Marcas de los insumos (tb_marca). Busque antes de dar de alta: no se repite una marca
                         igual o parecida (sin acentos, signos ni espacios, o con una letra distinta).</p>
                 </div>
+                <div class="sialss-cat__acciones">
+                <% if (mx.medalfa.sialss.menu.MenuSialss.tieneOpcion(menuAcceso, mx.medalfa.sialss.seguridad.PoliticaSesion.perfil(sesion),
+                        mx.medalfa.sialss.menu.MenuSialss.idUsuario(sesion.getAttribute("IdUsu")), "CargaArchivoMarcas.jsp")) { %>
+                <a class="sialss-boton sialss-cat__carga" href="<%=request.getContextPath()%>/CargaArchivoMarcas.jsp" title="Ir al módulo Carga de Archivos">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+                    <span>Carga por Excel</span>
+                </a>
+                <% } %>
+                <% if (menuAcceso != mx.medalfa.sialss.seguridad.Acceso.COMPRAS) { %>
                 <a class="sialss-boton sialss-cat__salir" id="mc-salir" href="<%=menuMarcas%>">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>
                     <span id="mc-salir-texto">Salir</span>
                 </a>
+                <% } %>
+                </div>
             </header>
 
             <p class="sialss-mr__estado" id="mc-estado" role="status" aria-live="polite"></p>
@@ -81,7 +93,7 @@
             </div>
         </div>
         <script src="<%=request.getContextPath()%>/js/sialss-tabla-paginada.js?v=1" defer></script>
-        <script src="<%=request.getContextPath()%>/js/sialss-marcas.js?v=1" defer data-ctx="<%=request.getContextPath()%>"
+        <script src="<%=request.getContextPath()%>/js/sialss-marcas.js?v=2" defer data-ctx="<%=request.getContextPath()%>"
                 data-token="<%=puedeAgregar ? mx.medalfa.sialss.catalogos.MarcasServlet.token(sesion) : ""%>"></script>
         <%@include file="jspf/piePagina.jspf" %>
     </body>

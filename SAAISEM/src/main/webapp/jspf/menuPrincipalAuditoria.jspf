@@ -1,7 +1,9 @@
 <%-- Menú de Auditoría. Las opciones de cada perfil están en menu-roles.csv (skill menu-roles-sialss); el orden es el mismo para todos. --%>
 <%@ page pageEncoding="UTF-8" %>
 <%@include file="sialssBarra.jspf" %>
-<% mx.medalfa.sialss.seguridad.Acceso menuAcceso = mx.medalfa.sialss.seguridad.Acceso.AUDITORIA; %>
+<%-- Menú del acceso con el que entró el usuario (si un usuario de otro acceso abre esta pantalla, no queda vacío). --%>
+<% mx.medalfa.sialss.seguridad.Acceso menuAcceso = mx.medalfa.sialss.seguridad.PoliticaSesion.acceso(session) != null
+        ? mx.medalfa.sialss.seguridad.PoliticaSesion.acceso(session) : mx.medalfa.sialss.seguridad.Acceso.AUDITORIA; %>
 <%@include file="menuSialss.jspf" %>
 <%-- Pantallas anteriores: estilo común (body.sialss-clasica en css/sialss-app.css) y ruta "Módulo › Opción".
      Una pantalla nueva que use este menú pone antes request.setAttribute("sialssPantallaNueva", Boolean.TRUE). --%>

@@ -2,8 +2,11 @@
      Auditoría), título, descripción y botón Salir arriba a la derecha (cierra la ventana si la abrió otra pantalla;
      si no, regresa al menú). Estilos: .sialss-cat / .sialss-catv en css/sialss-app.css.
      La página define antes:  String catTitulo, catDescripcion;  y la variable "tipo" (perfil) que usa el menú.
+     En el acceso de Compras no se muestra el botón Salir (se navega con el menú).
      Sin botón Salir (pantallas que se abren desde el menú, p. ej. Existencias por proyecto):
        request.setAttribute("catSinSalir", Boolean.TRUE);  antes del include.
+     Botón a la carga de archivos del catálogo (solo si el usuario tiene esa opción en su menú):
+       request.setAttribute("catCargaUrl", "CargaArchivoProductos.jsp");  y opcional "catCargaTexto".
      Va justo después de <body>; el contenido de la página va dentro de <div class="container sialss-cat sialss-catv">. --%>
 <%@ page pageEncoding="UTF-8" %>
 <%@include file="sialssBarra.jspf" %>
@@ -12,6 +15,11 @@
     if (menuAcceso == null) {
         menuAcceso = mx.medalfa.sialss.seguridad.Acceso.ALMACEN;
     }
+    String catCargaUrl = (String) request.getAttribute("catCargaUrl");
+    boolean catConCarga = catCargaUrl != null && mx.medalfa.sialss.menu.MenuSialss.tieneOpcion(menuAcceso,
+            mx.medalfa.sialss.seguridad.PoliticaSesion.perfil(session),
+            mx.medalfa.sialss.menu.MenuSialss.idUsuario(session.getAttribute("IdUsu")), catCargaUrl);
+    String catCargaTexto = request.getAttribute("catCargaTexto") != null ? (String) request.getAttribute("catCargaTexto") : "Carga por Excel";
 %>
 <%@include file="menuSialss.jspf" %>
 <div class="container sialss-cat sialss-catv">
@@ -20,13 +28,22 @@
             <h1><%=catTitulo%></h1>
             <% if (catDescripcion != null && !catDescripcion.isBlank()) { %><p class="sialss-secundario"><%=catDescripcion%></p><% } %>
         </div>
-        <% if (request.getAttribute("catSinSalir") == null) { %>
+        <div class="sialss-cat__acciones">
+        <% if (catConCarga) { %>
+        <a class="sialss-boton sialss-boton--secundario sialss-cat__carga" href="<%=sialssCtx%>/<%=catCargaUrl%>" title="Ir al módulo Carga de Archivos">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            <span><%=catCargaTexto%></span>
+        </a>
+        <% } %>
+        <% if (request.getAttribute("catSinSalir") == null && menuAcceso != mx.medalfa.sialss.seguridad.Acceso.COMPRAS) { %>
         <a class="sialss-boton sialss-cat__salir" id="cat-salir" href="<%=sialssCtx%>/<%=menuAcceso.menu%>">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>
             <span id="cat-salir-texto">Salir</span>
         </a>
         <% } %>
+        </div>
     </header>
 </div>
 <script>
