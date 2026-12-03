@@ -6,3 +6,8 @@ SAAISEM/build/*
 SAAISEM/target/
 SAAISEM/respaldos_sialss/netbeans/nbproject/
 SAAISEM/.env
+
+# Variables de entorno (usuarios y contraseñas de base de datos): no se suben
+.env
+.env.*
+!.env.example
