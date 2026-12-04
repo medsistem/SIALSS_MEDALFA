@@ -634,6 +634,7 @@ public class CapturaPedidosCosto extends HttpServlet {
                     ps = con.getConn().prepareStatement("DELETE FROM tb_compratemp WHERE F_OrdCom = ?  ");
                     ps.setString(1, request.getParameter("NoCompra"));
                     ps.executeUpdate();
+                    mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.quitarCancelados(); // vínculo del registro sanitario de lo cancelado
                 } catch (Exception e) {
                 }
                 con.cierraConexion();

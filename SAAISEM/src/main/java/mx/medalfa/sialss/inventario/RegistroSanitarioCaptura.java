@@ -161,6 +161,64 @@ public final class RegistroSanitarioCaptura {
         }
     }
 
+    /** Consulta del vínculo de una entrada de tb_compratemp con su registro sanitario (columnas de {@link #CAMPOS}). */
+    static final String CONSULTA_POR_COMPRA = "SELECT r.F_RegSanitario, r.F_DenDistintiva, r.F_DenGenerica, r.F_Complemento, "
+            + "r.F_PrincipioActivo, r.F_Fabricante, r.F_TipoMedicamento, r.F_Titular FROM tb_registro_sanitario_compra v "
+            + "JOIN tb_registro_sanitario r ON r.F_RegId = v.F_RegId WHERE v.F_IdCom = ? ORDER BY v.F_Id DESC LIMIT 1";
+
+    /**
+     * Registro sanitario capturado con la entrada {@code idCom} de tb_compratemp (parámetro del formulario → valor, sin
+     * vacíos) para mostrarlo en Verificar OC, o null si no tiene. Un error aquí no impide editar la entrada.
+     */
+    public static Map<String, String> consultarPorCompra(int idCom) {
+        try (Connection c = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion();
+                PreparedStatement ps = c.prepareStatement(CONSULTA_POR_COMPRA)) {
+            ps.setInt(1, idCom);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    return null;
+                }
+                Map<String, String> datos = new LinkedHashMap<>();
+                int i = 1;
+                for (String param : CAMPOS.keySet()) {
+                    String v = rs.getString(i++);
+                    if (v != null && !v.isBlank()) {
+                        datos.put(param, v);
+                    }
+                }
+                return datos.isEmpty() ? null : datos;
+            }
+        } catch (SQLException e) {
+            java.util.logging.Logger.getLogger(RegistroSanitarioCaptura.class.getName()).log(java.util.logging.Level.WARNING,
+                    "No se pudo consultar el registro sanitario de la entrada " + idCom, e);
+            return null;
+        }
+    }
+
+    /**
+     * Vínculos de entradas canceladas: ya no están en tb_compratemp y tampoco pasaron a tb_compra (misma OC, remisión y
+     * clave). El registro sanitario y su liga con la clave y marca se conservan (son catálogo y sirven a otras entradas).
+     */
+    static final String QUITAR_CANCELADOS = "DELETE v FROM tb_registro_sanitario_compra v WHERE v.F_IdCom IS NOT NULL "
+            + "AND NOT EXISTS (SELECT 1 FROM tb_compratemp t WHERE t.F_IdCom = v.F_IdCom) "
+            + "AND NOT EXISTS (SELECT 1 FROM tb_compra c WHERE c.F_OrdCom = v.F_OrdCom AND c.F_FolRemi = v.F_FolRemi "
+            + "AND c.F_ClaPro = v.F_ClaPro)";
+
+    /**
+     * Se llama después de cada cancelación o eliminación de entradas sin validar (Verificar OC, Entrada manual y
+     * automática, cierre de OC). Usa su propia conexión y, si falla, solo lo registra: la cancelación ya se hizo.
+     */
+    public static int quitarCancelados() {
+        try (Connection c = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion();
+                Statement st = c.createStatement()) {
+            return st.executeUpdate(QUITAR_CANCELADOS);
+        } catch (SQLException e) {
+            java.util.logging.Logger.getLogger(RegistroSanitarioCaptura.class.getName()).log(java.util.logging.Level.WARNING,
+                    "No se pudo quitar el vínculo del registro sanitario de entradas canceladas", e);
+            return 0;
+        }
+    }
+
     /** Último F_IdCom insertado en esta conexión (la misma que usó el INSERT de tb_compratemp). */
     public static Integer ultimoId(Connection c) throws SQLException {
         try (Statement st = c.createStatement(); ResultSet rs = st.executeQuery("SELECT LAST_INSERT_ID()")) {

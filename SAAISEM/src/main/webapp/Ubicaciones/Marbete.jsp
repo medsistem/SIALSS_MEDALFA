@@ -14,7 +14,7 @@
 <%
 HttpSession Session = request.getSession();
 String Unidad="",Cajas="",Folio="";
-Unidad = (String)Session.getAttribute("nombre");
+Unidad = (String)Session.getAttribute("marbeteUnidad"); // ya no se guarda en "nombre", que es el usuario
 Folio = (String)Session.getAttribute("folio");
 Cajas = (String)Session.getAttribute("cajas");
 %>

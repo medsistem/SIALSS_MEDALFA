@@ -436,6 +436,7 @@
                         <li class="active"><a data-toggle="tab" href="#datos" style="color: black">Datos del Insumo</a></li>
                         <li><a data-toggle="tab" href="#volumetriaTab" style="color: black" id="tabVol1">Volumetría Peso</a></li>
                         <li><a data-toggle="tab" href="#volumetriaVolTab" style="color: black" id="tabVol2">Volumetría Dimensiones</a></li>
+                        <li><a data-toggle="tab" href="#registroSanitarioVerTab" style="color: black" id="tabRegSan">Registro sanitario</a></li>
                     </ul>
                     <div class="tab-content" style="background-color: #f5f5f5">
                         <div id="datos" class="tab-pane fade in active">
@@ -647,6 +648,20 @@
                         </div>
 
 
+                        <!-- Registro sanitario capturado en la entrada (solo consulta) -->
+                        <div id="registroSanitarioVerTab" class="tab-pane">
+                            <h4><strong>Registro sanitario</strong></h4>
+                            <table class="table table-condensed" id="registroSanitarioVer"><tbody>
+                                <tr><th style="width: 45%">Número de registro sanitario</th><td data-rs="rsNumero"></td></tr>
+                                <tr><th style="width: 45%">Denominación distintiva</th><td data-rs="rsDenDistintiva"></td></tr>
+                                <tr><th style="width: 45%">Denominación genérica</th><td data-rs="rsDenGenerica"></td></tr>
+                                <tr><th style="width: 45%">Complemento</th><td data-rs="rsComplemento"></td></tr>
+                                <tr><th style="width: 45%">Principio activo</th><td data-rs="rsPrincipio"></td></tr>
+                                <tr><th style="width: 45%">Fabricante del medicamento</th><td data-rs="rsFabricante"></td></tr>
+                                <tr><th style="width: 45%">Tipo de medicamento</th><td data-rs="rsTipo"></td></tr>
+                                <tr><th style="width: 45%">Titular del registro sanitario</th><td data-rs="rsTitular"></td></tr>
+                            </tbody></table>
+                        </div>
                         <div id="volumetriaVolTab" class="tab-pane">
                             <h4><strong>Volumetría Volumen</strong></h4>
                             <br>
@@ -999,6 +1014,12 @@
                         $("#tabVol1").hide();
                         $("#tabVol2").hide();
                     }
+                    // Registro sanitario: la pestaña solo aparece si la entrada lo tiene (texto, sin HTML).
+                    $("#registroSanitarioVer td").each(function () {
+                        var rs = data.registroSanitario || {};
+                        $(this).text(rs[$(this).data("rs")] || "—");
+                    });
+                    $("#tabRegSan").toggle(!!data.registroSanitario);
                     $("#idCompraTemporal").val(valor);
                     $("#btnModal").click();
 

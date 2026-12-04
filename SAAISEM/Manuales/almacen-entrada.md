@@ -318,6 +318,10 @@ Los campos de empaque aceptan números enteros de 0 a 9,999,999. El **Total de l
 
 La ventana también muestra las pestañas de peso y dimensiones solo cuando el renglón ya trae esos datos.
 
+La pestaña **Registro sanitario** aparece solo si el registro se capturó en la Entrada Manual o en la Entrada Automática. Ahí puedes consultar el número de registro, la denominación distintiva y la genérica, el complemento, el principio activo, el fabricante, el tipo de medicamento y el titular; los datos que no se capturaron se ven como "—". No se pueden editar.
+
+Si cancelas la remisión o eliminas un renglón, la entrada deja de estar ligada a su registro sanitario. El registro sigue disponible para otras entradas con el mismo número.
+
 **Mensajes y errores frecuentes:**
 - "Seleccionar Una Ubicacion Valida": elige una ubicación antes de validar.
 - "Excede la cantidad a recibir, Verificar cantidad": las piezas capturadas rebasan lo pendiente de la orden.

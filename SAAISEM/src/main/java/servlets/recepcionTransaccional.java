@@ -88,6 +88,8 @@ public class recepcionTransaccional extends HttpServlet {
             throws ServletException, IOException {
         String accion = request.getParameter("accion");
         HttpSession sesion = request.getSession();
+        // Sin esto la respuesta salía en ISO-8859-1 y los acentos llegaban como "?" (p. ej. "Gen?rico").
+        response.setCharacterEncoding("UTF-8");
         PrintWriter out = response.getWriter();
         JSONObject json = new JSONObject();
         JSONArray jsona;
@@ -99,6 +101,11 @@ public class recepcionTransaccional extends HttpServlet {
                 
                 InterfaceSenderoDao editar = new InterfaceSendetoDaoImpl();
                 json = editar.datosAditar(id);
+                // Registro sanitario capturado con la entrada (solo consulta; se muestra en Verificar OC).
+                java.util.Map<String, String> registroSanitario = mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.consultarPorCompra(id);
+                if (registroSanitario != null) {
+                    json.put("registroSanitario", new JSONObject(registroSanitario));
+                }
                 out.print(json);
                 out.close();
 

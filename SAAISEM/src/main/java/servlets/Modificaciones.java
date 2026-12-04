@@ -97,6 +97,7 @@ public class Modificaciones extends HttpServlet {
                 try {
                     con.conectar();
                     con.insertar("delete from tb_compratemp where F_IdCom = '" + request.getParameter("id") + "'");
+                    mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.quitarCancelados(); // vínculo del registro sanitario de lo cancelado
                     con.cierraConexion();
                 } catch (SQLException e) {
                     System.out.println(e.getMessage());
@@ -188,6 +189,7 @@ public class Modificaciones extends HttpServlet {
                 try {
                     con.conectar();
                     con.borrar2("delete from tb_compratemp where F_IdCom = '" + request.getParameter("id") + "'");
+                    mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.quitarCancelados(); // vínculo del registro sanitario de lo cancelado
                     con.cierraConexion();
                 } catch (SQLException e) {
                     System.out.println(e.getMessage());
@@ -224,6 +226,7 @@ public class Modificaciones extends HttpServlet {
                 try {
                     con.conectar();
                     con.borrar2("delete from tb_compratemp where F_IdCom = '" + request.getParameter("id") + "'");
+                    mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.quitarCancelados(); // vínculo del registro sanitario de lo cancelado
                     con.cierraConexion();
                 } catch (SQLException e) {
                     System.out.println(e.getMessage());

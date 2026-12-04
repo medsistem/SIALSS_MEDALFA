@@ -60,9 +60,9 @@
         }
         
         ResultSet rset = con.consulta("select F_IdFact, F_StsFact, F_ClaCli, F_FecEnt, F_User from tb_facttemp where F_User = '" + usua + "'");
-        rset.last();
-        //while (rset.next()) {
-        if (rset.getString("F_StsFact").equals("3") && rset.getString("F_User").equals(usua)) {
+        // Solo si hay un folio en curso (antes, sin filas, la excepción saltaba cierraConexion() y dejaba la conexión abierta).
+        boolean hayFolio = rset.last();
+        if (hayFolio && "3".equals(rset.getString("F_StsFact")) && usua.equals(rset.getString("F_User"))) {
             sesion.setAttribute("F_IndGlobal", rset.getString(1));
             F_IndGlobal = (String) sesion.getAttribute("F_IndGlobal");
             ClaCli = rset.getString("F_ClaCli");
@@ -70,7 +70,9 @@
             
         }
         //}
-         FechaEnt = rset.getString("F_FecEnt");
+        if (hayFolio) {
+            FechaEnt = rset.getString("F_FecEnt");
+        }
         con.cierraConexion();
 
     } catch (Exception e) {
@@ -78,7 +80,7 @@
     }
 
     try {
-        if (request.getParameter("accion").equals("nuevoFolio")) {
+        if ("nuevoFolio".equals(request.getParameter("accion"))) {
             sesion.setAttribute("F_IndGlobal", fact.dameIndGlobalProyectos(Proyecto) + "");
             F_IndGlobal = (String) sesion.getAttribute("F_IndGlobal");
         }

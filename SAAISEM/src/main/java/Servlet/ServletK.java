@@ -441,12 +441,12 @@ public class ServletK extends HttpServlet {
                             out.println(x);
                             ObjMySQL.actualizar("Insert into tb_marbetes_cajas values('" + Unidad + "','" + Cadena + "','" + Cajas + "','" + x + "',curdate(),0)");
                         }
-                        Session.setAttribute("nombre", Unidad);
+                        Session.setAttribute("marbeteUnidad", Unidad); // antes en "nombre": reemplazaba al usuario de la sesión
                         Session.setAttribute("cajas", Cajas);
                         Session.setAttribute("folio", Cadena);
                         response.sendRedirect("Ubicaciones/Marbete.jsp");
                     } else {
-                        Session.setAttribute("nombre", Unidad);
+                        Session.setAttribute("marbeteUnidad", Unidad); // antes en "nombre": reemplazaba al usuario de la sesión
                         Session.setAttribute("cajas", Cajas);
                         Session.setAttribute("folio", Cadena);
                         response.sendRedirect("Ubicaciones/Marbete.jsp");
@@ -595,9 +595,8 @@ public class ServletK extends HttpServlet {
                     }
                     break;
                 case 12:
-                    sesion.setAttribute("Usuario", usuariom);
-                    sesion.setAttribute("nombre", nombrem);
-                    sesion.setAttribute("Tipo", tipom);
+                    // Usuario, nombre y perfil se quedan como los dejó el login: antes se tomaban de campos
+                    // ocultos del formulario (se podían cambiar desde el navegador).
                     response.sendRedirect("Ubicaciones/Consultas.jsp");
                     break;
                 case 13:
@@ -619,9 +618,6 @@ public class ServletK extends HttpServlet {
                         sesion.setAttribute("folio", foliom);
                         sesion.setAttribute("ubicacion", ubicam);
                         sesion.setAttribute("id", idm);
-                        sesion.setAttribute("Usuario", usuariom);
-                        sesion.setAttribute("nombre", nombrem);
-                        sesion.setAttribute("Tipo", tipom);
 
                         ObjMySQL.insertar("insert into tb_registroentradas values ('" + Nombren + "',NOW(),1,0)");
                         response.sendRedirect("Ubicaciones/Modificacion.jsp");
@@ -632,9 +628,6 @@ public class ServletK extends HttpServlet {
                         sesion.setAttribute("folio", foliom);
                         sesion.setAttribute("ubicacion", ubicam);
                         sesion.setAttribute("id", idm);
-                        sesion.setAttribute("Usuario", usuariom);
-                        sesion.setAttribute("nombre", nombrem);
-                        sesion.setAttribute("Tipo", tipom);
                         response.sendRedirect("Ubicaciones/indexValida.jsp");
                     }
                     break;

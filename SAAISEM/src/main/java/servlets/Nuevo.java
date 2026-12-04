@@ -60,6 +60,7 @@ public class Nuevo extends HttpServlet {
 
                     try {
                         con.actualizar("delete from tb_compratemp where F_OrdCom = '" + request.getParameter("NoCompra") + "' ");
+                        mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.quitarCancelados(); // vínculo del registro sanitario de lo cancelado
                         con.cierraConexion();
                     } catch (Exception e) {
                         e.getMessage();

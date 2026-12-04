@@ -64,6 +64,7 @@ public class nuevoAutomaticaLotes extends HttpServlet {
                     try {
                         con.insertar("delete from volumetria where id IN (SELECT F_IdVolumetria from tb_compratemp where F_FolRemi = '" + request.getParameter("vRemi") + "' and F_OrdCom = '" + request.getParameter("vOrden") + "'); ");
                         con.insertar("delete from tb_compratemp where F_FolRemi = '" + request.getParameter("vRemi") + "' and F_OrdCom = '" + request.getParameter("vOrden") + "' ");
+                        mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.quitarCancelados(); // vínculo del registro sanitario de lo cancelado
                     } catch (Exception e) {
                         e.getMessage();
                     }
@@ -1022,6 +1023,7 @@ public class nuevoAutomaticaLotes extends HttpServlet {
                         //con.insertar("delete from tb_compratemp where F_FolRemi = '" + request.getParameter("folioRemi") + "' and F_OrdCom = '" + request.getParameter("NoCompra") + "' ");
                         con.insertar("delete from volumetria where id IN (SELECT F_IdVolumetria from tb_compratemp where F_OrdCom = '" + request.getParameter("fol_gnkl") + "' AND F_Estado = 1 ); ");
                         con.insertar("delete from tb_compratemp where F_OrdCom = '" + request.getParameter("fol_gnkl") + "' AND F_Estado = 1 ");
+                        mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.quitarCancelados(); // vínculo del registro sanitario de lo cancelado
                     } catch (Exception e) {
 
                     }

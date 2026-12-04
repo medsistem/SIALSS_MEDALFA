@@ -34,8 +34,12 @@ while [ $INTENTOS -lt 3 ]; do
   [ "$ULTIMO" = "$HEAD_ACTUAL" ] && break
 
   if [ -n "$ULTIMO" ] && git cat-file -e "$ULTIMO^{commit}" 2>/dev/null; then
-    ARCHIVOS=$(git diff --name-only "$ULTIMO" "$HEAD_ACTUAL" | grep -vE '^(SAAISEM/Manuales/|\.githooks/|\.claude/)' | tr '\n' ' ')
-    PEDIDO="Modo incremental. Actualiza el manual de usuario SOLO en los módulos afectados por el rango $ULTIMO..$HEAD_ACTUAL. Archivos cambiados: $ARCHIVOS. No toques los demás módulos. Al terminar escribe $HEAD_ACTUAL en SAAISEM/Manuales/.ultimo_commit."
+    # La lista va en un archivo: con muchos archivos el texto pasaba de 32 767 caracteres (límite de la línea de
+    # comandos de Windows) y claude.exe no arrancaba ("Argument list too long", código 126).
+    LISTA="$RAIZ/.git/manual-archivos.txt"
+    git diff --name-only "$ULTIMO" "$HEAD_ACTUAL" | grep -vE '^(SAAISEM/Manuales/|\.githooks/|\.claude/)' >"$LISTA"
+    TOTAL=$(wc -l <"$LISTA" | tr -d '[:space:]')
+    PEDIDO="Modo incremental. Actualiza el manual de usuario SOLO en los módulos afectados por el rango $ULTIMO..$HEAD_ACTUAL. Los $TOTAL archivos cambiados están en $LISTA (uno por renglón; léelo con Read). No toques los demás módulos. Al terminar escribe $HEAD_ACTUAL en SAAISEM/Manuales/.ultimo_commit."
   else
     PEDIDO="Modo completo. Genera el manual de usuario completo de SIALSS_MDF. Al terminar escribe $HEAD_ACTUAL en SAAISEM/Manuales/.ultimo_commit."
   fi

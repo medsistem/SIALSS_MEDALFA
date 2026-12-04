@@ -67,9 +67,8 @@ response.setContentType("text/html;charset=UTF-8");
 
         ResultSet rset = con.consulta("select F_IdFact, F_StsFact, F_ClaCli, F_FecEnt from tb_capmovtemp WHERE F_User='" + usua + "' AND F_StsFact='3';");
         try {
-            rset.last();
-            //while (rset.next()) {
-            if (rset.getString("F_StsFact").equals("3")) {
+            // Solo si hay un folio en curso (antes, sin filas, lanzaba "before the first row").
+            if (rset.last() && "3".equals(rset.getString("F_StsFact"))) {
                 sesion.setAttribute("F_IndFolMov", rset.getString(1));
                 F_IndFolMov = (String) sesion.getAttribute("F_IndFolMov");
                 ClaCli = rset.getString("F_ClaCli");
@@ -80,7 +79,8 @@ response.setContentType("text/html;charset=UTF-8");
         }
         //}
 
-        if (request.getParameter("accion").equals("nuevoFolio")) {
+        // Al abrir desde el menú no llega "accion": antes daba NullPointerException y la conexión quedaba abierta.
+        if ("nuevoFolio".equals(request.getParameter("accion"))) {
             sesion.setAttribute("F_IndFolMov", fact.dameIndMov() + "");
             F_IndFolMov = (String) sesion.getAttribute("F_IndFolMov");
             System.out.println("Ind: " + F_IndFolMov);
