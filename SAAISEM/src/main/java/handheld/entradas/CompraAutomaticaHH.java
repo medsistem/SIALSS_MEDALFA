@@ -343,7 +343,10 @@ public class CompraAutomaticaHH extends HttpServlet {
 
                 // Volumetría opcional (jspf/volumetriaCaptura.jspf). Un dato inválido detiene el guardado con aviso.
                 Volumetria volumetria;
+                // Registro sanitario opcional (jspf/registroSanitarioCaptura.jspf): se valida antes de guardar nada.
+                java.util.Map<String, String> registroSanitario;
                 try {
+                    registroSanitario = mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.leer(request::getParameter);
                     volumetria = mx.medalfa.sialss.inventario.VolumetriaCaptura.leer(request);
                 } catch (IllegalArgumentException e) {
                     con.cierraConexion();
@@ -391,6 +394,14 @@ String fuentef = "";
                     fuentef = rset_fuente.getString(1);
                 }
               con.insertar("insert into tb_compratemp (F_IdCom,F_FecApl,F_ClaPro,F_Lote,F_FecCad,F_FecFab,F_Marca,F_Provee,F_Cb,F_Tarimas,F_Cajas,F_Pz,F_TarimasI,F_CajasI,F_Resto,F_PzaCaja,F_Costo,F_ImpTo,F_ComTot,F_Obser,F_FolRemi,F_OrdCom,F_ClaOrg,F_User,F_Estado,F_Origen,F_Proyectos,F_Hora,F_FactorEmpaque,F_OrdenSuministro,F_IdVolumetria,F_TipoInsumo,F_CartaCanje,F_FuenteFinanza,F_MarcaComercial,F_unidadFonsabi,F_IdEstatus) values(0,CURDATE(),'" + Clave + "','" + lote + "','" + cadu + "','" + fecFab + "','" + Marca + "','" + claPro + "','" + CodBar + "','" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzaCajas + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "','" + request.getParameter("folioRemi") + "','" + request.getParameter("folio") + "','" + claPro + "','" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "','" + Proyectos + "', curtime(), " + factorEmpaque + ", '" + ordenSuministro + "', " + idVolumetria + ", '" + tipoInsumo + "', '" + cartaCanje + "', '" + fuentef + "','"+ nombrecomercial+"', '" + unidadFonsabi +"', " + mx.medalfa.sialss.inventario.EstatusLote.elegidoODefecto(request.getParameter("F_IdEstatus"), mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO) + ");");
+              if (registroSanitario != null) {
+                  java.sql.Connection cRs = con.actual();
+                  Integer idComRs = mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.ultimoId(cRs);
+                  Integer marcaRs = mx.medalfa.sialss.inventario.VolumetriaCaptura.entero(Marca);
+                  int idRs = mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.guardar(cRs, registroSanitario, Clave, marcaRs);
+                  mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.vincular(cRs, idRs, idComRs, request.getParameter("folio"), request.getParameter("folioRemi"),
+                          Clave, lote, marcaRs, mx.medalfa.sialss.inventario.VolumetriaCaptura.entero(claPro), String.valueOf(sesion.getAttribute("nombre")));
+              }
               //con.insertar("insert into tb_compratemp values(0,CURDATE(),'" + Clave + "','" + lote + "','" + cadu + "','" + fecFab + "','" + Marca + "','" + claPro + "','" + CodBar + "','" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzaCajas + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "','" + request.getParameter("folioRemi") + "','" + request.getParameter("folio") + "','" + claPro + "','" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "','" + Proyectos + "', curtime(), " + factorEmpaque + ", '" + ordenSuministro + "', " + idVolumetria + ")");
                 //con.insertar("insert into tb_compraregistro values(0,CURDATE(),'" + Clave + "','" + lote + "','" + cadu + "','" + fecFab + "','" + Marca + "','" + claPro + "','" + CodBar + "','" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "','" + request.getParameter("folioRemi") + "','" + request.getParameter("folio") + "','" + claPro + "','" + sesion.getAttribute("nombre") + "');");
 //                con.insertar("insert into tb_pzcaja values (0,'" + claPro + "','" + Marca + "','" + request.getParameter("PzsxCC") + "','" + Clave + "')");

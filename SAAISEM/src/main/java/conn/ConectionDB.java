@@ -68,6 +68,11 @@ public class ConectionDB {
         return usuario;
     }
 
+    /** Conexión ya abierta con conectar() (la que usa insertar); a diferencia de getConn() no abre otra. */
+    public Connection actual() {
+        return conn;
+    }
+
     public Connection getConn() {
         try {
             this.conn = abrir();

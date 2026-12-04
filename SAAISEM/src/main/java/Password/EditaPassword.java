@@ -53,7 +53,7 @@ public class EditaPassword extends HttpServlet {
         if (!mx.medalfa.sialss.seguridad.PoliticaSesion.esAdministrador(sesionPermiso)) {
             Object propio = sesionPermiso == null ? null : sesionPermiso.getAttribute("IdUsu");
             String pedido = request.getParameter("Id");
-            if (accion.equals("ModificaSts") || propio == null || pedido == null
+            if (accion.equals("ModificaSts") || accion.equals("ModificaArea") || propio == null || pedido == null
                     || !String.valueOf(propio).trim().equals(pedido.trim())) {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Solo puede modificar su propio usuario.");
                 return;
@@ -63,7 +63,7 @@ public class EditaPassword extends HttpServlet {
             con.conectar();
             if (accion.equals("Modifica")) {
                 IdUsuario = request.getParameter("Id");
-                Consulta = "SELECT F_IdUsu,F_Usu,F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Status,F_Acceso FROM tb_usuarios WHERE F_IdUsu=?;";
+                Consulta = "SELECT F_IdUsu,F_Usu,F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Status,F_Acceso,F_Area FROM tb_usuarios WHERE F_IdUsu=?;";
                 ps = con.getConn().prepareStatement(Consulta);
                 ps.setString(1, IdUsuario);
                 rs = ps.executeQuery();
@@ -76,10 +76,29 @@ public class EditaPassword extends HttpServlet {
                     usuario.setCorreo(rs.getString(6));
                     usuario.setSts(rs.getString(7));
                     usuario.setAcceso(rs.getString(8));
+                    usuario.setArea(rs.getString(9));
                 }
 
                 request.setAttribute("usuario", usuario);
                 request.getRequestDispatcher(Destino).forward(request, response);
+            }
+
+            // Área del usuario de Almacén (solo administradores; el bloqueo de arriba ya lo impide a los demás).
+            if (accion.equals("ModificaArea")) {
+                IdUsuario = request.getParameter("Id");
+                Integer area = mx.medalfa.sialss.usuarios.AreaUsuario.valida(con.getConn(), request.getParameter("Area"));
+                if (area == null || IdUsuario == null || !IdUsuario.trim().matches("\\d+")) {
+                    request.setAttribute("modificadoOk", "Seleccione un área válida.");
+                } else {
+                    ps = con.getConn().prepareStatement("UPDATE tb_usuarios SET F_Area=? WHERE F_IdUsu=? AND F_Acceso='ALMACEN'");
+                    ps.setInt(1, area);
+                    ps.setInt(2, Integer.parseInt(IdUsuario.trim()));
+                    request.setAttribute("modificadoOk", ps.executeUpdate() > 0 ? "Usuario Modificado Área"
+                            : "El área solo aplica a usuarios de Almacén.");
+                }
+                con.cierraConexion();
+                request.getRequestDispatcher("/ListaUsuario?Accion=Listausuario").forward(request, response);
+                return;
             }
 
             if (accion.equals("ModificaSts")) {

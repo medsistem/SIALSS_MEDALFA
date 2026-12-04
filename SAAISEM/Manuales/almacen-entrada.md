@@ -33,6 +33,8 @@ Opciones para registrar la mercancía que llega al almacén y para cerrar órden
 
 **Días inhábiles:** abre **Días inhábiles** al final de la pantalla para ver los del año y agregar otros días sin recepción (por ejemplo inventario o Jueves y Viernes Santo) con su motivo. Los feriados oficiales no se pueden quitar. No se puede marcar inhábil un día que ya tiene citas: primero reprográmalas.
 
+**Recordatorio al iniciar sesión (Recibo):** los usuarios del área RECIBO ven, al entrar a Almacén, la ventana **Citas de entrega de hoy**. Muestra el horario, el proveedor, la orden de compra, el número de entrega, el vehículo, las piezas y la situación de cada cita (**Próxima**, **En curso** o **Pasó**). Las citas canceladas no aparecen. Si no hay citas, dice "Hoy no hay citas de entrega de proveedores agendadas". El botón **Abrir Agenda de citas** lleva a esta pantalla (solo si está en tu menú). La ventana sale una vez por inicio de sesión; para verla de nuevo, abre la agenda o vuelve a iniciar sesión.
+
 **Mensajes y errores frecuentes:**
 - "El … no es día hábil": elige un día de lunes a viernes que no sea feriado ni inhábil.
 - "La cita de … minutos debe empezar en punto o a la media hora y terminar a más tardar a las 17:00": elige una hora más temprana o un vehículo más chico.
@@ -41,7 +43,7 @@ Opciones para registrar la mercancía que llega al almacén y para cerrar órden
 - "La cita queda después de la fecha de entrega (o del vencimiento) de la orden": se guardó, pero fuera del plazo de la OC.
 - "Faltan las tablas de la agenda": avisa a sistemas para que ejecute despliegue/citas_entrega.sql.
 
-**Notas:** El número de entregas es el que se capturó al crear la OC (1 a 10). Los vehículos, sus minutos y sus piezas se ajustan en la tabla tb_cita_vehiculo. Cancelar una cita no borra el registro: queda con el motivo, el usuario y la fecha.
+**Notas:** El número de entregas es el que se capturó al crear la OC (1 a 10). Los vehículos, sus minutos y sus piezas se ajustan en la tabla tb_cita_vehiculo. Cancelar una cita no borra el registro: queda con el motivo, el usuario y la fecha. El recordatorio sale a las áreas de `CITAS_RECORDATORIO_AREAS` del `.env` (por omisión 10 = RECIBO); el área de cada usuario se elige en Usuario › Nuevo Usuario o en Usuario › Cambio Contraseña › Editar Usuario (**Guardar área**).
 
 ## Cerrar OC Manual
 
@@ -84,10 +86,11 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 
 **Paso a paso:**
 1. Da clic en **Buscar** para localizar la orden de compra.
-2. Elige la clave que vas a recibir (botón **CLAVE**). Mientras no elijas una clave, las pestañas **Datos del Insumo** y **Cantidades** quedan bloqueadas con el aviso "Seleccione una clave…"; Volumetría y Cartas del proveedor sí se pueden abrir.
+2. Elige la clave que vas a recibir (botón **CLAVE**). Mientras no elijas una clave, las pestañas **Datos del Insumo** y **Cantidades** quedan bloqueadas con el aviso "Seleccione una clave…"; Volumetría, Registro sanitario y Cartas del proveedor sí se pueden abrir.
 3. Captura el lote, la caducidad, la marca, el código de barras, el folio de remisión, la orden de suministro y el costo.
 4. Captura el empaque: tarimas, cajas por tarima, piezas por caja, cajas incompletas y resto. El sistema calcula cajas y piezas.
 5. Elige el **Estado del lote** (entra como **VIGENTE**) y, si quieres, marca **Agregar volumetría (opcional)** y captura el peso y las medidas de pieza, caja, caja concentrada o tarima.
+   En la pestaña **Registro sanitario (opcional)** marca **Agregar registro sanitario** y captura los datos que tengas (ver la tabla de campos).
 6. Da clic en **Guardar Lote**.
 7. Repite para cada lote. Revisa la lista de lo capturado (Remisión, Clave, Lote, Caducidad, Cantidad, Costo U., IVA, Importe).
 8. En **Remisión o factura (PDF)**, abajo de la tabla, carga el PDF escaneado de cada remisión capturada: elige la **Remisión**, el **Documento** (Remisión o Factura), el **Folio** si es factura (opcional) y el **PDF escaneado** (máx. 10 MB), y da clic en **Cargar PDF**. La lista muestra cada remisión con "falta el PDF" o con su documento cargado y **Ver PDF**.
@@ -110,6 +113,7 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 | Tarimas, Cajas x Tarima, Piezas x Caja, Resto, Factor de Empaque | Datos de empaque, con confirmación | Sí |
 | Estado del lote | VIGENTE por defecto; se puede elegir otro estado de medicamento | No |
 | Volumetría | Peso (kg, g o t) y alto, ancho y largo (cm, mm o m) de pieza, caja, caja concentrada y tarima | No |
+| Registro sanitario | Número de registro sanitario, denominación distintiva y genérica, complemento, principio activo, fabricante del medicamento, tipo de medicamento y titular del registro; cada dato es opcional | No |
 
 **Mensajes y errores frecuentes:**
 - "Falta Caducidad", "Caducidad Incorrecta", "Verifique la caducidad": revisa la fecha de caducidad.
@@ -122,7 +126,7 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 - "Favor de llenar todos los datos": hay campos vacíos.
 - "Ingrese las observaciones del rechazo", "Ingrese nueva fecha de recepción", "Ingrese nueva hora de recepción", "Ingrese correo de proveedor": completa los datos al rechazar.
 
-**Notas:** Arriba, **Entregas** muestra cuántas remisiones de la orden ya se recibieron contra las entregas programadas en Crear OC. Si con la remisión actual se rebasan, o si ya pasó la fecha de entrega, aparece un aviso amarillo (y una ventana de aviso la primera vez); solo avisa, no impide recibir. Después de **Ingresar OC**, valida la remisión en **Verificar OC (ORI)**. La volumetría es opcional: solo se registra si marcas **Agregar volumetría** y llenas al menos un dato; los campos vacíos no se guardan. Un peso o medida negativo o que no sea número muestra "Volumetría: …" y no se guarda el lote. La volumetría capturada se ve y se corrige en **Verificar OC (ORI)**.
+**Notas:** Arriba, **Entregas** muestra cuántas remisiones de la orden ya se recibieron contra las entregas programadas en Crear OC. Si con la remisión actual se rebasan, o si ya pasó la fecha de entrega, aparece un aviso amarillo (y una ventana de aviso la primera vez); solo avisa, no impide recibir. Después de **Ingresar OC**, valida la remisión en **Verificar OC (ORI)**. La volumetría es opcional: solo se registra si marcas **Agregar volumetría** y llenas al menos un dato; los campos vacíos no se guardan. Un peso o medida negativo o que no sea número muestra "Volumetría: …" y no se guarda el lote. La volumetría capturada se ve y se corrige en **Verificar OC (ORI)**. El registro sanitario también es opcional: solo se guarda si marcas **Agregar registro sanitario** y llenas al menos un dato. Si el número de registro ya existe, el sistema lo reutiliza: conserva los datos que ya tenía y solo completa los que estaban vacíos. Un dato más largo de lo permitido muestra "Registro sanitario: …" y no se guarda el lote. Las comillas, el punto y coma y los guiones dobles se quitan al escribir.
 
 ## Entrada Manual
 
@@ -141,6 +145,7 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 6. En la pestaña **Cantidades** captura el empaque (Tarimas, Cajas x Tarima, Piezas x Caja, Resto, Factor de Empaque) y confírmalo.
 7. Revisa el **Estado del lote** (pestaña Datos del Insumo): entra como **VIGENTE**; cámbialo solo si el lote llega en otro estado (por ejemplo **CUARENTENA** o **PRÓXIMO A CADUCAR**).
 8. Si quieres, en la pestaña **Volumetría (opcional)** marca **Agregar volumetría** y captura el peso y las medidas de pieza, caja, caja concentrada o tarima.
+   En la pestaña **Registro sanitario (opcional)** marca **Agregar registro sanitario** y captura los datos que tengas.
 9. Escribe **Observaciones** si hace falta y guarda la captura.
 
 **Campos:**
@@ -159,6 +164,7 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 | Tarimas, Cajas x Tarima, Piezas x Caja, Resto, Factor de Empaque | Empaque, con confirmación | Sí |
 | Estado del lote | VIGENTE por defecto; se puede elegir otro estado de medicamento | No |
 | Volumetría | Peso y medidas del empaque; cada dato es opcional | No |
+| Registro sanitario | Número de registro sanitario, denominación distintiva y genérica, complemento, principio activo, fabricante del medicamento, tipo de medicamento y titular del registro; cada dato es opcional. Si el número ya existe, solo se completan los datos que tenía vacíos | No |
 | Observaciones | Comentarios | No |
 
 **Mensajes y errores frecuentes:**
@@ -175,7 +181,7 @@ Abajo, la tabla **Ordenes cerradas** muestra las órdenes ya cerradas con **No. 
 
 **Para qué sirve:** Registrar, si el proveedor las entrega, la **carta de vicios ocultos** (garantía contra defectos de fabricación que no se ven al recibir) y la **carta canje** (compromiso de reponer sin costo las piezas próximas a caducar), con su PDF escaneado. Es opcional.
 
-**Dónde está:** En **Entrada Manual** y en **Entrada Automática ORI**, pestaña **Cartas del proveedor (opcional)**, junto a Datos del Insumo, Cantidades y Volumetría.
+**Dónde está:** En **Entrada Manual** y en **Entrada Automática ORI**, pestaña **Cartas del proveedor (opcional)**, junto a Datos del Insumo, Cantidades, Volumetría y Registro sanitario.
 
 **Paso a paso:**
 1. Captura primero la orden de compra, la remisión y el proveedor de la entrada (las cartas se ligan a ellos).

@@ -54,9 +54,9 @@ public class ListaUsuario extends HttpServlet {
             if (Accion.equals("Listausuario")) {
                 // Solo superusuario, ADMINISTRADOR y ADMIN ALMACEN ven a todos; los demás, solo su propio usuario.
                 if (!mx.medalfa.sialss.seguridad.PoliticaSesion.esAdministrador(sesion)) {
-                     Consulta = "SELECT F_IdUsu,F_Usu,F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Status,F_Acceso FROM tb_usuarios where F_IdUsu = "+ Integer.parseInt(String.valueOf(IdUsu).trim()) +";";
+                     Consulta = "SELECT U.F_IdUsu,U.F_Usu,U.F_Nombre,U.F_Apellido,U.F_ApellidoM,U.F_Correo,U.F_Status,U.F_Acceso,IFNULL(A.F_DesArea,'') FROM tb_usuarios U LEFT JOIN tb_area A ON A.F_IdArea = U.F_Area where U.F_IdUsu = "+ Integer.parseInt(String.valueOf(IdUsu).trim()) +";";
                 } else {
-                     Consulta = "SELECT F_IdUsu,F_Usu,F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Status,F_Acceso FROM tb_usuarios ORDER BY F_Acceso, F_Usu;";
+                     Consulta = "SELECT U.F_IdUsu,U.F_Usu,U.F_Nombre,U.F_Apellido,U.F_ApellidoM,U.F_Correo,U.F_Status,U.F_Acceso,IFNULL(A.F_DesArea,'') FROM tb_usuarios U LEFT JOIN tb_area A ON A.F_IdArea = U.F_Area ORDER BY U.F_Acceso, U.F_Usu;";
                 }
                
                 ps = con.getConn().prepareStatement(Consulta);
@@ -71,6 +71,7 @@ public class ListaUsuario extends HttpServlet {
                     usuario.setCorreo(rs.getString(6));
                     usuario.setSts(rs.getString(7));
                     usuario.setAcceso(rs.getString(8));
+                    usuario.setAreaDescripcion(rs.getString(9));
                     listaUsuario.add(usuario);
                 }
                 request.setAttribute("listaUsuario", listaUsuario);

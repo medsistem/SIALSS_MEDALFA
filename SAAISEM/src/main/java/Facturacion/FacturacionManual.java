@@ -1587,9 +1587,11 @@ response.setContentType("text/html;charset=UTF-8");
         LocalDate fabricacion = fecha(request.getParameter("Fec_Fac"));
         String regreso = "<script>window.history.back()</script>";
 
+        // La caducidad se revisa después de saber si es equipo: los equipos sin caducidad usan la fija (31/12/2035).
+        boolean caducidadVacia = texto(request.getParameter("caducidad")).isEmpty();
         String falta = clave.isEmpty() ? "la clave (búsquela de nuevo en Captura Movimiento)"
                 : lote.isEmpty() ? "el lote"
-                : caducidad == null ? "la caducidad (dd/mm/aaaa)"
+                : caducidad == null && !caducidadVacia ? "la caducidad (dd/mm/aaaa)"
                 : fabricacion == null ? "la fecha de fabricación (dd/mm/aaaa)"
                 : origen <= 0 ? "el origen"
                 : marca <= 0 ? "la marca"
@@ -1607,9 +1609,20 @@ response.setContentType("text/html;charset=UTF-8");
         try {
             con.conectar();
             c = con.getConn();
-            // Estado del lote (tb_estatus_lote): vacío = VIGENTE; uno que no exista o no aplique a medicamento se rechaza.
-            Integer estatus = mx.medalfa.sialss.inventario.EstatusLote.elegido(c, request.getParameter("F_IdEstatus"),
-                    mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO);
+            // Equipo o medicamento: proyecto TI o clave que no es medicamento ni material de curación = equipo.
+            mx.medalfa.sialss.inventario.EquipoDao equipos = new mx.medalfa.sialss.inventario.EquipoDao(c);
+            boolean esEquipo = equipos.esEquipo(clave, proyecto);
+            if (caducidad == null) {
+                if (!esEquipo) {
+                    out.println("<script>alert('Falta o no es válido: la caducidad (dd/mm/aaaa).')</script>" + regreso);
+                    return;
+                }
+                caducidad = mx.medalfa.sialss.inventario.EquipoDao.CADUCIDAD_EQUIPO;
+            }
+            // Estado del lote (tb_estatus_lote): vacío = VIGENTE (medicamento) o DISPONIBLE (equipo); uno que no exista o
+            // no aplique a ese tipo se rechaza.
+            String aplica = esEquipo ? mx.medalfa.sialss.inventario.EstatusLote.EQUIPO : mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO;
+            Integer estatus = mx.medalfa.sialss.inventario.EstatusLote.elegido(c, request.getParameter("F_IdEstatus"), aplica);
             if (estatus == null) {
                 out.println("<script>alert('Seleccione un estado del lote válido.')</script>" + regreso);
                 return;
@@ -1624,6 +1637,17 @@ response.setContentType("text/html;charset=UTF-8");
                 }
             }
             c.setAutoCommit(false);
+            // Modelo del equipo (tb_modelo): el elegido o uno nuevo de la marca, dentro de la transacción.
+            Integer modelo = null;
+            if (esEquipo) {
+                try {
+                    modelo = equipos.modeloDeLote(request.getParameter("Modelo"), request.getParameter("ModeloNuevo"), marca);
+                } catch (mx.medalfa.sialss.inventario.EquipoDao.Rechazo r) {
+                    c.rollback();
+                    out.println("<script>alert('" + js(r.getMessage()) + "')</script>" + regreso);
+                    return;
+                }
+            }
             // ¿El mismo lote ya existe? Se compara con la caducidad ya convertida a fecha (antes se comparaba dd/mm/aaaa
             // contra la columna DATE y nunca coincidía, así que siempre creaba otro folio).
             int folio = 0;
@@ -1663,9 +1687,11 @@ response.setContentType("text/html;charset=UTF-8");
                     ps.executeUpdate();
                 }
             }
+            int idLote = 0;
             try (java.sql.PreparedStatement ps = c.prepareStatement(
                     "INSERT INTO tb_lote (F_ClaPro, F_ClaLot, F_FecCad, F_ExiLot, F_FolLot, F_ClaOrg, F_Ubica, F_FecFab, F_Cb,"
-                    + " F_ClaMar, F_Origen, F_ClaPrv, F_tarima, F_Proyecto, F_IdEstatus) VALUES (?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, '131', ?, ?)")) {
+                    + " F_ClaMar, F_Origen, F_ClaPrv, F_tarima, F_Proyecto, F_IdEstatus, F_Modelo) VALUES (?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, '131', ?, ?, ?)",
+                    java.sql.Statement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, clave);
                 ps.setString(2, lote);
                 ps.setDate(3, java.sql.Date.valueOf(caducidad));
@@ -1679,10 +1705,26 @@ response.setContentType("text/html;charset=UTF-8");
                 ps.setInt(11, proveedor);
                 ps.setInt(12, proyecto);
                 ps.setInt(13, estatus);
+                if (modelo == null) {
+                    ps.setNull(14, java.sql.Types.INTEGER);
+                } else {
+                    ps.setInt(14, modelo);
+                }
                 ps.executeUpdate();
+                try (ResultSet k = ps.getGeneratedKeys()) {
+                    idLote = k.next() ? k.getInt(1) : 0;
+                }
+            }
+            // Equipo: también en tb_equipo, si esa clave y folio todavía no están (igual que la Entrada de equipos).
+            String enEquipos = "";
+            if (esEquipo) {
+                mx.medalfa.sialss.inventario.SesionAlmacen sa = mx.medalfa.sialss.inventario.SesionAlmacen.de(sesion);
+                String usuario = sa != null ? sa.usuario() : texto((String) sesion.getAttribute("nombre"));
+                enEquipos = equipos.registrarDeLote(clave, folio, idLote, modelo, usuario)
+                        ? "\\nTambién quedó en la tabla de equipos." : "\\nEl equipo ya estaba en la tabla de equipos.";
             }
             c.commit();
-            out.println("<script>alert('" + js(datos) + "\\n\\nSe registró correctamente.')</script>");
+            out.println("<script>alert('" + js(datos) + "\\n\\nSe registró correctamente." + enEquipos + "')</script>");
             out.println("<script>window.location='facturacion/AltaLote.jsp?DesProyecto="
                     + java.net.URLEncoder.encode(desProyecto, java.nio.charset.StandardCharsets.UTF_8)
                     + "&Proyecto=" + proyecto + "'</script>");

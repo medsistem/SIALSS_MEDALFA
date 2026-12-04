@@ -252,7 +252,10 @@ public class Altas extends HttpServlet {
                     int estatusLote = mx.medalfa.sialss.inventario.EstatusLote.elegidoODefecto(request.getParameter("F_IdEstatus"), mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO);
                     // Volumetría opcional (jspf/volumetriaCaptura.jspf); un dato inválido detiene el guardado con aviso.
                     Integer idVolumetria = null;
+                    // Registro sanitario opcional (jspf/registroSanitarioCaptura.jspf): se valida antes de guardar nada.
+                    java.util.Map<String, String> registroSanitario;
                     try {
+                        registroSanitario = mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.leer(request::getParameter);
                         com.medalfa.saa.model.Volumetria volumetria = mx.medalfa.sialss.inventario.VolumetriaCaptura.leer(request);
                         if (volumetria != null) {
                             idVolumetria = mx.medalfa.sialss.inventario.VolumetriaCaptura.guardar(con.getConn(), volumetria,
@@ -266,6 +269,15 @@ public class Altas extends HttpServlet {
                     }
                     System.out.println("si estor aqui por clave");
                     con.insertar("insert into tb_compratemp (F_IdCom,F_FecApl,F_ClaPro,F_Lote,F_FecCad,F_FecFab,F_Marca,F_Provee,F_Cb,F_Tarimas,F_Cajas,F_Pz,F_TarimasI,F_CajasI,F_Resto,F_PzaCaja,F_Costo,F_ImpTo,F_ComTot,F_Obser,F_FolRemi,F_OrdCom,F_ClaOrg,F_User,F_Estado,F_Origen,F_Proyectos,F_Hora,F_FactorEmpaque,F_OrdenSuministro,F_IdVolumetria,F_TipoInsumo,F_CartaCanje,F_FuenteFinanza,F_MarcaComercial,F_unidadFonsabi,F_IdEstatus) values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzsxCC + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "','" + request.getParameter("F_Proyectos") + "',curtime(), '" + factorEmpaque + "', '" + ordenSuministro + "' ," + idVolumetria + ",'','','','" + nombrecomercial + "', '" + unidadFonsabi + "', " + estatusLote + "); ");
+                    if (registroSanitario != null) {
+                        java.sql.Connection cRs = con.actual();
+                        Integer idComRs = mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.ultimoId(cRs);
+                        Integer marcaRs = mx.medalfa.sialss.inventario.VolumetriaCaptura.entero(request.getParameter("Marca"));
+                        int idRs = mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.guardar(cRs, registroSanitario, cla_pro.toUpperCase(), marcaRs);
+                        mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.vincular(cRs, idRs, idComRs, request.getParameter("orden"),
+                                request.getParameter("folio_remi"), cla_pro.toUpperCase(), lot_pro, marcaRs,
+                                mx.medalfa.sialss.inventario.VolumetriaCaptura.entero(request.getParameter("provee")), String.valueOf(sesion.getAttribute("nombre")));
+                    }
                     con.insertar("insert into tb_compraregistro values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "','" + request.getParameter("F_Proyectos") + "', '') ");
 
                     // Piezas por caja: ya se guardan en tb_compratemp.F_PzaCaja (tb_pzcaja se eliminó).
@@ -363,7 +375,10 @@ public class Altas extends HttpServlet {
                     int estatusLote = mx.medalfa.sialss.inventario.EstatusLote.elegidoODefecto(request.getParameter("F_IdEstatus"), mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO);
                     // Volumetría opcional (jspf/volumetriaCaptura.jspf); un dato inválido detiene el guardado con aviso.
                     Integer idVolumetria = null;
+                    // Registro sanitario opcional (jspf/registroSanitarioCaptura.jspf): se valida antes de guardar nada.
+                    java.util.Map<String, String> registroSanitario;
                     try {
+                        registroSanitario = mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.leer(request::getParameter);
                         com.medalfa.saa.model.Volumetria volumetria = mx.medalfa.sialss.inventario.VolumetriaCaptura.leer(request);
                         if (volumetria != null) {
                             idVolumetria = mx.medalfa.sialss.inventario.VolumetriaCaptura.guardar(con.getConn(), volumetria,
@@ -377,6 +392,15 @@ public class Altas extends HttpServlet {
                     }
                     System.out.println("si estor aqui");
                     con.insertar("insert into tb_compratemp (F_IdCom,F_FecApl,F_ClaPro,F_Lote,F_FecCad,F_FecFab,F_Marca,F_Provee,F_Cb,F_Tarimas,F_Cajas,F_Pz,F_TarimasI,F_CajasI,F_Resto,F_PzaCaja,F_Costo,F_ImpTo,F_ComTot,F_Obser,F_FolRemi,F_OrdCom,F_ClaOrg,F_User,F_Estado,F_Origen,F_Proyectos,F_Hora,F_FactorEmpaque,F_OrdenSuministro,F_IdVolumetria,F_TipoInsumo,F_CartaCanje,F_IdEstatus) values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + PzsxCC + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "','1', '" + request.getParameter("F_Origen") + "','" + request.getParameter("F_Proyectos") + "',curtime(), '" + factorEmpaque + "', '" + ordenSuministro + "', " + idVolumetria + ",'',''" + ", " + estatusLote + ") ");
+                    if (registroSanitario != null) {
+                        java.sql.Connection cRs = con.actual();
+                        Integer idComRs = mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.ultimoId(cRs);
+                        Integer marcaRs = mx.medalfa.sialss.inventario.VolumetriaCaptura.entero(request.getParameter("Marca"));
+                        int idRs = mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.guardar(cRs, registroSanitario, cla_pro.toUpperCase(), marcaRs);
+                        mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.vincular(cRs, idRs, idComRs, request.getParameter("orden"),
+                                request.getParameter("folio_remi"), cla_pro.toUpperCase(), lot_pro, marcaRs,
+                                mx.medalfa.sialss.inventario.VolumetriaCaptura.entero(request.getParameter("provee")), String.valueOf(sesion.getAttribute("nombre")));
+                    }
                     con.insertar("insert into tb_compraregistro values (0,curdate(),'" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "','" + request.getParameter("Marca") + "','" + request.getParameter("provee") + "','" + request.getParameter("cb") + "', '" + Tarimas + "','" + TCajas + "','" + Piezas + "','" + TarimasI + "','" + CajasxTI + "','" + Resto + "','" + Costo + "','" + IVAPro + "','" + MontoIva + "','" + F_Obser + "' , '" + request.getParameter("folio_remi") + "', '" + request.getParameter("orden") + "','" + request.getParameter("provee") + "' ,'" + sesion.getAttribute("nombre") + "') ");
                     // Piezas por caja: ya se guardan en tb_compratemp.F_PzaCaja (tb_pzcaja se eliminó).
 //                     con.insertar("insert into tb_cb values(0,'" + request.getParameter("cb") + "','" + cla_pro.toUpperCase() + "','" + lot_pro + "','" + FeCad + "','" + FeFab + "', '" + request.getParameter("Marca") + ","+factorEmpaque+"')");

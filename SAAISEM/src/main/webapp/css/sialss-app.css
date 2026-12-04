@@ -1000,11 +1000,35 @@ body.sialss-clasica .container .sialss-inicio-app__cabeza h3 { margin: 0; font-s
 .sialss-mr__tabla--ancha th, .sialss-mr__tabla--ancha td { white-space: nowrap; vertical-align: middle; }
 .sialss-mr__tabla--ancha td:nth-child(3) { white-space: normal; min-width: 180px; }
 
-/* Columna de botones de opciones (p. ej. hh/insumoNuevoRedist.jsp): mismo ancho y misma separación. */
-.sialss-acciones { display: grid; gap: 12px; width: 100%; max-width: 360px; margin-top: 4px; }
-.sialss-acciones > form { margin: 0; }
-body.sialss-clasica .sialss-acciones .btn-block,
-body.sialss-clasica .sialss-acciones > form > .btn-block { display: block; width: 100%; min-width: 0; margin: 0; }
+/* Pantalla de opciones (p. ej. hh/insumoNuevoRedist.jsp): tarjetas del mismo alto, alineadas en una cuadrícula, con
+   ícono, título, descripción y flecha; toda la tarjeta es el botón (enlace o submit de su formulario). */
+.sialss-opciones__desc { margin: -4px 0 16px; color: var(--s-texto-2); max-width: 760px; }
+.sialss-opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 980px;
+  container-type: inline-size; }
+/* Con 2 columnas (3 necesitan 752 px), la última tarjeta impar ocupa el renglón completo en vez de quedar sola. */
+@container (min-width: 496px) and (max-width: 751px) {
+  .sialss-opciones > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.sialss-opciones > form { margin: 0; display: flex; }
+.sialss-opcion { display: flex; align-items: flex-start; gap: 14px; width: 100%; padding: 18px 18px 18px 16px; margin: 0;
+  text-align: left; font: inherit; color: var(--s-texto); background: var(--s-superficie); border: 1px solid var(--s-borde);
+  border-left: 4px solid var(--s-turquesa-osc); border-radius: var(--s-radio); box-shadow: var(--s-sombra); cursor: pointer;
+  text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+a.sialss-opcion:hover, a.sialss-opcion:focus { color: var(--s-texto); text-decoration: none; }
+.sialss-opcion:hover { border-color: var(--s-turquesa); border-left-color: var(--s-accion-hover);
+  box-shadow: 0 4px 12px rgba(10, 40, 40, .14); transform: translateY(-1px); }
+.sialss-opcion:focus-visible { outline: 3px solid var(--s-foco); outline-offset: 2px; }
+.sialss-opcion__icono { flex: 0 0 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--s-activo-fondo); color: var(--s-turquesa-osc); font-size: 19px; }
+.sialss-opcion__texto { flex: 1 1 auto; min-width: 0; display: grid; gap: 4px; }
+.sialss-opcion__titulo { font-size: 16px; font-weight: 600; color: var(--s-barra); }
+.sialss-opcion__ayuda { font-size: 13px; line-height: 1.4; color: var(--s-texto-2); }
+.sialss-opcion__flecha { align-self: center; color: var(--s-borde-campo); font-size: 14px; transition: color .15s, transform .15s; }
+.sialss-opcion:hover .sialss-opcion__flecha { color: var(--s-turquesa-osc); transform: translateX(3px); }
+.sialss-opcion--aviso { border-left-color: var(--s-aviso-borde); }
+.sialss-opcion--aviso:hover { border-left-color: var(--s-aviso-boton); }
+.sialss-opcion--aviso .sialss-opcion__icono { background: var(--s-aviso-fondo); color: var(--s-aviso-boton); }
+@media (prefers-reduced-motion: reduce) { .sialss-opcion, .sialss-opcion__flecha { transition: none; transform: none !important; } }
 
 /* Botón suelto envuelto en ".row col-sm-N" (Exportar…): flotaba y dejaba la tabla apretada a un lado. Se vuelve una
    barra de botones encima de la tabla y la tabla queda a todo lo ancho. */

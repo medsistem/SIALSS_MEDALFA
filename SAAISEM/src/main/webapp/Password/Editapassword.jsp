@@ -85,6 +85,31 @@
                             <button class="form-control btn btn-info glyphicon glyphicon-random" name="action" value="ModificaSts">&nbsp;Modificar Sts</button>
                         </div>
                 </div>
+                <%-- Área (tb_area) del usuario de Almacén: solo superusuario, ADMINISTRADOR y ADMIN ALMACEN. --%>
+                <% modelos.Usuarios edUsu = (modelos.Usuarios) request.getAttribute("usuario");
+                   if (mx.medalfa.sialss.seguridad.PoliticaSesion.esAdministrador(session) && edUsu != null && "ALMACEN".equals(edUsu.getAcceso())) {
+                       String edAreas = "";
+                       try (java.sql.Connection edCon = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion()) {
+                           edAreas = mx.medalfa.sialss.usuarios.AreaUsuario.opciones(edCon, edUsu.getArea());
+                       } catch (java.sql.SQLException e) {
+                           java.util.logging.Logger.getLogger("Editapassword.jsp").log(java.util.logging.Level.SEVERE, null, e);
+                       } %>
+                <div class="row">
+                    <label class="col-sm-2" for="Area">
+                        Área
+                    </label>
+                    <div class="col-sm-4">
+                        <select class="form-control" name="Area" id="Area" aria-label="Área del usuario">
+                            <% if (edUsu.getArea() == null) { %><option value="" selected>Sin área</option><% } %>
+                            <%= edAreas %>
+                        </select>
+                        <small class="text-muted">Los usuarios del área RECIBO ven al entrar las citas de entrega del día.</small>
+                    </div>
+                    <div class="col-sm-2">
+                        <button class="form-control btn btn-info" name="action" value="ModificaArea">Guardar área</button>
+                    </div>
+                </div>
+                <% } %>
                 <div class="row">
                     <label class="col-sm-2">
                         <h4>Nombre: </h4>

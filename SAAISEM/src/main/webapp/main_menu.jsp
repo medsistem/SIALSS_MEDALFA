@@ -50,6 +50,7 @@
         <script src="js/jquery-1.9.1.js"></script>
         <script src="js/bootstrap.js"></script>
         <script src="js/jquery-ui-1.10.3.custom.js"></script>
+        <%@include file="jspf/recordatorioCitas.jspf" %>
         <%
         String message = (String) sesion.getAttribute("mensaje");
         if (message != null) {

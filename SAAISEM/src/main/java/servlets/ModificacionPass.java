@@ -100,6 +100,9 @@ public class ModificacionPass extends HttpServlet {
                 String pswd = request.getParameter("pswd");
                 String TipUsu = request.getParameter("TipUsuario");
                 String Proyecto = request.getParameter("ListProyect");
+                // Área elegida (tb_area); si no viene o no existe, la de quien da de alta, como antes.
+                Integer areaAlta = mx.medalfa.sialss.usuarios.AreaUsuario.valida(con.getConn(), request.getParameter("Area"));
+                String Area = areaAlta != null ? String.valueOf(areaAlta) : (String) sesion.getAttribute("Area");
                 // Solo superusuario, ADMINISTRADOR y ADMIN ALMACEN crean usuarios; los perfiles 1 y 100 solo los asigna
                 // el superusuario, y nunca un perfil suspendido.
                 boolean superusuario = mx.medalfa.sialss.seguridad.PoliticaSesion.esSuperusuario(sesion);
@@ -144,7 +147,7 @@ public class ModificacionPass extends HttpServlet {
                             out.println("<script>alert('Usuario creado correctamente')</script>");
                             }else{
                             
-                            con.insertar("INSERT INTO tb_usuarios (F_Acceso, F_Usu, F_Pass, F_Nombre, F_Apellido, F_ApellidoM, F_Status, F_TipUsu, F_Juris, F_Correo, F_Area, F_Proyecto, F_FecMod) VALUES('ALMACEN','" + Usu + "','" + Password + "','" + Usu + "','" + Concat + "','" + ApellidoM + "','A','" + TipUsu + "','" + Juris + "','" + Correo + "','" + (String) sesion.getAttribute("Area") + "','" + Proyecto + "',CURDATE());");
+                            con.insertar("INSERT INTO tb_usuarios (F_Acceso, F_Usu, F_Pass, F_Nombre, F_Apellido, F_ApellidoM, F_Status, F_TipUsu, F_Juris, F_Correo, F_Area, F_Proyecto, F_FecMod) VALUES('ALMACEN','" + Usu + "','" + Password + "','" + Usu + "','" + Concat + "','" + ApellidoM + "','A','" + TipUsu + "','" + Juris + "','" + Correo + "','" + Area + "','" + Proyecto + "',CURDATE());");
                             out.println("<script>alert('Usuario creado correctamente')</script>");
                             }
                             correo.NuevoUsuario(Correo, Usu, pswd);

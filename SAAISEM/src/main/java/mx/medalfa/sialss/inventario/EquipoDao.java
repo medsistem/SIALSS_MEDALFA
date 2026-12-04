@@ -380,6 +380,84 @@ public class EquipoDao {
         }
     }
 
+    /** Tipos de tb_medica que son medicamento (2504) y material de curación (2505); los demás son equipos. */
+    public static final List<String> TIPOS_MEDICAMENTO = List.of("2504", "2505");
+    /** Nombre del proyecto de equipos (tb_proyectos.F_DesProy): todo lo que entra en él es equipo. */
+    public static final String PROYECTO_EQUIPOS = "TI";
+
+    /**
+     * ¿El lote es de equipo? Sí si el proyecto es TI o si la clave no es medicamento ni material de curación (mismo
+     * criterio que el catálogo dividido). Sin tipo conocido y fuera de TI, se trata como medicamento.
+     */
+    public static boolean esEquipo(String tipoClave, String nombreProyecto) {
+        if (nombreProyecto != null && PROYECTO_EQUIPOS.equalsIgnoreCase(nombreProyecto.trim())) {
+            return true;
+        }
+        String t = tipoClave == null ? "" : tipoClave.trim();
+        return !t.isEmpty() && !TIPOS_MEDICAMENTO.contains(t);
+    }
+
+    /** {@link #esEquipo(String, String)} leyendo el tipo de la clave y el nombre del proyecto. */
+    public boolean esEquipo(String clave, int proyecto) throws SQLException {
+        List<Fila> tipo = Consultas.lista(c, "SELECT F_TipMed FROM tb_medica WHERE F_ClaPro = ?", clave);
+        List<Fila> proy = Consultas.lista(c, "SELECT F_DesProy FROM tb_proyectos WHERE F_Id = ?", proyecto);
+        return esEquipo(tipo.isEmpty() ? null : tipo.get(0).get(1), proy.isEmpty() ? null : proy.get(0).get(1));
+    }
+
+    /**
+     * Modelo de un lote de equipo capturado en Alta de lote: el elegido de la lista (debe existir y estar activo) o, si
+     * se escribió uno nuevo, el de ese nombre en la marca (lo da de alta si no existe).
+     */
+    public int modeloDeLote(String elegido, String nuevo, int marca) throws SQLException, Rechazo {
+        String id = elegido == null ? "" : elegido.trim();
+        String nombre = nuevo == null ? "" : nuevo.trim();
+        if (!id.isEmpty()) {
+            if (!id.matches("\\d{1,9}") || !existe("SELECT 1 FROM tb_modelo WHERE F_Activo = 1 AND F_ClaModelo = ?", Integer.parseInt(id))) {
+                throw new Rechazo("El modelo elegido no existe.");
+            }
+            return Integer.parseInt(id);
+        }
+        if (nombre.isEmpty()) {
+            throw new Rechazo("Elija o escriba el modelo del equipo.");
+        }
+        if (nombre.length() > 80) {
+            throw new Rechazo("El modelo admite hasta 80 caracteres.");
+        }
+        List<Fila> cat = Consultas.lista(c, "SELECT F_Categoria FROM tb_modelo WHERE F_ClaMar = ? AND F_Categoria <> '' LIMIT 1", marca);
+        return altaModelo(nombre, marca, cat.isEmpty() ? null : cat.get(0).get(1));
+    }
+
+    /**
+     * Registra en tb_equipo el lote dado de alta en Alta de lote (Captura Movimiento), solo si esa clave y folio
+     * todavía no están en tb_equipo (un lote que ya entró como equipo, en otra ubicación, conserva su registro).
+     * La categoría sale del modelo. Devuelve true si lo agregó.
+     */
+    public boolean registrarDeLote(String clave, int folio, int idLote, Integer modelo, String usuario) throws SQLException {
+        if (existe2("SELECT 1 FROM tb_equipo WHERE F_ClaPro = ? AND F_FolLot = ?", clave, folio)) {
+            return false;
+        }
+        String categoria = null;
+        if (modelo != null) {
+            List<Fila> cat = Consultas.lista(c, "SELECT F_Categoria FROM tb_modelo WHERE F_ClaModelo = ?", modelo);
+            categoria = cat.isEmpty() || cat.get(0).get(1) == null || cat.get(0).get(1).isBlank() ? null : cat.get(0).get(1);
+        }
+        try (PreparedStatement ps = c.prepareStatement(
+                "INSERT INTO tb_equipo (F_ClaPro, F_FolLot, F_IdLoteAlta, F_Categoria, F_Notas, F_Usuario) "
+                + "VALUES (?, ?, ?, ?, 'Alta de lote (Captura Movimiento)', ?)")) {
+            ps.setString(1, clave);
+            ps.setInt(2, folio);
+            ps.setInt(3, idLote);
+            ps.setString(4, categoria);
+            ps.setString(5, usuario);
+            ps.executeUpdate();
+        }
+        return true;
+    }
+
+    private boolean existe2(String sql, Object a, Object b) throws SQLException {
+        return !Consultas.lista(c, sql, a, b).isEmpty();
+    }
+
     /** Código de barras nuevo para mostrarlo antes de guardar (queda registrado en tb_gencb). */
     public String nuevoCb() throws SQLException {
         boolean auto = c.getAutoCommit();

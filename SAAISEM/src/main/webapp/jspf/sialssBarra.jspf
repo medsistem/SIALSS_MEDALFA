@@ -3,7 +3,9 @@
 <%@ page pageEncoding="UTF-8" %>
 <%
     String sialssCtx = request.getContextPath();
-    String sialssNombre = session.getAttribute("nombre") != null ? String.valueOf(session.getAttribute("nombre")) : "";
+    // Nombre de la persona para mostrar ("nombre" en sesión es el usuario con el que se registran las capturas).
+    Object sialssNombreObj = session.getAttribute("nombreCompleto") != null ? session.getAttribute("nombreCompleto") : session.getAttribute("nombre");
+    String sialssNombre = sialssNombreObj != null ? String.valueOf(sialssNombreObj) : "";
     String sialssUsuario = session.getAttribute("Usuario") != null ? String.valueOf(session.getAttribute("Usuario")) : "";
     String sialssIniciales = "";
     for (String sialssParte : sialssNombre.trim().split("\\s+")) {
@@ -22,7 +24,7 @@
     String sialssLogoNombre = sialssLogo.nombre().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
     String sialssProyecto = mx.medalfa.sialss.config.ProyectoUsuario.html(sialssLogo.proyecto());
 %>
-<link href="<%=sialssCtx%>/css/sialss-app.css?v=2.0.58" rel="stylesheet">
+<link href="<%=sialssCtx%>/css/sialss-app.css?v=2.0.60" rel="stylesheet">
 <%-- Ventana emergente (abierta con window.open desde el menú): sin menú lateral; se marca antes de pintar. --%>
 <script>try { if ((window.opener && window.opener !== window) || String(window.name).indexOf('sialssVentana') === 0) { document.documentElement.classList.add('sialss-ventana'); } } catch (e) { /* otra ventana de otro origen */ }</script>
 <header class="sialss-barra" id="sialss-barra">

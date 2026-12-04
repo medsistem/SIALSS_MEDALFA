@@ -21,6 +21,27 @@
     clave = sesion.getAttribute("ClaProFM") != null ? (String) sesion.getAttribute("ClaProFM") : "";
     desClave = sesion.getAttribute("DesProFM") != null ? (String) sesion.getAttribute("DesProFM") : "";
     ConectionDB con = new ConectionDB();
+    // Equipo o medicamento (EquipoDao.esEquipo): proyecto TI o clave que no es medicamento ni material de curación.
+    // Equipo: pide el modelo, la caducidad es opcional (31/12/2035) y el lote también se registra en tb_equipo.
+    boolean esEquipo = false;
+    java.util.List<String[]> modelos = new java.util.ArrayList<>();
+    int proyectoId = 0;
+    try {
+        proyectoId = Integer.parseInt(Proyecto.trim());
+    } catch (NumberFormatException e) {
+        proyectoId = mx.medalfa.sialss.config.ProyectoUsuario.deSesion(sesion);
+    }
+    try (java.sql.Connection eqCon = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion()) {
+        esEquipo = !clave.isEmpty() && new mx.medalfa.sialss.inventario.EquipoDao(eqCon).esEquipo(clave, proyectoId);
+        if (esEquipo) {
+            for (mx.medalfa.sialss.dao.Fila f : mx.medalfa.sialss.dao.Consultas.lista(eqCon, mx.medalfa.sialss.inventario.EquipoDao.MODELOS)) {
+                modelos.add(new String[]{f.get(1), f.get(2), f.get(3) == null ? "" : f.get(3)});
+            }
+        }
+    } catch (java.sql.SQLException e) {
+        java.util.logging.Logger.getLogger("AltaLote.jsp").log(java.util.logging.Level.SEVERE, null, e);
+    }
+    String aplicaEstatus = esEquipo ? mx.medalfa.sialss.inventario.EstatusLote.EQUIPO : mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO;
 %>
 <html lang="es">
     <head>
@@ -35,11 +56,23 @@
             .sialss-campo-botones { display: flex; gap: 8px; align-items: stretch; }
             .sialss-campo-botones > .form-control { flex: 1 1 auto; min-width: 0; }
             .sialss-campo-botones > .btn { flex: 0 0 auto; white-space: nowrap; }
+            /* Tipo del lote (Equipo / Medicamento) arriba del formulario. */
+            .sialss-tipo-lote { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
+            .sialss-tipo-lote__etiqueta { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+                font-size: 13px; font-weight: 600; background: var(--s-activo-fondo); color: var(--s-turquesa-osc); }
+            .sialss-tipo-lote__etiqueta--equipo { background: var(--s-aviso-fondo); color: var(--s-aviso-texto); }
+            .sialss-tipo-lote__texto { font-size: 13px; color: var(--s-texto-2); }
+            /* select2 (Origen, Marca, Modelo, Proveedor, Ubicación) del mismo alto y borde que los demás campos. */
+            .sialss-insumo .select2-container .select2-selection--single { height: 40px; border: 1px solid var(--s-borde); border-radius: var(--s-radio); }
+            .sialss-insumo .select2-container .select2-selection--single .select2-selection__rendered { line-height: 38px; padding-left: 11px; }
+            .sialss-insumo .select2-container .select2-selection--single .select2-selection__arrow { height: 38px; }
+            .sialss-insumo .select2-container--focus .select2-selection--single,
+            .sialss-insumo .select2-container--open .select2-selection--single { border-color: var(--s-turquesa); box-shadow: 0 0 0 3px var(--s-foco); }
         </style>
     </head>
     <body>
         <%
-            String catTitulo = "Alta de lote";
+            String catTitulo = esEquipo ? "Alta de lote de equipo" : "Alta de lote";
             String catDescripcion = "Registra un lote nuevo de la clave para usarlo en el movimiento. Al guardar, vuelve a "
                     + "la ventana de Captura Movimiento y pulse Buscar para verlo en la lista de lotes.";
             request.setAttribute("catSinSalir", Boolean.TRUE);
@@ -48,6 +81,14 @@
         <div class="container sialss-catv sialss-insumo">
             <section class="panel panel-default">
                 <div class="panel-body">
+                    <div class="sialss-tipo-lote">
+                        <% if (esEquipo) { %>
+                        <span class="sialss-tipo-lote__etiqueta sialss-tipo-lote__etiqueta--equipo"><span class="glyphicon glyphicon-hdd" aria-hidden="true"></span> Equipo</span>
+                        <span class="sialss-tipo-lote__texto">Pide el modelo; la caducidad es opcional y el lote también se registra en la tabla de equipos.</span>
+                        <% } else { %>
+                        <span class="sialss-tipo-lote__etiqueta"><span class="glyphicon glyphicon-plus-sign" aria-hidden="true"></span> Medicamento o material de curación</span>
+                        <% } %>
+                    </div>
                     <form role="form" name="formulario1" id="formulario1" method="post" action="../FacturacionManual" autocomplete="off">
                         <div class="sialss-insumo__rejilla">
                             <div class="sialss-insumo__campo">
@@ -66,12 +107,12 @@
 
                         <div class="sialss-insumo__rejilla">
                             <div class="sialss-insumo__campo">
-                                <label for="lote">Lote *</label>
+                                <label for="lote"><%= esEquipo ? "Serie o lote *" : "Lote *" %></label>
                                 <input type="text" class="form-control" id="lote" name="lote" maxlength="30" onKeyPress="return tabular(event, this)" />
                             </div>
                             <div class="sialss-insumo__campo">
-                                <label for="caducidad">Caducidad *</label>
-                                <input type="text" class="form-control" id="caducidad" name="caducidad" oncopy="return false" onpaste="return false" onkeypress="return false;" maxlength="10" placeholder="dd/mm/aaaa" />
+                                <label for="caducidad"><%= esEquipo ? "Caducidad" : "Caducidad *" %></label>
+                                <input type="text" class="form-control" id="caducidad" name="caducidad" oncopy="return false" onpaste="return false" onkeypress="return false;" maxlength="10" placeholder="<%= esEquipo ? "Sin caducidad: 31/12/2035" : "dd/mm/aaaa" %>" />
                             </div>
                             <div class="sialss-insumo__campo">
                                 <label for="Fec_Fac">Fabricación *</label>
@@ -128,6 +169,23 @@
                                     %>
                                 </select>
                             </div>
+                            <% if (esEquipo) { %>
+                            <%-- Modelo (tb_modelo): los de la marca elegida y los que no tienen marca; o uno nuevo. --%>
+                            <div class="sialss-insumo__campo">
+                                <label for="Modelo">Modelo *</label>
+                                <select id="Modelo" name="Modelo" style="width:100%">
+                                    <option value="" selected>Seleccione…</option>
+                                    <% for (String[] m : modelos) { %>
+                                    <option value="<%=m[0]%>" data-marca="<%=mx.medalfa.sialss.config.ProyectoUsuario.html(m[2])%>"><%=mx.medalfa.sialss.config.ProyectoUsuario.html(m[1])%></option>
+                                    <% } %>
+                                </select>
+                            </div>
+                            <div class="sialss-insumo__campo">
+                                <label for="ModeloNuevo">Otro modelo</label>
+                                <input type="text" class="form-control" id="ModeloNuevo" name="ModeloNuevo" maxlength="80" placeholder="Si no está en la lista" aria-describedby="modeloAyuda" />
+                                <small id="modeloAyuda" class="sialss-insumo__nota" style="margin:0">Se da de alta en la marca elegida.</small>
+                            </div>
+                            <% } %>
                             <div class="sialss-insumo__campo sialss-insumo__campo--doble">
                                 <label for="proveedor">Proveedor *</label>
                                 <select id="proveedor" name="proveedor" style="width:100%">
@@ -178,9 +236,9 @@
                             <div class="sialss-insumo__campo">
                                 <label for="F_IdEstatus">Estado del lote *</label>
                                 <select class="form-control" name="F_IdEstatus" id="F_IdEstatus" aria-describedby="estatusAyuda">
-                                    <%=mx.medalfa.sialss.inventario.EstatusLote.opciones(mx.medalfa.sialss.inventario.EstatusLote.MEDICAMENTO, null)%>
+                                    <%=mx.medalfa.sialss.inventario.EstatusLote.opciones(aplicaEstatus, null)%>
                                 </select>
-                                <small id="estatusAyuda" class="sialss-insumo__nota" style="margin:0">Por defecto VIGENTE; cámbielo solo si el lote llega en otro estado.</small>
+                                <small id="estatusAyuda" class="sialss-insumo__nota" style="margin:0">Por defecto <%= esEquipo ? "DISPONIBLE" : "VIGENTE" %>; cámbielo solo si el lote llega en otro estado.</small>
                             </div>
                         </div>
                         <input type="hidden" name="Proyecto" id="Proyecto" value="<%=mx.medalfa.sialss.config.ProyectoUsuario.html(Proyecto)%>"/>
@@ -191,7 +249,7 @@
                         </div>
                     </form>
                     <p class="sialss-insumo__nota">Los campos marcados con * son obligatorios. La caducidad debe ser posterior a hoy y la
-                        fabricación, de hace al menos 3 días.</p>
+                        fabricación, de hace al menos 3 días.<% if (esEquipo) { %> Sin caducidad, el equipo queda con 31/12/2035.<% } %></p>
                 </div>
             </section>
         </div>
@@ -202,7 +260,31 @@
         <script src="../js/jquery-ui-1.10.3.custom.js"></script>
         <script src="../js/select2.js" type="text/javascript"></script>
         <script>
+            var esEquipo = <%= esEquipo %>;
             $("#origen, #Marca, #proveedor, #UbicaNueva").select2();
+
+            // Modelos: solo los de la marca elegida y los que no tienen marca (se guarda la lista completa una vez).
+            if (esEquipo) {
+                var todosModelos = $('#Modelo option').slice(1).clone();
+                var filtraModelos = function () {
+                    var marca = $('#Marca').val(), sel = $('#Modelo').val(), m = $('#Modelo');
+                    m.find('option').slice(1).remove();
+                    todosModelos.each(function () {
+                        var mm = $(this).attr('data-marca');
+                        if (mm === '' || mm === marca) { m.append($(this).clone()); }
+                    });
+                    m.val(m.find('option[value="' + sel + '"]').length ? sel : '').trigger('change');
+                };
+                $('#Modelo').select2();
+                $('#Marca').on('change', filtraModelos);
+                filtraModelos();
+                $('#ModeloNuevo').on('input', function () {
+                    if ($.trim(this.value) !== '' && $('#Modelo').val()) { $('#Modelo').val('').trigger('change'); }
+                });
+                $('#Modelo').on('change', function () {
+                    if ($(this).val()) { $('#ModeloNuevo').val(''); }
+                });
+            }
             $("#caducidad").datepicker({dateFormat: 'dd/mm/yy', minDate: 1, changeMonth: true, changeYear: true});
             $("#Fec_Fac").datepicker({dateFormat: 'dd/mm/yy', maxDate: -3, changeMonth: true, changeYear: true});
 
@@ -250,6 +332,13 @@
                     [f.proveedor, 'Seleccione el proveedor.'],
                     [f.UbicaNueva, 'Seleccione la ubicación.']
                 ];
+                if (esEquipo) {
+                    // Equipo: la caducidad es opcional (31/12/2035) y el modelo es obligatorio.
+                    reglas = $.grep(reglas, function (r) { return r[0] !== f.caducidad; });
+                    if ($.trim($('#Modelo').val() || '') === '' && $.trim($('#ModeloNuevo').val()) === '') {
+                        reglas.push([f.Modelo, 'Elija el modelo o escríbalo en Otro modelo.']);
+                    }
+                }
                 for (var i = 0; i < reglas.length; i++) {
                     var v = $.trim(reglas[i][0].value);
                     if (v === '' || v === '0') {
@@ -263,7 +352,9 @@
                     f.cb.focus();
                     return false;
                 }
-                return confirm('¿Registrar el lote ' + $.trim(f.lote.value) + ' de la clave ' + f.clave.value
+                var modeloTxt = esEquipo ? ', modelo ' + ($.trim($('#ModeloNuevo').val()) || $.trim($('#Modelo option:selected').text())) : '';
+                return confirm('¿Registrar ' + (esEquipo ? 'el equipo (serie o lote) ' : 'el lote ') + $.trim(f.lote.value)
+                        + ' de la clave ' + f.clave.value + modeloTxt
                         + ' en la ubicación ' + f.UbicaNueva.value + ' con estado '
                         + $.trim($(f.F_IdEstatus).find(':selected').text()) + '?');
             }

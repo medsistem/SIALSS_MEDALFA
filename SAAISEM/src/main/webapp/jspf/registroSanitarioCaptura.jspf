@@ -1,0 +1,98 @@
+<%-- Registro sanitario opcional del insumo que entra (tb_registro_sanitario + tb_registro_sanitario_compra;
+     despliegue/registro_sanitario.sql). Lo usan la Entrada manual (captura.jsp → Altas) y la Entrada automática
+     (hh/compraAuto3.jsp → CompraAutomaticaHH). Va dentro del <form>. Si no se marca la casilla no se envía nada; si se
+     marca, cada dato es opcional. Lo lee mx.medalfa.sialss.inventario.RegistroSanitarioCaptura. Si el número de registro
+     ya existe se reutiliza y solo se completan los datos que tenía vacíos. --%>
+<%@ page pageEncoding="UTF-8" %>
+<fieldset class="sialss-rs">
+    <legend class="sialss-rs__titulo">
+        <label for="registroSanitarioCheck">
+            <input type="checkbox" id="registroSanitarioCheck" name="conRegistroSanitario" value="1" onclick="sialssRegistroSanitario(this)">
+            Agregar registro sanitario <span class="sialss-rs__opcional">(opcional)</span>
+        </label>
+    </legend>
+    <div class="sialss-rs__cuerpo" id="registroSanitarioCuerpo" hidden>
+        <p class="sialss-rs__ayuda">Datos del registro sanitario del medicamento. Llena solo lo que tengas; los campos vacíos no se registran.
+            Si el número de registro ya existe, se conservan sus datos y solo se completan los que faltaban.</p>
+        <div class="sialss-rs__rejilla">
+            <div class="sialss-rs__campo">
+                <label for="rsNumero">Número de registro sanitario</label>
+                <input type="text" class="form-control" id="rsNumero" name="rsNumero" maxlength="45" autocomplete="off" placeholder="Ej. 123M2020 SSA">
+            </div>
+            <div class="sialss-rs__campo">
+                <label for="rsTipo">Tipo de medicamento</label>
+                <input type="text" class="form-control" id="rsTipo" name="rsTipo" maxlength="60" list="rsTipos" autocomplete="off" placeholder="Elige o escribe">
+                <datalist id="rsTipos">
+                    <option value="Genérico"></option><option value="Innovador (de patente)"></option>
+                    <option value="Biotecnológico"></option><option value="Biocomparable"></option>
+                    <option value="Herbolario"></option><option value="Homeopático"></option><option value="Vitamínico"></option>
+                </datalist>
+            </div>
+            <div class="sialss-rs__campo">
+                <label for="rsDenDistintiva">Denominación distintiva</label>
+                <input type="text" class="form-control" id="rsDenDistintiva" name="rsDenDistintiva" maxlength="150" autocomplete="off" placeholder="Nombre comercial">
+            </div>
+            <div class="sialss-rs__campo">
+                <label for="rsDenGenerica">Denominación genérica</label>
+                <input type="text" class="form-control" id="rsDenGenerica" name="rsDenGenerica" maxlength="150" autocomplete="off">
+            </div>
+            <div class="sialss-rs__campo">
+                <label for="rsPrincipio">Principio activo</label>
+                <input type="text" class="form-control" id="rsPrincipio" name="rsPrincipio" maxlength="45" autocomplete="off">
+            </div>
+            <div class="sialss-rs__campo">
+                <label for="rsFabricante">Fabricante del medicamento</label>
+                <input type="text" class="form-control" id="rsFabricante" name="rsFabricante" maxlength="150" autocomplete="off">
+            </div>
+            <div class="sialss-rs__campo">
+                <label for="rsTitular">Titular del registro sanitario</label>
+                <input type="text" class="form-control" id="rsTitular" name="rsTitular" maxlength="150" autocomplete="off">
+            </div>
+            <div class="sialss-rs__campo sialss-rs__campo--ancho">
+                <label for="rsComplemento">Complemento</label>
+                <input type="text" class="form-control" id="rsComplemento" name="rsComplemento" maxlength="255" autocomplete="off" placeholder="Forma farmacéutica, concentración, presentación…">
+            </div>
+        </div>
+        <p class="sialss-rs__aviso" id="registroSanitarioAviso" role="status" hidden>Se quitaron comillas, punto y coma o guiones dobles: el sistema no los acepta.</p>
+    </div>
+</fieldset>
+<style>
+    .sialss-rs { margin: 14px 0; padding: 10px 14px; border: 1px solid var(--s-borde, #d5e0de); border-radius: var(--s-radio, 6px); background: var(--s-superficie, #fff); min-width: 0; }
+    .sialss-rs__titulo { width: auto; margin: 0; padding: 0 6px; border: 0; font-size: 15px; }
+    .sialss-rs__titulo label { display: inline-flex; gap: 8px; align-items: center; margin: 0; font-weight: 600; cursor: pointer; }
+    .sialss-rs__titulo input { width: 18px; height: 18px; margin: 0; accent-color: var(--s-turquesa-osc, #0f7b6c); }
+    .sialss-rs__opcional { font-weight: 400; color: var(--s-texto-2, #5b6b6a); }
+    .sialss-rs__ayuda { margin: 8px 0 12px; color: var(--s-texto-2, #5b6b6a); font-size: 13px; }
+    .sialss-rs__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 16px; }
+    .sialss-rs__campo { display: flex; flex-direction: column; gap: 4px; min-width: 0; text-align: left; }
+    .sialss-rs__campo label { margin: 0; font-weight: 600; font-size: 13px; }
+    .sialss-rs__campo .form-control { width: 100%; }
+    .sialss-rs__campo--ancho { grid-column: 1 / -1; }
+    .sialss-rs__aviso { margin: 10px 0 0; font-size: 13px; color: var(--s-ambar-osc, #8a5a00); }
+</style>
+<script>
+    function sialssRegistroSanitario(c) {
+        var cuerpo = document.getElementById('registroSanitarioCuerpo');
+        cuerpo.hidden = !c.checked;
+        if (c.checked) {
+            var p = document.getElementById('rsNumero');
+            if (p) { p.focus(); }
+        }
+    }
+    // Las entradas rechazan comillas, punto y coma, diagonal invertida y "--" (mx.medalfa.sialss.seguridad.Entrada):
+    // se quitan al escribir para que el guardado no falle.
+    (function () {
+        var cuerpo = document.getElementById('registroSanitarioCuerpo');
+        if (!cuerpo) { return; }
+        cuerpo.addEventListener('input', function (e) {
+            var c = e.target;
+            if (!c || c.tagName !== 'INPUT') { return; }
+            var limpio = c.value.replace(/['"\\;]/g, '').replace(/-{2,}/g, '-');
+            if (limpio !== c.value) {
+                c.value = limpio;
+                var aviso = document.getElementById('registroSanitarioAviso');
+                if (aviso) { aviso.hidden = false; }
+            }
+        });
+    })();
+</script>

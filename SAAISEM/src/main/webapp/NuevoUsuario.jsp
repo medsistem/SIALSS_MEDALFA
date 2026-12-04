@@ -87,76 +87,61 @@
             <%@include file="jspf/menuPrincipal.jspf"%>
             <% String seccionUsuarios = "nuevo"; %>
             <%@include file="jspf/usuariosSecciones.jspf"%>
-            <div class="row">
-                <div class="col-sm-12">
-                    <h2>Nuevo Usuario</h2>
-                </div>
-            </div>
-            <form action="ModificacionPass" method="post">
-                <br/>
-                <div class="row">
-                    <label class="col-sm-2">
-                        <h4>Nombre: </h4>
-                    </label>
-                    <div class="col-sm-4">
-                        <input type="text" class="form-control" name="Nombre" id="Nombre" placeholder="Ingrese Nombre" required="" />
+            <style>
+                /* ValidaPass/style.css fija los input a 328 px: aquí cada campo ocupa su columna de la rejilla. */
+                .sialss-nuevo-usuario input.form-control, .sialss-nuevo-usuario select.form-control {
+                    width: 100%; height: 36px; padding: 6px 12px; font-size: 14px; box-shadow: none; }
+                .sialss-nuevo-usuario .sialss-insumo__campo { position: relative; }
+                .sialss-nuevo-usuario .sialss-insumo__ayuda { font-size: 12px; color: var(--s-texto-2, #6b7a80); }
+                .sialss-nuevo-usuario__proyectos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+                @media (max-width: 560px) { .sialss-nuevo-usuario__proyectos { grid-template-columns: 1fr; } }
+                .sialss-nuevo-usuario #pswd_info { top: 100%; left: 0; right: auto; z-index: 20; margin-top: 8px; }
+                .sialss-nuevo-usuario #pswd_info::before { left: 20px; }
+            </style>
+            <h2>Nuevo Usuario</h2>
+            <form action="ModificacionPass" method="post" class="sialss-insumo sialss-nuevo-usuario">
+                <input type="hidden" name="action" value="AltaUsuario" />
+                <div class="sialss-insumo__rejilla">
+                    <div class="sialss-insumo__campo">
+                        <label for="Nombre">Nombre *</label>
+                        <input type="text" class="form-control" name="Nombre" id="Nombre" required="" />
                     </div>
-                </div>
-                <div class="row">
-                    <label class="col-sm-2">
-                        <h4>Apellido Paterno: </h4>
-                    </label>
-                    <div class="col-sm-4">
-                        <input type="text" class="form-control" name="ApellidoP" id="ApellidoP" placeholder="Ingrese Apellido Paterno" required="" />
-                    </div>                    
-                </div>
-                <div class="row">
-                    <label class="col-sm-2">
-                        <h4>Apellido Materno: </h4>
-                    </label>
-                    <div class="col-sm-4">
-                        <input type="text" class="form-control" name="ApellidoM" id="ApellidoM" placeholder="Ingrese Apellido Materno" required="" />
+                    <div class="sialss-insumo__campo">
+                        <label for="ApellidoP">Apellido paterno *</label>
+                        <input type="text" class="form-control" name="ApellidoP" id="ApellidoP" required="" />
                     </div>
-                </div>
-                <div class="row">
-                    <label class="col-sm-2">
-                        <h4>Ingrese Correo: </h4>
-                    </label>
-                    <div class="col-sm-4">
-                        <input type="text" class="form-control" name="Correo" id="Correo" placeholder="Ingrese Correo" required="" />
+                    <div class="sialss-insumo__campo">
+                        <label for="ApellidoM">Apellido materno *</label>
+                        <input type="text" class="form-control" name="ApellidoM" id="ApellidoM" required="" />
                     </div>
-                </div>
-                <div class="row">
-                    <label class="col-sm-2">
-                        <h4>Ingrese Usuario: </h4>
-                    </label>
-                    <div class="col-sm-4">
-                        <input type="text" class="form-control" name="Usuario" id="Usuario" placeholder="Ingrese Usuario" required="" />
+                    <div class="sialss-insumo__campo">
+                        <label for="Correo">Correo electrónico *</label>
+                        <input type="email" class="form-control" name="Correo" id="Correo" placeholder="nombre@empresa.com" required="" />
                     </div>
-                </div>    
-                <div class="row">
-                    <label for="pswd" class="col-sm-2">
-                        <h4>Ingrese Contraseña: </h4>
-                    </label>
-                    <div class="col-sm-4">
-                        <input type="password" class="form-control" min="6" maxlength="8" name="pswd" id="pswd" placeholder="Ingrese Contraseña Nueva" autofocus="autofocus" required="" />
-                    </div>                    
-                </div>
-                <div class="row">
-                    <label class="col-sm-2">
-                        <h4>Repita Contraseña: </h4>
-                    </label>
-                    <div class="col-sm-4">
-                        <input type="password" class="form-control" min="6" maxlength="8" name="pswd2" id="pswd2" placeholder="Repita Contraseña Nueva" required="" />
+                    <div class="sialss-insumo__campo">
+                        <label for="Usuario">Usuario *</label>
+                        <input type="text" class="form-control" name="Usuario" id="Usuario" placeholder="Con el que inicia sesión" required="" />
                     </div>
-                </div>
-                 <div class="row">
-                    <label class="col-sm-2">
-                        <h4>Tipo Usuario: </h4>
-                    </label>
-                    <div class="col-sm-4">
-
-                        <select class="form-control" name="TipUsuario" id="TipUsu" required="true" autofocus="autofocus">
+                    <div class="sialss-insumo__campo">
+                        <label for="pswd">Contraseña *</label>
+                        <input type="password" class="form-control" min="6" maxlength="8" name="pswd" id="pswd" autocomplete="new-password" required="" />
+                        <div id="pswd_info">
+                            <h4>Requerimiento del password:</h4>
+                            <ul>
+                                <li id="capital" class="invalid"><strong>Una Letra Mayuscula</strong></li>
+                                <li id="number" class="invalid"><strong>Un Número</strong></li>
+                                <li id="length" class="invalid"><strong> 8 Caracteres</strong></li>
+                                <li id="igual" class="invalid"><strong> Contraseña Igual</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="sialss-insumo__campo">
+                        <label for="pswd2">Repita la contraseña *</label>
+                        <input type="password" class="form-control" min="6" maxlength="8" name="pswd2" id="pswd2" autocomplete="new-password" required="" />
+                    </div>
+                    <div class="sialss-insumo__campo">
+                        <label for="TipUsu">Tipo de usuario *</label>
+                        <select class="form-control" name="TipUsuario" id="TipUsu" required="true">
                             <option value="Tipo usuario" >Tipo Usuario</option>
                             <%                                try {
                                     con.conectar();
@@ -184,17 +169,25 @@
 
                         </select>
                     </div>
-                </div>
-
-                <div class="row">
-                    
-                    <label class="col-sm-2"><H4>Proyecto: </H4></label>
-                    <div class="col-sm-4">
-                        <input type="text" name="ListProyect" class="form-control" id="ListProyect" readonly="true" placeholder="Proyecto" required="true" autofocus="autofocus"/>
+                    <%-- Área (tb_area): solo para usuarios de Almacén; por omisión la de quien da de alta. --%>
+                    <div class="sialss-insumo__campo" id="filaArea">
+                        <label for="Area">Área</label>
+                        <select class="form-control" name="Area" id="Area">
+                            <option value="">Seleccione el área</option>
+                            <% try (java.sql.Connection nuCon = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion()) { %>
+                            <%= mx.medalfa.sialss.usuarios.AreaUsuario.opciones(nuCon, (String) session.getAttribute("Area")) %>
+                            <% } catch (java.sql.SQLException e) {
+                                   Logger.getLogger("NuevoUsuario.jsp").log(Level.SEVERE, null, e);
+                               } %>
+                        </select>
+                        <span class="sialss-insumo__ayuda">RECIBO ve al entrar las citas del día. No aplica a Compras.</span>
                     </div>
-                    
-                    <select name="SelectProyect" id="SelectProyect" class="col-sm-4">
-                        <option>--Seleccione Proyecto--</option>
+                    <div class="sialss-insumo__campo sialss-insumo__campo--doble">
+                        <label for="SelectProyect">Proyectos *</label>
+                        <div class="sialss-nuevo-usuario__proyectos">
+                            <input type="text" name="ListProyect" class="form-control" id="ListProyect" readonly="true" placeholder="Ninguno elegido" required="true" aria-label="Proyectos elegidos"/>
+                            <select name="SelectProyect" id="SelectProyect" class="form-control" aria-label="Agregar proyecto">
+                        <option value="">Agregar proyecto…</option>
                         <%
                             try {
                                 con.conectar();
@@ -208,29 +201,20 @@
                             } catch (Exception e) {
                             }
                         %>
-                    </select>
-                   
-                </div>  
-                    <div class="row">
-                        <input class=" btn btn-block btn-info" type="reset" name="limpiar" id="limpiar" value="Limpiar"  onclick="ListProyect" />
-                    </div><br/>
-                    <div class="row">
-                        <input class=" btn btn-block btn-info" type="submit" name="action" id="action" value="AltaUsuario" onclick="return valida_alta();" />
+                            </select>
+                        </div>
+                        <span class="sialss-insumo__ayuda">Elija uno o más; se van sumando a la izquierda. Limpiar borra la lista.</span>
                     </div>
+                </div>
+                <div class="sialss-insumo__botones">
+                    <input class="btn btn-success" type="submit" id="action" value="Crear usuario" onclick="return valida_alta();" />
+                    <input class="btn btn-default" type="reset" name="limpiar" id="limpiar" value="Limpiar" />
+                </div>
+                <p class="sialss-insumo__nota">Los campos marcados con * son obligatorios.</p>
             </form>
                     <div style="display: none;" class="text-center sialss-cargando" role="status" aria-label="Cargando" id="Loader">
                         <img src="imagenes/carga%20info/sialss_cargando.gif" height="150" />
                     </div>
-            <div id="pswd_info">
-                <h4>Requerimiento del password:</h4>
-                <ul>
-                    <!--li id="letter" class="invalid">Al Menos <strong>Una Letra</strong></li-->
-                    <li id="capital" class="invalid"><strong>Una Letra Mayuscula</strong></li>
-                    <li id="number" class="invalid"><strong>Un Número</strong></li>
-                    <li id="length" class="invalid"><strong> 8 Caracteres</strong></li>
-                    <li id="igual" class="invalid"><strong> Contraseña Igual</strong></li>
-                </ul>
-            </div>
         </div>        
         <!-- 
         ================================================== -->
@@ -275,9 +259,6 @@
                                 missinginfo += "\n El campo Proyecto no debe de estar vacío";
                             }
                              
-                            if ($("#SelectProyect").val() == "") {
-                                missinginfo += "\n seleccione Proyecto no debe de estar vacío";
-                            }
                         if (missinginfo != "") {
                             missinginfo = "\n TE HA FALTADO INTRODUCIR LOS SIGUIENTES DATOS PARA ACTUALIZAR INFORMACIÓN:\n" + missinginfo + "\n\n ¡INGRESA LOS DATOS FALTANTES Y TRATA OTRA VEZ!\n";
                             alert(missinginfo);
@@ -297,6 +278,10 @@
                     $('#proyecto').prop('checked', true);
                     var Lista = $('#ListProyect').val();
                     var valor = $('#SelectProyect').val();
+                    $('#SelectProyect').val('');  // vuelve a "Agregar proyecto…" para elegir otro
+                    if (!valor || ("," + Lista + ",").indexOf("," + valor + ",") >= 0) {
+                        return;  // sin proyecto o ya agregado
+                    }
                     if (Lista != "") {
                         $('#ListProyect').val(Lista + "," + valor + "");
                     } else {

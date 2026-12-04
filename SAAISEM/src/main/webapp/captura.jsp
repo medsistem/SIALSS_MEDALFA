@@ -281,6 +281,7 @@
                             <li class="active"><a data-toggle="tab" href="#datosManual" style="color: black">Datos del Insumo</a></li>
                             <li><a data-toggle="tab" href="#cantidadesManual" style="color: black">Cantidades</a></li>
                             <li><a data-toggle="tab" href="#volumetriaManual" style="color: black">Volumetría <small>(opcional)</small></a></li>
+                            <li><a data-toggle="tab" href="#registroSanitarioManual" style="color: black">Registro sanitario <small>(opcional)</small></a></li>
                             <li><a data-toggle="tab" href="#cartasManual" style="color: black">Cartas del proveedor <small>(opcional)</small></a></li>
                         </ul>
                         <div class="tab-content" style="background-color: #f5f5f5; padding: 16px 16px 4px; border-radius: 0 0 6px 6px;">
@@ -437,6 +438,7 @@
                             <li class="active"><a data-toggle="tab" href="#datosManual" style="color: black">Datos del Insumo</a></li>
                             <li><a data-toggle="tab" href="#cantidadesManual" style="color: black">Cantidades</a></li>
                             <li><a data-toggle="tab" href="#volumetriaManual" style="color: black">Volumetría <small>(opcional)</small></a></li>
+                            <li><a data-toggle="tab" href="#registroSanitarioManual" style="color: black">Registro sanitario <small>(opcional)</small></a></li>
                             <li><a data-toggle="tab" href="#cartasManual" style="color: black">Cartas del proveedor <small>(opcional)</small></a></li>
                         </ul>
                         <div class="tab-content" style="background-color: #f5f5f5; padding: 16px 16px 4px; border-radius: 0 0 6px 6px;">
@@ -874,6 +876,10 @@
                         </div>
                         <div id="volumetriaManual" class="tab-pane fade">
                     <%@include file="jspf/volumetriaCaptura.jspf" %>
+                        </div>
+                        <%-- Registro sanitario opcional (jspf/registroSanitarioCaptura.jspf). --%>
+                        <div id="registroSanitarioManual" class="tab-pane fade">
+                    <%@include file="jspf/registroSanitarioCaptura.jspf" %>
                         </div>
                         <%-- Cartas de vicios ocultos y carta canje (opcionales) con su PDF; ligadas a OC + remisión + proveedor. --%>
                         <div id="cartasManual" class="tab-pane fade">

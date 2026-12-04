@@ -1,0 +1,100 @@
+<%-- Recordatorio de citas de entrega del día (RecordatorioCitas). Va en main_menu.jsp después de jquery y bootstrap.js.
+     Solo se muestra si el login marcó la sesión (usuario de Recibo) y una sola vez por inicio de sesión. --%>
+<%@ page pageEncoding="UTF-8" %>
+<%
+    if (session.getAttribute(mx.medalfa.sialss.citas.RecordatorioCitas.ATRIBUTO) != null) {
+        session.removeAttribute(mx.medalfa.sialss.citas.RecordatorioCitas.ATRIBUTO);
+        java.util.List<java.util.Map<String, Object>> recCitas = null;
+        try {
+            recCitas = mx.medalfa.sialss.citas.RecordatorioCitas.deHoy();
+        } catch (java.sql.SQLException e) {
+            java.util.logging.Logger.getLogger("recordatorioCitas").log(java.util.logging.Level.SEVERE,
+                    "No se pudieron leer las citas del día", e);
+        }
+        if (recCitas != null) {
+            java.time.LocalTime recAhora = java.time.LocalTime.now();
+            mx.medalfa.sialss.inventario.SesionAlmacen recSesion = mx.medalfa.sialss.inventario.SesionAlmacen.de(session);
+            boolean recAgenda = recSesion != null && mx.medalfa.sialss.menu.MenuSialss.tieneOpcion(recSesion.acceso(),
+                    mx.medalfa.sialss.seguridad.PoliticaSesion.perfil(session), recSesion.idUsuario(), "CitasEntrega.jsp");
+            String recFecha = recCitas.isEmpty() ? "" : String.valueOf(recCitas.get(0).get("fechaTexto"));
+%>
+<style>
+    .sialss-citas-hoy .modal-header { background: var(--s-turquesa-osc, #00606b); color: var(--s-blanco, #fff); }
+    .sialss-citas-hoy .modal-header .close { color: var(--s-blanco, #fff); opacity: .9; }
+    .sialss-citas-hoy table { margin-bottom: 0; }
+    .sialss-citas-hoy td, .sialss-citas-hoy th { vertical-align: middle !important; }
+    .sialss-citas-hoy__hora { white-space: nowrap; font-weight: 600; }
+    .sialss-citas-hoy__sit { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; white-space: nowrap; }
+    .sialss-citas-hoy__sit--proxima { background: #e3f4f6; color: #00606b; }
+    .sialss-citas-hoy__sit--curso { background: #fff4d6; color: #7a5200; }
+    .sialss-citas-hoy__sit--paso { background: #eceff1; color: #546e7a; }
+    .sialss-citas-hoy__vacio { margin: 0; font-size: 15px; }
+</style>
+<div class="modal fade sialss-citas-hoy" id="sialss-citas-hoy" tabindex="-1" role="dialog" aria-labelledby="sialss-citas-hoy-titulo">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="sialss-citas-hoy-titulo">Citas de entrega de hoy</h4>
+            </div>
+            <div class="modal-body">
+                <% if (recCitas.isEmpty()) { %>
+                <p class="sialss-citas-hoy__vacio">Hoy no hay citas de entrega de proveedores agendadas.</p>
+                <% } else { %>
+                <p><%= mx.medalfa.sialss.config.ProyectoUsuario.html(recFecha) %>: <strong><%= recCitas.size() %></strong>
+                    <%= recCitas.size() == 1 ? "entrega agendada" : "entregas agendadas" %>.</p>
+                <div class="table-responsive">
+                    <table class="table table-condensed table-striped">
+                        <thead>
+                        <tr><th>Horario</th><th>Proveedor</th><th>Orden de compra</th><th>Entrega</th><th>Vehículo</th>
+                            <th class="text-right">Piezas</th><th>Situación</th></tr>
+                        </thead>
+                        <tbody>
+                        <% for (java.util.Map<String, Object> rc : recCitas) {
+                               String recSit = mx.medalfa.sialss.citas.RecordatorioCitas.situacion(
+                                       String.valueOf(rc.get("inicio")), String.valueOf(rc.get("fin")), recAhora);
+                               Object recObs = rc.get("obs"); %>
+                        <tr>
+                            <td class="sialss-citas-hoy__hora"><%= rc.get("inicio") %> a <%= rc.get("fin") %></td>
+                            <td><%= mx.medalfa.sialss.config.ProyectoUsuario.html(String.valueOf(rc.get("proveedor"))) %>
+                                <% if (recObs != null && !String.valueOf(recObs).isBlank()) { %>
+                                <br><small class="text-muted"><%= mx.medalfa.sialss.config.ProyectoUsuario.html(String.valueOf(recObs)) %></small>
+                                <% } %></td>
+                            <td><%= mx.medalfa.sialss.config.ProyectoUsuario.html(String.valueOf(rc.get("oc"))) %></td>
+                            <td><%= rc.get("entrega") %></td>
+                            <td><%= mx.medalfa.sialss.config.ProyectoUsuario.html(String.valueOf(rc.get("vehiculo"))) %></td>
+                            <td class="text-right"><%= String.format("%,d", (Integer) rc.get("piezas")) %></td>
+                            <td><span class="sialss-citas-hoy__sit sialss-citas-hoy__sit--<%= "Pasó".equals(recSit) ? "paso" : "En curso".equals(recSit) ? "curso" : "proxima" %>"><%= recSit %></span></td>
+                        </tr>
+                        <% } %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } %>
+            </div>
+            <div class="modal-footer">
+                <% if (recAgenda) { %>
+                <a class="btn btn-primary" href="CitasEntrega.jsp">Abrir Agenda de citas</a>
+                <% } %>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    // Si el menú muestra antes un aviso (sweetalert, p. ej. "Se cerró otra sesión"), se espera a que se cierre.
+    $(function () {
+        function abrirCitasHoy() {
+            if ($('.sweet-alert:visible').length) {
+                setTimeout(abrirCitasHoy, 300);
+            } else {
+                $('#sialss-citas-hoy').modal('show');
+            }
+        }
+        setTimeout(abrirCitasHoy, 100);
+    });
+</script>
+<%
+        }
+    }
+%>

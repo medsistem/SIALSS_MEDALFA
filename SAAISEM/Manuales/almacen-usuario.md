@@ -9,17 +9,19 @@
 **Cómo llegar:** Menú › Usuario › Cambio Contraseña.
 
 **Paso a paso:**
-1. Abre la opción; se muestra la lista de usuarios con **Id**, **Acceso** (Almacén o Compras), **Nombre**, **Sts** (estatus) y **Acciones**. Los usuarios de Almacén y de Compras están en la misma lista. Si tu perfil no es 100, 1 o 5, solo ves tu propio usuario.
+1. Abre la opción; se muestra la lista de usuarios con **Id**, **Acceso** (Almacén o Compras), **Nombre**, **Área**, **Sts** (estatus) y **Acciones**. Los usuarios de Almacén y de Compras están en la misma lista. Si tu perfil no es 100, 1 o 5, solo ves tu propio usuario.
 2. Da clic en el lápiz (**Modificar Password**) del usuario que quieres cambiar. Se abre la pantalla **Editar Usuario**.
 3. Para cambiar la contraseña, captura **Ingrese Contraseña** y repítela en **Repita Contraseña**. Si hace falta, corrige el **Correo**.
 4. Da clic en **Actualizar**.
 5. Para cambiar el estatus del usuario (solo perfiles 100, 1 y 5), elige en **Estatus** entre **Activo**, **Suspendido**, **Baja**, **Vacaciones** o **Revisión** y da clic en **Modificar Sts**.
+6. Para cambiar el área de un usuario de Almacén (solo perfiles 100, 1 y 5), elígela en **Área** y da clic en **Guardar área**. Los usuarios del área **RECIBO** ven al iniciar sesión las citas de entrega del día. Los usuarios de Compras no tienen área.
 
 **Campos:**
 
 | Campo | Qué capturar | Obligatorio |
 |---|---|---|
 | Estatus | **Activo**, **Suspendido**, **Baja**, **Vacaciones** o **Revisión** (solo perfiles 100, 1 y 5). Solo un usuario **Activo** puede iniciar sesión | No |
+| Área | Área del usuario de Almacén (catálogo de áreas; solo perfiles 100, 1 y 5) | No |
 | Nombre, Apellido Paterno, Apellido Materno | Solo se muestran; no se pueden cambiar | No |
 | Ingrese Correo | Correo electrónico del usuario | Sí |
 | Ingrese Contraseña | Contraseña nueva: de 8 a 16 caracteres, con una mayúscula y un número | Sí |
@@ -28,7 +30,9 @@
 **Mensajes y errores frecuentes:**
 - "TE HA FALTADO INTRODUCIR LOS SIGUIENTES DATOS PARA ACTUALIZAR INFORMACIÓN…": lista los campos vacíos; complétalos y vuelve a intentar.
 - El botón **Actualizar** permanece desactivado hasta que el cuadro "Requerimiento del password" marca en verde **Una Letra Mayuscula**, **Un Número**, **8 min - 16 max Caracteres** y **Contraseña Igual**.
-- "Usuario Modificado Password" o "Usuario Modificado Estatus": el cambio se guardó (aparece en la lista).
+- "Usuario Modificado Password", "Usuario Modificado Estatus" o "Usuario Modificado Área": el cambio se guardó (aparece en la lista).
+- "Seleccione un área válida.": elige un área de la lista.
+- "El área solo aplica a usuarios de Almacén.": el usuario es de Compras.
 - "Solo puede modificar su propio usuario.": con tu perfil solo puedes cambiar tu propia contraseña y no el estatus.
 
 **Notas:** Al regresar a un usuario a **Activo** se limpian sus intentos fallidos de entrada. La contraseña del alta de usuario lleva hasta 8 caracteres (ver **Nuevo Usuario**); aquí al cambiarla se aceptan de 8 a 16.
@@ -42,25 +46,27 @@
 **Cómo llegar:** Menú › Usuario › Nuevo Usuario. La pantalla tiene pestañas: **Nuevo usuario**, **Perfiles de usuario** (solo perfil 100) y **Menús por perfil y usuario** (solo quien tenga esa opción); esas dos también están en Menú › Configuración.
 
 **Paso a paso:**
-1. Captura **Nombre**, **Apellido Paterno**, **Apellido Materno** y **Correo**.
+1. Captura **Nombre**, **Apellido paterno**, **Apellido materno** y **Correo electrónico**. Los campos con * son obligatorios.
 2. Captura el **Usuario** con el que va a entrar.
-3. Captura la contraseña en **Ingrese Contraseña** y repítela en **Repita Contraseña**.
-4. Elige el **Tipo Usuario** (perfil).
-5. Elige uno o más proyectos en la lista **--Seleccione Proyecto--**; se van sumando en el campo **Proyecto**.
-6. Da clic en **AltaUsuario**. Para borrar lo capturado, da clic en **Limpiar**.
+3. Captura la **Contraseña** y repítela en **Repita la contraseña**. Debajo del campo aparecen los requisitos que faltan.
+4. Elige el **Tipo de usuario** (perfil).
+5. Elige el **Área** (por omisión aparece la tuya). Los usuarios del área **RECIBO** ven al iniciar sesión las citas de entrega del día. En los usuarios de Compras no se guarda.
+6. En **Proyectos**, elige uno o más en la lista **Agregar proyecto…**; se van sumando en el campo de la izquierda (un proyecto ya agregado no se repite).
+7. Da clic en **Crear usuario**. Para borrar lo capturado, da clic en **Limpiar**.
 
 **Campos:**
 
 | Campo | Qué capturar | Obligatorio |
 |---|---|---|
 | Nombre | Nombre(s) | Sí |
-| Apellido Paterno | Apellido paterno | Sí |
-| Apellido Materno | Apellido materno | Sí |
-| Correo | Correo electrónico | Sí |
+| Apellido paterno | Apellido paterno | Sí |
+| Apellido materno | Apellido materno | Sí |
+| Correo electrónico | Correo electrónico | Sí |
 | Usuario | Nombre de usuario | Sí |
-| Contraseña / Repita Contraseña | Máximo 8 caracteres, con una mayúscula y un número; deben ser iguales | Sí |
-| Tipo Usuario | Perfil del usuario | Sí |
-| Proyecto | Proyectos a los que tendrá acceso | Sí |
+| Contraseña / Repita la contraseña | Máximo 8 caracteres, con una mayúscula y un número; deben ser iguales | Sí |
+| Tipo de usuario | Perfil del usuario | Sí |
+| Área | Área del usuario de Almacén; si no se elige, la de quien da de alta | No |
+| Proyectos | Proyectos a los que tendrá acceso | Sí |
 
 **Mensajes y errores frecuentes:**
 - "TE HA FALTADO INTRODUCIR LOS SIGUIENTES DATOS…": lista los campos vacíos; complétalos.

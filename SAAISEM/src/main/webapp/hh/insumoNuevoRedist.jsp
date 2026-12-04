@@ -45,17 +45,39 @@
             <%@include file="../jspf/menuPrincipal.jspf" %>
 
             <h4>Redistribución</h4>
-            <%-- Opciones como columna de botones del mismo ancho (css: .sialss-acciones). --%>
-            <div class="sialss-acciones">
+            <p class="sialss-opciones__desc">Elija cómo localizar el insumo que va a mover a otra ubicación.</p>
+            <%-- Opciones como tarjetas alineadas (css: .sialss-opciones). Formularios, campos y destinos sin cambios. --%>
+            <div class="sialss-opciones">
                 <form action="leerInsRedist.jsp" method="post">
                     <input name="UbiAnt" value="1" class="hidden">
-                    <button type="submit" class="btn btn-block btn-success btn-lg">Insumo Recién Ingresado</button>
+                    <button type="submit" class="sialss-opcion">
+                        <span class="sialss-opcion__icono" aria-hidden="true"><span class="glyphicon glyphicon-import"></span></span>
+                        <span class="sialss-opcion__texto">
+                            <span class="sialss-opcion__titulo">Insumo recién ingresado</span>
+                            <span class="sialss-opcion__ayuda">Leer el código de barras del insumo que acaba de entrar y aún está en la ubicación de ingreso.</span>
+                        </span>
+                        <span class="sialss-opcion__flecha glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                    </button>
                 </form>
                 <!--a class="btn btn-block btn-success btn-lg" href="ubiAntRedist.jsp">Insumo Ya Ubicado</a-->
-                <a class="btn btn-block btn-success btn-lg" href="leerInsRedistCBUbica.jsp">Insumo Ya Ubicado</a>
+                <a class="sialss-opcion" href="leerInsRedistCBUbica.jsp">
+                        <span class="sialss-opcion__icono" aria-hidden="true"><span class="glyphicon glyphicon-map-marker"></span></span>
+                        <span class="sialss-opcion__texto">
+                            <span class="sialss-opcion__titulo">Insumo ya ubicado</span>
+                            <span class="sialss-opcion__ayuda">Buscar por la ubicación actual (nombre o código de barras) y elegir el lote a mover.</span>
+                        </span>
+                        <span class="sialss-opcion__flecha glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                </a>
                 <form action="leerInsRedistClave.jsp" method="post">
                     <input name="UbiAnt" value="1" class="hidden">
-                    <button type="submit" class="btn btn-block btn-warning btn-lg">Por Clave de Insumo</button>
+                    <button type="submit" class="sialss-opcion sialss-opcion--aviso">
+                        <span class="sialss-opcion__icono" aria-hidden="true"><span class="glyphicon glyphicon-search"></span></span>
+                        <span class="sialss-opcion__texto">
+                            <span class="sialss-opcion__titulo">Por clave de insumo</span>
+                            <span class="sialss-opcion__ayuda">Buscar todos los lotes de una clave o un lote, en cualquier ubicación.</span>
+                        </span>
+                        <span class="sialss-opcion__flecha glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                    </button>
                 </form>
             </div>
         </div>

@@ -45,7 +45,11 @@ public class loginISEM extends HttpServlet {
             return;
         }
         sesion.setAttribute("Usuario", u.getUsuario());
-        sesion.setAttribute("nombre", u.getNombre());
+        // "nombre" es el identificador con el que el sistema registra quién hizo cada captura (F_User de tb_compratemp,
+        // tb_compra, tb_movinv, tb_transferencias... con llave a tb_usuarios.F_Usu): debe ser el usuario, no el nombre
+        // de la persona (si eran distintos, las entradas y movimientos fallaban sin aviso). El nombre va en "nombreCompleto".
+        sesion.setAttribute("nombre", u.getUsuario());
+        sesion.setAttribute("nombreCompleto", u.getNombre());
         sesion.setAttribute("Tipo", u.getTipo());
         sesion.setAttribute("IdUsu", u.getId() + "");
         sesion.setAttribute("ProyectoCL", u.getProyecto());

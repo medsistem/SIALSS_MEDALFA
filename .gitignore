@@ -10,4 +10,10 @@ SAAISEM/.env
 # Variables de entorno (usuarios y contraseñas de base de datos): no se suben
 .env
 .env.*
+*.env
 !.env.example
+!.env.sample
+# .env vacío de las pruebas unitarias (no tiene contraseñas)
+!SAAISEM/src/test/resources/sialss-prueba.env
+# Llaves del gestor de secretos
+*.key

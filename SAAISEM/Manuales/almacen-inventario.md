@@ -17,6 +17,7 @@ Opciones para mover, consultar y ubicar el inventario.
 4. Captura la cantidad en **Ingresé Cantidad** y da clic en el segundo **Buscar** para elegir el lote.
 5. Elige el lote; la clave se agrega a la tabla (**Clave**, **Lote**, **Caducidad**, **Ubicación**, **Marca**, **Cantidad**, **Remover**). Repite con cada clave.
    - Si el lote no existe, da clic en **Nuevo Lote**. Se abre la ventana **Alta de lote** con la clave, su descripción y el proyecto. Captura **Lote**, **Caducidad**, **Fabricación**, **Código de barras** (escríbelo o da clic en **Generar** para tomar el siguiente consecutivo), **Origen**, **Marca**, **Proveedor**, **Ubicación** y **Estado del lote** (VIGENTE por defecto). Da clic en **Guardar lote** y confirma; luego regresa a Captura Movimiento y da clic en **Buscar** para verlo en la lista.
+   - Si el proyecto es **TI** o la clave es un equipo (no medicamento ni material de curación), la ventana dice **Alta de lote de equipo** con la etiqueta **Equipo**: el lote se llama **Serie o lote**, pide el **Modelo** (los de la marca elegida; si no está, escríbelo en **Otro modelo** y se da de alta en esa marca), la **Caducidad** es opcional (sin ella queda 31/12/2035) y el estado por defecto es DISPONIBLE. Al guardar, el equipo también se registra en la tabla de equipos (Entrada de equipos), salvo que ese lote ya estuviera ahí.
 6. Para quitar una clave, da clic en el botón de eliminar del renglón y confirma.
 7. Captura las **Observaciones**.
 8. Da clic en **Confirmar Movimiento**, o en **Cancelar Movimiento** para anularlo.
@@ -39,7 +40,7 @@ Opciones para mover, consultar y ubicar el inventario.
 - "Favor de agregar Observación": captura las **Observaciones** antes de confirmar.
 - "Seguro que desea eliminar esta clave?" y "Seguro de CANCELAR?": confirma solo si estás seguro.
 - "Movimiento Eliminada Correctamente": se canceló el movimiento.
-- En **Alta de lote**: "Se registró correctamente" (el lote quedó dado de alta); "Ya existe en esa ubicación" (ese lote ya está en la ubicación elegida; úsalo desde la lista); "Falta o no es válido: …" (captura el dato que dice); "Seleccione un estado del lote válido"; "No se pudo generar el código de barras" o "No se pudo registrar el lote" (intenta de nuevo; si sigue, avisa a sistemas).
+- En **Alta de lote**: "Se registró correctamente" (el lote quedó dado de alta); "Ya existe en esa ubicación" (ese lote ya está en la ubicación elegida; úsalo desde la lista); "Falta o no es válido: …" (captura el dato que dice); "Seleccione un estado del lote válido"; "También quedó en la tabla de equipos" o "El equipo ya estaba en la tabla de equipos" (solo equipos); "Elija o escriba el modelo del equipo" o "El modelo elegido no existe" (elige el modelo de la lista o escríbelo en Otro modelo); "No se pudo generar el código de barras" o "No se pudo registrar el lote" (intenta de nuevo; si sigue, avisa a sistemas).
 - "Error al Generar la remisión, Contacte con el área de Sistemas": repórtalo.
 
 **Notas:** La pantalla muestra el proyecto con el que trabajas. Los conceptos se dan de alta en **Concepto Movimiento** (módulo Consulta).
@@ -180,11 +181,11 @@ Opciones para mover, consultar y ubicar el inventario.
 **Cómo llegar:** Menú › Inventario › Redistribución HH.
 
 **Paso a paso:**
-1. Elige una de las tres opciones: **Insumo Recién Ingresado** (lo que acaba de entrar), **Insumo Ya Ubicado** (lo que ya está en una ubicación) o **Por Clave de Insumo**.
+1. Elige una de las tres tarjetas (cada una dice qué hace): **Insumo recién ingresado** (lo que acaba de entrar), **Insumo ya ubicado** (lo que ya está en una ubicación) o **Por clave de insumo** (todos los lotes de una clave o un lote).
 2. Identifica el insumo a mover:
-   - En **Insumo Recién Ingresado**, captura el **CB del Insumo a Mover** y da clic en **Leer Insumo**; o da clic en **Por Ubicar** para ver lo que aún no tiene ubicación.
-   - En **Insumo Ya Ubicado**, captura la **Ubicación** o el **CB Ubicación** y da clic en **Leer Ubicación**.
-   - En **Por Clave de Insumo**, captura la **Clave del Insumo a Mover** y da clic en **Leer Insumo**.
+   - En **Insumo recién ingresado**, captura el **CB del Insumo a Mover** y da clic en **Leer Insumo**; o da clic en **Por Ubicar** para ver lo que aún no tiene ubicación.
+   - En **Insumo ya ubicado**, captura la **Ubicación** o el **CB Ubicación** y da clic en **Leer Ubicación**.
+   - En **Por clave de insumo**, captura la **Clave del Insumo a Mover** y da clic en **Leer Insumo**.
 3. En la tabla (**Proyecto**, **Clave**, **Lote**, **Caducidad**, **Ubicación**, **Cantidad**, **Origen**), da clic en **Seleccionar** en el renglón que vas a mover. **Regresar** vuelve a las opciones.
 4. Revisa los datos del insumo, captura la **Cantidad a Mover** y el **CB de Nueva Ubicación**.
 5. Da clic en **Redistribuir** y confirma.
@@ -193,8 +194,8 @@ Opciones para mover, consultar y ubicar el inventario.
 
 | Campo | Qué capturar | Obligatorio |
 |---|---|---|
-| CB del Insumo a Mover | Código de barras del insumo | Sí, en **Insumo Recién Ingresado** |
-| Ubicación / CB Ubicación | Ubicación origen o su código de barras | Una de las dos, en **Insumo Ya Ubicado** |
+| CB del Insumo a Mover | Código de barras del insumo | Sí, en **Insumo recién ingresado** |
+| Ubicación / CB Ubicación | Ubicación origen o su código de barras | Una de las dos, en **Insumo ya ubicado** |
 | Clave del Insumo a Mover | Clave del insumo | Sí, en **Por Clave de Insumo** |
 | Cantidad a Mover | Piezas a mover; solo números, de 1 hasta lo disponible | Sí |
 | CB de Nueva Ubicación | Código de barras de la ubicación destino | Sí |

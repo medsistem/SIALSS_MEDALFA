@@ -44,7 +44,7 @@
 
     ConectionDB con = new ConectionDB();
     try {
-        if (request.getParameter("accion").equals("Buscar")) {
+        if ("Buscar".equals(request.getParameter("accion"))) {
             sesion.setAttribute("posClave", "0");
             sesion.setAttribute("folioRemi", "");
             sesion.setAttribute("CodBar", "");
@@ -83,7 +83,7 @@
     }
 
     try {
-        if (request.getParameter("accion").equals("buscaCompra")) {
+        if ("buscaCompra".equals(request.getParameter("accion"))) {
             posClave = "0";
         }
     } catch (Exception e) {
@@ -501,6 +501,7 @@
                                 <li class="active"><a data-toggle="tab" href="#datos" style="color: black">Datos del Insumo</a></li>
                                 <li><a data-toggle="tab" href="#cantidadesTab" style="color: black">Cantidades</a></li>
                                 <li><a data-toggle="tab" href="#volumetriaTab" style="color: black">Volumetría <small>(opcional)</small></a></li>
+                                <li><a data-toggle="tab" href="#registroSanitarioTab" style="color: black">Registro sanitario <small>(opcional)</small></a></li>
                                 <li><a data-toggle="tab" href="#cartasTab" style="color: black">Cartas del proveedor <small>(opcional)</small></a></li>
                             </ul>
                             <br>
@@ -1096,6 +1097,10 @@
                                 <%-- Volumetría opcional (jspf/volumetriaCaptura.jspf): pestaña propia, igual que en la Entrada manual. --%>
                                 <div id="volumetriaTab" class="tab-pane fade">
                                     <%@include file="../jspf/volumetriaCaptura.jspf" %>
+                                </div>
+                                <%-- Registro sanitario opcional (jspf/registroSanitarioCaptura.jspf). --%>
+                                <div id="registroSanitarioTab" class="tab-pane fade">
+                                    <%@include file="../jspf/registroSanitarioCaptura.jspf" %>
                                 </div>
                                 <%-- Cartas de vicios ocultos y carta canje (opcionales) con su PDF; ligadas a OC + remisión + proveedor. --%>
                                 <div id="cartasTab" class="tab-pane fade">

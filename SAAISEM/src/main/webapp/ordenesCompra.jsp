@@ -60,7 +60,7 @@
         <link rel="stylesheet" type="text/css" href="css/dataTables.bootstrap.css">
         <title>SIALSS</title>
             <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.58" rel="stylesheet">
+        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.60" rel="stylesheet">
         <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
 </head>
     <body class="sialss-clasica">
@@ -146,7 +146,7 @@
         <div class="row" style="width: 90%; margin: auto;">
             <div class="col-sm-6">
                 <form method="post">
-                    <input value="<%=Fecha%>" name="Fecha" class="hidden"/>
+                    <input value="<%= mx.medalfa.sialss.seguridad.Html.escapar(Fecha) %>" name="Fecha" class="hidden"/>
                     <input value="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Usuario")) %>" name="Usuario"  class="hidden"/>
                     <input value="<%= mx.medalfa.sialss.seguridad.Html.escapar(request.getParameter("Proveedor")) %>" name="Proveedor"  class="hidden"/>
                     <label class="col-sm-12">
@@ -165,29 +165,42 @@
                         </thead>
                         <tbody>
                             <%
-                                String fecha = "", Usuario = "", Proveedor = "";
-                                fecha = request.getParameter("Fecha");
-                                Usuario = request.getParameter("Usuario");
-                                Proveedor = request.getParameter("Proveedor");
+                                // Sin filtros (al abrir desde el menú) los parámetros vienen null: antes daba NullPointerException.
+                                // Consultas con parámetros; la fecha llega dd/mm/aaaa y se compara como fecha (antes nunca coincidía).
+                                String fecha = request.getParameter("Fecha") == null ? "" : request.getParameter("Fecha").trim();
+                                String Usuario = request.getParameter("Usuario") == null ? "" : request.getParameter("Usuario").trim();
+                                String Proveedor = request.getParameter("Proveedor") == null ? "" : request.getParameter("Proveedor").trim();
+                                java.sql.PreparedStatement psOrdenes = null;
                                 try {
                                     con.conectar();
                                     ResultSet rset = null;
-
-                                    if (!(Proveedor.equals(""))) {
-                                        rset = con.consulta("SELECT o.F_NoCompra, u.F_Usu, p.F_NomPro, DATE_FORMAT(o.F_FecSur, '%d/%m/%Y') F_FecSur, F_HorSur, F_Fecha FROM tb_pedido_sialss o, tb_proveedor p, tb_usuarios u WHERE u.F_IdUsu = o.F_IdUsu AND o.F_Provee = p.F_ClaProve and o.F_Provee = '" + request.getParameter("Proveedor") + "' group by o.F_NoCompra;");
-
-                                    } else if (!(fecha.equals(""))) {
-                                        rset = con.consulta("SELECT o.F_NoCompra, u.F_Usu, p.F_NomPro, DATE_FORMAT(o.F_FecSur, '%d/%m/%Y') F_FecSur, F_HorSur, F_Fecha FROM tb_pedido_sialss o, tb_proveedor p, tb_usuarios u WHERE u.F_IdUsu = o.F_IdUsu AND o.F_Provee = p.F_ClaProve and o.F_FecSur =  '" + fecha + "%' group by o.F_NoCompra;");
-
-                                    } else if (!(Usuario.equals(""))) {
-                                        rset = con.consulta("SELECT o.F_NoCompra, u.F_Usu, p.F_NomPro, DATE_FORMAT(o.F_FecSur, '%d/%m/%Y') F_FecSur, F_HorSur, F_Fecha FROM tb_pedido_sialss o, tb_proveedor p, tb_usuarios u WHERE u.F_IdUsu = o.F_IdUsu AND o.F_Provee = p.F_ClaProve and o.F_IdUsu = '" + request.getParameter("Usuario") + "' group by o.F_NoCompra");
+                                    String selOrdenes = "SELECT o.F_NoCompra, u.F_Usu, p.F_NomPro, DATE_FORMAT(o.F_FecSur, '%d/%m/%Y') F_FecSur, F_HorSur, F_Fecha FROM tb_pedido_sialss o, tb_proveedor p, tb_usuarios u WHERE u.F_IdUsu = o.F_IdUsu AND o.F_Provee = p.F_ClaProve";
+                                    java.time.LocalDate fechaOrdenes = null;
+                                    try {
+                                        fechaOrdenes = java.time.LocalDate.parse(fecha, java.time.format.DateTimeFormatter.ofPattern("dd/MM/uuuu")
+                                                .withResolverStyle(java.time.format.ResolverStyle.STRICT));
+                                    } catch (java.time.format.DateTimeParseException ignorada) {
+                                        // fecha vacía o con otro formato: no filtra por fecha
                                     }
-                                    while (rset.next()) {
+                                    if (!Proveedor.isEmpty()) {
+                                        psOrdenes = con.getConn().prepareStatement(selOrdenes + " AND o.F_Provee = ? GROUP BY o.F_NoCompra");
+                                        psOrdenes.setString(1, Proveedor);
+                                    } else if (fechaOrdenes != null) {
+                                        psOrdenes = con.getConn().prepareStatement(selOrdenes + " AND o.F_FecSur = ? GROUP BY o.F_NoCompra");
+                                        psOrdenes.setDate(1, java.sql.Date.valueOf(fechaOrdenes));
+                                    } else if (!Usuario.isEmpty()) {
+                                        psOrdenes = con.getConn().prepareStatement(selOrdenes + " AND o.F_IdUsu = ? GROUP BY o.F_NoCompra");
+                                        psOrdenes.setString(1, Usuario);
+                                    }
+                                    if (psOrdenes != null) {
+                                        rset = psOrdenes.executeQuery();
+                                    }
+                                    while (rset != null && rset.next()) {
                             %>
                             <tr>
-                                <td><%=rset.getString(1)%></td>
-                                <td><%=rset.getString(2)%></td>
-                                <td><%=rset.getString(3)%></td>
+                                <td><%=mx.medalfa.sialss.seguridad.Html.escapar(rset.getString(1))%></td>
+                                <td><%=mx.medalfa.sialss.seguridad.Html.escapar(rset.getString(2))%></td>
+                                <td><%=mx.medalfa.sialss.seguridad.Html.escapar(rset.getString(3))%></td>
                                 <td><%=rset.getString(4)%></td>
                                 <td><%=rset.getString(5)%></td>
                                 <td>
@@ -200,6 +213,9 @@
                                     Logger.getLogger("ordenesCompra.jsp").log(Level.SEVERE, null, e);
                                 } finally {
                                     try {
+                                        if (psOrdenes != null) {
+                                            psOrdenes.close();
+                                        }
                                         con.cierraConexion();
                                     } catch (SQLException ex) {
                                         Logger.getLogger("ordenesCompra.jsp").log(Level.SEVERE, null, ex);

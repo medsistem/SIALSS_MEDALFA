@@ -18,7 +18,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link href="<%=ctx%>/css/sialss-app.css?v=2.0.58" rel="stylesheet">
+        <link href="<%=ctx%>/css/sialss-app.css?v=2.0.60" rel="stylesheet">
         <title>SIALSS · <%=titulo%></title>
         <style>
             .sialss-error { max-width: 520px; margin: 60px auto; padding: 0 16px; font-family: var(--s-fuente, sans-serif); text-align: center; color: var(--s-texto, #17232a); }

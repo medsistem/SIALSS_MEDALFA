@@ -11,7 +11,7 @@
     int piePaginaAnio = java.time.Year.now().getValue();
 %>
 <% if (piePaginaHtml) { %>
-<link href="<%=warName%>/css/sialss-app.css?v=2.0.58" rel="stylesheet">
+<link href="<%=warName%>/css/sialss-app.css?v=2.0.60" rel="stylesheet">
 <script src="<%=warName%>/js/sialss-tablas.js?v=3" defer></script>
 <% } %>
 <div class="sialss-pie-espacio" aria-hidden="true"></div>

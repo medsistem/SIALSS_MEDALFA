@@ -13,7 +13,25 @@ package modelos;
  */
 public class Usuarios {
 
-    String id, usuario, nombre, apaterno, amaterno, correo, sts, fechasusp, fechaact, acceso;
+    String id, usuario, nombre, apaterno, amaterno, correo, sts, fechasusp, fechaact, acceso, area, areaDescripcion;
+
+    /** tb_usuarios.F_Area (catálogo tb_area). */
+    public String getArea() {
+        return area;
+    }
+
+    public void setArea(String area) {
+        this.area = area;
+    }
+
+    /** tb_area.F_DesArea del área del usuario. */
+    public String getAreaDescripcion() {
+        return areaDescripcion;
+    }
+
+    public void setAreaDescripcion(String areaDescripcion) {
+        this.areaDescripcion = areaDescripcion;
+    }
 
     /** tb_usuarios.F_Acceso: ALMACEN o COMPRAS. */
     public String getAcceso() {
