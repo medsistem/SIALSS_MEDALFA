@@ -68,7 +68,7 @@ public class ImprimeFolio extends HttpServlet {
         int TipBanDato = Integer.parseInt(request.getParameter("TipBanDato"));
         usua = (String) sesion.getAttribute("nombre");
         ConectionDB con = new ConectionDB();
-        Connection conexion;
+        Connection conexion = null;
         String agrupacion = "";
        
         if (sts == null) {
@@ -79,6 +79,9 @@ public class ImprimeFolio extends HttpServlet {
          System.out.println("STS: "+ sts);
         try {
             conexion = con.getConn();
+            if (conexion == null) {
+                throw new SQLException("No se pudo abrir la conexión a la base de datos.");
+            }
 
             ResultSet RsetNomenc = con.consulta("SELECT F_Nomenclatura, F_Encabezado FROM tb_proyectos WHERE F_Id='" + IdProyecto + "';");
             while (RsetNomenc.next()) {
@@ -453,11 +456,52 @@ public class ImprimeFolio extends HttpServlet {
                     
                 }
 
-//                   
+//
 //            }
-            conexion.close();
-        } catch (IOException | SQLException | JRException e) {
+        } catch (Exception e) {
+            // Antes el error se perdía (página en blanco) o salía un 500 sin rastro: ahora queda en el log y se avisa.
+            String referencia = Long.toString(System.currentTimeMillis(), 36).toUpperCase();
+            java.util.logging.Logger.getLogger(ImprimeFolio.class.getName()).log(java.util.logging.Level.SEVERE,
+                    "Referencia " + referencia + ": no se pudo imprimir el folio " + remis + " (proyecto " + IdProyecto
+                    + ", BanDato " + BanDato + ", idsts " + sts + ")", e);
+            mostrarError(response, remis, e, referencia);
+        } finally {
+            if (conexion != null) {
+                try {
+                    conexion.close();
+                } catch (SQLException e) {
+                    // la conexión ya estaba cerrada
+                }
+            }
         }
+    }
+
+    /**
+     * Página con el motivo general del error y la referencia del log, si todavía no se envió nada (por ejemplo, el PDF).
+     * No muestra el mensaje de la excepción: puede traer SQL o nombres de tablas.
+     */
+    private static void mostrarError(HttpServletResponse response, String folio, Exception e, String referencia) throws IOException {
+        if (response.isCommitted()) {
+            return;
+        }
+        response.reset();
+        response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+        response.setContentType("text/html;charset=UTF-8");
+        String motivo;
+        if (e instanceof SQLException) {
+            motivo = "falló la consulta a la base de datos.";
+        } else if (e instanceof JRException || e instanceof net.sf.jasperreports.engine.JRRuntimeException) {
+            motivo = "falló la generación del PDF de la remisión.";
+        } else {
+            motivo = "error inesperado del sistema.";
+        }
+        motivo += " Referencia: " + referencia;
+        response.getWriter().write("<!DOCTYPE html><html lang=\"es\"><head><meta charset=\"UTF-8\"><title>SIALSS · No se pudo imprimir</title>"
+                + "</head><body style=\"font-family:sans-serif;max-width:640px;margin:60px auto;text-align:center\">"
+                + "<h1 style=\"color:#0f766e\">No se pudo imprimir el folio " + mx.medalfa.sialss.seguridad.Html.escapar(folio) + "</h1>"
+                + "<p>Motivo: " + mx.medalfa.sialss.seguridad.Html.escapar(motivo) + "</p>"
+                + "<p>Si el problema continúa, comuníquese con el administrador del sistema (el detalle quedó en el log del servidor).</p>"
+                + "</body></html>");
     }
 
 //    private static boolean band() {
