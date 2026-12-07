@@ -232,7 +232,7 @@ Opciones para mover, consultar y ubicar el inventario.
 - "La página caducó. Recárguela e intente de nuevo.": recarga la pantalla.
 - "No se guardó ningún movimiento. Movimiento N: …": corrige el movimiento marcado en rojo en la lista, o quítalo, y confirma otra vez.
 
-**Notas:** La lista de **Movimientos por confirmar** se conserva si recargas la página. Algunas ubicaciones destino están restringidas (por ejemplo, de conciliación o de caducos) y bloquean el botón **Redistribuir**. Algunos renglones (como los de ubicaciones de acopio o de merma de red fría) aparecen con **Seleccionar** desactivado.
+**Notas:** La lista de **Movimientos por confirmar** se conserva si recargas la página. Algunas ubicaciones destino están restringidas (por ejemplo, de conciliación o de caducos) y bloquean el botón **Redistribuir**. Algunos renglones (como los de ubicaciones de acopio o de merma de red fría) aparecen con **Seleccionar** desactivado. Mover lo que está en ACOPIO, o desde y hacia conciliación y ubicaciones "AT", solo es posible si tu usuario tiene ese permiso especial; si no lo tienes, pídelo a Sistemas.
 
 ## Transferencia entre Proyectos
 

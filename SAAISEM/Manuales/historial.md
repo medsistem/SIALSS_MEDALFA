@@ -1,5 +1,18 @@
 # Historial de cambios del manual
 
+## 2026-12-07 · 3139f61
+
+Mensaje del commit: Encabezados: autor sistemas_cedis y fecha de actualización.
+
+- Sin cambios visibles para el usuario. El commit solo agrega encabezados de comentario en clases Java y JSP (779 archivos); no se tocó ningún módulo del manual.
+
+## 2026-12-07 · bccba80
+
+Mensaje del commit: Permisos por usuario en la base: acopio y conciliación sin usuarios en el código.
+
+- `almacen-inventario.md`, sección **Redistribución HH**: la nota aclara que mover ACOPIO, conciliación y ubicaciones "AT" depende de un permiso especial del usuario.
+- Los demás archivos del rango (scripts de despliegue, reglas internas, **Transferencia entre Proyectos**, pruebas) no cambian lo que ve el usuario.
+
 ## 2026-12-07 · 7606ce9
 
 Mensaje del commit: Transferencia entre Proyectos: pantalla en Inventario y carga por Excel.
