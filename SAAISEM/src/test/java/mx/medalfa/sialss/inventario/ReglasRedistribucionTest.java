@@ -113,4 +113,36 @@ class ReglasRedistribucionTest {
         assertEquals(new RedistribucionVarios.Movimiento(5, 3, "B1"), m.get(0));
         assertEquals("", m.get(1).destino());
     }
+
+    @Test
+    @DisplayName("Merma, destrucción, cuarentena y resguardo piden motivo (por clave o descripción, con o sin acentos)")
+    void ubicacionesConMotivo() {
+        assertTrue(ReglasRedistribucion.pideMotivo("MERMA", ""));
+        assertTrue(ReglasRedistribucion.pideMotivo("MERMA-REDFRIA", "MERMA-REDFRIA"));
+        assertTrue(ReglasRedistribucion.pideMotivo("Z9", "Destrucción de insumos"));
+        assertTrue(ReglasRedistribucion.pideMotivo("DESTRUCCION", null));
+        assertTrue(ReglasRedistribucion.pideMotivo("cuarentena-1", "CUARENTENA"));
+        assertTrue(ReglasRedistribucion.pideMotivo("R1", "Resguardo jurídico"));
+        assertFalse(ReglasRedistribucion.pideMotivo("2PS01L1F1", "2-PS-01-L1-F1"));
+        assertFalse(ReglasRedistribucion.pideMotivo(null, null));
+    }
+
+    @Test
+    @DisplayName("El motivo es obligatorio, de 5 a 100 letras")
+    void motivo() {
+        assertTrue(ReglasRedistribucion.motivoInvalido("", "MERMA").contains("escriba el motivo"));
+        assertTrue(ReglasRedistribucion.motivoInvalido("   ", "MERMA").contains("escriba el motivo"));
+        assertTrue(ReglasRedistribucion.motivoInvalido("roto", "MERMA").contains("al menos 5"));
+        assertTrue(ReglasRedistribucion.motivoInvalido("x".repeat(101), "MERMA").contains("máximo es 100"));
+        assertNull(ReglasRedistribucion.motivoInvalido("Caja rota en recibo", "MERMA"));
+        assertNull(ReglasRedistribucion.motivoInvalido("x".repeat(100), "MERMA"));
+    }
+
+    @Test
+    @DisplayName("El motivo llega en el JSON de movimientos")
+    void motivoEnJson() {
+        List<RedistribucionVarios.Movimiento> m = RedistribucionServlet.movimientos(
+                "[{\"id\":5,\"cantidad\":3,\"destino\":\"MERMA\",\"motivo\":\"Caja rota\"}]");
+        assertEquals(new RedistribucionVarios.Movimiento(5, 3, "MERMA", "Caja rota"), m.get(0));
+    }
 }

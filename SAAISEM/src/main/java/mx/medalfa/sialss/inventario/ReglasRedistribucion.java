@@ -140,6 +140,43 @@ public final class ReglasRedistribucion {
         return null;
     }
 
+    /** Palabras de las ubicaciones que piden contraseña y motivo (en la clave o la descripción, sin acentos). */
+    private static final String[] CON_MOTIVO = {"MERMA", "DESTRUC", "CUARENTENA", "RESGUARDO"};
+
+    /** El motivo va a tb_movinv.F_Comentarios, varchar(100). */
+    public static final int MOTIVO_MAXIMO = 100;
+    public static final int MOTIVO_MINIMO = 5;
+
+    /**
+     * ¿La ubicación nueva es de merma, destrucción, cuarentena o resguardo? Entonces se pide la contraseña del usuario
+     * y un motivo, que queda en la observación del kardex.
+     */
+    public static boolean pideMotivo(String claUbi, String desUbi) {
+        String t = java.text.Normalizer.normalize((claUbi == null ? "" : claUbi) + " " + (desUbi == null ? "" : desUbi),
+                java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "").toUpperCase(Locale.ROOT);
+        for (String p : CON_MOTIVO) {
+            if (t.contains(p)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** ¿El motivo escrito sirve? null si sí; si no, por qué. */
+    public static String motivoInvalido(String motivo, String destino) {
+        String m = motivo == null ? "" : motivo.trim();
+        if (m.isEmpty()) {
+            return destino + " es de merma, destrucción, cuarentena o resguardo: escriba el motivo";
+        }
+        if (m.length() < MOTIVO_MINIMO) {
+            return "el motivo debe tener al menos " + MOTIVO_MINIMO + " letras";
+        }
+        if (m.length() > MOTIVO_MAXIMO) {
+            return "el motivo tiene " + m.length() + " letras; el máximo es " + MOTIVO_MAXIMO;
+        }
+        return null;
+    }
+
     /** ¿Se avisa por correo este movimiento? (mismas ubicaciones que RedistribucionDaoImpl). */
     public static boolean avisaPorCorreo(String destino, String origen) {
         return AVISO_CORREO.contains(destino) || AVISO_CORREO.contains(origen);

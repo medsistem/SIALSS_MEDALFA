@@ -34,8 +34,14 @@ public final class RedistribucionVarios {
     /** Máximo de movimientos por confirmación (pantalla y Excel). */
     public static final int MAXIMO = 5000;
 
-    /** Lo que pide el usuario: cuántas piezas del lote y a qué ubicación (F_ClaUbi o su código de barras). */
-    public record Movimiento(int idLote, int cantidad, String destino) implements Serializable {
+    /**
+     * Lo que pide el usuario: cuántas piezas del lote y a qué ubicación (F_ClaUbi o su código de barras). El motivo es
+     * obligatorio si la ubicación nueva es de merma, destrucción, cuarentena o resguardo, y queda en el kardex.
+     */
+    public record Movimiento(int idLote, int cantidad, String destino, String motivo) implements Serializable {
+        public Movimiento(int idLote, int cantidad, String destino) {
+            this(idLote, cantidad, destino, "");
+        }
     }
 
     /** Un lote con lo necesario para revisar y mover. */
@@ -160,10 +166,29 @@ public final class RedistribucionVarios {
         public boolean valida() {
             return errores.isEmpty() && !detalle.isEmpty();
         }
+
+        /** ¿Algún movimiento va a merma, destrucción, cuarentena o resguardo? Entonces se pide la contraseña. */
+        public boolean pideContrasena() {
+            return detalle.stream().anyMatch(Detalle::conMotivo);
+        }
     }
 
-    /** Un movimiento ya revisado, con la ubicación nueva resuelta a F_ClaUbi. */
-    public record Detalle(int numero, Lote lote, int cantidad, String destino) implements Serializable {
+    /**
+     * Un movimiento ya revisado, con la ubicación nueva resuelta a F_ClaUbi; {@code conMotivo} si va a merma,
+     * destrucción, cuarentena o resguardo ({@code motivo} es la observación del kardex).
+     */
+    public record Detalle(int numero, Lote lote, int cantidad, String destino, boolean conMotivo, String motivo)
+            implements Serializable {
+    }
+
+    /** La ubicación (clave, descripción y si pide motivo), para avisar en pantalla antes de agregar el movimiento. */
+    public static Map<String, Object> ubicacion(Connection c, String texto) throws SQLException {
+        String u = resolverUbicacion(c, texto, new HashMap<>());
+        if (u == null) {
+            return null;
+        }
+        String des = descripcion(c, u, new HashMap<>());
+        return Map.of("ubicacion", u, "descripcion", des, "pideMotivo", ReglasRedistribucion.pideMotivo(u, des));
     }
 
     /**
@@ -191,6 +216,7 @@ public final class RedistribucionVarios {
         List<String> crossdock = crossdock(c);
         Map<String, Integer> abreviaturas = abreviaturas(c);
         Map<String, String> ubicaciones = new HashMap<>();
+        Map<String, String> descripciones = new HashMap<>();
         Map<Integer, Integer> usado = new HashMap<>();
         for (int i = 0; i < movimientos.size(); i++) {
             Movimiento mv = movimientos.get(i);
@@ -217,6 +243,8 @@ public final class RedistribucionVarios {
                 mal.add("la cantidad debe ser mayor a 0");
             }
             String destino = resolverUbicacion(c, mv.destino(), ubicaciones);
+            boolean conMotivo = false;
+            String motivo = mv.motivo() == null ? "" : mv.motivo().trim().replaceAll("\\s+", " ");
             if (destino == null) {
                 mal.add("la ubicación nueva \"" + (mv.destino() == null ? "" : mv.destino().trim()) + "\" no existe");
             } else {
@@ -228,6 +256,16 @@ public final class RedistribucionVarios {
                 if (no != null) {
                     mal.add(no);
                 }
+                conMotivo = ReglasRedistribucion.pideMotivo(destino, descripcion(c, destino, descripciones));
+                if (conMotivo) {
+                    no = ReglasRedistribucion.motivoInvalido(motivo, destino);
+                    if (no != null) {
+                        mal.add(no);
+                    }
+                }
+            }
+            if (!conMotivo && motivo.length() > ReglasRedistribucion.MOTIVO_MAXIMO) {
+                mal.add("el motivo tiene " + motivo.length() + " letras; el máximo es " + ReglasRedistribucion.MOTIVO_MAXIMO);
             }
             if (mv.cantidad() > 0) {
                 int total = usado.merge(l.idLote(), mv.cantidad(), Integer::sum);
@@ -241,7 +279,7 @@ public final class RedistribucionVarios {
                 errores.add(quien + id + ": " + String.join("; ", mal) + ".");
                 continue;
             }
-            detalle.add(new Detalle(numero, l, mv.cantidad(), destino));
+            detalle.add(new Detalle(numero, l, mv.cantidad(), destino, conMotivo, motivo));
         }
         return new Revision(errores, detalle);
     }
@@ -262,7 +300,7 @@ public final class RedistribucionVarios {
             }
             try (PreparedStatement kardex = c.prepareStatement("INSERT INTO tb_movinv (F_FecMov, F_DocMov, F_ConMov, F_ProMov, "
                     + "F_CantMov, F_CostMov, F_TotMov, F_SigMov, F_LotMov, F_UbiMov, F_ClaProve, F_hora, F_User, F_Comentarios) "
-                    + "VALUES (CURDATE(), '0', 1000, ?, ?, 0, 0, ?, ?, ?, IFNULL((SELECT F_ClaOrg FROM tb_lote WHERE F_IdLote = ?), 0), CURTIME(), ?, '')");
+                    + "VALUES (CURDATE(), '0', 1000, ?, ?, 0, 0, ?, ?, ?, IFNULL((SELECT F_ClaOrg FROM tb_lote WHERE F_IdLote = ?), 0), CURTIME(), ?, ?)");
                  PreparedStatement salida = c.prepareStatement("UPDATE tb_lote SET F_ExiLot = F_ExiLot - ? WHERE F_IdLote = ? AND F_ExiLot >= ?");
                  PreparedStatement buscar = c.prepareStatement("SELECT F_IdLote FROM tb_lote WHERE F_FolLot = ? AND F_Ubica = ? "
                          + "AND F_ClaPrv <=> ? AND F_Proyecto = ? ORDER BY F_IdLote LIMIT 1 FOR UPDATE");
@@ -280,8 +318,8 @@ public final class RedistribucionVarios {
                         throw ErrorBase.rechazo("No se guardó ningún movimiento. " + etiqueta + " " + d.numero()
                                 + ": el lote " + l.lote() + " ya no tiene las piezas.");
                     }
-                    movimiento(kardex, l, d.cantidad(), -1, l.ubicacion(), usuario);
-                    movimiento(kardex, l, d.cantidad(), 1, d.destino(), usuario);
+                    movimiento(kardex, l, d.cantidad(), -1, l.ubicacion(), usuario, d.motivo());
+                    movimiento(kardex, l, d.cantidad(), 1, d.destino(), usuario, d.motivo());
                     buscar.setInt(1, l.folio());
                     buscar.setString(2, d.destino());
                     buscar.setObject(3, l.proveedor());
@@ -318,8 +356,9 @@ public final class RedistribucionVarios {
                 + " (" + piezas + (piezas == 1 ? " pieza" : " piezas") + " de " + claves + (claves == 1 ? " clave" : " claves") + ").";
     }
 
-    private static void movimiento(PreparedStatement ps, Lote l, int cantidad, int signo, String ubicacion, String usuario)
-            throws SQLException {
+    private static void movimiento(PreparedStatement ps, Lote l, int cantidad, int signo, String ubicacion, String usuario,
+                                   String motivo) throws SQLException {
+        ps.setString(8, motivo == null ? "" : motivo);
         ps.setString(1, l.clave());
         ps.setInt(2, cantidad);
         ps.setInt(3, signo);
@@ -392,6 +431,17 @@ public final class RedistribucionVarios {
             if (!a.isEmpty()) {
                 r.put(a, f.entero(1));
             }
+        }
+        return r;
+    }
+
+    /** F_DesUbi de una ubicación ya resuelta (vacío si no hay). */
+    static String descripcion(Connection c, String claUbi, Map<String, String> cache) throws SQLException {
+        String r = cache.get(claUbi);
+        if (r == null) {
+            List<Fila> f = Consultas.lista(c, "SELECT IFNULL(F_DesUbi, '') FROM tb_ubica WHERE F_ClaUbi = ?", claUbi);
+            r = f.isEmpty() ? "" : f.get(0).get(1);
+            cache.put(claUbi, r);
         }
         return r;
     }

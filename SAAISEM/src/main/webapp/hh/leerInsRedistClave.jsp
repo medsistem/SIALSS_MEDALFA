@@ -138,5 +138,5 @@
     <script src="../js/bootstrap.js"></script>
     <script src="../js/jquery-ui-1.10.3.custom.js"></script>
     <script src="../js/sweetalert.min.js" type="text/javascript"></script>
-    <script src="../js/redistrubucion/redistribucionVarios.js?v=2"></script>
+    <script src="../js/redistrubucion/redistribucionVarios.js?v=3"></script>
 </html>

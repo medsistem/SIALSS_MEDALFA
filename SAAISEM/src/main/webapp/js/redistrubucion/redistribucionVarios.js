@@ -3,6 +3,8 @@
  * Varias claves (autocompletar) → lotes → cantidad y ubicación nueva → lista "Movimientos por confirmar" → confirmar
  * todo junto en /RedistribucionVarios. La lista y las claves se guardan en sessionStorage para no perderlas al recargar.
  * El servidor vuelve a revisar todo (misma ubicación, proyecto, disponible, reglas de origen y destino).
+ * A merma, destrucción, cuarentena o resguardo se pide un motivo al agregar (queda en la observación del kardex) y la
+ * contraseña del usuario al confirmar.
  */
 (function ($) {
     'use strict';
@@ -17,6 +19,8 @@
     var lista = leerGuardado(GUARDA_LISTA);
     var lotes = [];
     var modoPorUbicar = false;
+    var MOTIVO_MINIMO = 5;
+    var MOTIVO_MAXIMO = 100;
 
     function leerGuardado(llave) {
         try {
@@ -260,18 +264,63 @@
             aviso('La ubicación nueva no puede ser la misma de la que sale.', 'El lote está en ' + l.ubicacion + '.', inDest);
             return;
         }
-        var junto = $.grep(lista, function (m) { return m.id === id && m.destino === destino; })[0];
+        var boton = $(this).prop('disabled', true);
+        $.getJSON(URL, {accion: 'ubicacion', texto: destino}).done(function (u) {
+            if (String(u.ubicacion).toUpperCase() === String(l.ubicacion).toUpperCase()) {
+                aviso('La ubicación nueva no puede ser la misma de la que sale.', 'El lote está en ' + l.ubicacion + '.', inDest);
+                return;
+            }
+            if (!u.pideMotivo) {
+                agregarMovimiento(l, cantidad, u.ubicacion, '');
+                return;
+            }
+            pedirMotivo(u, function (motivo) { agregarMovimiento(l, cantidad, u.ubicacion, motivo); });
+        }).fail(function (xhr) {
+            aviso(error(xhr, 'No se pudo revisar la ubicación nueva.'), '', inDest);
+        }).always(function () { boton.prop('disabled', false); });
+    });
+
+    /** Merma, destrucción, cuarentena o resguardo: el motivo queda en la observación del kardex. */
+    function pedirMotivo(u, listo) {
+        swal({
+            title: 'Motivo del movimiento a ' + u.ubicacion,
+            text: (u.descripcion && u.descripcion !== u.ubicacion ? u.descripcion + ': ' : '')
+                + 'es una ubicación de merma, destrucción, cuarentena o resguardo. Escriba el motivo; se guarda en la '
+                + 'observación del kardex y al confirmar se pedirá su contraseña.',
+            type: 'input', inputPlaceholder: 'Motivo (' + MOTIVO_MINIMO + ' a ' + MOTIVO_MAXIMO + ' letras)',
+            showCancelButton: true, cancelButtonText: 'Cancelar', confirmButtonText: 'Agregar', closeOnConfirm: false,
+            confirmButtonColor: '#0b7d74'
+        }, function (texto) {
+            if (texto === false) { return false; }
+            var m = $.trim(String(texto)).replace(/\s+/g, ' ');
+            if (m.length < MOTIVO_MINIMO) {
+                swal.showInputError('Escriba el motivo (al menos ' + MOTIVO_MINIMO + ' letras).');
+                return false;
+            }
+            if (m.length > MOTIVO_MAXIMO) {
+                swal.showInputError('El motivo tiene ' + m.length + ' letras; el máximo es ' + MOTIVO_MAXIMO + '.');
+                return false;
+            }
+            swal.close();
+            listo(m);
+        });
+    }
+
+    function agregarMovimiento(l, cantidad, destino, motivo) {
+        var junto = $.grep(lista, function (m) {
+            return m.id === l.id && m.destino === destino && (m.motivo || '') === motivo;
+        })[0];
         if (junto) {
             junto.cantidad += cantidad;
         } else {
-            lista.push({id: id, cantidad: cantidad, destino: destino, proyecto: l.desProyecto, clave: l.clave,
+            lista.push({id: l.id, cantidad: cantidad, destino: destino, motivo: motivo, proyecto: l.desProyecto, clave: l.clave,
                 lote: l.lote, caducidad: l.caducidad, origen: l.ubicacion});
         }
         guardar();
         pintarLista();
         pintarLotes();
         $('#rv-estado').empty();
-    });
+    }
 
     function filtrar() {
         var t = $.trim($('#rv-filtro').val()).toUpperCase();
@@ -294,7 +343,7 @@
             var tr = $('<tr>').toggleClass('sialss-rv__fila-error', !!(conError && conError[i + 1]));
             tr.append('<td>' + (i + 1) + '</td><td>' + esc(m.proyecto) + '</td><td><strong>' + esc(m.clave) + '</strong></td><td>'
                 + esc(m.lote) + '</td><td>' + esc(m.caducidad) + '</td><td>' + esc(m.origen) + '</td><td><strong>' + esc(m.destino)
-                + '</strong></td><td class="sialss-rv__num">' + miles(m.cantidad) + '</td>'
+                + '</strong>' + (m.motivo ? '<span class="sialss-rv__motivo-kardex">Motivo: ' + esc(m.motivo) + '</span>' : '') + '</td><td class="sialss-rv__num">' + miles(m.cantidad) + '</td>'
                 + '<td><button class="btn btn-default btn-sm" type="button" data-quitar-mov="' + i + '" aria-label="Quitar el movimiento '
                 + (i + 1) + '">Quitar</button></td>');
             cuerpo.append(tr);
@@ -342,37 +391,76 @@
     $('#rv-confirmar').on('click', function () {
         if (!lista.length) { return; }
         var piezas = 0;
-        $.each(lista, function (i, m) { piezas += m.cantidad; });
+        var conMotivo = 0;
+        $.each(lista, function (i, m) { piezas += m.cantidad; if (m.motivo) { conMotivo++; } });
+        var texto = miles(piezas) + (piezas === 1 ? ' pieza' : ' piezas') + ' cambian de ubicación. No podrá deshacer este paso.';
+        if (conMotivo) {
+            pedirContrasena(texto, conMotivo, '');
+            return;
+        }
         swal({
             title: '¿Confirmar ' + lista.length + (lista.length === 1 ? ' movimiento?' : ' movimientos?'),
-            text: miles(piezas) + (piezas === 1 ? ' pieza' : ' piezas') + ' cambian de ubicación. No podrá deshacer este paso.',
+            text: texto,
             type: 'warning', showCancelButton: true, cancelButtonText: 'Cancelar', confirmButtonText: 'Confirmar',
             confirmButtonColor: '#0b7d74'
-        }, function () {
-            cargando(true);
-            $('#rv-confirmar').prop('disabled', true);
-            var movimientos = $.map(lista, function (m) { return {id: m.id, cantidad: m.cantidad, destino: m.destino}; });
-            $.ajax({url: URL, type: 'POST', dataType: 'json',
-                data: {accion: 'confirmar', token: TOKEN, movimientos: JSON.stringify(movimientos)}})
-                .done(function (d) {
-                    lista = [];
-                    guardar();
-                    pintarLista();
-                    $('#rv-estado').html('<div class="sialss-rv__estado">' + esc(d.mensaje) + '</div>');
-                    cargarLotes();
-                    setTimeout(function () { swal('Redistribución guardada', d.mensaje, 'success'); }, 100);
-                })
-                .fail(function (xhr) {
-                    var r = xhr.responseJSON || {};
-                    if (!r.error && xhr.responseText) { try { r = JSON.parse(xhr.responseText); } catch (e) { r = {}; } }
-                    mostrarErrores(r.error || 'No se pudo guardar. Intente de nuevo.', r.errores);
-                    $('#rv-confirmar').prop('disabled', false);
-                    var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                    $('html, body').animate({scrollTop: $('#rv-estado').offset().top - 80}, reducir ? 0 : 200);
-                })
-                .always(function () { cargando(false); });
-        });
+        }, function () { enviar(''); });
     });
+
+    /** Hay movimientos a merma, destrucción, cuarentena o resguardo: confirmar con la contraseña del usuario. */
+    function pedirContrasena(texto, conMotivo, problema) {
+        swal({
+            title: problema || ('Confirme ' + lista.length + (lista.length === 1 ? ' movimiento' : ' movimientos') + ' con su contraseña'),
+            text: texto + ' ' + conMotivo + (conMotivo === 1 ? ' va' : ' van') + ' a merma, destrucción, cuarentena o resguardo.',
+            type: 'input', inputType: 'password', inputPlaceholder: 'Contraseña', showCancelButton: true,
+            cancelButtonText: 'Cancelar', confirmButtonText: 'Confirmar', closeOnConfirm: false, confirmButtonColor: '#0b7d74'
+        }, function (contrasena) {
+            if (contrasena === false) { return false; }
+            if (!contrasena) {
+                swal.showInputError('Escriba su contraseña.');
+                return false;
+            }
+            swal.close();
+            enviar(contrasena, function (problemaNuevo) {
+                setTimeout(function () { pedirContrasena(texto, conMotivo, problemaNuevo); }, 150);
+            });
+        });
+    }
+
+    function enviar(contrasena, otraVez) {
+        cargando(true);
+        $('#rv-confirmar').prop('disabled', true);
+        var movimientos = $.map(lista, function (m) {
+            return {id: m.id, cantidad: m.cantidad, destino: m.destino, motivo: m.motivo || ''};
+        });
+        $.ajax({url: URL, type: 'POST', dataType: 'json',
+            data: {accion: 'confirmar', token: TOKEN, movimientos: JSON.stringify(movimientos), contrasena: contrasena}})
+            .done(function (d) {
+                lista = [];
+                guardar();
+                pintarLista();
+                $('#rv-estado').html('<div class="sialss-rv__estado">' + esc(d.mensaje) + '</div>');
+                cargarLotes();
+                setTimeout(function () { swal('Redistribución guardada', d.mensaje, 'success'); }, 100);
+            })
+            .fail(function (xhr) {
+                var r = xhr.responseJSON || {};
+                if (!r.error && xhr.responseText) { try { r = JSON.parse(xhr.responseText); } catch (e) { r = {}; } }
+                if (r.pideContrasena && otraVez) {
+                    $('#rv-confirmar').prop('disabled', false);
+                    otraVez(r.error);
+                    return;
+                }
+                if (/escriba el motivo/.test((r.errores || []).join(' '))) {
+                    // Movimiento a merma sin motivo (por ejemplo, de una lista anterior): se quita y se agrega otra vez.
+                    r.error = r.error + ' Quite el movimiento y agréguelo otra vez para escribir el motivo.';
+                }
+                mostrarErrores(r.error || 'No se pudo guardar. Intente de nuevo.', r.errores);
+                $('#rv-confirmar').prop('disabled', false);
+                var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                $('html, body').animate({scrollTop: $('#rv-estado').offset().top - 80}, reducir ? 0 : 200);
+            })
+            .always(function () { cargando(false); });
+    }
 
     /* ------------------------------------------------------------------ inicio */
 

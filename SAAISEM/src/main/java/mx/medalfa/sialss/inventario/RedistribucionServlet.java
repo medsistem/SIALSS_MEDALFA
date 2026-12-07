@@ -33,7 +33,9 @@ import mx.medalfa.sialss.menu.MenuSialss;
  * nueva) | {@code accion=lotes&claves=0104,0202} (lotes con existencia) | {@code accion=porUbicar}.
  * POST {@code accion=revisar|confirmar&token=&movimientos=[{"id":1,"cantidad":5,"destino":"A1"}]}: revisar no escribe;
  * confirmar guarda todo en una transacción (si uno no pasa, no se guarda ninguno). Solo quien tiene Redistribución HH
- * en su menú.
+ * en su menú. Si un movimiento va a merma, destrucción, cuarentena o resguardo, lleva {@code "motivo"} (queda en la
+ * observación del kardex) y confirmar pide {@code contrasena} del usuario de la sesión (3 intentos; al tercero la página
+ * caduca y hay que recargarla). GET {@code accion=ubicacion&texto=} dice si la ubicación pide motivo.
  */
 @WebServlet("/RedistribucionVarios")
 public class RedistribucionServlet extends HttpServlet {
@@ -42,6 +44,8 @@ public class RedistribucionServlet extends HttpServlet {
     public static final String PAGINA = "hh/insumoNuevoRedist.jsp";
     private static final Logger LOG = Logger.getLogger(RedistribucionServlet.class.getName());
     private static final String TOKEN = "sialss.redistribucion.token";
+    private static final String INTENTOS = "sialss.redistribucion.intentos";
+    private static final int INTENTOS_MAXIMOS = 3;
     private static final Gson GSON = new Gson();
     private static final int MAXIMO_CLAVES = 50;
 
@@ -76,6 +80,14 @@ public class RedistribucionServlet extends HttpServlet {
             switch (String.valueOf(req.getParameter("accion"))) {
                 case "claves" -> json(res, 200, RedistribucionVarios.buscarClaves(c, texto));
                 case "ubicaciones" -> json(res, 200, RedistribucionVarios.buscarUbicaciones(c, texto));
+                case "ubicacion" -> {
+                    Map<String, Object> u = RedistribucionVarios.ubicacion(c, texto);
+                    if (u == null) {
+                        json(res, 404, Map.of("error", "La ubicación \"" + texto + "\" no existe."));
+                    } else {
+                        json(res, 200, u);
+                    }
+                }
                 case "lotes" -> {
                     List<String> claves = claves(req.getParameter("claves"));
                     if (claves.size() > MAXIMO_CLAVES) {
@@ -121,12 +133,15 @@ public class RedistribucionServlet extends HttpServlet {
         try (Connection c = BaseDatos.GENERAL.conexion()) {
             if (accion.equals("revisar")) {
                 RedistribucionVarios.Revision r = RedistribucionVarios.revisar(c, movimientos, null, "Movimiento", usuario, null, false);
-                json(res, 200, Map.of("valida", r.valida(), "errores", r.errores()));
+                json(res, 200, Map.of("valida", r.valida(), "errores", r.errores(), "pideContrasena", r.pideContrasena()));
                 return;
             }
             RedistribucionVarios.Revision r = RedistribucionVarios.revisar(c, movimientos, null, "Movimiento", usuario, null, false);
             if (!r.valida()) {
                 json(res, 422, Map.of("error", "No se guardó ningún movimiento: corrija los marcados.", "errores", r.errores()));
+                return;
+            }
+            if (r.pideContrasena() && !contrasenaValida(req, res, s, c)) {
                 return;
             }
             String mensaje = RedistribucionVarios.aplicar(c, movimientos, null, "Movimiento", usuario, null);
@@ -136,6 +151,39 @@ public class RedistribucionServlet extends HttpServlet {
             LOG.log(Level.SEVERE, "Redistribución: confirmar", e);
             json(res, 500, Map.of("error", ErrorBase.mensaje(e)));
         }
+    }
+
+    /**
+     * Movimientos a merma, destrucción, cuarentena o resguardo: la contraseña del usuario de la sesión. Si no es,
+     * responde el error (y al tercer intento quita el token: la página caduca) y regresa false.
+     */
+    private static boolean contrasenaValida(HttpServletRequest req, HttpServletResponse res, HttpSession s, Connection c)
+            throws IOException, SQLException {
+        String contrasena = req.getParameter("contrasena");
+        if (contrasena == null || contrasena.isEmpty()) {
+            json(res, 401, Map.of("error", "Hay movimientos a merma, destrucción, cuarentena o resguardo: escriba su contraseña para confirmar.",
+                    "pideContrasena", true));
+            return false;
+        }
+        CargaArchivo.Usuario u = CargaArchivo.Usuario.de(s);
+        if (new mx.medalfa.sialss.dao.LoginDao(c, u.acceso()).contrasenaCorrecta(u.idUsuario(), contrasena)) {
+            s.removeAttribute(INTENTOS);
+            return true;
+        }
+        int n = (s.getAttribute(INTENTOS) instanceof Integer i ? i : 0) + 1;
+        if (n >= INTENTOS_MAXIMOS) {
+            s.removeAttribute(INTENTOS);
+            s.removeAttribute(TOKEN);
+            LOG.warning(() -> "Redistribución: contraseña incorrecta " + n + " veces de " + u.usuario());
+            json(res, 403, Map.of("error", "Contraseña incorrecta " + n + " veces: no se guardó nada y la página caducó. "
+                    + "Recárguela para intentar de nuevo (la lista se conserva).", "caducada", true));
+        } else {
+            s.setAttribute(INTENTOS, n);
+            int quedan = INTENTOS_MAXIMOS - n;
+            json(res, 403, Map.of("error", "Contraseña incorrecta. Le " + (quedan == 1 ? "queda 1 intento." : "quedan " + quedan + " intentos."),
+                    "pideContrasena", true));
+        }
+        return false;
     }
 
     /** "0104, 0202,0104" → [0104, 0202] (sin vacíos ni repetidos). */
@@ -157,9 +205,13 @@ public class RedistribucionServlet extends HttpServlet {
         for (JsonElement e : a) {
             JsonObject o = e.getAsJsonObject();
             r.add(new RedistribucionVarios.Movimiento(o.get("id").getAsInt(), o.get("cantidad").getAsInt(),
-                    o.has("destino") && !o.get("destino").isJsonNull() ? o.get("destino").getAsString() : ""));
+                    texto(o, "destino"), texto(o, "motivo")));
         }
         return r;
+    }
+
+    private static String texto(JsonObject o, String campo) {
+        return o.has(campo) && !o.get(campo).isJsonNull() ? o.get(campo).getAsString() : "";
     }
 
     private static boolean igual(String a, String b) {

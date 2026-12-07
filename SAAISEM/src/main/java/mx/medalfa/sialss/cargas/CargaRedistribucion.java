@@ -16,17 +16,21 @@ import java.util.Set;
 import mx.medalfa.sialss.dao.Consultas;
 import mx.medalfa.sialss.dao.Fila;
 import mx.medalfa.sialss.inventario.RedistribucionVarios;
+import mx.medalfa.sialss.inventario.ReglasRedistribucion;
 import mx.medalfa.sialss.seguridad.Acceso;
 
 /**
  * Carga de Redistribución: mueve por Excel varias claves y lotes a otras ubicaciones, con las mismas reglas que
  * Redistribución HH ({@link RedistribucionVarios}). Todo el archivo es de un solo proyecto y ningún lote cambia de
  * proyecto (no puede ir a una ubicación propia de otro proyecto). La ubicación nueva no puede ser la misma de la que
- * sale. Si un renglón tiene error no se mueve nada.
+ * sale. Si un renglón tiene error no se mueve nada. A merma, destrucción, cuarentena o resguardo el Motivo es
+ * obligatorio y queda en la observación del kardex (la contraseña ya la pide toda carga al confirmar).
  */
 public final class CargaRedistribucion implements CargaArchivo {
 
-    static final String[] COLUMNAS = {"Proyecto", "Clave", "Lote", "Caducidad", "Ubicación actual", "Cantidad", "Ubicación nueva"};
+    static final String[] COLUMNAS = {"Proyecto", "Clave", "Lote", "Caducidad", "Ubicación actual", "Cantidad", "Ubicación nueva", "Motivo"};
+    /** Las primeras 7 son obligatorias; Motivo solo para merma, destrucción, cuarentena y resguardo. */
+    private static final int OBLIGATORIAS = 7;
     private static final Set<Integer> FECHAS = Set.of(3);
     private static final DateTimeFormatter DMA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -36,7 +40,7 @@ public final class CargaRedistribucion implements CargaArchivo {
 
     /** Renglones de ejemplo de la plantilla: no se cargan si el archivo los trae tal cual. */
     static String[][] ejemplos() {
-        return new String[][]{{"1", "0104", "LOTE-EJEMPLO", "31/12/2027", "UBICACION-ACTUAL", "10", "UBICACION-NUEVA"}};
+        return new String[][]{{"1", "0104", "LOTE-EJEMPLO", "31/12/2027", "UBICACION-ACTUAL", "10", "UBICACION-NUEVA", ""}};
     }
 
     @Override
@@ -56,10 +60,10 @@ public final class CargaRedistribucion implements CargaArchivo {
 
     @Override
     public void plantilla(Connection c, OutputStream salida) throws IOException, SQLException {
-        Excel.plantilla(salida, "Redistribucion", COLUMNAS, COLUMNAS.length, ejemplos(),
+        Excel.plantilla(salida, "Redistribucion", COLUMNAS, OBLIGATORIAS, ejemplos(),
                 List.of(new Excel.Bloque("Proyecto (columna A)", Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos ORDER BY F_Id"))),
                 List.of("Carga de Redistribución SIALSS: un renglón por movimiento (piezas de un lote que pasan de una ubicación a otra).",
-                        "Todas las columnas son obligatorias. Proyecto: el número de la hoja Catálogos. Todo el archivo debe ser de un solo proyecto: "
+                        "Las columnas con * son obligatorias. Proyecto: el número de la hoja Catálogos. Todo el archivo debe ser de un solo proyecto: "
                                 + "los lotes no cambian de proyecto ni pueden ir a una ubicación propia de otro proyecto.",
                         "Clave, Lote, Caducidad (dd/mm/aaaa) y Ubicación actual identifican el lote con existencia; la ubicación se escribe con su clave "
                                 + "o con su código de barras.",
@@ -67,6 +71,9 @@ public final class CargaRedistribucion implements CargaArchivo {
                                 + "Si el mismo lote sale en varios renglones, se suman.",
                         "Ubicación nueva: debe existir y no puede ser la misma de la que sale. Se aplican las mismas reglas que en Redistribución HH "
                                 + "(controlados solo a ubicaciones de controlado; ACOPIO, conciliación y AT solo usuarios autorizados; nada desde MERMA-REDFRIA ni a COVID).",
+                        "Motivo: obligatorio cuando la ubicación nueva es de merma, destrucción, cuarentena o resguardo (de "
+                                + ReglasRedistribucion.MOTIVO_MINIMO + " a " + ReglasRedistribucion.MOTIVO_MAXIMO
+                                + " letras); queda en la observación del kardex. En las demás ubicaciones puede ir vacío.",
                         "Máximo " + Excel.MAXIMO_RENGLONES + " renglones. Si un renglón tiene error no se mueve nada: corrija el archivo y vuelva a subirlo. "
                                 + "Para confirmar se pide su contraseña."));
     }
@@ -132,6 +139,7 @@ public final class CargaRedistribucion implements CargaArchivo {
             }
             int cantidad = Excel.cantidad(v[5], "la cantidad", mal);
             String nueva = v[6] == null ? "" : v[6].trim();
+            String motivo = v[7] == null ? "" : v[7].trim();
             if (nueva.isEmpty()) {
                 mal.add("falta la ubicación nueva");
             }
@@ -146,11 +154,11 @@ public final class CargaRedistribucion implements CargaArchivo {
                     mal.add("hay " + l.size() + " registros de ese lote en " + actual + " (folios distintos): muévalo desde la pantalla "
                             + "Redistribución HH, donde se elige cada uno");
                 } else {
-                    movimientos.add(new RedistribucionVarios.Movimiento(l.get(0).entero(1), cantidad, nueva));
+                    movimientos.add(new RedistribucionVarios.Movimiento(l.get(0).entero(1), cantidad, nueva, motivo));
                     renglones.add(cr.numero());
                     if (muestra.size() < MAX_MUESTRA) {
                         muestra.add(List.of(String.valueOf(cr.numero()), proyecto + " · " + proyectos.get(proyecto), clave,
-                                insumos.get(clave), lote, DMA.format(caducidad), actual, String.valueOf(cantidad), nueva));
+                                insumos.get(clave), lote, DMA.format(caducidad), actual, String.valueOf(cantidad), nueva, motivo));
                     }
                 }
             }

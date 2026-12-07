@@ -17,9 +17,9 @@
     String tipo = (String) sesion.getAttribute("Tipo");
     String caPagina = "CargaArchivoRedistribucion";
     String caTitulo = "Carga de redistribución";
-    String caDescripcion = "Sube el Excel con los lotes que van a otra ubicación (proyecto, clave, lote, caducidad, ubicación actual, cantidad y ubicación nueva). Todo el archivo es de un solo proyecto: ningún lote cambia de proyecto ni puede quedar en la misma ubicación de la que sale.";
+    String caDescripcion = "Sube el Excel con los lotes que van a otra ubicación (proyecto, clave, lote, caducidad, ubicación actual, cantidad, ubicación nueva y motivo). Todo el archivo es de un solo proyecto: ningún lote cambia de proyecto ni puede quedar en la misma ubicación de la que sale. A merma, destrucción, cuarentena o resguardo escriba el motivo: queda en la observación del kardex.";
     String caPlantilla = "La plantilla trae las columnas, un ejemplo, el catálogo de proyectos y las reglas.";
-    String[] caColumnas = {"Renglón", "Proyecto", "Clave", "Descripción", "Lote", "Caducidad", "Ubicación actual", "Cantidad", "Ubicación nueva"};
+    String[] caColumnas = {"Renglón", "Proyecto", "Clave", "Descripción", "Lote", "Caducidad", "Ubicación actual", "Cantidad", "Ubicación nueva", "Motivo"};
 %>
 <!DOCTYPE html>
 <html lang="es">

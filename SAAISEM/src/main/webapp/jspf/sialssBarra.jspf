@@ -24,7 +24,7 @@
     String sialssLogoNombre = sialssLogo.nombre().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
     String sialssProyecto = mx.medalfa.sialss.config.ProyectoUsuario.html(sialssLogo.proyecto());
 %>
-<link href="<%=sialssCtx%>/css/sialss-app.css?v=2.0.61" rel="stylesheet">
+<link href="<%=sialssCtx%>/css/sialss-app.css?v=2.0.62" rel="stylesheet">
 <%-- Ventana emergente (abierta con window.open desde el menú): sin menú lateral; se marca antes de pintar. --%>
 <script>try { if ((window.opener && window.opener !== window) || String(window.name).indexOf('sialssVentana') === 0) { document.documentElement.classList.add('sialss-ventana'); } } catch (e) { /* otra ventana de otro origen */ }</script>
 <header class="sialss-barra" id="sialss-barra">
