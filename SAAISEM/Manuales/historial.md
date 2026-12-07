@@ -1,5 +1,13 @@
 # Historial de cambios del manual
 
+## 2026-12-07 · 7606ce9
+
+Mensaje del commit: Transferencia entre Proyectos: pantalla en Inventario y carga por Excel.
+
+- `almacen-inventario.md`: nueva sección **Transferencia entre Proyectos** (perfiles 100 y 1).
+- `almacen-carga-de-archivos.md`: nueva sección **Carga de Transferencia entre Proyectos** (perfiles 100 y 1).
+- El resto de los archivos del rango (versión de la hoja de estilos en las demás pantallas, scripts de despliegue, pruebas) no cambia lo que ve el usuario.
+
 ## 2026-12-07 · 4e51c25
 
 Mensaje del commit: Redistribución: motivo y contraseña al mover a merma, destrucción, cuarentena o resguardo (el rango 27996cf..4e51c25 incluye 41eafd6: Redistribución HH con varias claves, lista por confirmar y carga por Excel; y cambios de menú: Agenda de Citas, Estado de Lote, Catálogo de Equipos, Catálogo por Unidad, módulos Configuración y Dashboard).

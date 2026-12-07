@@ -294,6 +294,38 @@ Columnas del Excel: Proyecto, Clave, Lote, Caducidad (dd/mm/aaaa), Ubicación ac
 
 **Notas:** Si un renglón tiene error no se mueve nada; se muestran todos los errores juntos. Se aplican las restricciones de **Redistribución HH** (controlados solo a ubicaciones de controlado; ACOPIO, conciliación y AT solo para usuarios autorizados). Se permiten hasta 5,000 renglones.
 
+## Carga de Transferencia entre Proyectos
+
+**Para qué sirve:** Pasar lotes de un proyecto a otro desde un Excel, con las mismas reglas que **Transferencia entre Proyectos**.
+
+**Quién la ve:** Perfiles 100 y 1.
+
+**Cómo llegar:** Menú › Carga de Archivos › Carga de Transferencia entre Proyectos (también con el botón **Carga por Excel** de **Transferencia entre Proyectos**).
+
+**Paso a paso:** Igual que en **Carga de Inventario**: da clic en **Descargar plantilla**, llénala (un renglón por lote), elige el archivo, da clic en **Revisar archivo**, escribe tu contraseña y da clic en **Confirmar carga**.
+
+**Campos:**
+
+| Campo | Qué capturar | Obligatorio |
+|---|---|---|
+| Excel (.xlsx o .xls) | Archivo con las columnas de la plantilla (abajo) | Sí |
+| Contraseña | Tu contraseña, para confirmar | Sí |
+
+Columnas del Excel: Proyecto actual, Clave, Lote, Caducidad (dd/mm/aaaa), Ubicación actual, Cantidad, Proyecto nuevo, Motivo y Ubicación nueva. Son obligatorias las ocho primeras. Los proyectos llevan el número de la hoja de catálogos y deben ser distintos. Las ubicaciones se escriben con su clave o código de barras. Si dejas vacía la **Ubicación nueva**, el lote se queda donde está. El **Motivo** lleva de 5 a 100 letras y queda en la observación del kardex.
+
+**Mensajes y errores frecuentes:**
+- "Renglón N: falta el proyecto actual", "falta la clave", "falta la ubicación actual", "falta el motivo": completa el dato.
+- "el proyecto … no existe (use el número de la hoja Catálogos)": usa un número de la hoja de catálogos.
+- "la clave … no existe": revisa la clave.
+- "no hay existencia de la clave … lote … con caducidad … en … para el proyecto …": revisa clave, lote, caducidad, ubicación actual y proyecto actual.
+- "hay N registros de ese lote en … (folios distintos): transfiéralo desde la pantalla Transferencia entre Proyectos": ese lote se transfiere desde allá.
+- "ya es del proyecto …: elija otro proyecto", "la clave … no está en el catálogo del proyecto …": corrige el proyecto nuevo o da de alta la clave en ese proyecto.
+- "… es una ubicación de otro proyecto": elige otra **Ubicación nueva**.
+- "se piden N piezas de este lote … y solo hay N disponibles": baja la cantidad (se suman los renglones del mismo lote y se descuenta lo apartado).
+- Los mensajes de archivo, contraseña y sesión son los mismos que en **Carga de Inventario**.
+
+**Notas:** Si un renglón tiene error no se transfiere nada; se muestran todos los errores juntos. Cada lote transferido recibe un folio de lote nuevo. Se permiten hasta 5,000 renglones.
+
 ## Carga de Productos
 
 **Para qué sirve:** Dar de alta muchas claves de insumos (medicamento, material de curación y demás) a la vez desde un Excel, como en **Alta de Claves**.

@@ -234,6 +234,51 @@ Opciones para mover, consultar y ubicar el inventario.
 
 **Notas:** La lista de **Movimientos por confirmar** se conserva si recargas la página. Algunas ubicaciones destino están restringidas (por ejemplo, de conciliación o de caducos) y bloquean el botón **Redistribuir**. Algunos renglones (como los de ubicaciones de acopio o de merma de red fría) aparecen con **Seleccionar** desactivado.
 
+## Transferencia entre Proyectos
+
+**Para qué sirve:** Pasar piezas de un lote de un proyecto a otro, con la misma ubicación o con una nueva. Puedes transferir varias claves y lotes en una sola confirmación.
+
+**Quién la ve:** Perfiles 100 y 1.
+
+**Cómo llegar:** Menú › Inventario › Transferencia entre Proyectos.
+
+**Paso a paso:**
+1. En **Clave del insumo o lote**, escribe la clave o parte de la descripción, elígela de la lista y da clic en **Agregar clave**. Puedes agregar hasta 50 claves; cada una queda como etiqueta que se quita con la **×**.
+2. En la tabla **Lotes con existencia** aparecen los lotes de esas claves (**Proyecto**, **Clave**, **Lote**, **Caducidad**, **Folio**, **Ubicación**, **Disponible**). Usa **Buscar en la tabla** para filtrar.
+3. En el renglón del lote captura la **Cantidad**, elige el **Proyecto nuevo** y, si cambia de lugar, escribe la **Ubicación donde queda** (se propone la que ya tiene).
+4. Da clic en **Agregar**. El movimiento pasa a **Transferencias por confirmar** (**De proyecto**, **A proyecto**, **Ubicación**, **Cantidad**). Con **Quitar** sacas uno; con **Vaciar lista** quitas todos sin transferir nada.
+5. Da clic en **Confirmar transferencias**.
+6. En la ventana **Autorizar transferencia**, escribe el **Motivo** y **Su contraseña**, y da clic en **Confirmar**.
+7. Al terminar verás **Transferencia guardada** con el número de documento y los folios de lote nuevos.
+8. Si prefieres hacerlo por archivo, da clic en **Carga por Excel** (aparece solo si tienes **Carga de Transferencia entre Proyectos**).
+
+**Campos:**
+
+| Campo | Qué capturar | Obligatorio |
+|---|---|---|
+| Clave del insumo o lote | Clave o parte de la descripción; elígela de la lista | Sí, al menos una |
+| Cantidad | Piezas enteras mayores a 0, sin pasar de lo disponible | Sí |
+| Proyecto nuevo | Proyecto al que pasa el lote; debe ser distinto al actual | Sí |
+| Ubicación donde queda | Clave o código de barras de la ubicación; si no la cambias, se queda la misma | No |
+| Motivo | De 5 a 100 letras; queda en la observación del kardex | Sí |
+| Su contraseña | Tu contraseña, para autorizar | Sí |
+
+**Mensajes y errores frecuentes:**
+- "Escriba una clave o un lote." / "Puede elegir hasta 50 claves a la vez.": captura la clave o quita alguna.
+- "Escriba la cantidad a transferir (piezas enteras mayores a 0).": captura la cantidad.
+- "La cantidad no puede ser mayor a lo disponible.": captura una cantidad menor; lo apartado en remisiones no se puede transferir.
+- "Elija el proyecto nuevo.": selecciona el proyecto.
+- "ya es del proyecto …: elija otro proyecto": el proyecto nuevo debe ser distinto.
+- "la clave … no está en el catálogo del proyecto …": la clave primero debe darse de alta en ese proyecto.
+- "… es una ubicación de otro proyecto: elija una del proyecto … o una general": cambia la **Ubicación donde queda**.
+- "la ubicación … no existe", "está en crossdock": usa otra ubicación o lote.
+- "Escriba el motivo (de 5 a 100 letras)." / "Escriba su contraseña.": completa el dato.
+- "Contraseña incorrecta. Le quedan N intentos.": vuelve a escribirla. Al tercer error no se guarda nada y la página caduca: recárgala (la lista se conserva).
+- "La página caducó. Recárguela e intente de nuevo (la lista se conserva).": recarga la pantalla.
+- "No se guardó ninguna transferencia: corrija los marcados.": corrige o quita los movimientos marcados y confirma otra vez.
+
+**Notas:** Todas las transferencias se guardan juntas: si una falla, no se guarda ninguna. Cada lote transferido recibe un **folio de lote nuevo** y queda en el kardex como salida del proyecto anterior y entrada al nuevo, con el mismo documento y el motivo. Se aplican las mismas restricciones de ubicación que en **Redistribución HH**. Máximo 50 movimientos por confirmación.
+
 ## Ubicaciones
 
 **Para qué sirve:** Consultar dónde está cada insumo en el almacén y ver lo que falta por ubicar.
