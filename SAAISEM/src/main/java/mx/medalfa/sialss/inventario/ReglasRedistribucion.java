@@ -1,0 +1,147 @@
+package mx.medalfa.sialss.inventario;
+
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Reglas de la Redistribución HH (mover piezas de un lote a otra ubicación), sin base de datos. Son las mismas que
+ * tenían leerInsRedistClave.jsp (botón "Seleccionar") e ingCantRedist.jsp / redistribuirdatos_2.js (ubicación nueva),
+ * más las que se agregaron para mover varios lotes a la vez y por Excel:
+ * <ul>
+ * <li>la ubicación nueva no puede ser la misma de la que sale (por clave o por código de barras);</li>
+ * <li>el lote no cambia de proyecto: no puede ir a una ubicación propia de otro proyecto (ABR, ABR-APE, ABR-RF y sus
+ * "nueva_" de la nomenclatura de tb_proyectos).</li>
+ * </ul>
+ * Los usuarios son F_Usu (lo que guarda la sesión en "nombre").
+ */
+public final class ReglasRedistribucion {
+
+    /** Pueden mover lo que está en ACOPIO o con origen 14. */
+    static final Set<String> USUARIOS_ACOPIO = Set.of("Aureliano", "AGomezFa", "DcNJaen", "ACruzMo", "LMMarchan",
+            "JRobles", "EDiazCe", "MPadua", "JEscutiaMu", "DanielH", "Ssaldana", "maromero", "SHernandezMi",
+            "GRamirezDi", "LFuentesEs");
+
+    /** Pueden mover desde y hacia conciliación y las ubicaciones "AT". */
+    static final Set<String> USUARIOS_CONCILIACION = Set.of("SHernandezMi", "GRamirezDi", "LFuentesEs");
+
+    /** Ubicaciones que, de origen o de destino, avisan por correo (CorreoConfirmaAT), como RedistribucionDaoImpl. */
+    private static final Set<String> AVISO_CORREO = Set.of("AT", "A0T", "ACOPIO", "ONCO", "REDFRIA", "CONTROLADO",
+            "APE", "MERMA", "CADUCADOS");
+
+    private static final String[] SUFIJOS_PROYECTO = {"", "-APE", "-RF"};
+
+    private ReglasRedistribucion() {
+    }
+
+    /**
+     * ¿Se puede sacar el lote de su ubicación? null si sí; si no, el motivo.
+     *
+     * @param desUbi F_DesUbi de la ubicación actual
+     * @param origen F_Origen del lote
+     */
+    public static String motivoOrigen(String desUbi, String origen, String usuario) {
+        String d = desUbi == null ? "" : desUbi;
+        if (d.contains("MERMA-REDFRIA")) {
+            return "lo que está en " + d + " no se puede mover";
+        }
+        if (d.contains("ACOPIO") || "14".equals(origen)) {
+            return USUARIOS_ACOPIO.contains(usuario) ? null
+                    : "solo los usuarios autorizados mueven lo que está en ACOPIO o con origen 14";
+        }
+        if (d.contains("ST-AT")) {
+            return null;
+        }
+        if (d.equals("CONCILIACION-INV") || d.contains("AT") || d.contains("AECONCILIACIONINV")
+                || d.contains("STCONCILIACIONINV")) {
+            return USUARIOS_CONCILIACION.contains(usuario) ? null
+                    : "solo los usuarios autorizados mueven lo que está en " + d;
+        }
+        return null;
+    }
+
+    /**
+     * ¿Puede el lote ir a esta ubicación? null si sí; si no, el motivo. No revisa que la ubicación exista ni el
+     * proyecto (eso lo hace quien tiene la base): solo el nombre.
+     *
+     * @param destino    F_ClaUbi de la ubicación nueva
+     * @param origen     F_ClaUbi de la ubicación actual
+     * @param cbOrigen   F_Cb de la ubicación actual (el lector puede mandar el código de barras)
+     * @param controlado la clave está en tb_controlados
+     */
+    public static String motivoDestino(String destino, String origen, String cbOrigen, boolean controlado, String usuario) {
+        String d = destino == null ? "" : destino.trim().toUpperCase(Locale.ROOT);
+        if (d.isEmpty()) {
+            return "falta la ubicación nueva";
+        }
+        if (d.equalsIgnoreCase(origen == null ? "" : origen.trim())
+                || (cbOrigen != null && d.equals(cbOrigen.trim()))) {
+            return "la ubicación nueva no puede ser la misma de la que sale (" + origen + ")";
+        }
+        if (d.contains("COVID")) {
+            return "no se puede mover a " + destino;
+        }
+        if (!USUARIOS_CONCILIACION.contains(usuario) && !d.contains("STAT")
+                && (d.equals("CONCILIACIONINV") || d.contains("AT") || d.contains("AECONCILIACIONINV")
+                || d.contains("STCONCILIACIONINV") || d.contains("MERMAREDFRIA"))) {
+            return "solo los usuarios autorizados mueven a " + destino;
+        }
+        if (controlado && !(d.contains("CONTROLADO") || d.contains("CTR") || d.equals("CONCILIACIONINV"))) {
+            return "la clave es de controlado y " + destino + " no es una ubicación de controlado";
+        }
+        return null;
+    }
+
+    /** "MDF-26-" → "MDF" (la abreviatura del proyecto en sus ubicaciones). */
+    public static String abreviatura(String nomenclatura) {
+        if (nomenclatura == null) {
+            return "";
+        }
+        String n = nomenclatura.trim();
+        int guion = n.indexOf('-');
+        return (guion < 0 ? n : n.substring(0, guion)).toUpperCase(Locale.ROOT);
+    }
+
+    /**
+     * Proyecto dueño de una ubicación (ABR, ABR-APE, ABR-RF, nueva_ABR, nueva_ABR-APE, nueva_ABR-RF), o null si la
+     * ubicación es general.
+     *
+     * @param abreviaturas abreviatura → F_Id del proyecto
+     */
+    public static Integer proyectoDeUbicacion(String claUbi, Map<String, Integer> abreviaturas) {
+        if (claUbi == null) {
+            return null;
+        }
+        String u = claUbi.trim().toUpperCase(Locale.ROOT);
+        if (u.startsWith("NUEVA_")) {
+            u = u.substring("NUEVA_".length());
+        }
+        for (Map.Entry<String, Integer> e : abreviaturas.entrySet()) {
+            if (e.getKey().isEmpty()) {
+                continue;
+            }
+            for (String s : SUFIJOS_PROYECTO) {
+                if (u.equals(e.getKey() + s)) {
+                    return e.getValue();
+                }
+            }
+        }
+        return null;
+    }
+
+    /** ¿La ubicación nueva es de otro proyecto? null si no; si sí, el motivo. */
+    public static String motivoProyecto(String destino, int proyectoLote, String nombreProyectoLote,
+                                        Map<String, Integer> abreviaturas) {
+        Integer dueno = proyectoDeUbicacion(destino, abreviaturas);
+        if (dueno != null && dueno != proyectoLote) {
+            return destino + " es una ubicación de otro proyecto: el lote es de " + nombreProyectoLote
+                    + " y no puede cambiar de proyecto";
+        }
+        return null;
+    }
+
+    /** ¿Se avisa por correo este movimiento? (mismas ubicaciones que RedistribucionDaoImpl). */
+    public static boolean avisaPorCorreo(String destino, String origen) {
+        return AVISO_CORREO.contains(destino) || AVISO_CORREO.contains(origen);
+    }
+}

@@ -30,7 +30,8 @@ import mx.medalfa.sialss.menu.MenuSialss;
  * La carga se elige por la ruta.
  */
 @WebServlet({"/CargaArchivoRequerimiento", "/CargaArchivoCaducos", "/CargaArchivoOC", "/CargaArchivoEquipos",
-        "/CargaArchivoMarcas", "/CargaArchivoProveedores", "/CargaArchivoUnidades", "/CargaArchivoProductos"})
+        "/CargaArchivoMarcas", "/CargaArchivoProveedores", "/CargaArchivoUnidades", "/CargaArchivoProductos",
+        "/CargaArchivoRedistribucion"})
 @MultipartConfig(maxFileSize = 10 * 1024 * 1024, maxRequestSize = 11 * 1024 * 1024)
 public class CargaArchivoServlet extends HttpServlet {
 
@@ -47,7 +48,8 @@ public class CargaArchivoServlet extends HttpServlet {
             Map.entry("/CargaArchivoMarcas", new CargaMarcas()),
             Map.entry("/CargaArchivoProveedores", new CargaProveedores()),
             Map.entry("/CargaArchivoUnidades", new CargaUnidades()),
-            Map.entry("/CargaArchivoProductos", new CargaProductos()));
+            Map.entry("/CargaArchivoProductos", new CargaProductos()),
+            Map.entry("/CargaArchivoRedistribucion", new CargaRedistribucion()));
 
     /** ¿Puede la sesión usar la carga de esta página? (lo usan también las JSP). */
     public static boolean autorizado(HttpSession s, String ruta) {

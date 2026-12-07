@@ -219,64 +219,7 @@ public class RedistribucionDaoImpl implements RedistribucionDao {
                     psACTUALIZALOTE.clearParameters();
 
                     if ((Ubicacion.equals("MODULA")) || (Ubicacion.equals("MODULA2"))) {
-                        try {
-                            conModula.conectar();
-                            conModula.getConn().setAutoCommit(false);
-
-                            Dato1 = "R" + r.getF_ClaPro() + Time;
-
-                            try {
-                                Dato2 = df2.format(df3.parse(r.getF_FecCad()));
-                            } catch (ParseException ex) {
-                                Logger.getLogger(RedistribucionDaoImpl.class.getName()).log(Level.SEVERE, null, ex);
-                            }
-
-                            System.out.println("Dat1:" + Dato1);
-                            System.out.println("Dat2:" + Dato2);
-                            System.out.println("fECHA:" + Fecha);
-
-                            psImpOrdini = conModula.getConn().prepareStatement(IMP_ORDINI);
-                            psImpOrdini.setString(1, Dato1);
-                            psImpOrdini.setString(2, Fecha);
-                            System.out.println("psImpOrdini: " + psImpOrdini);
-
-                            psImpOrdiniRig = conModula.getConn().prepareStatement(IMP_ORDINI_RIGHE);
-                            psImpOrdiniRig.setString(1, Dato1);
-                            psImpOrdiniRig.setString(2, r.getF_ClaPro());
-                            psImpOrdiniRig.setString(3, r.getF_ClaLot());
-                            psImpOrdiniRig.setInt(4, CantMov);
-                            psImpOrdiniRig.setString(5, r.getF_Cb());
-                            psImpOrdiniRig.setString(6, Dato2);
-                            System.out.println("psImpOrdiniRig: " + psImpOrdiniRig);
-
-                            psActImpOrdini = conModula.getConn().prepareStatement(ACTUALIZA_ORDINI);
-                            psActImpOrdini.setString(1, Dato1);
-                            System.out.println("psActImpOrdini: " + psActImpOrdini);
-
-                            psImpOrdini.execute();
-                            psImpOrdini.clearParameters();
-                            psImpOrdiniRig.execute();
-                            psImpOrdiniRig.clearParameters();
-                            psActImpOrdini.execute();
-                            psActImpOrdini.clearParameters();
-
-                            conModula.getConn().commit();
-
-                            conModula.cierraConexion();
-                        } catch (SQLException ex) {
-                            Logger.getLogger(RedistribucionDaoImpl.class.getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex.getSQLState()), ex);
-                            try {
-                                conModula.getConn().rollback();
-                            } catch (SQLException ex1) {
-                                Logger.getLogger(RedistribucionDaoImpl.class.getName()).log(Level.SEVERE, null, ex1);
-                            }
-                        } finally {
-                            try {
-                                conModula.cierraConexion();
-                            } catch (Exception ex) {
-                                Logger.getLogger(RedistribucionDaoImpl.class.getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex), ex);
-                            }
-                        }
+                        enviarModula(r.getF_ClaPro(), r.getF_ClaLot(), CantMov, r.getF_Cb(), r.getF_FecCad());
                     }
                     CantMovat = CantMov;
                     TotalExi = 0;
@@ -321,6 +264,64 @@ public class RedistribucionDaoImpl implements RedistribucionDao {
 
         return save;
 
+    }
+
+    /**
+     * Manda a Modula (SQL Server) la orden de entrada de lo que se movió a MODULA o MODULA2. Si falla, lo registra en
+     * el log y no deshace la redistribución (así funcionaba). Lo usa también la redistribución de varios lotes.
+     *
+     * @param fecCad caducidad aaaa-mm-dd
+     */
+    public static void enviarModula(String claPro, String claLot, int cantidad, String cb, String fecCad) {
+        DateFormat aaaammdd = new SimpleDateFormat("yyyyMMdd");
+        DateFormat iso = new SimpleDateFormat("yyyy-MM-dd");
+        Calendar calendario = new GregorianCalendar();
+        String time = calendario.get(Calendar.HOUR_OF_DAY) + ":" + calendario.get(Calendar.MINUTE) + ":" + calendario.get(Calendar.SECOND);
+        String fecha = aaaammdd.format(new Date());
+        String dato1 = "R" + claPro + time;
+        String dato2 = "";
+        try {
+            dato2 = aaaammdd.format(iso.parse(fecCad));
+        } catch (ParseException ex) {
+            Logger.getLogger(RedistribucionDaoImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        ConectionDB_SQLServer conModula = new ConectionDB_SQLServer();
+        try {
+            conModula.conectar();
+            conModula.getConn().setAutoCommit(false);
+            try (PreparedStatement psImpOrdini = conModula.getConn().prepareStatement(IMP_ORDINI);
+                 PreparedStatement psImpOrdiniRig = conModula.getConn().prepareStatement(IMP_ORDINI_RIGHE);
+                 PreparedStatement psActImpOrdini = conModula.getConn().prepareStatement(ACTUALIZA_ORDINI)) {
+                psImpOrdini.setString(1, dato1);
+                psImpOrdini.setString(2, fecha);
+                psImpOrdiniRig.setString(1, dato1);
+                psImpOrdiniRig.setString(2, claPro);
+                psImpOrdiniRig.setString(3, claLot);
+                psImpOrdiniRig.setInt(4, cantidad);
+                psImpOrdiniRig.setString(5, cb);
+                psImpOrdiniRig.setString(6, dato2);
+                psActImpOrdini.setString(1, dato1);
+                psImpOrdini.execute();
+                psImpOrdiniRig.execute();
+                psActImpOrdini.execute();
+            }
+            conModula.getConn().commit();
+        } catch (SQLException ex) {
+            Logger.getLogger(RedistribucionDaoImpl.class.getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex.getSQLState()), ex);
+            try {
+                if (conModula.getConn() != null) {
+                    conModula.getConn().rollback();
+                }
+            } catch (SQLException ex1) {
+                Logger.getLogger(RedistribucionDaoImpl.class.getName()).log(Level.SEVERE, null, ex1);
+            }
+        } finally {
+            try {
+                conModula.cierraConexion();
+            } catch (Exception ex) {
+                Logger.getLogger(RedistribucionDaoImpl.class.getName()).log(Level.SEVERE, String.format("m: %s, sql: %s", ex.getMessage(), ex), ex);
+            }
+        }
     }
 
 }
