@@ -1,7 +1,8 @@
-<%-- 
-    Document   : verRutas
+<%--
+    Document   : adminRutas
     Created on : 18/12/2014, 03:33:29 PM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.util.Calendar"%>

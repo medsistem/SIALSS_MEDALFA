@@ -1,6 +1,8 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * Document   : CancelarSecuelcialTodo
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
  */
 package CancelarSecuencial;
 
@@ -16,7 +18,7 @@ import jakarta.servlet.http.HttpSession;
 /**
  * Proceso de cancelación de secuenciales global
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 

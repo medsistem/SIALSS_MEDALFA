@@ -1,4 +1,9 @@
 <%--
+    Document   : bloqueo
+    Created on : 12/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%--
     Pantalla de bloqueo por inactividad para cuando se navega a otra página con la sesión bloqueada
     (la manda SesionFilter). Al desbloquear regresa a la página que se pidió.
 --%>

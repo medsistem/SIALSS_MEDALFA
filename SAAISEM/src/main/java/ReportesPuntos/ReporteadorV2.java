@@ -1,3 +1,9 @@
+/*
+ * Document   : ReporteadorV2
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package ReportesPuntos;
 
 import ReportesPuntos.cache.CacheQuery;
@@ -19,7 +25,7 @@ import jakarta.servlet.http.HttpSession;
 /**
  * Reporteado de los reportes txt facturación
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 @WebServlet(name = "ReporteadorV2", urlPatterns = {"/entregas/v2"})

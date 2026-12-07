@@ -1,4 +1,9 @@
-<%-- Casillas "Proyectos del insumo" para AltaClave.jsp y ModiClave.jsp. Salen de tb_proyectos (F_Campo), así un proyecto
+<%--
+    Document   : proyectosInsumo
+    Created on : 13/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Casillas "Proyectos del insumo" para AltaClave.jsp y ModiClave.jsp. Salen de tb_proyectos (F_Campo), así un proyecto
      nuevo aparece solo. En tres columnas y en orden alfabético (sin distinguir acentos ni mayúsculas).
      La página define antes: java.util.Set<String> proyectosMarcados (columnas marcadas; vacío = ninguna).
      Envía proyecto=<columna> por cada casilla y proyectosEnviados=1 (para que el servlet sepa que debe actualizarlos). --%>

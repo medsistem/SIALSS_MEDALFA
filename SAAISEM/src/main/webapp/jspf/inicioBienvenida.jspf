@@ -1,4 +1,9 @@
-<%-- Inicio de Almacén, Compras y Auditoría (main_menu*.jsp): saludo, fecha, proyecto/empresa y accesos rápidos a los
+<%--
+    Document   : inicioBienvenida
+    Created on : 23/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Inicio de Almacén, Compras y Auditoría (main_menu*.jsp): saludo, fecha, proyecto/empresa y accesos rápidos a los
      módulos del menú del usuario (las tarjetas las arma js/sialss-clasica.js con las opciones de su menú).
      Va después de jspf/menuPrincipal*.jspf (usa sialssNombre, sialssLogo y sialssProyecto de sialssBarra.jspf). --%>
 <%@ page pageEncoding="UTF-8" %>

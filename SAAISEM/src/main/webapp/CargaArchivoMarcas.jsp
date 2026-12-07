@@ -1,4 +1,9 @@
-<%-- Carga de marcas a tb_marca (skill carga-catalogos-sialss). Servlet /CargaArchivoMarcas (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
+<%--
+    Document   : CargaArchivoMarcas
+    Created on : 18/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Carga de marcas a tb_marca (skill carga-catalogos-sialss). Servlet /CargaArchivoMarcas (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
     HttpSession sesion = request.getSession();

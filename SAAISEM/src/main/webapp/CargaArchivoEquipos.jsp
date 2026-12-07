@@ -1,4 +1,9 @@
-<%-- Carga de equipos por Excel: lo mismo que Entrada de Equipos (tb_lote, tb_movinv 49, tb_compra, tb_equipo), muchos a la vez. Servlet /CargaArchivoEquipos (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
+<%--
+    Document   : CargaArchivoEquipos
+    Created on : 17/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Carga de equipos por Excel: lo mismo que Entrada de Equipos (tb_lote, tb_movinv 49, tb_compra, tb_equipo), muchos a la vez. Servlet /CargaArchivoEquipos (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
     HttpSession sesion = request.getSession();

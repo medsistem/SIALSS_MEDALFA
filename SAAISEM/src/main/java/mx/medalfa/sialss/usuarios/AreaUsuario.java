@@ -1,3 +1,9 @@
+/*
+ * Document   : AreaUsuario
+ * Created on : 04/12/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.usuarios;
 
 import java.sql.Connection;

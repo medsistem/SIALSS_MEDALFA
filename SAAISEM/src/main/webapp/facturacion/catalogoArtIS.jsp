@@ -1,7 +1,8 @@
-<%-- 
-    Document   : cargarArtIS
+<%--
+    Document   : catalogoArtIS
     Created on : 23-ene-2015, 8:02:25
-    Author     : amerikillo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 <%@page import="java.text.DecimalFormatSymbols"%>
 <%@page import="java.text.DecimalFormat"%>

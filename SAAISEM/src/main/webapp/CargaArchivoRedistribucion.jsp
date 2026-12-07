@@ -1,4 +1,9 @@
-<%-- Carga de Redistribución: mueve lotes de ubicación por Excel con las reglas de Redistribución HH (un solo proyecto, sin
+<%--
+    Document   : CargaArchivoRedistribucion
+    Created on : 07/12/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Carga de Redistribución: mueve lotes de ubicación por Excel con las reglas de Redistribución HH (un solo proyecto, sin
      cambiar de proyecto ni repetir la ubicación de salida). Servlet /CargaArchivoRedistribucion (mx.medalfa.sialss.cargas.CargaArchivoServlet,
      carga CargaRedistribucion); pantalla común jspf/cargaArchivo.jspf. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>

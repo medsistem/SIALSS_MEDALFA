@@ -1,7 +1,8 @@
-<%-- 
-    Document   : insumoNuevoRedist
+<%--
+    Document   : leerInsRedistClaveCross
     Created on : 6/10/2014, 10:49:37 AM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 <%@page import="java.text.DecimalFormatSymbols"%>
 <%@page import="java.text.DecimalFormat"%>

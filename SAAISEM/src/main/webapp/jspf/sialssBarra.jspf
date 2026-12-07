@@ -1,4 +1,9 @@
-<%-- Barra superior estilo SALPE. La incluyen jspf/menuPrincipal*.jspf antes del menú.
+<%--
+    Document   : sialssBarra
+    Created on : 12/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Barra superior estilo SALPE. La incluyen jspf/menuPrincipal*.jspf antes del menú.
      Variables con prefijo sialss para no chocar con las de las páginas que lo incluyen. --%>
 <%@ page pageEncoding="UTF-8" %>
 <%

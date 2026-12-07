@@ -1,3 +1,9 @@
+/*
+ * Document   : CitasServlet
+ * Created on : 02/12/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.citas;
 
 import com.google.gson.Gson;

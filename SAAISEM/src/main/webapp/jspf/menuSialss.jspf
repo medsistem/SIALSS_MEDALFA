@@ -1,4 +1,9 @@
-<%-- Menú por perfil común a todos los accesos. Lo incluyen jspf/menuPrincipal*.jspf después de definir
+<%--
+    Document   : menuSialss
+    Created on : 12/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Menú por perfil común a todos los accesos. Lo incluyen jspf/menuPrincipal*.jspf después de definir
        mx.medalfa.sialss.seguridad.Acceso menuAcceso
      y requiere la variable "tipo" (perfil F_TipUsu) que ya define cada página.
      Qué ve cada perfil y usuario: tablas tb_menu_* (pantalla MenuRoles.jsp); sin tablas, menu-roles.csv. --%>

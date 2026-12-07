@@ -1,4 +1,9 @@
 <%--
+    Document   : AltaLote
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%--
     Alta de lote nuevo. Se abre desde Captura Movimiento › Buscar lotes › Nuevo Lote y guarda con
     FacturacionManual (accion=NuevoLote). Los id y name de los campos los leen el servlet y valida_alta().
 --%>

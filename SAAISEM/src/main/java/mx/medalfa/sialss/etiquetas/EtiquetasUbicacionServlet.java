@@ -1,3 +1,9 @@
+/*
+ * Document   : EtiquetasUbicacionServlet
+ * Created on : 13/11/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.etiquetas;
 
 import com.google.gson.Gson;

@@ -1,7 +1,8 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Document   : Impresiones
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
  */
 package Impresiones;
 
@@ -18,7 +19,7 @@ import jakarta.servlet.http.HttpSession;
 /**
  * Impresión de folios
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class Impresiones extends HttpServlet {

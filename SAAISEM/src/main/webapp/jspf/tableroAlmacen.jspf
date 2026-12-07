@@ -1,4 +1,9 @@
-<%-- Tablero (Dashboard) de entradas o salidas del almacén. Lo incluyen DashboardEntradas.jsp y DashboardSalidas.jsp,
+<%--
+    Document   : tableroAlmacen
+    Created on : 24/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Tablero (Dashboard) de entradas o salidas del almacén. Lo incluyen DashboardEntradas.jsp y DashboardSalidas.jsp,
      que definen tableroTipo ("entradas" | "salidas"). Datos: servlet /TableroAlmacen (mx.medalfa.sialss.tablero),
      gráficas: js/sialss-tablero.js. Solo lectura. --%>
 <%@ page pageEncoding="UTF-8" %>

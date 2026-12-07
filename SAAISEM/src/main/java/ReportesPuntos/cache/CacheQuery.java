@@ -1,3 +1,9 @@
+/*
+ * Document   : CacheQuery
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package ReportesPuntos.cache;
 
 import com.google.gson.Gson;
@@ -19,7 +25,7 @@ import java.util.ArrayList;
  * guardar dichos resultados en el disco duro para evitar realizar nuevamente la
  * consulta.
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class CacheQuery {

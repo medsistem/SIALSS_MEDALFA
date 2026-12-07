@@ -1,4 +1,9 @@
-<%-- Inicio de SIALSS: elige el acceso (Almacén, Compras o Auditoría). Mismo diseño que el login (jspf/loginSialss.jspf):
+<%--
+    Document   : index
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Inicio de SIALSS: elige el acceso (Almacén, Compras o Auditoría). Mismo diseño que el login (jspf/loginSialss.jspf):
      fondo animado, colores de Medalfa y css/sialss-app.css. Antes era un carrusel de Bootstrap 4 desde CDN. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%

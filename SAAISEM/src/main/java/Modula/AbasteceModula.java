@@ -1,3 +1,9 @@
+/*
+ * Document   : AbasteceModula
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package Modula;
 
 import ISEM.NuevoISEM;
@@ -18,7 +24,7 @@ import java.sql.SQLException;
 /**
  * Crea abasto para el modula
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class AbasteceModula extends HttpServlet {

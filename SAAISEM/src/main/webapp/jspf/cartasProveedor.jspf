@@ -1,4 +1,9 @@
-<%-- Cartas del proveedor (opcionales): carta de vicios ocultos y carta canje, con su PDF escaneado. Ligadas al ingreso por
+<%--
+    Document   : cartasProveedor
+    Created on : 02/12/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Cartas del proveedor (opcionales): carta de vicios ocultos y carta canje, con su PDF escaneado. Ligadas al ingreso por
      OC + remisión + proveedor (la canje también por clave y lote). Servlet /CartasProveedor; js/sialss-cartas-proveedor.js.
      Va dentro del <form> de la entrada, pero sus campos no tienen "name": no se mandan con la captura del insumo.
      La página define antes, como atributos del request, los id de sus campos:

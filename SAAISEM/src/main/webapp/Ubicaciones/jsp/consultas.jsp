@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : consultas
     Created on : 26/11/2013, 06:25:43 PM
-    Author     : CEDIS TOLUCA3
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="conn.*"%>

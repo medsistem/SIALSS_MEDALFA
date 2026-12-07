@@ -1,4 +1,9 @@
-<%-- Carga de proveedores a tb_proveedor (skill carga-catalogos-sialss). Servlet /CargaArchivoProveedores (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
+<%--
+    Document   : CargaArchivoProveedores
+    Created on : 18/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Carga de proveedores a tb_proveedor (skill carga-catalogos-sialss). Servlet /CargaArchivoProveedores (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
     HttpSession sesion = request.getSession();

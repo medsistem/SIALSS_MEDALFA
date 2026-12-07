@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : catalogoCB
     Created on : 05-dic-2014, 12:42:18
-    Author     : amerikillo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="net.sourceforge.jbarcodebean.model.Code128"%>

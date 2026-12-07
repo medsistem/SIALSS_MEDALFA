@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : detRequerimiento
     Created on : 28-ene-2015, 13:14:30
-    Author     : amerikillo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 

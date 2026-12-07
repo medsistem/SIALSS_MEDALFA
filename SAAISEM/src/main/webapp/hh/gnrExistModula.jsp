@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : gnrExistModula
     Created on : 3/07/2015, 12:11:36 PM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.text.DecimalFormatSymbols"%>

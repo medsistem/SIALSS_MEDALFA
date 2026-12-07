@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : kardexPorDia
     Created on : 8/08/2019, 05:11:25 PM
-    Author     : IngMa
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 <%@page import="com.medalfa.saa.utils.StaticText" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>

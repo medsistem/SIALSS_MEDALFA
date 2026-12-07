@@ -1,7 +1,8 @@
-<%-- 
-    Document   : index
+<%--
+    Document   : ModificarUnidadFolio
     Created on : 14/12/2016, 09:34:46 AM
-    Author     : MEDALFA
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="conn.ConectionDB"%>

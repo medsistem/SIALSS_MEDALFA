@@ -1,4 +1,9 @@
-<%-- Mi PIN (menú USUARIO): crear, cambiar o quitar el PIN para iniciar sesión. Servlet /MiPin. --%>
+<%--
+    Document   : MiPin
+    Created on : 13/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Mi PIN (menú USUARIO): crear, cambiar o quitar el PIN para iniciar sesión. Servlet /MiPin. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
     HttpSession sesion = request.getSession();

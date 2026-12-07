@@ -1,6 +1,8 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
+ * Document   : Catalogos
+ * Created on : 12/11/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
  */
 package Catalogos;
 
@@ -23,7 +25,7 @@ import org.json.simple.JSONArray;
 
 /**
  *
- * @author dotor
+ * @author sistemas_cedis
  */
 @WebServlet(name = "Catalogos", urlPatterns = {"/Catalogos"}, initParams = {
     @WebInitParam(name = "Proyecto", value = "Value"),

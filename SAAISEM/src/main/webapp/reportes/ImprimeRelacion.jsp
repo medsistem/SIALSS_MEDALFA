@@ -1,7 +1,8 @@
-<%-- 
-    Document   : Reporte
+<%--
+    Document   : ImprimeRelacion
     Created on : 26/12/2012, 09:05:24 AM
-    Author     : Unknown
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="net.sf.jasperreports.engine.export.JRPrintServiceExporterParameter"%>

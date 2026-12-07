@@ -1,4 +1,9 @@
-<%-- Pie de página común de SIALSS: marca a la izquierda y derechos, año y versión a la derecha (estilos .sialss-pie en
+<%--
+    Document   : piePagina
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Pie de página común de SIALSS: marca a la izquierda y derechos, año y versión a la derecha (estilos .sialss-pie en
      css/sialss-app.css). Fijo abajo; el espacio .sialss-pie-espacio evita que tape el final de la página. --%>
 <%@ page pageEncoding="UTF-8" %>
 <%

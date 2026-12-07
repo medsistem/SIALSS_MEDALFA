@@ -1,4 +1,9 @@
-    <%@page import="java.text.SimpleDateFormat"%>
+<%--
+    Document   : descargaInventario
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%>    <%@page import="java.text.SimpleDateFormat"%>
 <%@page import="java.text.DateFormat"%>
 <%-- 
     Document   : descargaInventario

@@ -1,4 +1,9 @@
-<%-- Carga de productos a tb_medica (skill carga-catalogos-sialss). Servlet /CargaArchivoProductos (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
+<%--
+    Document   : CargaArchivoProductos
+    Created on : 18/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Carga de productos a tb_medica (skill carga-catalogos-sialss). Servlet /CargaArchivoProductos (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
     HttpSession sesion = request.getSession();

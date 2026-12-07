@@ -1,4 +1,9 @@
-<%-- Entrada de equipos: lote con la cantidad del empaque (tb_lote), movimiento 49 ENTRADA DE EQUIPOS (tb_movinv),
+<%--
+    Document   : EntradaEquipos
+    Created on : 17/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Entrada de equipos: lote con la cantidad del empaque (tb_lote), movimiento 49 ENTRADA DE EQUIPOS (tb_movinv),
      compra (tb_compra, para el acuse y los marbetes de Reimpresión de compras) y datos del equipo (tb_equipo).
      Servlet /EntradaEquipos (mx.medalfa.sialss.inventario). --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>

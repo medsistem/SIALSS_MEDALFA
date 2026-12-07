@@ -1,7 +1,8 @@
-<%-- 
-    Document   : gnkKardexClave
+<%--
+    Document   : gnrSAE
     Created on : 22-oct-2014, 8:39:49
-    Author     : amerikillo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.sql.ResultSet"%>

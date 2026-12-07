@@ -1,4 +1,9 @@
-<%-- Catálogo por unidad: asigna a cada unidad (tb_uniatn) las claves del catálogo general (tb_medica) que puede manejar.
+<%--
+    Document   : CatalogoPorUnidad
+    Created on : 02/12/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Catálogo por unidad: asigna a cada unidad (tb_uniatn) las claves del catálogo general (tb_medica) que puede manejar.
      Guarda en tb_medicaunidad (despliegue/catalogo_unidad.sql). Servlet /CatalogoUnidad (mx.medalfa.sialss.catalogos). --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%

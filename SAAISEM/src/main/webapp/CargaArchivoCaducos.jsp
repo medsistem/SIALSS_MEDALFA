@@ -1,4 +1,9 @@
-<%-- Carga de caducos devueltos por las unidades a CADUCADOSFARMACIA (reemplaza cargacaducos.jsp). Servlet /CargaArchivoCaducos (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
+<%--
+    Document   : CargaArchivoCaducos
+    Created on : 17/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Carga de caducos devueltos por las unidades a CADUCADOSFARMACIA (reemplaza cargacaducos.jsp). Servlet /CargaArchivoCaducos (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
     HttpSession sesion = request.getSession();

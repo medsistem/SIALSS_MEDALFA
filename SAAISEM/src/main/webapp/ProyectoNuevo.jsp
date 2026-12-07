@@ -1,4 +1,9 @@
-<%-- Alta de proyecto: tb_proyectos + columna en tb_medica + índice de facturación + ubicaciones de ingreso y salida
+<%--
+    Document   : ProyectoNuevo
+    Created on : 13/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Alta de proyecto: tb_proyectos + columna en tb_medica + índice de facturación + ubicaciones de ingreso y salida
      + tb_ubicanueva + tb_ubicafact + tb_tipocause. Servlet /ProyectoNuevo (mx.medalfa.sialss.proyectos). --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%

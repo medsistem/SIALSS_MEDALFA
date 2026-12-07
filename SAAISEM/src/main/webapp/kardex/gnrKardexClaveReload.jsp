@@ -1,4 +1,9 @@
 <%--
+    Document   : gnrKardexClaveReload
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%--
     Kardex por clave o por lote (se descarga como Excel). Lo abre kardex/kardex.jsp.
     Las consultas están en mx.medalfa.sialss.dao.kardex.KardexDao; esta página solo las pinta.
 --%>

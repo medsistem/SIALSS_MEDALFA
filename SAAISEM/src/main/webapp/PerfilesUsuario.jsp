@@ -1,4 +1,9 @@
-<%-- Perfiles de usuario (tb_tipusuario): alta y suspensión. Solo SUPERUSUARIO (perfil 100).
+<%--
+    Document   : PerfilesUsuario
+    Created on : 17/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Perfiles de usuario (tb_tipusuario): alta y suspensión. Solo SUPERUSUARIO (perfil 100).
      Datos: servlet /PerfilesUsuario (mx.medalfa.sialss.usuarios.PerfilesServlet). --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%

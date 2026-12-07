@@ -1,4 +1,9 @@
-<%-- Agenda de citas de entrega de proveedores (menú ENTRADA). Datos: servlet /CitasEntrega (mx.medalfa.sialss.citas),
+<%--
+    Document   : CitasEntrega
+    Created on : 02/12/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Agenda de citas de entrega de proveedores (menú ENTRADA). Datos: servlet /CitasEntrega (mx.medalfa.sialss.citas),
      pantalla: js/sialss-citas.js, estilos .sialss-citas en css/sialss-app.css. Tablas: despliegue/citas_entrega.sql. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%

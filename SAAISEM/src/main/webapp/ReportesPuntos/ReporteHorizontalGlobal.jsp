@@ -1,7 +1,8 @@
-<%-- 
-    Document   : ReporteVertical
+<%--
+    Document   : ReporteHorizontalGlobal
     Created on : 6/01/2015, 03:09:40 PM
-    Author     : Sistemas
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="conn.ConectionDB"%>

@@ -1,4 +1,9 @@
-<%-- Menús por perfil y usuario: qué opciones del menú ve cada perfil y excepciones por usuario (permitir o bloquear).
+<%--
+    Document   : MenuRoles
+    Created on : 13/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Menús por perfil y usuario: qué opciones del menú ve cada perfil y excepciones por usuario (permitir o bloquear).
      Datos: servlet /MenuRoles (mx.medalfa.sialss.menu.MenuRolesServlet); tablas tb_menu_*. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%

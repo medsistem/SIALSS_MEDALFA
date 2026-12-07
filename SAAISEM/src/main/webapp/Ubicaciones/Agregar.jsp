@@ -1,7 +1,8 @@
-<%-- 
-    Document   : Redistribucion
+<%--
+    Document   : Agregar
     Created on : 21/11/2013, 08:50:58 AM
-    Author     : CEDIS TOLUCA3
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8" session="true"%>

@@ -1,3 +1,9 @@
+/*
+ * Document   : Rutas
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package Operaciones;
 
 import conn.ConectionDB;
@@ -11,7 +17,7 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Crea y elimina ruta de operaciones
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class Rutas extends HttpServlet {

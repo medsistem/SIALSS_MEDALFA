@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : gnrConcentrado
     Created on : 4/09/2014, 11:10:51 AM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.sql.ResultSet"%>

@@ -1,3 +1,9 @@
+/*
+ * Document   : ReglasCita
+ * Created on : 02/12/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.citas;
 
 import java.time.DayOfWeek;

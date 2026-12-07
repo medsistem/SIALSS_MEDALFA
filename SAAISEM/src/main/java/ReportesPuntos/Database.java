@@ -1,3 +1,9 @@
+/*
+ * Document   : Database
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package ReportesPuntos;
 
 import java.io.BufferedReader;
@@ -12,7 +18,7 @@ import java.sql.Statement;
 /**
  * Procesamiendo de bd sql e insertar información a bd mysql
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class Database {

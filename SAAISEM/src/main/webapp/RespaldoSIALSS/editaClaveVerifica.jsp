@@ -1,7 +1,8 @@
-<%-- 
-    Document   : index
+<%--
+    Document   : editaClaveVerifica
     Created on : 17/02/2014, 03:34:46 PM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.sql.ResultSet"%>

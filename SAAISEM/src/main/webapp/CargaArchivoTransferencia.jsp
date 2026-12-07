@@ -1,4 +1,9 @@
-<%-- Carga de Transferencia entre Proyectos: pasa lotes de un proyecto a otro por Excel con las reglas de la pantalla
+<%--
+    Document   : CargaArchivoTransferencia
+    Created on : 07/12/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Carga de Transferencia entre Proyectos: pasa lotes de un proyecto a otro por Excel con las reglas de la pantalla
      Transferencia entre Proyectos (folio de lote nuevo, clave en el catálogo del proyecto nuevo, motivo en el kardex).
      Servlet /CargaArchivoTransferencia (mx.medalfa.sialss.cargas.CargaArchivoServlet, carga CargaTransferencia);
      pantalla común jspf/cargaArchivo.jspf. --%>

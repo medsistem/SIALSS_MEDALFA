@@ -1,4 +1,9 @@
-<%@page import="com.gnk.util.ParameterUtils"%>
+<%--
+    Document   : ReporteF_gnrCompraFiltro
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%@page import="com.gnk.util.ParameterUtils"%>
 <%@page import="java.text.DecimalFormatSymbols"%>
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="java.sql.ResultSet"%>

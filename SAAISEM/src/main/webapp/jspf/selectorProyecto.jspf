@@ -1,4 +1,9 @@
-<%-- Selector de proyecto para consultas y reportes (mx.medalfa.sialss.config.ProyectoUsuario).
+<%--
+    Document   : selectorProyecto
+    Created on : 23/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Selector de proyecto para consultas y reportes (mx.medalfa.sialss.config.ProyectoUsuario).
      Antes de incluirlo, la página define:  int proyectoConsulta = ProyectoUsuario.elegido(request);
      Aparece con el proyecto elegido; el del "Parámetro Facturación" del usuario se marca como "(mi parámetro)". --%>
 <%

@@ -1,6 +1,8 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * Document   : ConnectionSQLIsem
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
  */
 package Respaldo;
 
@@ -9,7 +11,7 @@ import java.sql.*;
 /**
  * Conexión a la Base de Datos SQL isem prueba
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class ConnectionSQLIsem {

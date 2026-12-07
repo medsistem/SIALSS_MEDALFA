@@ -1,4 +1,9 @@
 <%--
+    Document   : Marbete_Manual
+    Created on : 12/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%--
     Marbete Manual — versión corregida.
 
     Cambios respecto al original (el detalle está en VALIDACION.md):

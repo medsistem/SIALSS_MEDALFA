@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : formatoRutas
     Created on : 20/03/2015, 03:41:15 PM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.sql.ResultSet"%>

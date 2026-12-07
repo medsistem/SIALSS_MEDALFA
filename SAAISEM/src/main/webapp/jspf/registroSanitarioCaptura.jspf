@@ -1,4 +1,9 @@
-<%-- Registro sanitario opcional del insumo que entra (tb_registro_sanitario + tb_registro_sanitario_compra;
+<%--
+    Document   : registroSanitarioCaptura
+    Created on : 04/12/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Registro sanitario opcional del insumo que entra (tb_registro_sanitario + tb_registro_sanitario_compra;
      despliegue/registro_sanitario.sql). Lo usan la Entrada manual (captura.jsp → Altas) y la Entrada automática
      (hh/compraAuto3.jsp → CompraAutomaticaHH). Va dentro del <form>. Si no se marca la casilla no se envía nada; si se
      marca, cada dato es opcional. Lo lee mx.medalfa.sialss.inventario.RegistroSanitarioCaptura. Si el número de registro

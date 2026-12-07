@@ -1,6 +1,8 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * Document   : ReactivarSecuencial
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
  */
 package CancelarSecuencial;
 
@@ -16,7 +18,7 @@ import jakarta.servlet.http.HttpSession;
 /**
  * Proceso de activación de secuenciales
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class ReactivarSecuencial extends HttpServlet {

@@ -1,3 +1,9 @@
+/*
+ * Document   : ParametroCsrd
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package Parametros;
 
 import conn.ConectionDB;
@@ -13,7 +19,7 @@ import jakarta.servlet.http.HttpSession;
 /**
  * Modificación de parametros para la facturación
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class ParametroCsrd extends HttpServlet {

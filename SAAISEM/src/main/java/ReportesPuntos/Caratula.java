@@ -1,3 +1,9 @@
+/*
+ * Document   : Caratula
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package ReportesPuntos;
 
 import conn.ConectionDB;
@@ -17,7 +23,7 @@ import jakarta.servlet.http.HttpSession;
 /**
  * Creación de la caratula para firma de los folios generados
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class Caratula extends HttpServlet {

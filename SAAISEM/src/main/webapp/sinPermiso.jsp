@@ -1,4 +1,9 @@
-<%-- Página que muestra SesionFilter cuando la opción del menú está bloqueada para el usuario. --%>
+<%--
+    Document   : sinPermiso
+    Created on : 13/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Página que muestra SesionFilter cuando la opción del menú está bloqueada para el usuario. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
     mx.medalfa.sialss.seguridad.Acceso accesoSinPermiso = mx.medalfa.sialss.seguridad.PoliticaSesion.acceso(session);

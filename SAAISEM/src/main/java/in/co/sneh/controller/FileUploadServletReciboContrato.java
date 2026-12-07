@@ -1,7 +1,8 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Document   : FileUploadServletReciboContrato
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
  */
 package in.co.sneh.controller;
 
@@ -27,7 +28,7 @@ import org.apache.commons.fileupload2.jakarta.servlet6.JakartaServletFileUpload;
 
 /**
  *
- * @author Anibal MEDALFA
+ * @author sistemas_cedis
  */
 @WebServlet(name = "FileUploadServletReciboContrato", urlPatterns = {"/FileUploadServletReciboContrato"})
 public class FileUploadServletReciboContrato extends HttpServlet {

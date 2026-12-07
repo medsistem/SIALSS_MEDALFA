@@ -1,4 +1,9 @@
-<%-- Pantalla de inicio de sesión común (diseño de SALPE, colores de Medalfa, fondo animado).
+<%--
+    Document   : loginSialss
+    Created on : 12/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Pantalla de inicio de sesión común (diseño de SALPE, colores de Medalfa, fondo animado).
      La página que lo incluye define antes, con estos nombres exactos:
        String loginModulo  -> "Almacén", "Compras", "Auditoría" (lema bajo SIALSS y título de la pestaña)
        String loginAccion  -> servlet que valida ("login", "loginISEM", "LoginAuditoria")

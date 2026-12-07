@@ -1,7 +1,8 @@
-<%-- 
-    Document   : kardex
+<%--
+    Document   : kardexAuditoria
     Created on : 10/04/2019, 09:36:54 PM
-    Author     : IngMa
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 <%@page import="com.medalfa.saa.utils.StaticText" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>

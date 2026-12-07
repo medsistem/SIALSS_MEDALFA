@@ -1,4 +1,9 @@
-<%-- Menú de Almacén. Las opciones de cada perfil están en menu-roles.csv (skill menu-roles-sialss); el orden es el mismo para todos. --%>
+<%--
+    Document   : menuPrincipal
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Menú de Almacén. Las opciones de cada perfil están en menu-roles.csv (skill menu-roles-sialss); el orden es el mismo para todos. --%>
 <%@ page pageEncoding="UTF-8" %>
 <%@include file="sialssBarra.jspf" %>
 <%-- Menú del acceso con el que entró el usuario (si un usuario de otro acceso abre esta pantalla, no queda vacío). --%>

@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : generaAbastoCSV
     Created on : 21/04/2015, 09:15:47 AM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 <%@page import="in.co.sneh.service.AbastoService"%>
 <%@page import="java.sql.PreparedStatement"%>

@@ -1,6 +1,8 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * Document   : ExporTxtCancel
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
  */
 package ExportarTxt;
 
@@ -17,7 +19,7 @@ import java.text.DecimalFormat;
 /**
  * Proceso para generar archivo txt facturación de los secuenciales cancelados
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class ExporTxtCancel {

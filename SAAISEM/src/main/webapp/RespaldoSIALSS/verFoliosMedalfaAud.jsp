@@ -1,4 +1,9 @@
-<%@page import="java.util.logging.Logger"%>
+<%--
+    Document   : verFoliosMedalfaAud
+    Created on : 20/03/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%@page import="java.util.logging.Logger"%>
 <%@page import="java.util.logging.Level"%>
 <%@page import="java.util.logging.Level"%>
 <%@page import="java.text.DecimalFormatSymbols"%>

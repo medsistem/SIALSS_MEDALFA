@@ -1,3 +1,9 @@
+/*
+ * Document   : LeeExcel
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package LeeExcel;
         
 import conn.ConectionDB;
@@ -21,7 +27,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
  * Procesa archivo excel para carga de requerimiento unidades para la
  * facturación
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class LeeExcel {

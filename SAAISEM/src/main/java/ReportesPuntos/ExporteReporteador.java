@@ -1,3 +1,9 @@
+/*
+ * Document   : ExporteReporteador
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package ReportesPuntos;
 
 import ReportesPuntos.cache.CacheQuery;
@@ -25,7 +31,7 @@ import org.apache.poi.xssf.usermodel.XSSFCreationHelper;
 /**
  * Exportar consulta de reporteador de estadistica
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 

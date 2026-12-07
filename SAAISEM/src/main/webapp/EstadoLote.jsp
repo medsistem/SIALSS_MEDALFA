@@ -1,4 +1,9 @@
-<%-- Estado de lote: cambia tb_lote.F_IdEstatus (VIGENTE, CUARENTENA, CADUCADO…; en equipos DISPONIBLE, MANTENIMIENTO…).
+<%--
+    Document   : EstadoLote
+    Created on : 01/12/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Estado de lote: cambia tb_lote.F_IdEstatus (VIGENTE, CUARENTENA, CADUCADO…; en equipos DISPONIBLE, MANTENIMIENTO…).
      Servlet /EstadoLote (mx.medalfa.sialss.inventario). Requiere despliegue/estatus_lote.sql. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%

@@ -1,7 +1,8 @@
-<%-- 
-    Document   : exist
+<%--
+    Document   : semaforoCompras
     Created on : 02-jul-2014, 23:24:11
-    Author     : wence
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.text.DecimalFormatSymbols"%>

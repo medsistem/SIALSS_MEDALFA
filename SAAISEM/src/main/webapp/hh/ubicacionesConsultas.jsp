@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : ubicacionesConsultas
     Created on : 26/11/2014, 07:39:54 AM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="conn.ConectionDB_SQLServer"%>

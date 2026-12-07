@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : canceladosFacturacion
     Created on : 12/11/2021, 01:05:00 PM
-    Author     : LUIS ANGEL
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 <%@page import="java.text.DecimalFormatSymbols"%>
 <%@page import="java.text.DecimalFormat"%>

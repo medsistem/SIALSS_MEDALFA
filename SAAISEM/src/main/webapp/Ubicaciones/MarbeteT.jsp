@@ -1,7 +1,8 @@
-<%-- 
-    Document   : Reporte1
+<%--
+    Document   : MarbeteT
     Created on : 19/12/2013, 10:11:35 AM
-    Author     : CEDIS TOLUCA3
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 <%@page import="java.io.*"%> 
 <%@page import="java.sql.Connection"%> 

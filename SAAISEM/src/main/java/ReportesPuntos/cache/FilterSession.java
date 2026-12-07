@@ -1,3 +1,9 @@
+/*
+ * Document   : FilterSession
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package ReportesPuntos.cache;
 
 import java.io.IOException;
@@ -7,7 +13,7 @@ import java.nio.file.Path;
 /**
  * Permite filtrar todos los archivos del mismo usuario de una sesion pasada.
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public final class FilterSession

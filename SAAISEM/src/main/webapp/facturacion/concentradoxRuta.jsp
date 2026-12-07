@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : concentradoxRuta
     Created on : 27/03/2015, 09:19:56 AM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 <%@page import="java.text.DecimalFormatSymbols"%>
 <%@page import="java.text.DecimalFormat"%>

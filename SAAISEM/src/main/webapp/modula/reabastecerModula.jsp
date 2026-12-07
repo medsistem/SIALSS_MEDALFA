@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : reabastecerModula
     Created on : 26/03/2015, 12:54:16 PM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.sql.ResultSet"%>

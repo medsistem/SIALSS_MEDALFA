@@ -1,4 +1,9 @@
 <%--
+    Document   : MarbeteManualDatos
+    Created on : 19/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%--
     Marbete Manual: catálogos encadenados en JSON.
       ?accion=claves&proyecto=8              -> claves que tienen lotes en ese proyecto
       ?accion=lotes&proyecto=8&clave=RXF     -> lotes de esa clave en ese proyecto

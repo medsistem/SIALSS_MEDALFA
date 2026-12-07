@@ -1,3 +1,9 @@
+/*
+ * Document   : Claves
+ * Created on : 17/11/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.cargas;
 
 import java.util.Map;

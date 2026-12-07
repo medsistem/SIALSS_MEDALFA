@@ -1,3 +1,9 @@
+/*
+ * Document   : UbicacionesNoMostrar
+ * Created on : 01/12/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package com.gnk.impl;
 
 /**

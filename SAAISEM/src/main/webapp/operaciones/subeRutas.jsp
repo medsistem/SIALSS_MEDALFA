@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : subeRutas
     Created on : 19/03/2015, 12:38:47 PM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.sql.ResultSet"%>

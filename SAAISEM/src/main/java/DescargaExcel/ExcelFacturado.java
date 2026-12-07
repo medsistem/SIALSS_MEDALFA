@@ -1,7 +1,8 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Document   : ExcelFacturado
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
  */
 package DescargaExcel;
 
@@ -37,7 +38,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 /**
  *
- * @author Anibal GNKL
+ * @author sistemas_cedis
  */
 @WebServlet(name = "ExcelFacturado", urlPatterns = {"/ExcelFacturado"})
 public class ExcelFacturado extends HttpServlet {

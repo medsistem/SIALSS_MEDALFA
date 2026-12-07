@@ -1,4 +1,9 @@
-<%-- Encabezado común de los catálogos (menú CATÁLOGOS): barra y menú del acceso de la sesión (Almacén, Compras o
+<%--
+    Document   : catalogoEncabezado
+    Created on : 23/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Encabezado común de los catálogos (menú CATÁLOGOS): barra y menú del acceso de la sesión (Almacén, Compras o
      Auditoría), título, descripción y botón Salir arriba a la derecha (cierra la ventana si la abrió otra pantalla;
      si no, regresa al menú). Estilos: .sialss-cat / .sialss-catv en css/sialss-app.css.
      La página define antes:  String catTitulo, catDescripcion;  y la variable "tipo" (perfil) que usa el menú.

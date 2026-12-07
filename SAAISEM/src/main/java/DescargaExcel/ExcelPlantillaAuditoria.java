@@ -1,4 +1,9 @@
-
+/*
+ * Document   : ExcelPlantillaAuditoria
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package DescargaExcel;
 
 import conn.ConectionDB;
@@ -25,7 +30,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 /**
  *
- * @author CEDIS TOLUCA3
+ * @author sistemas_cedis
  */
 @WebServlet(name = "ExcelPlantillaAuditoria", urlPatterns = {"/ExcelPlantillaAuditoria"})
 public class ExcelPlantillaAuditoria extends HttpServlet {

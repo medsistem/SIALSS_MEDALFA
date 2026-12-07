@@ -1,4 +1,9 @@
-<%-- any content can be specified here e.g.: --%>
+<%--
+    Document   : header
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- any content can be specified here e.g.: --%>
 <%@ page pageEncoding="UTF-8" %>
 <%@include file="static.jspf" %>
 <%

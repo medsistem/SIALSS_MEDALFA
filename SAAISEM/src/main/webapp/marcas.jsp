@@ -1,4 +1,9 @@
-<%-- Catálogo de marcas (tb_marca). Servlet /Marcas (mx.medalfa.sialss.catalogos.MarcasServlet): lista y alta.
+<%--
+    Document   : marcas
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Catálogo de marcas (tb_marca). Servlet /Marcas (mx.medalfa.sialss.catalogos.MarcasServlet): lista y alta.
      Ver: cualquier sesión. Dar de alta: quien tiene "Catálogo de Marcas" en su menú (antes, perfiles fijos 1, 4 y 11).
      Se abre desde el menú o como ventana aparte desde Captura y otras pantallas; "Salir" cierra la ventana o regresa. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>

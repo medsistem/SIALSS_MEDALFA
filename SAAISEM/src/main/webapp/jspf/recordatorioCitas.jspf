@@ -1,4 +1,9 @@
-<%-- Recordatorio de citas de entrega del día (RecordatorioCitas). Va en main_menu.jsp después de jquery y bootstrap.js.
+<%--
+    Document   : recordatorioCitas
+    Created on : 04/12/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Recordatorio de citas de entrega del día (RecordatorioCitas). Va en main_menu.jsp después de jquery y bootstrap.js.
      Solo se muestra si el login marcó la sesión (usuario de Recibo) y una sola vez por inicio de sesión. --%>
 <%@ page pageEncoding="UTF-8" %>
 <%

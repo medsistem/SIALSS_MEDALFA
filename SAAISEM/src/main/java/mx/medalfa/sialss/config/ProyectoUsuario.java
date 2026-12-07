@@ -1,3 +1,9 @@
+/*
+ * Document   : ProyectoUsuario
+ * Created on : 23/11/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.config;
 
 import jakarta.servlet.http.HttpServletRequest;

@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : conexionModula
     Created on : 13/10/2014, 03:21:27 PM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.text.DecimalFormatSymbols"%>

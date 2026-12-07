@@ -1,4 +1,9 @@
-<%-- Carga de órdenes de compra a tb_pedido_sialss (reemplaza cargarecibo.jsp). Servlet /CargaArchivoOC (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
+<%--
+    Document   : CargaArchivoOC
+    Created on : 17/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Carga de órdenes de compra a tb_pedido_sialss (reemplaza cargarecibo.jsp). Servlet /CargaArchivoOC (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
     HttpSession sesion = request.getSession();

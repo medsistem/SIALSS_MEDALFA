@@ -1,4 +1,9 @@
-<%-- Etiquetas de ubicación: poste 5×4 cm (3 columnas por hoja carta o A4), barra 15×10 cm y QR 15×10 cm, en PDF.
+<%--
+    Document   : EtiquetasUbicacion
+    Created on : 13/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Etiquetas de ubicación: poste 5×4 cm (3 columnas por hoja carta o A4), barra 15×10 cm y QR 15×10 cm, en PDF.
      Servlet /EtiquetasUbicacion (mx.medalfa.sialss.etiquetas). --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%

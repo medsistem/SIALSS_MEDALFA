@@ -1,7 +1,8 @@
-<%-- 
-    Document   : capturaISEM.jsp
+<%--
+    Document   : crearOC
     Created on : 14-jul-2014, 14:48:02
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.text.DecimalFormatSymbols"%>

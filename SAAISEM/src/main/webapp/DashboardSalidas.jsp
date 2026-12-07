@@ -1,4 +1,9 @@
-<%-- Dashboard de salidas del almacén (menú DASHBOARD). Todo está en jspf/tableroAlmacen.jspf. --%>
+<%--
+    Document   : DashboardSalidas
+    Created on : 24/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Dashboard de salidas del almacén (menú DASHBOARD). Todo está en jspf/tableroAlmacen.jspf. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <% String tableroTipo = "salidas"; %>
 <%@include file="jspf/tableroAlmacen.jspf"%>

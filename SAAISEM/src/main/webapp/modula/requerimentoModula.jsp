@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : requerimentoModula
     Created on : 16-oct-2014, 16:26:54
-    Author     : Amerikillo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.sql.ResultSet"%>

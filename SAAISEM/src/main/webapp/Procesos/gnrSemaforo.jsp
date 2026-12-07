@@ -1,7 +1,8 @@
-<%-- 
-    Document   : descargaInventario
+<%--
+    Document   : gnrSemaforo
     Created on : 28/11/2014, 08:45:23 AM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.text.SimpleDateFormat"%>

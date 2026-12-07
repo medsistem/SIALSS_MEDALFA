@@ -1,3 +1,9 @@
+/*
+ * Document   : SessionManagerService
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package in.co.sneh.service;
 
 import java.io.IOException;
@@ -14,7 +20,7 @@ import jakarta.servlet.http.HttpSessionListener;
  * de un usuario. Antes se leían por reflexión del Manager de Tomcat; este
  * registro usa solo la API de Servlet, así que funciona en cualquier versión de Tomcat (no depende de org.apache.catalina).
  *
- * @author HP-MEDALFA
+ * @author sistemas_cedis
  */
 public class SessionManagerService implements ServletContextListener, HttpSessionListener {
     private static final Map<String, HttpSession> sessions = new ConcurrentHashMap<>();

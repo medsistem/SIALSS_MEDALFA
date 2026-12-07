@@ -1,3 +1,9 @@
+/*
+ * Document   : CaptchaTest
+ * Created on : 02/12/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.seguridad;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

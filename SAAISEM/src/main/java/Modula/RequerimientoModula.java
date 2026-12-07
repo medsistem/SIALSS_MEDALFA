@@ -1,3 +1,9 @@
+/*
+ * Document   : RequerimientoModula
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package Modula;
 
 import conn.ConectionDB;
@@ -7,7 +13,7 @@ import java.sql.ResultSet;
 /**
  * Envío de requerimiento al modula
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class RequerimientoModula {

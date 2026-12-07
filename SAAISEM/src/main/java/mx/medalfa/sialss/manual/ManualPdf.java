@@ -1,3 +1,9 @@
+/*
+ * Document   : ManualPdf
+ * Created on : 17/11/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.manual;
 
 import com.lowagie.text.Chapter;

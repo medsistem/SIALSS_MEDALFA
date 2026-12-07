@@ -1,4 +1,9 @@
-<%@page import="java.lang.String"%>
+<%--
+    Document   : verificarCompraAuto
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%@page import="java.lang.String"%>
 <%@page import="java.util.logging.Logger"%>
 <%@page import="java.sql.SQLException"%>
 <%@page import="java.util.logging.Level"%>

@@ -1,4 +1,9 @@
 <%--
+    Document   : leerInsRedistClave
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%--
     Redistribución HH › Por clave de insumo. Antes: una clave a la vez y un lote por pantalla (ingCantRedist.jsp).
     Ahora: se agregan varias claves (autocompletar), se capturan cantidad y ubicación nueva de los lotes que se quieran,
     se juntan en "Movimientos por confirmar" y se confirman todos juntos (servlet /RedistribucionVarios,

@@ -1,6 +1,8 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ * Document   : CatalogosDao
+ * Created on : 12/11/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
  */
 package Catalogos;
 
@@ -8,7 +10,7 @@ import org.json.simple.JSONArray;
 
 /**
  *
- * @author dotor
+ * @author sistemas_cedis
  */
 public interface CatalogosDao {
 

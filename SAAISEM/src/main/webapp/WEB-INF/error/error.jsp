@@ -1,4 +1,9 @@
 <%--
+    Document   : error
+    Created on : 24/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%--
     Página de error común. No muestra la traza de la excepción ni la versión del servidor; solo un mensaje para el
     usuario y el código de estado. Está bajo WEB-INF para que no se pueda abrir directamente.
 --%>

@@ -1,3 +1,9 @@
+/*
+ * Document   : Empresas
+ * Created on : 23/11/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.empresa;
 
 import jakarta.servlet.ServletContext;

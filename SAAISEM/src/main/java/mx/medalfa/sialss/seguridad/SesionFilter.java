@@ -1,3 +1,9 @@
+/*
+ * Document   : SesionFilter
+ * Created on : 12/11/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.seguridad;
 
 import jakarta.servlet.FilterChain;

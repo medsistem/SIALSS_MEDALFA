@@ -1,4 +1,9 @@
-<%-- Manual de usuario filtrado por el perfil de la sesión: solo los módulos y opciones de su menú.
+<%--
+    Document   : ManualUsuario
+    Created on : 17/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Manual de usuario filtrado por el perfil de la sesión: solo los módulos y opciones de su menú.
      Contenido: SAAISEM/Manuales (copiado a WEB-INF/manuales). PDF: servlet /ManualUsuario?formato=pdf (iText 2.1.7). --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%

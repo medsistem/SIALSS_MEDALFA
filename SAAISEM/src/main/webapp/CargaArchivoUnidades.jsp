@@ -1,4 +1,9 @@
-<%-- Carga de unidades a tb_uniatn (skill carga-catalogos-sialss). Servlet /CargaArchivoUnidades (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
+<%--
+    Document   : CargaArchivoUnidades
+    Created on : 18/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Carga de unidades a tb_uniatn (skill carga-catalogos-sialss). Servlet /CargaArchivoUnidades (mx.medalfa.sialss.cargas.CargaArchivoServlet); pantalla común jspf/cargaArchivo.jspf. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
     HttpSession sesion = request.getSession();

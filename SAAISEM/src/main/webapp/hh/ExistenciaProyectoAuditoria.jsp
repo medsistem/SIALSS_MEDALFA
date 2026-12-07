@@ -1,4 +1,9 @@
-<%@page import="java.text.DecimalFormatSymbols"%>
+<%--
+    Document   : ExistenciaProyectoAuditoria
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%@page import="java.text.DecimalFormatSymbols"%>
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="java.sql.ResultSet"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>

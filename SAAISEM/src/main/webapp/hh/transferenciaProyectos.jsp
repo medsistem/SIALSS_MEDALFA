@@ -1,4 +1,9 @@
 <%--
+    Document   : transferenciaProyectos
+    Created on : 07/12/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%--
     Almacén › Inventario › Transferencia entre Proyectos. Se agregan varias claves (autocompletar), en cada lote se
     captura la cantidad, el proyecto nuevo y la ubicación (por defecto la que ya tiene), se juntan en "Transferencias
     por confirmar" y se confirman todas juntas con un motivo y la contraseña del usuario (servlet /TransferenciaProyectos,

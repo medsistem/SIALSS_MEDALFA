@@ -1,7 +1,8 @@
-<%-- 
-    Document   : generaTransferencias
+<%--
+    Document   : CapturaMovi
     Created on : 20/04/2015, 04:43:45 PM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 

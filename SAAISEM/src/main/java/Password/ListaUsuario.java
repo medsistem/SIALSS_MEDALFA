@@ -1,3 +1,9 @@
+/*
+ * Document   : ListaUsuario
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package Password;
 
 import conn.ConectionDB;
@@ -19,7 +25,7 @@ import modelos.Usuarios;
 /**
  * Muestra listado de usuarios de ingreso al sistema
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class ListaUsuario extends HttpServlet {

@@ -1,6 +1,8 @@
 /*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
+ * Document   : conection
+ * Created on : 26/02/2025
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
  */
 package conn;
 
@@ -14,7 +16,7 @@ import mx.medalfa.sialss.config.BaseDatos;
 /**
  * Conexión a la Base de Datos isem
  *
- * @author MEDALFA SOFTWARE
+ * @author sistemas_cedis
  * @version 1.40
  */
 public class conection {

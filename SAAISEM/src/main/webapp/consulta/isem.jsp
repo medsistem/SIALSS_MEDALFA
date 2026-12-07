@@ -1,4 +1,9 @@
-<%@page import="java.text.DecimalFormatSymbols"%>
+<%--
+    Document   : isem
+    Created on : 26/02/2025
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%@page import="java.text.DecimalFormatSymbols"%>
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="java.text.ParseException"%>
 <%@page import="java.util.Date"%>

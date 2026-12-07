@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : Marbete
     Created on : 11/05/2016, 05:06:07 PM
-    Author     : juan
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.util.logging.Logger"%>

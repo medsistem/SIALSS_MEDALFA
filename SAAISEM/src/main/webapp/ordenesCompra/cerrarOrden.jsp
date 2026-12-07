@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : cerrarOrden
     Created on : 31/07/2019, 10:51:53 PM
-    Author     : IngMa
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.sql.ResultSet"%>

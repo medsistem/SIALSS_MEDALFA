@@ -1,4 +1,9 @@
-<%-- Selección de empresa por proyecto: el logo de la empresa (tb_empresa.F_logo_empresa) sale en las remisiones y
+<%--
+    Document   : SeleccionEmpresa
+    Created on : 23/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Selección de empresa por proyecto: el logo de la empresa (tb_empresa.F_logo_empresa) sale en las remisiones y
      marbetes de ese proyecto. Servlet /SeleccionEmpresa (mx.medalfa.sialss.empresa). Requiere 10_empresa_por_proyecto.sql. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%

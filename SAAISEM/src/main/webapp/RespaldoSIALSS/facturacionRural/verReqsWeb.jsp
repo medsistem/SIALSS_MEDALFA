@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : verReqsWeb
     Created on : 11/12/2014, 04:34:41 PM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.util.Date"%>

@@ -1,4 +1,9 @@
-<%-- Carga de inventario desde Excel directo a tb_lote y tb_movinv (11 ALTA DE INVENTARIO) con el usuario de la
+<%--
+    Document   : CargaInventarioExcel
+    Created on : 17/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Carga de inventario desde Excel directo a tb_lote y tb_movinv (11 ALTA DE INVENTARIO) con el usuario de la
      sesión; se confirma con su contraseña. Servlet /CargaInventarioExcel (mx.medalfa.sialss.inventario). --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%

@@ -1,7 +1,8 @@
-<%-- 
+<%--
     Document   : genMarbete
     Created on : 11/05/2016, 12:47:24 PM
-    Author     : juan
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 
 <%@page import="java.sql.ResultSet"%>

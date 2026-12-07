@@ -1,3 +1,9 @@
+/*
+ * Document   : LoginDao
+ * Created on : 12/11/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.dao;
 
 import in.co.sneh.model.Usuario;

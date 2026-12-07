@@ -1,4 +1,9 @@
-<%-- Secciones del módulo de usuarios. La página define antes: String seccionUsuarios = "nuevo" | "perfiles" | "menus".
+<%--
+    Document   : usuariosSecciones
+    Created on : 13/11/2026
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
+--%><%-- Secciones del módulo de usuarios. La página define antes: String seccionUsuarios = "nuevo" | "perfiles" | "menus".
      "Perfiles de usuario" solo aparece al SUPERUSUARIO. --%>
 <%--
      "Menús por perfil y usuario" solo aparece a quien tiene esa opción en su menú. --%>
