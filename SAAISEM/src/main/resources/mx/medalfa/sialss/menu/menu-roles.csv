@@ -19,6 +19,7 @@ ALMACEN;INVENTARIO;Existencias por Proyecto;hh/ExistenciaProyecto.jsp;0;100,1,2,
 ALMACEN;INVENTARIO;Kardex Claves;kardex/kardex.jsp;0;100,1,2,3,5,6,17
 ALMACEN;INVENTARIO;Kardex por día;kardex/kardexPorDia.jsp;0;100,1,2,3,5,6
 ALMACEN;INVENTARIO;Redistribución HH;hh/insumoNuevoRedist.jsp;0;100,1
+ALMACEN;INVENTARIO;Transferencia entre Proyectos;hh/transferenciaProyectos.jsp;0;100,1
 ALMACEN;INVENTARIO;Ubicaciones;hh/ubicacionesConsultas.jsp;0;100,1,2,3,4,5,6,17
 ALMACEN;PDF;Administrar Devoluciones;DevolucionesFacturas?Accion=ListaDevolucion;0;100,1,2,3,5,6
 ALMACEN;PDF;Administrar Movimientos;facturacion/reimp_movimientos.jsp;0;100,1,2,3,5,6
@@ -116,6 +117,8 @@ ALMACEN;CARGA DE ARCHIVOS;Carga de Unidades;CargaArchivoUnidades.jsp;0;100,1,5
 ALMACEN;CARGA DE ARCHIVOS;Carga de Productos;CargaArchivoProductos.jsp;0;100,1,5
 # Carga de Redistribución: mover lotes de ubicación por Excel; mismos perfiles que Redistribución HH (Almacén › INVENTARIO).
 ALMACEN;CARGA DE ARCHIVOS;Carga de Redistribución;CargaArchivoRedistribucion.jsp;0;100,1
+# Transferencia entre Proyectos (Almacén › INVENTARIO) y su carga por Excel: mismos perfiles que Redistribución HH.
+ALMACEN;CARGA DE ARCHIVOS;Carga de Transferencia entre Proyectos;CargaArchivoTransferencia.jsp;0;100,1
 # Dashboard (tableros de entradas y salidas del almacén, solo lectura): mismos perfiles que Semaforización y Kardex.
 ALMACEN;DASHBOARD;Dashboard de Entradas;DashboardEntradas.jsp;0;100,1,2,3,5,6,17
 ALMACEN;DASHBOARD;Dashboard de Salidas;DashboardSalidas.jsp;0;100,1,2,3,5,6,17

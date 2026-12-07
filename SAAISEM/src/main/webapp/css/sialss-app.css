@@ -1398,6 +1398,10 @@ body.sialss-clasica .panel-title i, body.sialss-clasica .panel-title em { font-s
 .sialss-rv__motivo { display: block; font-size: 12px; color: var(--s-aviso-texto); }
 .sialss-rv__en-lista { display: block; font-size: 12px; color: var(--s-turquesa-osc); }
 .sialss-rv__motivo-kardex { display: block; max-width: 260px; margin-top: 2px; font-size: 12px; color: var(--s-texto); white-space: normal; }
+.sialss-tp__nota { font-size: 12px; font-weight: normal; color: var(--s-texto-2); }
+.sialss-tp__etiqueta { margin-top: 12px; }
+#tp-modal label { display: block; }
+#tp-modal textarea { resize: vertical; }
 .sialss-rv__fila-error td { background: var(--s-error-fondo) !important; }
 .sialss-rv__aviso { margin: 6px 0 0; font-size: 13px; color: var(--s-error); min-height: 18px; }
 .sialss-rv__estado { margin: 10px 0; padding: 10px 14px; border-radius: var(--s-radio); border-left: 4px solid var(--s-turquesa-osc);

@@ -389,7 +389,7 @@ public final class RedistribucionVarios {
 
     // ------------------------------------------------------------------ apoyo
 
-    private static List<Lote> leer(Connection c, String sql, Object... parametros) throws SQLException {
+    static List<Lote> leer(Connection c, String sql, Object... parametros) throws SQLException {
         List<Lote> r = new ArrayList<>();
         try (PreparedStatement ps = c.prepareStatement(sql)) {
             Consultas.asignar(ps, parametros);
