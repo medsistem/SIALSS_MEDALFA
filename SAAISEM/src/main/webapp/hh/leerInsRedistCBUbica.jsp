@@ -1,8 +1,10 @@
-<%-- 
-    Document   : insumoNuevoRedist
+<%--
+    Document   : leerInsRedistCBUbica
     Created on : 6/10/2014, 10:49:37 AM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
+<%@page import="mx.medalfa.sialss.config.PermisosUsuario"%>
 <%@page import="java.text.DecimalFormatSymbols"%>
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="java.sql.ResultSet"%>
@@ -20,9 +22,13 @@
     formatter.setDecimalFormatSymbols(custom);
     HttpSession sesion = request.getSession();
     String usua = "";
+    boolean permAcopio = false;
+    boolean permConciliacion = false;
     String tipo = "";
     if (sesion.getAttribute("nombre") != null) {
         usua = (String) sesion.getAttribute("nombre");
+        permAcopio = PermisosUsuario.tiene(usua, PermisosUsuario.REDIST_ACOPIO);
+        permConciliacion = PermisosUsuario.tiene(usua, PermisosUsuario.REDIST_CONCILIACION);
         tipo = (String) sesion.getAttribute("Tipo");
     } else {
         response.sendRedirect("../index.jsp");
@@ -142,7 +148,7 @@
                                         <input value="<%=rset.getString("F_IdLote")%>" class="hidden" name="idLote" />
                                         <%  if (!rset.getString("F_DesUbi").contains("MERMA-REDFRIA")) {
                                             if (rset.getString("F_DesUbi").contains("ACOPIO") || rset.getString("l.F_Origen").equals("14")) {
-                                                if (usua.equals("Aureliano") || usua.equals("AGomezFa") || usua.equals("DcNJaen") || usua.equals("ACruzMo") || usua.equals("LMMarchan") || usua.equals("JRobles") || usua.equals("MPadua") || usua.equals("DanielH") || usua.equals("JEscutiaMu") || usua.equals("Ssaldana") || usua.equals("SHernandezMi") || usua.equals("GRamirezDi") || usua.equals("LFuentesEs")) { %>
+                                                if (permAcopio) { %>
                                         <button class="btn btn-block btn-success" type="submit">Seleccionar</button>
                                         <% } else { %>
                                         <button class="btn btn-block btn-success" type="submit" disabled>Seleccionar</button>
@@ -152,7 +158,7 @@
                                         <button class="btn btn-block btn-success" type="submit">Seleccionar</button>
 
                                         <% } else if (rset.getString("F_DesUbi").equals("CONCILIACION-INV") || (rset.getString("F_DesUbi").contains("AT")) || (rset.getString("F_DesUbi").contains("AECONCILIACIONINV")) || (rset.getString("F_DesUbi").contains("STCONCILIACIONINV"))) {
-                                            if (usua.equals("SHernandezMi") || usua.equals("GRamirezDi") || usua.equals("LFuentesEs")) {%>
+                                            if (permConciliacion) {%>
                                         <button class="btn btn-block btn-success" type="submit">Seleccionar</button>
                                         <%} else {%>
                                         <button class="btn btn-block btn-success" type="submit" disabled>Seleccionar</button>

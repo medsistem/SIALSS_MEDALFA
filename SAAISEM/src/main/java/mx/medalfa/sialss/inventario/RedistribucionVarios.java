@@ -1,3 +1,9 @@
+/*
+ * Document   : RedistribucionVarios
+ * Created on : 07/12/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.inventario;
 
 import Correo.CorreoConfirmaAT;
@@ -13,9 +19,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import mx.medalfa.sialss.config.ErrorBase;
+import mx.medalfa.sialss.config.PermisosUsuario;
 import mx.medalfa.sialss.dao.Consultas;
 import mx.medalfa.sialss.dao.Fila;
 
@@ -119,15 +127,15 @@ public final class RedistribucionVarios {
         String sql = LOTE + "WHERE l.F_ExiLot > 0 AND (l.F_ClaPro IN (" + Consultas.marcas(claves.size()) + ") OR l.F_ClaLot IN ("
                 + Consultas.marcas(claves.size()) + "))"
                 + (crossdock.isEmpty() ? "" : " AND l.F_Ubica NOT IN (" + Consultas.marcas(crossdock.size()) + ")") + ORDEN + " LIMIT 2000";
-        return aMapas(leer(c, sql, claves, claves, crossdock), usuario);
+        return aMapas(leer(c, sql, claves, claves, crossdock), PermisosUsuario.de(c, usuario));
     }
 
     /** Lo que está por ubicar (ubicación con código de barras 3103), como el botón "Por Ubicar" de antes. */
     public static List<Map<String, Object>> lotesPorUbicar(Connection c, String usuario) throws SQLException {
-        return aMapas(leer(c, LOTE + "WHERE l.F_ExiLot > 0 AND u.F_Cb = 3103" + ORDEN + " LIMIT 2000"), usuario);
+        return aMapas(leer(c, LOTE + "WHERE l.F_ExiLot > 0 AND u.F_Cb = 3103" + ORDEN + " LIMIT 2000"), PermisosUsuario.de(c, usuario));
     }
 
-    private static List<Map<String, Object>> aMapas(List<Lote> lotes, String usuario) {
+    private static List<Map<String, Object>> aMapas(List<Lote> lotes, Set<String> permisos) {
         List<Map<String, Object>> r = new ArrayList<>();
         for (Lote l : lotes) {
             Map<String, Object> m = new LinkedHashMap<>();
@@ -149,7 +157,7 @@ public final class RedistribucionVarios {
             m.put("proyecto", l.proyecto());
             m.put("desProyecto", l.desProyecto());
             m.put("controlado", l.controlado());
-            String no = ReglasRedistribucion.motivoOrigen(l.desUbicacion(), l.origen(), usuario);
+            String no = ReglasRedistribucion.motivoOrigen(l.desUbicacion(), l.origen(), permisos);
             if (no == null && l.disponible() <= 0) {
                 no = "todas las piezas están apartadas";
             }
@@ -214,6 +222,7 @@ public final class RedistribucionVarios {
             lotes.put(l.idLote(), l);
         }
         List<String> crossdock = crossdock(c);
+        Set<String> permisos = PermisosUsuario.de(c, usuario);
         Map<String, Integer> abreviaturas = abreviaturas(c);
         Map<String, String> ubicaciones = new HashMap<>();
         Map<String, String> descripciones = new HashMap<>();
@@ -232,7 +241,7 @@ public final class RedistribucionVarios {
             if (crossdock.contains(l.ubicacion())) {
                 mal.add("está en crossdock (" + l.ubicacion() + ") y se mueve desde Crossdock");
             }
-            String no = ReglasRedistribucion.motivoOrigen(l.desUbicacion(), l.origen(), usuario);
+            String no = ReglasRedistribucion.motivoOrigen(l.desUbicacion(), l.origen(), permisos);
             if (no != null) {
                 mal.add(no);
             }
@@ -248,7 +257,7 @@ public final class RedistribucionVarios {
             if (destino == null) {
                 mal.add("la ubicación nueva \"" + (mv.destino() == null ? "" : mv.destino().trim()) + "\" no existe");
             } else {
-                no = ReglasRedistribucion.motivoDestino(destino, l.ubicacion(), l.cbUbicacion(), l.controlado(), usuario);
+                no = ReglasRedistribucion.motivoDestino(destino, l.ubicacion(), l.cbUbicacion(), l.controlado(), permisos);
                 if (no != null) {
                     mal.add(no);
                 }

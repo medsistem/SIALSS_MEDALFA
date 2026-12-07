@@ -1,9 +1,11 @@
-<%-- 
-    Document   : insumoNuevoRedist
+<%--
+    Document   : ingCantRedist
     Created on : 6/10/2014, 10:49:37 AM
-    Author     : Americo
+    Author     : sistemas_cedis
+    Updated on : 07/12/2026
 --%>
 <%@page import="com.gnk.util.Calendario"%>
+<%@page import="mx.medalfa.sialss.config.PermisosUsuario"%>
 <%@page import="java.text.DecimalFormatSymbols"%>
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="java.sql.ResultSet"%>
@@ -21,11 +23,15 @@
     formatter.setDecimalFormatSymbols(custom);
     HttpSession sesion = request.getSession();
     String usua = "";
+    boolean permAcopio = false;
+    boolean permConciliacion = false;
     String tipo = "";
     String username = "";
     int contarBan = 0;
     if (sesion.getAttribute("nombre") != null) {
         usua = (String) sesion.getAttribute("nombre");
+        permAcopio = PermisosUsuario.tiene(usua, PermisosUsuario.REDIST_ACOPIO);
+        permConciliacion = PermisosUsuario.tiene(usua, PermisosUsuario.REDIST_CONCILIACION);
         tipo = (String) sesion.getAttribute("Tipo");
         username = (String) sesion.getAttribute("Usuario");
     } else {
@@ -244,7 +250,7 @@
                                 if (value.includes("COVID")){ 
                                              $("#Redistribucion").prop("disabled", true);
                                          }  else{
-                              <% if (!usua.equals("GRamirezDi") && !usua.equals("LFuentesEs") && !usua.equals("SHernandezMi")) { %>
+                              <% if (!permConciliacion) { %>
                                         
                                   if (value.includes("STAT") || value.includes("stat") ) {
                                       

@@ -1,8 +1,15 @@
+/*
+ * Document   : ReglasRedistribucion
+ * Created on : 07/12/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.inventario;
 
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import mx.medalfa.sialss.config.PermisosUsuario;
 
 /**
  * Reglas de la Redistribución HH (mover piezas de un lote a otra ubicación), sin base de datos. Son las mismas que
@@ -13,17 +20,10 @@ import java.util.Set;
  * <li>el lote no cambia de proyecto: no puede ir a una ubicación propia de otro proyecto (ABR, ABR-APE, ABR-RF y sus
  * "nueva_" de la nomenclatura de tb_proyectos).</li>
  * </ul>
- * Los usuarios son F_Usu (lo que guarda la sesión en "nombre").
+ * Quién puede mover ACOPIO o conciliación sale de la base (PermisosUsuario: REDIST_ACOPIO, REDIST_CONCILIACION), no del
+ * código: aquí llegan los permisos del usuario ya leídos.
  */
 public final class ReglasRedistribucion {
-
-    /** Pueden mover lo que está en ACOPIO o con origen 14. */
-    static final Set<String> USUARIOS_ACOPIO = Set.of("Aureliano", "AGomezFa", "DcNJaen", "ACruzMo", "LMMarchan",
-            "JRobles", "EDiazCe", "MPadua", "JEscutiaMu", "DanielH", "Ssaldana", "maromero", "SHernandezMi",
-            "GRamirezDi", "LFuentesEs");
-
-    /** Pueden mover desde y hacia conciliación y las ubicaciones "AT". */
-    static final Set<String> USUARIOS_CONCILIACION = Set.of("SHernandezMi", "GRamirezDi", "LFuentesEs");
 
     /** Ubicaciones que, de origen o de destino, avisan por correo (CorreoConfirmaAT), como RedistribucionDaoImpl. */
     private static final Set<String> AVISO_CORREO = Set.of("AT", "A0T", "ACOPIO", "ONCO", "REDFRIA", "CONTROLADO",
@@ -37,16 +37,17 @@ public final class ReglasRedistribucion {
     /**
      * ¿Se puede sacar el lote de su ubicación? null si sí; si no, el motivo.
      *
-     * @param desUbi F_DesUbi de la ubicación actual
-     * @param origen F_Origen del lote
+     * @param desUbi   F_DesUbi de la ubicación actual
+     * @param origen   F_Origen del lote
+     * @param permisos permisos del usuario ({@link PermisosUsuario#de})
      */
-    public static String motivoOrigen(String desUbi, String origen, String usuario) {
+    public static String motivoOrigen(String desUbi, String origen, Set<String> permisos) {
         String d = desUbi == null ? "" : desUbi;
         if (d.contains("MERMA-REDFRIA")) {
             return "lo que está en " + d + " no se puede mover";
         }
         if (d.contains("ACOPIO") || "14".equals(origen)) {
-            return USUARIOS_ACOPIO.contains(usuario) ? null
+            return permisos.contains(PermisosUsuario.REDIST_ACOPIO) ? null
                     : "solo los usuarios autorizados mueven lo que está en ACOPIO o con origen 14";
         }
         if (d.contains("ST-AT")) {
@@ -54,7 +55,7 @@ public final class ReglasRedistribucion {
         }
         if (d.equals("CONCILIACION-INV") || d.contains("AT") || d.contains("AECONCILIACIONINV")
                 || d.contains("STCONCILIACIONINV")) {
-            return USUARIOS_CONCILIACION.contains(usuario) ? null
+            return permisos.contains(PermisosUsuario.REDIST_CONCILIACION) ? null
                     : "solo los usuarios autorizados mueven lo que está en " + d;
         }
         return null;
@@ -68,8 +69,10 @@ public final class ReglasRedistribucion {
      * @param origen     F_ClaUbi de la ubicación actual
      * @param cbOrigen   F_Cb de la ubicación actual (el lector puede mandar el código de barras)
      * @param controlado la clave está en tb_controlados
+     * @param permisos   permisos del usuario ({@link PermisosUsuario#de})
      */
-    public static String motivoDestino(String destino, String origen, String cbOrigen, boolean controlado, String usuario) {
+    public static String motivoDestino(String destino, String origen, String cbOrigen, boolean controlado,
+                                       Set<String> permisos) {
         String d = destino == null ? "" : destino.trim().toUpperCase(Locale.ROOT);
         if (d.isEmpty()) {
             return "falta la ubicación nueva";
@@ -81,7 +84,7 @@ public final class ReglasRedistribucion {
         if (d.contains("COVID")) {
             return "no se puede mover a " + destino;
         }
-        if (!USUARIOS_CONCILIACION.contains(usuario) && !d.contains("STAT")
+        if (!permisos.contains(PermisosUsuario.REDIST_CONCILIACION) && !d.contains("STAT")
                 && (d.equals("CONCILIACIONINV") || d.contains("AT") || d.contains("AECONCILIACIONINV")
                 || d.contains("STCONCILIACIONINV") || d.contains("MERMAREDFRIA"))) {
             return "solo los usuarios autorizados mueven a " + destino;

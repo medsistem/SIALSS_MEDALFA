@@ -1,3 +1,9 @@
+/*
+ * Document   : TransferenciaProyectos
+ * Created on : 07/12/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.inventario;
 
 import java.io.Serializable;
@@ -12,7 +18,9 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import mx.medalfa.sialss.config.ErrorBase;
+import mx.medalfa.sialss.config.PermisosUsuario;
 import mx.medalfa.sialss.dao.Consultas;
 import mx.medalfa.sialss.dao.Fila;
 
@@ -80,6 +88,7 @@ public final class TransferenciaProyectos {
         Map<Integer, String> proyectos = proyectos(c);
         Map<Integer, String> campos = campos(c);
         List<String> crossdock = RedistribucionVarios.crossdock(c);
+        Set<String> permisos = PermisosUsuario.de(c, usuario);
         Map<String, Integer> abreviaturas = RedistribucionVarios.abreviaturas(c);
         Map<String, String> ubicaciones = new HashMap<>();
         Map<String, Boolean> catalogo = new HashMap<>();
@@ -96,7 +105,7 @@ public final class TransferenciaProyectos {
             if (crossdock.contains(l.ubicacion())) {
                 mal.add("está en crossdock (" + l.ubicacion() + ")");
             }
-            String no = ReglasRedistribucion.motivoOrigen(l.desUbicacion(), l.origen(), usuario);
+            String no = ReglasRedistribucion.motivoOrigen(l.desUbicacion(), l.origen(), permisos);
             if (no != null) {
                 mal.add(no);
             }
@@ -126,7 +135,7 @@ public final class TransferenciaProyectos {
                     }
                 }
                 if (!destino.equalsIgnoreCase(l.ubicacion())) {
-                    no = ReglasRedistribucion.motivoDestino(destino, l.ubicacion(), l.cbUbicacion(), l.controlado(), usuario);
+                    no = ReglasRedistribucion.motivoDestino(destino, l.ubicacion(), l.cbUbicacion(), l.controlado(), permisos);
                     if (no != null) {
                         mal.add(no);
                     }

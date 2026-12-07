@@ -1,3 +1,9 @@
+/*
+ * Document   : ReglasRedistribucionTest
+ * Created on : 07/12/2026
+ * Author     : sistemas_cedis
+ * Updated on : 07/12/2026
+ */
 package mx.medalfa.sialss.inventario;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -8,66 +14,73 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import mx.medalfa.sialss.config.PermisosUsuario;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class ReglasRedistribucionTest {
+
+    /** Permisos del usuario (antes se mandaba el nombre y la lista estaba fija en el código). */
+    private static final Set<String> SIN = Set.of();
+    private static final Set<String> ACOPIO = Set.of(PermisosUsuario.REDIST_ACOPIO);
+    private static final Set<String> AMBOS = Set.of(PermisosUsuario.REDIST_ACOPIO, PermisosUsuario.REDIST_CONCILIACION);
 
     private static final Map<String, Integer> PROYECTOS = Map.of("MDF", 1, "MR", 2, "PPC", 9);
 
     @Test
     @DisplayName("La ubicación nueva no puede ser la misma de la que sale, por clave (sin importar mayúsculas) o por código de barras")
     void mismaUbicacion() {
-        assertNotNull(ReglasRedistribucion.motivoDestino("A1", "A1", "6807", false, "cualquiera"));
-        assertNotNull(ReglasRedistribucion.motivoDestino("a1", "A1", "6807", false, "cualquiera"));
-        assertNotNull(ReglasRedistribucion.motivoDestino("6807", "A1", "6807", false, "cualquiera"));
-        assertTrue(ReglasRedistribucion.motivoDestino(" A1 ", "A1", "6807", false, "x").contains("misma"));
-        assertNull(ReglasRedistribucion.motivoDestino("B2", "A1", "6807", false, "cualquiera"));
+        assertNotNull(ReglasRedistribucion.motivoDestino("A1", "A1", "6807", false, SIN));
+        assertNotNull(ReglasRedistribucion.motivoDestino("a1", "A1", "6807", false, SIN));
+        assertNotNull(ReglasRedistribucion.motivoDestino("6807", "A1", "6807", false, SIN));
+        assertTrue(ReglasRedistribucion.motivoDestino(" A1 ", "A1", "6807", false, SIN).contains("misma"));
+        assertNull(ReglasRedistribucion.motivoDestino("B2", "A1", "6807", false, SIN));
     }
 
     @Test
     @DisplayName("Falta la ubicación nueva")
     void sinDestino() {
-        assertNotNull(ReglasRedistribucion.motivoDestino("  ", "A1", "1", false, "x"));
-        assertNotNull(ReglasRedistribucion.motivoDestino(null, "A1", "1", false, "x"));
+        assertNotNull(ReglasRedistribucion.motivoDestino("  ", "A1", "1", false, SIN));
+        assertNotNull(ReglasRedistribucion.motivoDestino(null, "A1", "1", false, SIN));
     }
 
     @Test
     @DisplayName("A COVID no va nada, ni de usuarios autorizados")
     void covid() {
-        assertNotNull(ReglasRedistribucion.motivoDestino("COVID-1", "A1", "1", false, "GRamirezDi"));
+        assertNotNull(ReglasRedistribucion.motivoDestino("COVID-1", "A1", "1", false, AMBOS));
     }
 
     @Test
     @DisplayName("Conciliación, AT y MERMAREDFRIA solo para los usuarios autorizados; STAT sí para todos")
     void destinosRestringidos() {
         for (String d : List.of("CONCILIACIONINV", "AT", "A-AT-1", "AECONCILIACIONINV", "MERMAREDFRIA")) {
-            assertNotNull(ReglasRedistribucion.motivoDestino(d, "B1", "1", false, "otro"), d);
-            assertNull(ReglasRedistribucion.motivoDestino(d, "B1", "1", false, "LFuentesEs"), d);
+            assertNotNull(ReglasRedistribucion.motivoDestino(d, "B1", "1", false, SIN), d);
+            assertNull(ReglasRedistribucion.motivoDestino(d, "B1", "1", false, AMBOS), d);
         }
-        assertNull(ReglasRedistribucion.motivoDestino("STAT01", "B1", "1", false, "otro"));
+        assertNull(ReglasRedistribucion.motivoDestino("STAT01", "B1", "1", false, SIN));
     }
 
     @Test
     @DisplayName("Una clave controlada solo va a ubicaciones de controlado (CONTROLADO, CTR) o CONCILIACIONINV")
     void controlado() {
-        assertNotNull(ReglasRedistribucion.motivoDestino("B1", "A1", "1", true, "otro"));
-        assertNull(ReglasRedistribucion.motivoDestino("CONTROLADO-2", "A1", "1", true, "otro"));
-        assertNull(ReglasRedistribucion.motivoDestino("CTR01", "A1", "1", true, "otro"));
-        assertNull(ReglasRedistribucion.motivoDestino("CONCILIACIONINV", "A1", "1", true, "SHernandezMi"));
+        assertNotNull(ReglasRedistribucion.motivoDestino("B1", "A1", "1", true, SIN));
+        assertNull(ReglasRedistribucion.motivoDestino("CONTROLADO-2", "A1", "1", true, SIN));
+        assertNull(ReglasRedistribucion.motivoDestino("CTR01", "A1", "1", true, SIN));
+        assertNull(ReglasRedistribucion.motivoDestino("CONCILIACIONINV", "A1", "1", true, AMBOS));
     }
 
     @Test
     @DisplayName("Origen: nada sale de MERMA-REDFRIA; ACOPIO / origen 14 y conciliación solo usuarios autorizados; ST-AT sí")
     void origen() {
-        assertNotNull(ReglasRedistribucion.motivoOrigen("MERMA-REDFRIA", "1", "SHernandezMi"));
-        assertNotNull(ReglasRedistribucion.motivoOrigen("ACOPIO", "1", "otro"));
-        assertNull(ReglasRedistribucion.motivoOrigen("ACOPIO", "1", "Aureliano"));
-        assertNotNull(ReglasRedistribucion.motivoOrigen("A1", "14", "otro"));
-        assertNull(ReglasRedistribucion.motivoOrigen("ST-AT-3", "1", "otro"));
-        assertNotNull(ReglasRedistribucion.motivoOrigen("CONCILIACION-INV", "1", "otro"));
-        assertNull(ReglasRedistribucion.motivoOrigen("CONCILIACION-INV", "1", "GRamirezDi"));
-        assertNull(ReglasRedistribucion.motivoOrigen("2PS01-L1-F1", "1", "otro"));
+        assertNotNull(ReglasRedistribucion.motivoOrigen("MERMA-REDFRIA", "1", AMBOS));
+        assertNotNull(ReglasRedistribucion.motivoOrigen("ACOPIO", "1", SIN));
+        assertNull(ReglasRedistribucion.motivoOrigen("ACOPIO", "1", ACOPIO));
+        assertNotNull(ReglasRedistribucion.motivoOrigen("A1", "14", SIN));
+        assertNull(ReglasRedistribucion.motivoOrigen("ST-AT-3", "1", SIN));
+        assertNotNull(ReglasRedistribucion.motivoOrigen("CONCILIACION-INV", "1", SIN));
+        assertNull(ReglasRedistribucion.motivoOrigen("CONCILIACION-INV", "1", AMBOS));
+        assertNull(ReglasRedistribucion.motivoOrigen("2PS01-L1-F1", "1", SIN));
     }
 
     @Test
@@ -144,5 +157,16 @@ class ReglasRedistribucionTest {
         List<RedistribucionVarios.Movimiento> m = RedistribucionServlet.movimientos(
                 "[{\"id\":5,\"cantidad\":3,\"destino\":\"MERMA\",\"motivo\":\"Caja rota\"}]");
         assertEquals(new RedistribucionVarios.Movimiento(5, 3, "MERMA", "Caja rota"), m.get(0));
+    }
+
+    @Test
+    @DisplayName("Cada permiso abre solo lo suyo: acopio no abre conciliación y conciliación no abre acopio")
+    void permisosSeparados() {
+        Set<String> soloConciliacion = Set.of(PermisosUsuario.REDIST_CONCILIACION);
+        assertNotNull(ReglasRedistribucion.motivoOrigen("ACOPIO", "1", soloConciliacion));
+        assertNull(ReglasRedistribucion.motivoOrigen("CONCILIACION-INV", "1", soloConciliacion));
+        assertNotNull(ReglasRedistribucion.motivoOrigen("CONCILIACION-INV", "1", ACOPIO));
+        assertNotNull(ReglasRedistribucion.motivoDestino("CONCILIACIONINV", "A1", "1", false, ACOPIO));
+        assertNull(ReglasRedistribucion.motivoDestino("CONCILIACIONINV", "A1", "1", false, soloConciliacion));
     }
 }
