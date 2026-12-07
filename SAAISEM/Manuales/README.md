@@ -65,6 +65,8 @@ El perfil de cada usuario (número de tipo de usuario) determina qué opciones d
 - [Catálogos](almacen-catalogos.md)
 - [Usuario](almacen-usuario.md)
 - [Carga de Archivos](almacen-carga-de-archivos.md)
+- [Configuración](almacen-configuracion.md)
+- [Dashboard](almacen-dashboard.md)
 
 ### Compras
 - [Entrada](compras-entrada.md)

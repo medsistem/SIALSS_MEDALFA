@@ -262,6 +262,38 @@ Columnas del Excel: Clave de la unidad (hasta 10 caracteres), Nombre (150), Tipo
 
 **Notas:** Las unidades se dan de alta activas; la jurisdicción sale del municipio. La plantilla trae las listas de tipos de unidad, municipios, proyectos y las unidades ya registradas. Se permiten hasta 5,000 renglones y, si un renglón tiene error, no se carga nada.
 
+## Carga de Redistribución
+
+**Para qué sirve:** Mover lotes de una ubicación a otra desde un Excel, con las mismas reglas que **Redistribución HH**.
+
+**Quién la ve:** Perfiles 100 y 1.
+
+**Cómo llegar:** Menú › Carga de Archivos › Carga de Redistribución (también con el botón **Carga por Excel** de **Redistribución HH**, opción **Por clave de insumo**).
+
+**Paso a paso:** Igual que en **Carga de Inventario**: da clic en **Descargar plantilla**, llénala (un renglón por movimiento), elige el archivo, da clic en **Revisar archivo**, escribe tu contraseña y da clic en **Confirmar carga**.
+
+**Campos:**
+
+| Campo | Qué capturar | Obligatorio |
+|---|---|---|
+| Excel (.xlsx o .xls) | Archivo con las columnas de la plantilla (abajo) | Sí |
+| Contraseña | Tu contraseña, para confirmar | Sí |
+
+Columnas del Excel: Proyecto, Clave, Lote, Caducidad (dd/mm/aaaa), Ubicación actual, Cantidad, Ubicación nueva y Motivo. Son obligatorias las siete primeras. **Proyecto** lleva el número de la hoja de catálogos; las ubicaciones se escriben con su clave o con su código de barras. **Motivo** (de 5 a 100 letras) es obligatorio solo cuando la **Ubicación nueva** es de merma, destrucción, cuarentena o resguardo; queda en la observación del kardex.
+
+**Mensajes y errores frecuentes:**
+- "Renglón N: falta el proyecto", "falta la clave", "falta la ubicación actual", "falta la ubicación nueva": completa el dato.
+- "el proyecto … no existe (use el número de la hoja Catálogos)": usa un número de la hoja de catálogos.
+- "es del proyecto … y el archivo es del proyecto …: todo el archivo debe ser de un solo proyecto": separa el archivo por proyecto.
+- "no hay existencia de la clave … lote … con caducidad … en …": revisa clave, lote, caducidad y ubicación actual.
+- "hay N registros de ese lote en … (folios distintos): muévalo desde la pantalla Redistribución HH": ese lote se mueve desde allá.
+- "la ubicación nueva … no existe", "la ubicación nueva no puede ser la misma de la que sale", "… es una ubicación de otro proyecto": elige otra ubicación.
+- "… es de merma, destrucción, cuarentena o resguardo: escriba el motivo": captura el **Motivo**.
+- "se piden N piezas de este lote … y solo hay N disponibles": baja la cantidad (se descuenta lo apartado en remisiones y se suman los renglones del mismo lote).
+- Los mensajes de archivo, contraseña y sesión son los mismos que en **Carga de Inventario**.
+
+**Notas:** Si un renglón tiene error no se mueve nada; se muestran todos los errores juntos. Se aplican las restricciones de **Redistribución HH** (controlados solo a ubicaciones de controlado; ACOPIO, conciliación y AT solo para usuarios autorizados). Se permiten hasta 5,000 renglones.
+
 ## Carga de Productos
 
 **Para qué sirve:** Dar de alta muchas claves de insumos (medicamento, material de curación y demás) a la vez desde un Excel, como en **Alta de Claves**.

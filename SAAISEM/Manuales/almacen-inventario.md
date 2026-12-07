@@ -174,21 +174,31 @@ Opciones para mover, consultar y ubicar el inventario.
 
 ## Redistribución HH
 
-**Para qué sirve:** Mover el inventario entre ubicaciones con el equipo de mano (HH).
+**Para qué sirve:** Mover el inventario entre ubicaciones con el equipo de mano (HH). Con **Por clave de insumo** puedes mover varias claves y lotes en una sola confirmación.
 
 **Quién la ve:** Perfiles 100 y 1.
 
 **Cómo llegar:** Menú › Inventario › Redistribución HH.
 
 **Paso a paso:**
-1. Elige una de las tres tarjetas (cada una dice qué hace): **Insumo recién ingresado** (lo que acaba de entrar), **Insumo ya ubicado** (lo que ya está en una ubicación) o **Por clave de insumo** (todos los lotes de una clave o un lote).
+1. Elige una de las tres tarjetas (cada una dice qué hace): **Insumo recién ingresado** (lo que acaba de entrar), **Insumo ya ubicado** (lo que ya está en una ubicación) o **Por clave de insumo** (todos los lotes de una o varias claves).
 2. Identifica el insumo a mover:
    - En **Insumo recién ingresado**, captura el **CB del Insumo a Mover** y da clic en **Leer Insumo**; o da clic en **Por Ubicar** para ver lo que aún no tiene ubicación.
    - En **Insumo ya ubicado**, captura la **Ubicación** o el **CB Ubicación** y da clic en **Leer Ubicación**.
-   - En **Por clave de insumo**, captura la **Clave del Insumo a Mover** y da clic en **Leer Insumo**.
-3. En la tabla (**Proyecto**, **Clave**, **Lote**, **Caducidad**, **Ubicación**, **Cantidad**, **Origen**), da clic en **Seleccionar** en el renglón que vas a mover. **Regresar** vuelve a las opciones.
+   - En **Por clave de insumo**, sigue los pasos del apartado de abajo.
+3. En las dos primeras tarjetas, en la tabla (**Proyecto**, **Clave**, **Lote**, **Caducidad**, **Ubicación**, **Cantidad**, **Origen**), da clic en **Seleccionar** en el renglón que vas a mover. **Regresar** vuelve a las opciones.
 4. Revisa los datos del insumo, captura la **Cantidad a Mover** y el **CB de Nueva Ubicación**.
 5. Da clic en **Redistribuir** y confirma.
+
+**Por clave de insumo (varias claves a la vez):**
+1. En **Clave del insumo o lote**, escribe al menos 2 caracteres de la clave o de la descripción y elige la clave de la lista (muestra su existencia). También puedes dar clic en **Agregar clave**. Puedes agregar hasta 50 claves; cada una queda como una etiqueta que se quita con la **×**. **Por Ubicar** muestra los lotes que aún no tienen ubicación.
+2. En la tabla **Insumos Médicos** aparecen los lotes con existencia (**Existencia**, **Disponible**, **Origen**). Usa **Buscar en la tabla** para filtrar.
+3. En el renglón del lote captura la **Cantidad a mover** y la **Ubicación nueva** (clave o código de barras; el campo autocompleta) y da clic en **Agregar**.
+4. Repite con los lotes que necesites. Cada movimiento se suma a **Movimientos por confirmar** (**Sale de**, **Va a**, **Cantidad**). Con **Quitar** sacas uno; con **Vaciar lista** quitas todos sin mover nada.
+5. Da clic en **Confirmar movimientos** y confirma. Todos los movimientos se guardan juntos: si uno falla, no se guarda ninguno.
+6. Si prefieres mover por archivo, da clic en **Carga por Excel** (aparece solo si tienes **Carga de Redistribución**).
+
+**Merma, destrucción, cuarentena o resguardo:** cuando la **Ubicación nueva** es de ese tipo, al dar **Agregar** se pide un **Motivo** (de 5 a 100 letras) que queda en la observación del kardex. Al dar **Confirmar movimientos** se pide además tu contraseña.
 
 **Campos:**
 
@@ -199,6 +209,10 @@ Opciones para mover, consultar y ubicar el inventario.
 | Clave del Insumo a Mover | Clave del insumo | Sí, en **Por Clave de Insumo** |
 | Cantidad a Mover | Piezas a mover; solo números, de 1 hasta lo disponible | Sí |
 | CB de Nueva Ubicación | Código de barras de la ubicación destino | Sí |
+| Clave del insumo o lote (Por clave de insumo) | Clave o parte de la descripción; elígela de la lista | Sí, al menos una |
+| Cantidad a mover / Ubicación nueva (por lote) | Piezas enteras sin pasar de lo disponible, y clave o código de barras de la ubicación | Sí |
+| Motivo | De 5 a 100 letras; solo si la ubicación nueva es de merma, destrucción, cuarentena o resguardo | Solo en esos casos |
+| Contraseña | Tu contraseña, al confirmar movimientos a esas ubicaciones | Solo en esos casos |
 
 **Mensajes y errores frecuentes:**
 - "La Cantidad a mover no puede ser mayor a la cantidad en existencia.": captura una cantidad menor o igual a la existente.
@@ -209,8 +223,16 @@ Opciones para mover, consultar y ubicar el inventario.
 - "Ubicación no válida": el código de la ubicación destino no existe.
 - "Este insumo está apartado con N piezas": parte de la existencia está comprometida en remisiones en proceso; la cantidad máxima a mover es la diferencia.
 - "No se puede mover este insumo.": el insumo no se puede redistribuir.
+- "Escriba una clave o un lote." / "La clave … ya está en la lista." / "Puede elegir hasta 50 claves a la vez.": captura la clave, no repitas claves o quita alguna.
+- "La cantidad a mover no puede ser mayor a lo disponible.": ya sumaste otros movimientos del mismo lote; captura una cantidad menor.
+- "La ubicación nueva no puede ser la misma de la que sale.": elige otra ubicación.
+- "… es una ubicación de otro proyecto … no puede cambiar de proyecto": el lote no cambia de proyecto; elige una ubicación general o de su proyecto.
+- "Escriba el motivo (al menos 5 letras)." / "El motivo tiene N letras; el máximo es 100.": ajusta el motivo.
+- "Contraseña incorrecta. Le quedan N intentos.": vuelve a escribirla. Al tercer error no se guarda nada y la página caduca: recárgala (la lista se conserva).
+- "La página caducó. Recárguela e intente de nuevo.": recarga la pantalla.
+- "No se guardó ningún movimiento. Movimiento N: …": corrige el movimiento marcado en rojo en la lista, o quítalo, y confirma otra vez.
 
-**Notas:** Algunas ubicaciones destino están restringidas (por ejemplo, de conciliación o de caducos) y bloquean el botón **Redistribuir**. Algunos renglones (como los de ubicaciones de acopio o de merma de red fría) aparecen con **Seleccionar** desactivado.
+**Notas:** La lista de **Movimientos por confirmar** se conserva si recargas la página. Algunas ubicaciones destino están restringidas (por ejemplo, de conciliación o de caducos) y bloquean el botón **Redistribuir**. Algunos renglones (como los de ubicaciones de acopio o de merma de red fría) aparecen con **Seleccionar** desactivado.
 
 ## Ubicaciones
 

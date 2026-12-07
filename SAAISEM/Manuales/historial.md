@@ -1,5 +1,17 @@
 # Historial de cambios del manual
 
+## 2026-12-07 · 4e51c25
+
+Mensaje del commit: Redistribución: motivo y contraseña al mover a merma, destrucción, cuarentena o resguardo (el rango 27996cf..4e51c25 incluye 41eafd6: Redistribución HH con varias claves, lista por confirmar y carga por Excel; y cambios de menú: Agenda de Citas, Estado de Lote, Catálogo de Equipos, Catálogo por Unidad, módulos Configuración y Dashboard).
+
+- `almacen-inventario.md`, sección **Redistribución HH**: nuevo apartado **Por clave de insumo** (varias claves con autocompletar, lista **Movimientos por confirmar**, confirmación conjunta, botón **Carga por Excel**); motivo y contraseña al mover a merma, destrucción, cuarentena o resguardo; campos y mensajes nuevos.
+- `almacen-carga-de-archivos.md`: nueva sección **Carga de Redistribución** (columna **Motivo**, un solo proyecto por archivo).
+- `almacen-pdf.md`: se quita **Marbetes Surtido Juris (APAGADO)**, ya no está en el menú.
+- `compras-catalogos.md`: nueva sección **Catálogo de Equipos** (perfiles 13 y 14).
+- `README.md`: el índice agrega **Configuración** y **Dashboard** de Almacén.
+- Ya documentadas antes en este manual y sin cambios en esta pasada: **Agenda de Citas de Proveedores**, **Estado de Lote**, **Catálogo de Equipos** y **Catálogo por Unidad** (Almacén), módulos **Configuración** y **Dashboard**.
+- El resto de los 661 archivos del rango (seguridad, respaldos, scripts de despliegue, pruebas, imágenes, estilos) no cambia lo que ve el usuario.
+
 ## 2026-11-19 · 27996cf
 
 Mensaje del commit: Marbete Manual: el mensaje de error muestra la causa real de la base (el rango incluye bb3d690: Manual: Marbete Manual con selects encadenados y mensajes nuevos).

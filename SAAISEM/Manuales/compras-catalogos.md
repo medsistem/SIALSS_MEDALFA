@@ -91,6 +91,18 @@
 - Diferencia por perfil: las columnas de costo y el botón de modificar solo se muestran a los perfiles 1 y 12, y **Nuevo Insumo** solo al perfil 1. Con los perfiles 13 y 14 la pantalla es solo de consulta.
 - En **Tipo Medicamento** verás "MEDICAMENTO" o "MAT. CURACIÓN".
 
+## Catálogo de Equipos
+
+**Para qué sirve:** Buscar los equipos, enseres y consumibles del catálogo general (todo lo que no es medicamento ni material de curación).
+
+**Quién la ve:** Perfiles 13 y 14. Se abre en una ventana aparte.
+
+**Cómo llegar:** Menú › Catálogos › Catálogo de Equipos.
+
+**Paso a paso:** Igual que **Catálogo de Medicamento**: captura la **CLAVE** o la **Descripción** y da clic en **Buscar**.
+
+**Notas:** La columna **Tipo** muestra el tipo real del catálogo (por ejemplo LAPTOP/AIO/CPU o ENSERES). Esta pantalla es de consulta.
+
 ## Puntos de Entregas
 
 **Para qué sirve:** Consultar los puntos de entrega (unidades de atención).

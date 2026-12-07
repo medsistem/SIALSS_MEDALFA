@@ -228,4 +228,3 @@ Opciones para reimprimir y administrar documentos: remisiones, movimientos, devo
 Estas opciones aparecen en el catálogo del menú pero hoy no están disponibles:
 
 - Marbetes Surtido (APAGADO)
-- Marbetes Surtido Juris (APAGADO)
