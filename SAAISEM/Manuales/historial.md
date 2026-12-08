@@ -1,5 +1,12 @@
 # Historial de cambios del manual
 
+## 2026-12-08 · ef06d15
+
+Mensaje del commit: Inventario físico y cíclico: planeación, conteo, revisión y ajuste, exactitud.
+
+- `almacen-inventario.md`: secciones **Planeación de Inventarios**, **Captura de Conteo**, **Revisión y Ajuste de Inventario** y **Reporte de Exactitud** (perfiles 100 y 1, según el menú). Se revisaron contra las pantallas y el menú del commit; el ajuste requiere el permiso especial de autorizar ajustes.
+- Los demás archivos del rango (scripts de despliegue, reglas internas, hojas de estilo, encabezados, pruebas, acta imprimible) no cambian otras secciones.
+
 ## 2026-12-07 · 3139f61
 
 Mensaje del commit: Encabezados: autor sistemas_cedis y fecha de actualización.
