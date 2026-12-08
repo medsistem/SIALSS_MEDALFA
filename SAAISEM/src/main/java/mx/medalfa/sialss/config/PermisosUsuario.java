@@ -2,7 +2,7 @@
  * Document   : PermisosUsuario
  * Created on : 07/12/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 08/12/2026
  */
 package mx.medalfa.sialss.config;
 
@@ -29,6 +29,8 @@ public final class PermisosUsuario {
     public static final String REDIST_ACOPIO = "REDIST_ACOPIO";
     /** Mover desde y hacia conciliación y las ubicaciones "AT" (antes, lista fija en el código). */
     public static final String REDIST_CONCILIACION = "REDIST_CONCILIACION";
+    /** Autorizar los ajustes del inventario físico y cíclico (despliegue/inventario_fisico.sql). */
+    public static final String INV_AUTORIZA_AJUSTE = "INV_AUTORIZA_AJUSTE";
 
     private static final Logger LOG = Logger.getLogger(PermisosUsuario.class.getName());
     private static final String SQL = "SELECT pu.F_Permiso FROM tb_permiso_usuario pu "

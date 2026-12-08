@@ -2,6 +2,39 @@
 
 Opciones para mover, consultar y ubicar el inventario.
 
+## Captura de Conteo
+
+**Para qué sirve:** Contar a ciegas, ubicación por ubicación, las piezas de un inventario físico o cíclico abierto.
+
+**Quién la ve:** Perfiles 100 y 1.
+
+**Cómo llegar:** Menú › Inventario › Captura de Conteo.
+
+**Paso a paso:**
+1. Elige el **Inventario**. Abajo salen las **Ubicaciones por contar** que te tocan: las asignadas a ti y las que son para cualquier contador.
+2. En **1. Escanee la ubicación** escanea o escribe la ubicación (código, clave o nombre de la ubicación) y da clic en **Abrir**.
+3. En **2. Escanee el lote** escanea el código de barras, o escribe el lote, la clave o el folio, y da clic en **Buscar**. Si salen varios lotes, elige el que tienes en la mano.
+4. En **3. Piezas contadas** escribe las piezas y da clic en **Agregar**. El lote queda en **Contado en esta ubicación**; si lo vuelves a agregar, la cantidad se suma.
+5. Repite con cada lote que encuentres. Si la ubicación está vacía, no agregues nada.
+6. Da clic en **Terminar ubicación**. Lo que no contaste queda en 0. Con **Dejar para después** sales sin guardar; lo capturado se queda en esta computadora para cuando regreses.
+
+**Campos:**
+
+| Campo | Qué capturar | Obligatorio |
+|---|---|---|
+| Inventario | Inventario abierto que se está contando | Sí |
+| Ubicación | Ubicación que vas a contar | Sí |
+| Lote | Código de barras, lote, clave o folio | Sí, por cada lote |
+| Piezas contadas | Piezas físicas, de 0 a 9,999,999 | Sí |
+
+**Mensajes y errores frecuentes:**
+- "La ubicación … no existe.", "… no es de este inventario.", "… ya está contada." o "… está asignada a …": revisa la ubicación o elige otra de tu lista.
+- "Hay diferencias fuera de la tolerancia: la ubicación pasa a segundo conteo, que debe hacer otra persona.": otro contador la vuelve a contar; sale en su lista.
+- "El segundo conteo de esta ubicación lo debe hacer otra persona (el primero lo hizo …)": pide que otro contador la cuente.
+- "la cantidad no puede ser negativa" o "la cantidad es demasiado grande": corrige las piezas.
+
+**Notas:** El conteo es **a ciegas**: la pantalla nunca muestra la existencia del sistema. Si encuentras lotes que el sistema no tiene en esa ubicación, se registran como **encontrados** y se revisan en **Revisión y Ajuste de Inventario**. Contar no cambia la existencia: eso solo pasa al autorizar el ajuste.
+
 ## Captura Movimiento
 
 **Para qué sirve:** Registrar un movimiento al inventario (entrada o salida por concepto) de claves y lotes.
@@ -172,6 +205,52 @@ Opciones para mover, consultar y ubicar el inventario.
 
 **Notas:** Ninguna.
 
+## Planeación de Inventarios
+
+**Para qué sirve:** Crear inventarios totales o cíclicos, ver la clasificación ABC, asignar contadores y cancelar inventarios.
+
+**Quién la ve:** Perfiles 100 y 1.
+
+**Cómo llegar:** Menú › Inventario › Planeación de Inventarios.
+
+**Paso a paso:**
+1. En **Nuevo inventario**, elige **¿Qué se va a contar?**:
+   - **Inventario total**: todas las ubicaciones con existencia.
+   - **Cíclico por ubicación**: las ubicaciones que empiezan con los **Prefijos de ubicación** (zona, pasillo o rack), incluidas las vacías.
+   - **Cíclico por clave**: las ubicaciones donde están las claves que escribas.
+   - **Cíclico por clasificación ABC**: las claves de las clases A, B o C que elijas. Puedes dejar solo las que ya les toca contar.
+   - **Cíclico al azar**: una muestra de **Ubicaciones al azar**.
+2. Elige el **Proyecto** (o **Todos los proyectos**) y escribe la **Descripción**, la **Fecha programada** y la **Tolerancia (piezas)**.
+3. Da clic en **Vista previa** para ver cuántas ubicaciones, lotes y piezas entran.
+4. Da clic en **Crear inventario**. En ese momento se guarda la existencia del sistema de cada lote: es la foto contra la que se compara el conteo.
+5. En **Inventarios abiertos**, da clic en **Asignar contador** para darle las ubicaciones a una persona (todas o solo las que empiezan con un texto), o déjalas para **Cualquier contador**.
+6. Para anular un inventario que no se ha ajustado, da clic en **Cancelar inventario** y escribe el motivo.
+7. **Ver clasificación ABC** muestra cada clave con su clase, sus salidas, el último conteo y el siguiente.
+
+**Campos:**
+
+| Campo | Qué capturar | Obligatorio |
+|---|---|---|
+| ¿Qué se va a contar? | Tipo y criterio del inventario | Sí |
+| Prefijos de ubicación, claves o clases | Según el criterio, separados por coma o espacio (máximo 200) | Sí, según el criterio |
+| Ubicaciones al azar | Cuántas ubicaciones tomar, de 1 a 3,000 | Sí, si es al azar |
+| Proyecto | Proyecto a contar, o todos | Sí |
+| Descripción | De 5 a 150 letras | Sí |
+| Fecha programada | No puede ser anterior a hoy | Sí |
+| Tolerancia (piezas) | Diferencia que se acepta sin pedir segundo conteo | Sí |
+
+**Mensajes y errores frecuentes:**
+- "Elija el criterio del inventario.", "Escriba al menos un prefijo de ubicación…", "Escriba al menos una clave." o "Elija las clases a contar (A, B o C).": completa el criterio.
+- "La descripción debe tener de 5 a 150 letras.", "Escriba la fecha programada.", "La fecha programada no puede ser anterior a hoy." o "La tolerancia debe ser de 0 a …": corrige el dato.
+- "El criterio da … ubicaciones": el inventario es muy grande (máximo 3,000 ubicaciones). Divídelo en varios.
+- "El usuario … no existe": elige el contador de la lista.
+- "Escriba el motivo (de 5 a 200 letras).": aparece al cancelar un inventario.
+
+**Notas:**
+- Una ubicación no puede estar en dos inventarios abiertos. Al crear el segundo, las que ya están en otro se quedan fuera y la vista previa lo avisa.
+- Las ubicaciones **no se bloquean** durante el conteo. Si un lote tiene movimientos después de crear el inventario, la revisión lo marca y pide reconteo antes de ajustar.
+- La **clasificación ABC** es por rotación: salidas de los últimos 180 días, sin contar ajustes ni cancelaciones. Clase **A** hasta el 80 % de las salidas, **B** hasta el 95 % y **C** el resto, incluidas las claves sin salidas. Se cuentan cada 30 días (A), 90 (B) y 180 (C).
+
 ## Redistribución HH
 
 **Para qué sirve:** Mover el inventario entre ubicaciones con el equipo de mano (HH). Con **Por clave de insumo** puedes mover varias claves y lotes en una sola confirmación.
@@ -233,6 +312,56 @@ Opciones para mover, consultar y ubicar el inventario.
 - "No se guardó ningún movimiento. Movimiento N: …": corrige el movimiento marcado en rojo en la lista, o quítalo, y confirma otra vez.
 
 **Notas:** La lista de **Movimientos por confirmar** se conserva si recargas la página. Algunas ubicaciones destino están restringidas (por ejemplo, de conciliación o de caducos) y bloquean el botón **Redistribuir**. Algunos renglones (como los de ubicaciones de acopio o de merma de red fría) aparecen con **Seleccionar** desactivado. Mover lo que está en ACOPIO, o desde y hacia conciliación y ubicaciones "AT", solo es posible si tu usuario tiene ese permiso especial; si no lo tienes, pídelo a Sistemas.
+
+## Reporte de Exactitud
+
+**Para qué sirve:** Medir qué tan exacto fue cada inventario y cada contador.
+
+**Quién la ve:** Perfiles 100 y 1.
+
+**Cómo llegar:** Menú › Inventario › Reporte de Exactitud.
+
+**Paso a paso:**
+1. Escribe el periodo en **Creados del** y **al**, y da clic en **Consultar**.
+2. **Por inventario** muestra los renglones contados, cuántos no tienen diferencia, la exactitud, las piezas y el importe de la diferencia.
+3. **Por contador (primer conteo)** muestra la exactitud del primer conteo de cada persona.
+
+**Notas:** Exactitud = renglones sin diferencia ÷ renglones contados, con un decimal. Solo cuentan los inventarios con conteo, ajustados o abiertos; los cancelados no cuentan.
+
+## Revisión y Ajuste de Inventario
+
+**Para qué sirve:** Comparar el conteo contra el sistema, pedir reconteos, descargar el Excel o el acta y autorizar el ajuste del inventario.
+
+**Quién la ve:** Perfiles 100 y 1. Para **Autorizar ajuste** el usuario necesita además el permiso **INV_AUTORIZA_AJUSTE**, que da el administrador en los permisos por usuario.
+
+**Cómo llegar:** Menú › Inventario › Revisión y Ajuste de Inventario.
+
+**Paso a paso:**
+1. Elige el **Inventario**. Arriba sale el resumen: ubicaciones contadas, renglones, piezas e importe de la diferencia, y por qué todavía no se puede ajustar (por ejemplo "Falta 1 ubicación").
+2. En **Ubicaciones** ves el estado de cada una (pendiente, segundo conteo o contada) y si algún lote **se movió** después de crear el inventario.
+3. Marca las ubicaciones que quieras volver a contar y da clic en **Pedir reconteo de las marcadas**. Se guarda otra vez la existencia del sistema y regresan a **Captura de Conteo**.
+4. En **Comparativo por lote** revisa la existencia del sistema, el primer y el segundo conteo, el final, la diferencia y el importe. Usa **Buscar** para filtrar por clave, lote o ubicación.
+5. **Descargar Excel** baja el comparativo. **Acta para imprimir** abre el acta del inventario con espacio para firmas.
+6. Cuando todo está contado y no hay movimientos pendientes, da clic en **Autorizar ajuste**, escribe el **Motivo** y **Su contraseña o PIN**, y da clic en **Aplicar ajuste**.
+
+**Campos:**
+
+| Campo | Qué capturar | Obligatorio |
+|---|---|---|
+| Inventario | Inventario a revisar | Sí |
+| Motivo | De 5 a 200 letras; queda en el kardex | Sí, para ajustar |
+| Su contraseña o PIN | La de tu usuario | Sí, para ajustar |
+
+**Mensajes y errores frecuentes:**
+- "Elija las ubicaciones que se van a volver a contar.": marca al menos una.
+- "Contraseña o PIN incorrecto. Le quedan N intentos.": vuelve a escribirla. Al tercer error no se ajusta nada y la página caduca: recárgala.
+- "No se aplicó ningún ajuste…": algo cambió mientras revisabas (un lote se movió, falta contar o el inventario ya no está abierto). Recarga y revisa.
+- "El inventario … no existe o ya no está abierto.": ya se ajustó o se canceló.
+
+**Notas:**
+- El ajuste se guarda en un solo documento: los faltantes como **salida 68 SALIDA AJUSTE INVENTARIO** y los sobrantes como **entrada 13 ENTRADA AJUSTE INVENTARIO**, con el motivo en el kardex. Un lote encontrado que no estaba en esa ubicación se da de alta ahí con los datos de su folio.
+- Si algo falla, no se guarda ningún ajuste. Después de ajustar, el inventario queda **AJUSTADO** con su documento y ya no se puede cambiar.
+- Si la diferencia está dentro de la tolerancia, vale el primer conteo; si no, vale el segundo, que hace otra persona.
 
 ## Transferencia entre Proyectos
 

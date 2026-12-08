@@ -1,0 +1,23 @@
+/*
+ * Document   : sialss-acta-inventario.css
+ * Created on : 08/12/2026
+ * Author     : sistemas_cedis
+ * Updated on : 08/12/2026
+ * Acta del inventario físico (InventarioActa.jsp): hoja carta para imprimir o guardar en PDF.
+ */
+@page { size: letter landscape; margin: 12mm; }
+body { font: 12px/1.4 "Segoe UI", Arial, sans-serif; color: #1d2b2f; margin: 16px; }
+h1 { font-size: 20px; margin: 0 0 10px; color: #0b5c63; }
+h2 { font-size: 14px; margin: 16px 0 6px; color: #0b5c63; }
+table { border-collapse: collapse; width: 100%; }
+.acta__datos th { text-align: left; width: 16%; background: #eef6f6; }
+.acta__datos th, .acta__datos td, .acta__tabla th, .acta__tabla td { border: 1px solid #b9cccd; padding: 4px 6px; vertical-align: top; }
+.acta__tabla thead th { background: #0b5c63; color: #fff; }
+.acta__tabla .n { text-align: right; white-space: nowrap; }
+.acta__vacio { text-align: center; color: #5b6b6e; }
+.acta__firmas { display: flex; gap: 40px; margin-top: 60px; }
+.acta__firmas div { flex: 1; text-align: center; }
+.acta__firmas span { display: block; border-top: 1px solid #1d2b2f; margin-bottom: 4px; }
+.acta__barra { text-align: right; margin-bottom: 8px; }
+.acta__barra button { padding: 8px 16px; border: 0; border-radius: 6px; background: #0b5c63; color: #fff; cursor: pointer; }
+@media print { .acta__barra { display: none; } body { margin: 0; } }
