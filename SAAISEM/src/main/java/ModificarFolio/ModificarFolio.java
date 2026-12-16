@@ -27,6 +27,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import modelos.DevolucionesFact;
 import mx.medalfa.sialss.config.ErrorBase;
+import mx.medalfa.sialss.facturacion.RevisionEstadoLote;
 
 /**
  *
@@ -767,6 +768,12 @@ public class ModificarFolio extends HttpServlet {
                             ps.setString(5, FolLot);
                             exigirCambio(ps.executeUpdate());
 
+                        }
+
+                        // Misma regla de estados que las remisiones: un lote en cuarentena, retiro, etc. no puede salir.
+                        String noSurtible = RevisionEstadoLote.deRenglonFactura(con.actual(), usua, IdFol);
+                        if (noSurtible != null) {
+                            throw ErrorBase.rechazo(noSurtible);
                         }
 
                         cargarFolio(con, Folio, ProyectoM, usua, DatosUnidad, Listaremisiones);

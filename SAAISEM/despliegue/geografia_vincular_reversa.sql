@@ -17,6 +17,6 @@ ALTER TABLE tb_juriis DROP INDEX IF EXISTS fk_juriis_estado;
 ALTER TABLE tb_estado DROP INDEX IF EXISTS fk_estado_region;
 ALTER TABLE tb_municipio DROP INDEX IF EXISTS fk_municipio_juris, DROP INDEX IF EXISTS fk_municipio_estado;
 
-UPDATE tb_municipio SET F_JurMunIS = '' WHERE F_JurMunIS IS NOT NULL;
+UPDATE tb_municipio SET F_JurMunIS = '' WHERE F_JurMunIS IS NULL OR F_JurMunIS <> '';
 ALTER TABLE tb_municipio MODIFY F_JurMunIS VARCHAR(15) NOT NULL DEFAULT '',
   DROP PRIMARY KEY, ADD PRIMARY KEY (F_IdMuni, F_JurMunIS);

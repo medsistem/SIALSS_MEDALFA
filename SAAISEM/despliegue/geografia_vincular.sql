@@ -27,6 +27,24 @@ UPDATE tb_municipio SET F_ClaEdo = TRIM(F_ClaEdo), F_ClaMuni = TRIM(F_ClaMuni)
 UPDATE tb_juriis SET F_Estado = '15' WHERE UPPER(TRIM(F_DesJurIS)) = 'LERMA' AND F_Estado = '05';
 UPDATE tb_muniis SET F_Estado = '15' WHERE UPPER(TRIM(F_DesMunIS)) = 'LERMA' AND F_Estado = '05';
 
+-- Estados sin región válida (en el respaldo del 30/11/2026 eran 19 con 0): se llenan con el catálogo de 8 regiones.
+-- Los que ya tienen una región de tb_region no se tocan.
+UPDATE tb_estado e LEFT JOIN tb_region r ON r.F_ClaRegion = e.F_ClaRegion
+   SET e.F_ClaRegion = CASE
+       WHEN e.F_ClaEdo IN ('02','03','10','25','26')      THEN 1
+       WHEN e.F_ClaEdo IN ('05','08','19','28')           THEN 2
+       WHEN e.F_ClaEdo IN ('06','14','16','18')           THEN 3
+       WHEN e.F_ClaEdo IN ('21','29','30')                THEN 4
+       WHEN e.F_ClaEdo IN ('01','11','22','24','32')      THEN 5
+       WHEN e.F_ClaEdo IN ('09','13','15','17')           THEN 6
+       WHEN e.F_ClaEdo IN ('12','20')                     THEN 7
+       WHEN e.F_ClaEdo IN ('04','07','23','27','31')      THEN 8
+       ELSE e.F_ClaRegion END
+ WHERE r.F_ClaRegion IS NULL;
+
+-- Hay bases donde tb_municipio no trae F_JurMunIS (respaldo del 30/11/2026): se agrega para que este script y el de regiones corran.
+ALTER TABLE tb_municipio ADD COLUMN IF NOT EXISTS F_JurMunIS VARCHAR(15) NULL COMMENT 'Jurisdicción del municipio (tb_juriis.F_ClaJurIS)';
+
 -- tb_municipio: llave solo en F_IdMuni y F_JurMunIS opcional.
 DELIMITER $$
 BEGIN NOT ATOMIC

@@ -82,6 +82,12 @@ public final class RevisionEstadoLote {
                 + "WHERE f.F_CantSur > 0 AND f.F_User = ? AND f.F_ClaCli IN (" + unidades + ")", usuario, usuario);
     }
 
+    /** Modificar Folio: el lote con el que queda un renglón de una remisión ya hecha (tb_factura.F_IdFact). */
+    public static String deRenglonFactura(Connection c, String usuario, String idFact) throws SQLException {
+        return motivo(c, "tb_factura f INNER JOIN tb_lote l ON l.F_ClaPro = f.F_ClaPro AND l.F_FolLot = f.F_Lote "
+                + "AND l.F_Ubica = f.F_Ubicacion" + ESTATUS + "WHERE f.F_IdFact = ?", usuario, idFact);
+    }
+
     private static String motivo(Connection c, String desde, String usuario, Object... parametros) throws SQLException {
         Tipo t = ReglaRemision.deUsuario(c, usuario);
         List<String> lotes = new ArrayList<>();
