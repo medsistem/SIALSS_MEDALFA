@@ -2,7 +2,7 @@
  * Document   : CostosRemisiones
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package Consultas;
 
@@ -76,7 +76,7 @@ public class CostosRemisiones extends HttpServlet {
             con.conectar();
 
             ConsultaProyecto = "SELECT * FROM tb_proyectos;";
-            psProyecto = con.getConn().prepareStatement(ConsultaProyecto);
+            psProyecto = con.actual().prepareStatement(ConsultaProyecto);
             rsProyecto = psProyecto.executeQuery();
             while (rsProyecto.next()) {
                 proyecto = new Proyectos();
@@ -96,7 +96,7 @@ public class CostosRemisiones extends HttpServlet {
                 } else {
                     Consulta = "( SELECT f.F_ClaDoc, f.F_ClaCli, CONCAT( u.F_NomCli, ' - ', IFNULL(CONT.CONTROL, 'NORMAL')) AS F_NomCli, F_StsFact, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt, o.F_Req, u.F_Tipo, f.F_Proyecto, p.F_DesProy, ps.F_DesProy AS F_DesProyFact, '1' AS BAN FROM tb_factura f INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON u.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id LEFT JOIN ( SELECT FTOTAL.F_ClaDoc, ( COUNT(*) - IFNULL(CONTAR.TOTAL2, 0)) AS DIF, CASE WHEN ( COUNT(*) - IFNULL(CONTAR.TOTAL2, 0)) = 0 THEN 'CONTROLADO' ELSE 'NORMAL' END AS CONTROL FROM tb_factura AS FTOTAL LEFT JOIN ( SELECT F_ClaDoc, COUNT(*) TOTAL2 FROM tb_factura WHERE F_Ubicacion = 'CONTROLADO' GROUP BY F_ClaDoc ) AS CONTAR ON FTOTAL.F_ClaDoc = CONTAR.F_ClaDoc GROUP BY FTOTAL.F_ClaDoc ) AS CONT ON f.F_ClaDoc = CONT.F_ClaDoc WHERE F_FecEnt = CURDATE() AND F_CantSur > 0 GROUP BY f.F_ClaDoc, f.F_ClaCli, F_StsFact, f.F_Proyecto ORDER BY f.F_ClaDoc + 0 ) UNION ( SELECT F_ClaDoc, f.F_ClaCli, CONCAT(u.F_NomCli, ' - CERO') AS F_NomCli, F_StsFact, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt, o.F_Req, u.F_Tipo, f.F_Proyecto, p.F_DesProy, ps.F_DesProy AS F_DesProyFact, '0' AS BAN FROM tb_factura f INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON u.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id WHERE F_FecEnt = CURDATE() AND f.F_CantSur = 0 GROUP BY f.F_ClaDoc, f.F_ClaCli, F_StsFact, f.F_Proyecto ORDER BY F.F_ClaDoc + 0 );";
                 }
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                
                 request.setAttribute("listaRemision", listaremisiones);
                 request.setAttribute("listaProyecto", Listaproyecto);
@@ -119,7 +119,7 @@ public class CostosRemisiones extends HttpServlet {
 
                 if ((FechaIni != "") && (FechaFin != "") && (Folio1 != "") && (Folio2 != "")) {
                     Consulta = "SELECT F.F_proyecto, F.F_StsFact,DATE_FORMAT(F.F_FecEnt, '%d/%m/%Y') as fecEnt, p.F_DesProy, F.F_ClaDoc, u.F_NomCli, M.F_Costo, SUM(F.F_CantSur) as cantSur, COUNT(F.F_ClaPro) as Claves, M.F_Costo * F.F_CantReq as SUBTOTAL, ROUND(SUM((M.F_Costo * F.F_CantReq) /1000),2) as TOTAL FROM tb_factura F INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_uniatn u ON F.F_ClaCli = u.F_ClaCli INNER JOIN tb_proyectos p ON F.F_Proyecto = p.F_Id WHERE F_FecEnt between ? AND ? AND F_ClaDoc between ? AND ?  group by F_ClaDoc;";
-                    ps = con.getConn().prepareStatement(Consulta);
+                    ps = con.actual().prepareStatement(Consulta);
                     ps.setString(1, FechaIni);
                     ps.setString(2, FechaFin);
                     ps.setString(3, Folio1);
@@ -128,7 +128,7 @@ public class CostosRemisiones extends HttpServlet {
 
                 if ((FechaIni != "") && (FechaFin != "")) {
                     Consulta = "SELECT F.F_proyecto, F.F_StsFact,DATE_FORMAT(F.F_FecEnt, '%d/%m/%Y') as fecEnt, p.F_DesProy, F.F_ClaDoc, u.F_NomCli, M.F_Costo, SUM(F.F_CantSur) as cantSur, COUNT(F.F_ClaPro) as Claves, M.F_Costo * F.F_CantReq as SUBTOTAL, ROUND(SUM((M.F_Costo * F.F_CantReq) /1000),2) as TOTAL FROM tb_factura F INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_uniatn u ON F.F_ClaCli = u.F_ClaCli INNER JOIN tb_proyectos p ON F.F_Proyecto = p.F_Id WHERE F_FecEnt between ? AND ? group by F_ClaDoc;";
-                    ps = con.getConn().prepareStatement(Consulta);
+                    ps = con.actual().prepareStatement(Consulta);
                     ps.setString(1, FechaIni);
                     ps.setString(2, FechaFin);
                     
@@ -136,7 +136,7 @@ public class CostosRemisiones extends HttpServlet {
 
                 if ((Folio1 != "") && (Folio2 != "")) {
                     Consulta = "SELECT F.F_proyecto, F.F_StsFact,DATE_FORMAT(F.F_FecEnt, '%d/%m/%Y') as fecEnt, p.F_DesProy, F.F_ClaDoc, u.F_NomCli, M.F_Costo, SUM(F.F_CantSur) as cantSur, COUNT(F.F_ClaPro) as Claves, M.F_Costo * F.F_CantReq as SUBTOTAL, ROUND(SUM((M.F_Costo * F.F_CantReq) /1000),2) as TOTAL FROM tb_factura F INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_uniatn u ON F.F_ClaCli = u.F_ClaCli INNER JOIN tb_proyectos p ON F.F_Proyecto = p.F_Id WHERE F_ClaDoc between ? AND ?  group by F_ClaDoc;";
-                    ps = con.getConn().prepareStatement(Consulta);
+                    ps = con.actual().prepareStatement(Consulta);
                     ps.setString(1, Folio1);
                     ps.setString(2, Folio2);
                 }
@@ -169,9 +169,10 @@ public class CostosRemisiones extends HttpServlet {
                 request.getRequestDispatcher("FacturacionManual?accion=ReenviarFactura&fol_gnkl=" + Folio + "").forward(request, response);
             }
 
-            con.cierraConexion();
         } catch (Exception e) {
             Logger.getLogger(CostosRemisiones.class.getName()).log(Level.SEVERE, null, e);
+        } finally {
+            con.cierraSegura();
         }
     }
 

@@ -2,7 +2,7 @@
     Document   : facturaAtomatica2Folio
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="java.time.format.DateTimeFormatter"%>
@@ -63,11 +63,12 @@
             Proyecto = UbiMod.getInt(2);
             Desproyecto = UbiMod.getString(3);
         }
-        tipoRemisionUsuario = mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.getConn(), usua);
+        tipoRemisionUsuario = mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.actual(), usua);
 
-        con.cierraConexion();
     } catch (Exception e) {
 
+    } finally {
+        con.cierraSegura();
     }
     String where = " and (";
     String[] temp;
@@ -479,9 +480,10 @@ System.out.println("consulta en null");
                                     out.println("<script>alert('Favor de Seleccionar Catálogo')</script>");
                                 }
 System.out.println("ya me sali");
-                                con.cierraConexion();
                             } catch (Exception e) {
                                 out.println(e.getMessage());
+                            } finally {
+                                con.cierraSegura();
                             }
                        %>
                         </div>

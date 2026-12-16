@@ -2,7 +2,7 @@
     Document   : SurtidoUnidadCompras
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="java.text.DecimalFormatSymbols"%>
@@ -63,9 +63,10 @@
         while (rset.next()) {
             DesProyecto = rset.getString(1);
         }
-        con.cierraConexion();
     } catch (Exception e) {
         out.println(e.getMessage());
+    } finally {
+        con.cierraSegura();
     }
 %>
 <html>
@@ -118,9 +119,10 @@
                                         <option value="<%=rset.getString(1)%>"><%=rset.getString(2)%></option>
                                         <%
                                                 }
-                                                con.cierraConexion();
                                             } catch (Exception e) {
                                                 out.println(e.getMessage());
+                                            } finally {
+                                                con.cierraSegura();
                                             }
                                         %>
                                     </select>
@@ -138,9 +140,10 @@
                                         <option value="<%=rset.getString(1)%>"><%=rset.getString(2)%></option>
                                         <%
                                                 }
-                                                con.cierraConexion();
                                             } catch (Exception e) {
                                                 out.println(e.getMessage());
+                                            } finally {
+                                                con.cierraSegura();
                                             }
                                         %>
                                     </select>
@@ -161,9 +164,10 @@
                                         <option value="<%=rset.getString(1)%>"><%=rset.getString(2)%></option>
                                         <%
                                                 }
-                                                con.cierraConexion();
                                             } catch (Exception e) {
                                                 System.out.println(e.getMessage());
+                                            } finally {
+                                                con.cierraSegura();
                                             }
                                         %>
                                     </select>
@@ -291,9 +295,10 @@
                             </tr>
                             <%
                                     }
-                                    con.cierraConexion();
                                 } catch (Exception e) {
                                     System.out.println(e.getMessage());
+                                } finally {
+                                    con.cierraSegura();
                                 }
                             %>
                         </tbody>

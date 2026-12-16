@@ -2,7 +2,7 @@
     Document   : ParametrofacturaU
     Created on : 14/04/2015, 12:58:35 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="java.text.DecimalFormat"%>
@@ -90,7 +90,7 @@ String ubicaciones = "";
                                         Parametro1 = Consulta.getString(3);
                                         Proyecto = Consulta.getString(2);
                                     }
-                                    tipoRemisionUsuario = mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.getConn(), usua);
+                                    tipoRemisionUsuario = mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.actual(), usua);
 
                             %>   
 
@@ -148,9 +148,10 @@ String ubicaciones = "";
                             <p class="sialss-tiporemi__nota">El nuevo parámetro y el nuevo proyecto son obligatorios (aunque sean los mismos que el actual). El tipo de remisión
                                 se aplica a la facturación automática y a la manual: solo se remisionan los lotes que cumplen su regla.</p>
                             <%
-                                    con.cierraConexion();
                                 } catch (Exception e) {
                                     System.out.println(e.getMessage());
+                                } finally {
+                                    con.cierraSegura();
                                 }%>
                         </div>
                     </div>
@@ -205,6 +206,8 @@ String ubicaciones = "";
 
                             } catch (Exception e) {
                                 e.getMessage();
+                            } finally {
+                                con.cierraSegura();
                             }
                         %>
                             </tbody>

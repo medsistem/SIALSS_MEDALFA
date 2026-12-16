@@ -2,7 +2,7 @@
  * Document   : ConcentradoxRuta
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package servlets;
 
@@ -50,7 +50,7 @@ public class ConcentradoxRuta extends HttpServlet {
         try {
             con.conectar();
             consulta = "SELECT F.F_FecEnt, DATE_FORMAT(F.F_FecEnt, '%d/%m/%Y') FROM tb_factura F WHERE F.F_StsFact = 'A' AND F.F_FecEnt BETWEEN CURDATE() AND CURDATE() + INTERVAL 7 DAY GROUP BY F_FecEnt ORDER BY F_FecEnt DESC;";
-            ps = con.getConn().prepareStatement(consulta);
+            ps = con.actual().prepareStatement(consulta);
             rs = ps.executeQuery();
             while (rs.next()) {
                 concentradoF = new ConcentradoFechas();
@@ -58,21 +58,21 @@ public class ConcentradoxRuta extends HttpServlet {
                 concentradoF.setFechaconvert(rs.getString(2));
 
                 conceaps = "SELECT COUNT(F.F_ClaDoc) FROM tb_factura F INNER JOIN tb_uniatn U ON F.F_ClaCli=U.F_ClaCli WHERE F.F_StsFact='A' AND F.F_FecEnt = '" + rs.getString(1) + "' AND U.F_Tipo='CEAPS';";
-                psceaps = con.getConn().prepareStatement(conceaps);
+                psceaps = con.actual().prepareStatement(conceaps);
                 rsceaps = psceaps.executeQuery();
                 if (rsceaps.next()) {
                     contceaps = rsceaps.getInt(1);
                 }
 
                 concsu = "SELECT COUNT(F.F_ClaDoc) FROM tb_factura F INNER JOIN tb_uniatn U ON F.F_ClaCli=U.F_ClaCli WHERE F.F_StsFact='A' AND F.F_FecEnt = '" + rs.getString(1) + "' AND U.F_Tipo='CSU';";
-                pscsu = con.getConn().prepareStatement(concsu);
+                pscsu = con.actual().prepareStatement(concsu);
                 rscsu = pscsu.executeQuery();
                 if (rscsu.next()) {
                     contcsu = rscsu.getInt(1);
                 }
 
                 concsrd = "SELECT COUNT(F.F_ClaDoc) FROM tb_factura F INNER JOIN tb_uniatn U ON F.F_ClaCli=U.F_ClaCli WHERE F.F_StsFact='A' AND F.F_FecEnt = '" + rs.getString(1) + "' AND U.F_Tipo IN ('RURAL','CSU');";
-                pscsrd = con.getConn().prepareStatement(concsrd);
+                pscsrd = con.actual().prepareStatement(concsrd);
                 rscsrd = pscsrd.executeQuery();
                 if (rscsrd.next()) {
                     contcsrd = rscsrd.getInt(1);
@@ -89,9 +89,10 @@ public class ConcentradoxRuta extends HttpServlet {
                 contcsrd = 0;
             }
             request.setAttribute("concentrado", listaFechas);
-            con.cierraConexion();
         } catch (SQLException ex) {
             Logger.getLogger(ConcentradoxRuta.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            con.cierraSegura();
         }
         request.getRequestDispatcher("/facturacion/concentradoxRuta.jsp").forward(request, response);
     }

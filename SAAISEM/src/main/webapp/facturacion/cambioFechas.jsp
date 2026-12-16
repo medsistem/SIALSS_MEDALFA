@@ -2,7 +2,7 @@
     Document   : cambioFechas
     Created on : 14/04/2015, 12:58:35 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="java.sql.CallableStatement"%>
@@ -102,8 +102,9 @@
                                 <option value="<%=Unidad.getString(1)%>"><%=Unidad.getString(2)%></option>
                                 <%
                                         }
-                                        con.cierraConexion();
                                     } catch (Exception e) {
+                                    } finally {
+                                        con.cierraSegura();
                                     }
                                 %>
                             </select>
@@ -121,8 +122,9 @@
                                 <option value="<%=Unidad.getString(1)%>"><%=Unidad.getString(2)%></option>
                                 <%
                                         }
-                                        con.cierraConexion();
                                     } catch (Exception e) {
+                                    } finally {
+                                        con.cierraSegura();
                                     }
                                 %>
                             </select>
@@ -208,9 +210,10 @@
                     } catch (Exception e) {
 
                     }
-                    con.cierraConexion();
                 } catch (Exception e) {
 
+                } finally {
+                    con.cierraSegura();
                 }
 
             %>
@@ -264,8 +267,9 @@
                                 <option value="<%=tipins.getInt(1)%>"><%=tipins.getString(2)%></option>
                                 <%
                                         }
-                                        con.cierraConexion();
                                     } catch (Exception e) {
+                                    } finally {
+                                        con.cierraSegura();
                                     }
                                 %>
                                
@@ -370,7 +374,7 @@
                                                  //   System.out.println("QueryB: "+QueryB ); 
                                            
                                         //    String q =  "SELECT CASE WHEN f.F_Ubicacion RLIKE 'ONCOAPE' && F_CantSur > 0 THEN CONCAT( f.F_ClaDoc, '-', f.F_Proyecto, '/', '7' )  WHEN f.F_Ubicacion RLIKE 'ONCORF' && F_CantSur > 0 THEN CONCAT( f.F_ClaDoc, '-', f.F_Proyecto, '/', '8' ) WHEN f.F_Ubicacion RLIKE 'RECFO|FACFO' && F_CantSur > 0 && a.F_ClaPro is null THEN CONCAT( f.F_ClaDoc, '-', f.F_Proyecto, '/', '6' ) WHEN f.F_Ubicacion RLIKE 'RECFO|FACFO' && F_CantSur > 0 && a.F_ClaPro is not null THEN CONCAT( f.F_ClaDoc, '-', f.F_Proyecto, '/', '6' ) WHEN f.F_Ubicacion RLIKE 'RFFO' && F_CantSur > 0 THEN CONCAT( f.F_ClaDoc, '-', f.F_Proyecto, '/', '6' ) WHEN f.F_Ubicacion RLIKE 'CTRFO' && F_CantSur > 0 THEN CONCAT( f.F_ClaDoc, '-', f.F_Proyecto, '/', '6' )  WHEN f.F_ClaPro IN (9999,9995,9996) && F_CantSur > 0 THEN CONCAT( f.F_ClaDoc, '-', f.F_Proyecto, '/', '1' ) WHEN f.F_Ubicacion like '%CONTROLADO%' && F_CantSur > 0 THEN CONCAT( f.F_ClaDoc, '-', f.F_Proyecto, '/', '4' ) WHEN f.F_Ubicacion RLIKE '(MODULA|APE)|((APE|ES)(1|2|3|PAL|URGENTE|CDist|SANT))' && F_CantSur > 0 && onc.F_ClaPro is null THEN CONCAT( f.F_ClaDoc, '-', f.F_Proyecto, '/', '3' ) WHEN f.F_Ubicacion LIKE '%REDFRIA%' && F_CantSur > 0 && onc.F_ClaPro is null THEN CONCAT( f.F_ClaDoc, '-', f.F_Proyecto, '/', '2' ) WHEN F_CantSur > 0 THEN CONCAT( f.F_ClaDoc, '-', f.F_Proyecto, '/', '1' ) ELSE CONCAT( f.F_ClaDoc, '-', f.F_Proyecto, '/', '0' ) END AS ClaDoc,f.F_ClaCli, CASE WHEN (f.F_Ubicacion RLIKE 'ONCOAPE' && F_CantSur > 0 && onc.F_ClaPro is not null ) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - ONCO-APE') WHEN (f.F_Ubicacion RLIKE 'ONCORF' && F_CantSur > 0 && onc.F_ClaPro is not null ) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - ONCO-RF') WHEN (f.F_Ubicacion RLIKE 'MODULA2|ORDINARIOURGENTE' && F_CantSur > 0 && onc.F_ClaPro is not null ) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - ONCO') WHEN (f.F_Ubicacion RLIKE 'RECFO|FACFO' && F_CantSur > 0 && a.F_ClaPro is null) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - FONSABI') WHEN (f.F_Ubicacion RLIKE 'RFFO' && F_CantSur > 0) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - RED-FONSABI') WHEN (f.F_Ubicacion RLIKE 'CTRFO' && F_CantSur > 0) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - CONTROLADO-FONSABI') WHEN (f.F_Ubicacion RLIKE 'RECFO|FACFO' && F_CantSur > 0  && a.F_ClaPro is not null) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - APE-FONSABI') WHEN (f.F_ClaPro = 9999 && F_CantSur > 0) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - RECETAS') WHEN (f.F_ClaPro = 9995 && F_CantSur > 0) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - COLECTIVO MED') WHEN (f.F_ClaPro = 9996 && F_CantSur > 0) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - COLECTIVO MC') WHEN (f.F_Ubicacion RLIKE '(MODULA|APE)|((APE|ES)(1|2|3|PAL|URGENTE|CDist|SANT))' && F_CantSur > 0 && onc.F_ClaPro is null) THEN CONCAT(f.F_ClaCli,u.F_NomCli, ' - APE') WHEN (f.F_Ubicacion LIKE '%REDFRIA%' && F_CantSur > 0 && onc.F_ClaPro is null) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - REDFRIA') WHEN (f.F_Ubicacion like '%CONTROLADO%' && F_CantSur > 0 ) THEN CONCAT(f.F_ClaCli,u.F_NomCli,' - ', ' - CONTROLADO') WHEN (F_CantSur > 0 && onc.F_ClaPro is null && a.F_ClaPro is null) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - SECO') WHEN (F_CantSur > 0 && onc.F_ClaPro is NOT null && a.F_ClaPro  is NOT null) THEN CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - SINCLASIFICACION')	 ELSE CONCAT(f.F_ClaCli,' - ',u.F_NomCli, ' - CERO') END AS F_NomCli, DATE_FORMAT(F_FecApl, '%d/%m/%Y') AS F_FecApl, DATE_FORMAT(F_FecEnt, '%d/%m/%Y') AS F_FecEnt,F_StsFact, p.F_DesProy,f.F_ClaDoc AS documento, ps.F_DesProy AS F_DesProyFact, CASE WHEN (f.F_Ubicacion RLIKE 'ONCOAPE' && F_CantSur > 0) THEN '7'  WHEN (f.F_Ubicacion RLIKE 'ONCORF' && F_CantSur > 0) THEN '8' WHEN (f.F_Ubicacion RLIKE 'RECFO|FACFO' && F_CantSur > 0 &&  a.F_ClaPro is null) THEN '6'  WHEN (f.F_Ubicacion RLIKE '(MODULA|APE)|((APE|ES)(1|2|3|PAL|URGENTE|CDist|SANT))' && F_CantSur > 0 && onc.F_ClaPro is null) THEN '3' WHEN (f.F_Ubicacion RLIKE 'RECFO|FACFO' && F_CantSur > 0  &&  a.F_ClaPro is not null) THEN '3' WHEN (f.F_Ubicacion RLIKE 'RFFO|REDFRIA' && F_CantSur > 0) THEN '2' WHEN (f.F_Ubicacion Rlike 'CTRFO|CONTROLADO' && F_CantSur > 0) THEN '4'  WHEN (F_CantSur > 0) THEN '1' ELSE '0' END AS Ban FROM tb_factura f LEFT JOIN tb_controlados ctr on f.F_ClaPro = ctr.F_ClaPro AND F_Ubicacion like '%CONTROLADO%'  LEFT JOIN tb_ape a ON  f.F_ClaPro = a.F_ClaPro LEFT JOIN tb_redfria rf ON f.F_ClaPro =  rf.F_ClaPro LEFT JOIN tb_onco onc ON  f.F_ClaPro = onc.F_ClaPro INNER JOIN tb_uniatn u ON f.F_ClaCli = u.F_ClaCli LEFT JOIN tb_obserfact o ON f.F_ClaDoc = o.F_IdFact INNER JOIN tb_proyectos p ON u.F_Proyecto = p.F_Id INNER JOIN tb_proyectos ps ON f.F_Proyecto = ps.F_Id WHERE "+ QueryB + AND + " AND F_StsFact='A' GROUP BY F_NomCli,BAN, f.F_ClaDoc , f.F_ClaCli , F_StsFact , f.F_Proyecto ORDER BY f.F_ClaDoc + 0, F_NomCli; ";
-     CallMultiRemi = con.getConn().prepareCall("CALL MultiplesRemiFolio(?,?,?,?,?,?,?)");
+     CallMultiRemi = con.actual().prepareCall("CALL MultiplesRemiFolio(?,?,?,?,?,?,?)");
          CallMultiRemi.setString(1, folio1);
          CallMultiRemi.setString(2, folio2);
          CallMultiRemi.setString(3, fecha_ini);
@@ -406,9 +410,10 @@
                                                 } catch (Exception e) {
 
                                                 }
-                                                con.cierraConexion();
                                             } catch (Exception e) {
 
+                                            } finally {
+                                                con.cierraSegura();
                                             }
                                         %>
                                     </tbody>
@@ -570,9 +575,10 @@
                       } catch (Exception e) {
 
                       }
-                      con.cierraConexion();
                   } catch (Exception e) {
 
+                  } finally {
+                      con.cierraSegura();
                   }
             %>
                 ];

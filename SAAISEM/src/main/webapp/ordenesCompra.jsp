@@ -2,7 +2,7 @@
     Document   : ordenesCompra
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="java.sql.SQLException"%>
@@ -184,13 +184,13 @@
                                         // fecha vacía o con otro formato: no filtra por fecha
                                     }
                                     if (!Proveedor.isEmpty()) {
-                                        psOrdenes = con.getConn().prepareStatement(selOrdenes + " AND o.F_Provee = ? GROUP BY o.F_NoCompra");
+                                        psOrdenes = con.actual().prepareStatement(selOrdenes + " AND o.F_Provee = ? GROUP BY o.F_NoCompra");
                                         psOrdenes.setString(1, Proveedor);
                                     } else if (fechaOrdenes != null) {
-                                        psOrdenes = con.getConn().prepareStatement(selOrdenes + " AND o.F_FecSur = ? GROUP BY o.F_NoCompra");
+                                        psOrdenes = con.actual().prepareStatement(selOrdenes + " AND o.F_FecSur = ? GROUP BY o.F_NoCompra");
                                         psOrdenes.setDate(1, java.sql.Date.valueOf(fechaOrdenes));
                                     } else if (!Usuario.isEmpty()) {
-                                        psOrdenes = con.getConn().prepareStatement(selOrdenes + " AND o.F_IdUsu = ? GROUP BY o.F_NoCompra");
+                                        psOrdenes = con.actual().prepareStatement(selOrdenes + " AND o.F_IdUsu = ? GROUP BY o.F_NoCompra");
                                         psOrdenes.setString(1, Usuario);
                                     }
                                     if (psOrdenes != null) {
@@ -217,9 +217,10 @@
                                         if (psOrdenes != null) {
                                             psOrdenes.close();
                                         }
-                                        con.cierraConexion();
                                     } catch (SQLException ex) {
                                         Logger.getLogger("ordenesCompra.jsp").log(Level.SEVERE, null, ex);
+                                    } finally {
+                                        con.cierraSegura();
                                     }
                                 }
                             %>

@@ -2,7 +2,7 @@
     Document   : ExistenciaProyectoConsulta
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="java.text.DecimalFormatSymbols"%>
@@ -45,6 +45,8 @@
             Proyecto = rset.getString(9);
         }
     } catch (Exception e) {
+    } finally {
+        con.cierraSegura();
     }
 
     System.out.println("Proyecto: "+Proyecto);

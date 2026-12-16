@@ -2,7 +2,7 @@
     Document   : NuevoUsuario
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="java.util.logging.Logger"%>
@@ -149,7 +149,7 @@
                                     ResultSet rset = null;
 
                                     // Sin perfiles suspendidos; ADMINISTRADOR y SUPERUSUARIO solo los asigna el superusuario.
-                                    rset = con.consulta(mx.medalfa.sialss.usuarios.PerfilDao.consultaParaAltaDeUsuarios(con.getConn(),
+                                    rset = con.consulta(mx.medalfa.sialss.usuarios.PerfilDao.consultaParaAltaDeUsuarios(con.actual(),
                                             mx.medalfa.sialss.seguridad.PoliticaSesion.esSuperusuario(session)));
 
                                     while (rset.next()) {
@@ -198,8 +198,9 @@
                         <option value="<%=Proyect.getString(1)%>"><%=Proyect.getString(2)%></option>
                         <%
                                 }
-                                con.cierraConexion();
                             } catch (Exception e) {
+                            } finally {
+                                con.cierraSegura();
                             }
                         %>
                             </select>

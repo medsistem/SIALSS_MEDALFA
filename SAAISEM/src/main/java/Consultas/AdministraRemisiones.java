@@ -2,7 +2,7 @@
  * Document   : AdministraRemisiones
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package Consultas;
 
@@ -77,7 +77,7 @@ public class AdministraRemisiones extends HttpServlet {
             con.conectar();
 
             ConsultaProyecto = "SELECT * FROM tb_proyectos;";
-            psProyecto = con.getConn().prepareStatement(ConsultaProyecto);
+            psProyecto = con.actual().prepareStatement(ConsultaProyecto);
             rsProyecto = psProyecto.executeQuery();
             while (rsProyecto.next()) {
                 proyecto = new Proyectos();
@@ -94,7 +94,7 @@ public class AdministraRemisiones extends HttpServlet {
                 sesion.setAttribute("folio2", Folio2);
 
                 System.out.println("sin filtros");
-                call0 = con.getConn().prepareCall("CALL AdminRemisiones()");
+                call0 = con.actual().prepareCall("CALL AdminRemisiones()");
 
                 rs = call0.executeQuery();
                 while (rs.next()) {
@@ -157,7 +157,7 @@ public class AdministraRemisiones extends HttpServlet {
 
                 if ((FechaIni != "") && (FechaFin != "") && (Folio1 != "") && (Folio2 != "")) {
                     System.out.println("Filtro Folios y fechas");
-                    call0 = con.getConn().prepareCall("CALL AdminRemiFolio(?,?,?,?,?,?)");
+                    call0 = con.actual().prepareCall("CALL AdminRemiFolio(?,?,?,?,?,?)");
 
                     call0.setString(1, Folio1);
                     call0.setString(2, Folio2);
@@ -169,7 +169,7 @@ public class AdministraRemisiones extends HttpServlet {
                 } else if ((FechaIni != "") && (FechaFin != "")) {
 
                     System.out.println("Filtro Fechas");
-                    call0 = con.getConn().prepareCall("CALL AdminRemiFolio(?,?,?,?,?,?)");
+                    call0 = con.actual().prepareCall("CALL AdminRemiFolio(?,?,?,?,?,?)");
                     call0.setString(1, Folio1);
                     call0.setString(2, Folio2);
                     call0.setString(3, FechaIni);
@@ -178,7 +178,7 @@ public class AdministraRemisiones extends HttpServlet {
                     call0.setInt(6, 2);
 
                 } else if ((Folio1 != "") && (Folio2 != "")) {
-                    call0 = con.getConn().prepareCall("CALL AdminRemiFolio(?,?,?,?,?,?)");
+                    call0 = con.actual().prepareCall("CALL AdminRemiFolio(?,?,?,?,?,?)");
                     System.out.println("Filtro Folios");
                     call0.setString(1, Folio1);
                     call0.setString(2, Folio2);
@@ -257,9 +257,10 @@ public class AdministraRemisiones extends HttpServlet {
                 request.getRequestDispatcher("ExportarAbasto?accion=exportar&fecha_fin=" + FechaFin + "").forward(request, response);
             }
 
-            con.cierraConexion();
         } catch (Exception e) {
             Logger.getLogger(AdministraRemisiones.class.getName()).log(Level.SEVERE, null, e);
+        } finally {
+            con.cierraSegura();
         }
 
 

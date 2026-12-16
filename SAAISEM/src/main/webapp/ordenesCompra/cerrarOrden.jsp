@@ -2,7 +2,7 @@
     Document   : cerrarOrden
     Created on : 31/07/2019, 10:51:53 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="java.sql.ResultSet"%>
@@ -42,8 +42,7 @@
                             <select class="form-control" id="selectOrdenCompra" >
                                 <option value="" >---- Seleccione ----</option>
                                 <%
-                                    try{
-                                        Connection con = ConnectionManager.getManager(Source.SAA_AUDIT).getConnection();
+                                    try (Connection con = ConnectionManager.getManager(Source.SAA_AUDIT).getConnection()) {
                                         PreparedStatement ps = con.prepareStatement(OrdenesCompraQuerys.OBTENER_ORDENES_COMPRA); 
                                         ResultSet rset = ps.executeQuery();
                                         while (rset.next()) {
@@ -67,8 +66,7 @@
                             <select class="form-control" id="selectProveedor" >
                                 <option value="" >---- Seleccione ----</option>
                                 <%
-                                    try{
-                                        Connection con = ConnectionManager.getManager(Source.SAA_AUDIT).getConnection();
+                                    try (Connection con = ConnectionManager.getManager(Source.SAA_AUDIT).getConnection()) {
                                         PreparedStatement ps = con.prepareStatement(OrdenesCompraQuerys.OBTENER_PROVEEDORES_PEDIDOS);
                                         ResultSet rset = ps.executeQuery();
                                         while (rset.next()) {

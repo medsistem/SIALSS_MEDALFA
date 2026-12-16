@@ -2,7 +2,7 @@
     Document   : ubicacionesConsultas
     Created on : 26/11/2014, 07:39:54 AM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="conn.ConectionDB_SQLServer"%>
@@ -82,9 +82,10 @@
         while (rset.next()) {
             totalPiezas = rset.getInt("totalPiezas");
         }
-        con.cierraConexion();
     } catch (Exception e) {
         System.out.println(e.getMessage());
+    } finally {
+        con.cierraSegura();
     }
 %>
 <!DOCTYPE html>
@@ -197,9 +198,10 @@
                 </tr>
                 <%
                         }
-                        con.cierraConexion();
                     } catch (Exception e) {
                         System.out.println(e.getMessage());
+                    } finally {
+                        con.cierraSegura();
                     }
                 %>
             </tbody>

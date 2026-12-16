@@ -2,7 +2,7 @@
  * Document   : ConectionDB
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package conn;
 
@@ -130,6 +130,18 @@ public class ConectionDB {
 
     public void cierraConexion() throws SQLException {
         this.conn.close();
+    }
+
+    /** Para usar en finally: cierra la conexión si se abrió y no lanza error. Cerrarla dos veces no hace daño. */
+    public void cierraSegura() {
+        if (this.conn != null) {
+            try {
+                this.conn.close();
+            } catch (SQLException e) {
+                java.util.logging.Logger.getLogger(ConectionDB.class.getName())
+                        .log(java.util.logging.Level.WARNING, "No se cerró la conexión", e);
+            }
+        }
     }
 
 //METODOS PARA TRABAJAR CON LA BASE DE DATOS

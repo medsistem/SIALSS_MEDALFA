@@ -2,7 +2,7 @@
     Document   : ConMov
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="java.text.DecimalFormatSymbols"%>
@@ -57,9 +57,10 @@
             }
         }
         
-        con.cierraConexion();
     }catch(Exception e){
         System.out.println(e.getMessage());
+    } finally {
+        con.cierraSegura();
     }
 %>
 <html>
@@ -136,9 +137,10 @@
                                 </tr>
                                 <%
                                         }
-                                        con.cierraConexion();
                                     } catch (Exception e) {
                                         System.out.println(e.getMessage());
+                                    } finally {
+                                        con.cierraSegura();
                                     }
                                 %>
                             </tbody>

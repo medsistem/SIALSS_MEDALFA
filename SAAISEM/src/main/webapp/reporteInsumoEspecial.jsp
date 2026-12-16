@@ -2,7 +2,7 @@
     Document   : reporteInsumoEspecial
     Created on : 26/02/2025
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%><%@page import="conn.ConectionDB"%>
 <%@page import="java.text.DecimalFormatSymbols"%>
 <%@page import="java.text.DecimalFormat"%>
@@ -135,9 +135,10 @@
                                                 </tr>
                                                 <%
                                                         }
-                                                        con.cierraConexion();
                                                     } catch (Exception e) {
                                                         System.out.println(e.getMessage());
+                                                    } finally {
+                                                        con.cierraSegura();
                                                     }
                                                 %>
                                             </tbody>
@@ -172,9 +173,10 @@
                                             %>
                                             <option value="<%=rset.getString(1)%>"><%=rset.getString(1)%></option>
                                             <% }
-                                                    con.cierraConexion();
                                                 } catch (Exception e) {
                                                     System.out.println(e.getMessage());
+                                                } finally {
+                                                    con.cierraSegura();
                                                 }
                                             %>
                                         </select>

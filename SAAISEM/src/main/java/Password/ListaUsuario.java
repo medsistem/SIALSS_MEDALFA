@@ -2,7 +2,7 @@
  * Document   : ListaUsuario
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package Password;
 
@@ -65,7 +65,7 @@ public class ListaUsuario extends HttpServlet {
                      Consulta = "SELECT U.F_IdUsu,U.F_Usu,U.F_Nombre,U.F_Apellido,U.F_ApellidoM,U.F_Correo,U.F_Status,U.F_Acceso,IFNULL(A.F_DesArea,'') FROM tb_usuarios U LEFT JOIN tb_area A ON A.F_IdArea = U.F_Area ORDER BY U.F_Acceso, U.F_Usu;";
                 }
                
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                 rs = ps.executeQuery();
                 while (rs.next()) {
                     usuario = new Usuarios();
@@ -85,7 +85,7 @@ public class ListaUsuario extends HttpServlet {
 
             } else if (Accion.equals("ListaSuspendido")) {
                 Consulta = "SELECT US.F_id, CONCAT( U.F_Nombre, ' ', U.F_Apellido, ' ', F_ApellidoM ) AS F_Nombre, DATE_FORMAT(US.F_FechaSusp, '%d/%m/%Y') AS F_FechaSusp, DATE_FORMAT(US.F_FechaAct, '%d/%m/%Y') AS F_FechaAct FROM tb_usuariosuspendidos US INNER JOIN tb_usuarios U ON US.F_Usuario = U.F_Usu AND U.F_Acceso = 'ALMACEN';";
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                 rs = ps.executeQuery();
                 while (rs.next()) {
                     usuario = new Usuarios();
@@ -98,9 +98,10 @@ public class ListaUsuario extends HttpServlet {
                 request.setAttribute("listaUsuario", listaUsuario);
                 request.getRequestDispatcher("/Password/UsuarioSuspendido.jsp").forward(request, response);
             }
-            con.cierraConexion();
         } catch (SQLException ex) {
             Logger.getLogger(ListaUsuario.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            con.cierraSegura();
         }
 
     }

@@ -2,7 +2,7 @@
  * Document   : ConsultaDevoDaoImpl
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package Develuciones;
 
@@ -602,7 +602,7 @@ save = web;*/
         String query = "SELECT F_IdFact FROM tb_devoglobalfact WHERE F_ClaDoc=?;";
         try {
             con.conectar();
-            ps = con.getConn().prepareStatement(query);
+            ps = con.actual().prepareStatement(query);
             ps.setString(1, Folio);
             rs = ps.executeQuery();
 
@@ -634,7 +634,7 @@ save = web;*/
         String query = "DELETE FROM tb_devoglobalfact WHERE F_ClaDoc=? AND F_IdFact=?;";
         try {
             con.conectar();
-            ps = con.getConn().prepareStatement(query);
+            ps = con.actual().prepareStatement(query);
             ps.setString(1, Folio);
             ps.setString(2, IdReg);
             ps.execute();
@@ -683,7 +683,7 @@ save = web;*/
 
         try {
             con.conectar();
-            ps = con.getConn().prepareStatement(query);
+            ps = con.actual().prepareStatement(query);
             ps.setString(1, Folio);
             rs = ps.executeQuery();
             if (rs.next()) {
@@ -691,7 +691,7 @@ save = web;*/
             }
             if (Contar > 0) {
                 Consulta2 = "SELECT F_IndDev FROM tb_indice;";
-                ps2 = con.getConn().prepareStatement(Consulta2);
+                ps2 = con.actual().prepareStatement(Consulta2);
                 rs2 = ps2.executeQuery();
                 if (rs2.next()) {
                     IndDev = rs2.getInt(1);
@@ -699,7 +699,7 @@ save = web;*/
                 ps2.clearParameters();
 
                 Consulta = "SELECT F_IdFact,F_CantDevo FROM tb_devoglobalfact WHERE F_ClaDoc=?;";
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                 ps.setString(1, Folio);
                 rsD = ps.executeQuery();
                 while (rsD.next()) {
@@ -707,7 +707,7 @@ save = web;*/
                     CantDevo = rsD.getInt(2);
 
                     Consulta2 = "SELECT F_ClaCli, F_ClaPro, F_CantReq, F_CantSur, F_Costo, F_Iva, F_Monto, F_Lote, F_FecEnt, F_Ubicacion, F_Proyecto, F_Contrato, F_OC, F_Cause FROM tb_factura WHERE F_IdFact = ? AND F_ClaDoc = ?;";
-                    ps2 = con.getConn().prepareStatement(Consulta2);
+                    ps2 = con.actual().prepareStatement(Consulta2);
                     ps2.setInt(1, IdFact);
                     ps2.setString(2, Folio);
                     rs2 = ps2.executeQuery();
@@ -738,7 +738,7 @@ save = web;*/
                     if (DevoCant == 0) {
 
                         Consulta = "UPDATE tb_factura SET F_StsFact=?,F_Obs=?,F_DocAnt=? WHERE F_IdFact=? AND F_ClaDoc=?;";
-                        ps = con.getConn().prepareStatement(Consulta);
+                        ps = con.actual().prepareStatement(Consulta);
                         ps.setString(1, "C");
                         ps.setString(2, Obs);
                         ps.setString(3, DocAnt);
@@ -748,7 +748,7 @@ save = web;*/
                         ps.clearParameters();
 
                         Consulta = "SELECT F_IdLote, F_ExiLot, F_ClaOrg, F_Proyecto FROM tb_lote WHERE F_ClaPro = ? AND F_FolLot = ? AND F_Ubica = ?;";
-                        ps = con.getConn().prepareStatement(Consulta);
+                        ps = con.actual().prepareStatement(Consulta);
                         ps.setString(1, ClaPro);
                         ps.setInt(2, Lote);
                         ps.setString(3, UbicaDes);
@@ -765,7 +765,7 @@ save = web;*/
 
                             Total = ExiLot + CantDevo;
                             Consulta2 = "UPDATE tb_lote SET F_ExiLot = ? WHERE F_IdLote = ? AND F_ClaPro = ? AND F_FolLot = ? AND F_Ubica = ? AND F_Proyecto = ?;";
-                            ps2 = con.getConn().prepareStatement(Consulta2);
+                            ps2 = con.actual().prepareStatement(Consulta2);
                             ps2.setInt(1, Total);
                             ps2.setInt(2, IdLote);
                             ps2.setString(3, ClaPro);
@@ -778,7 +778,7 @@ save = web;*/
                         } else {
 
                             Consulta = "SELECT F_IdLote, F_ExiLot, F_ClaLot, F_FecCad, F_FecFab, F_Cb, F_ClaMar, F_Origen, F_ClaOrg, F_Proyecto FROM tb_lote WHERE F_ClaPro = ? AND F_FolLot = ?;";
-                            ps = con.getConn().prepareStatement(Consulta);
+                            ps = con.actual().prepareStatement(Consulta);
                             ps.setString(1, ClaPro);
                             ps.setInt(2, Lote);
                             rs = ps.executeQuery();
@@ -798,7 +798,7 @@ save = web;*/
 
                             if (IdLote1 > 0) {
                                 Consulta2 = "INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,'131',?);";
-                                ps2 = con.getConn().prepareStatement(Consulta2);
+                                ps2 = con.actual().prepareStatement(Consulta2);
                                 ps2.setString(1, ClaPro);
                                 ps2.setString(2, ClaLot);
                                 ps2.setString(3, FecCad);
@@ -821,7 +821,7 @@ save = web;*/
                         }
 
                         Consulta2 = "INSERT INTO tb_movinv VALUES(0,CURDATE(),?,?,?,?,?,?,'1',?,?,?,CURTIME(),?,'');";
-                        ps2 = con.getConn().prepareStatement(Consulta2);
+                        ps2 = con.actual().prepareStatement(Consulta2);
                         ps2.setInt(1, IndDev);
                         ps2.setString(2, Concepto);
                         ps2.setString(3, ClaPro);
@@ -853,7 +853,7 @@ save = web;*/
                         MontoDev = ((CantDevo * Costo) * IvaTotDev);
 
                         Consulta = "UPDATE tb_factura SET F_CantSur=?,F_Iva=?,F_Monto=? WHERE F_IdFact=? AND F_ClaDoc=?;";
-                        ps = con.getConn().prepareStatement(Consulta);
+                        ps = con.actual().prepareStatement(Consulta);
                         ps.setInt(1, DevoCant);
                         ps.setDouble(2, IvaTot);
                         ps.setDouble(3, Monto);
@@ -863,7 +863,7 @@ save = web;*/
                         ps.clearParameters();
 
                         Consulta2 = "INSERT INTO tb_factura VALUES(0,?,?,'C',CURDATE(),?,'0',?,?,?,?,?,?,CURTIME(),?,?,?,?,?,?,?,?);";
-                        ps2 = con.getConn().prepareStatement(Consulta2);
+                        ps2 = con.actual().prepareStatement(Consulta2);
                         ps2.setString(1, Folio);
                         ps2.setString(2, ClaCli);
                         ps2.setString(3, ClaPro);
@@ -885,7 +885,7 @@ save = web;*/
                         ps2.clearParameters();
 
                         Consulta2 = "SELECT F_IdLote, F_ExiLot, F_ClaOrg, F_Proyecto FROM tb_lote WHERE F_ClaPro = ? AND F_FolLot = ? AND F_Ubica = ?;";
-                        ps2 = con.getConn().prepareStatement(Consulta2);
+                        ps2 = con.actual().prepareStatement(Consulta2);
                         ps2.setString(1, ClaPro);
                         ps2.setInt(2, Lote);
                         ps2.setString(3, UbicaDes);
@@ -901,7 +901,7 @@ save = web;*/
                         if (IdLote > 0) {
                             Total = ExiLot + CantDevo;
                             Consulta = "UPDATE tb_lote SET F_ExiLot = ? WHERE F_IdLote = ? AND F_ClaPro = ? AND F_FolLot = ? AND F_Ubica = ? AND F_Proyecto = ?;";
-                            ps = con.getConn().prepareStatement(Consulta);
+                            ps = con.actual().prepareStatement(Consulta);
                             ps.setInt(1, Total);
                             ps.setInt(2, IdLote);
                             ps.setString(3, ClaPro);
@@ -914,7 +914,7 @@ save = web;*/
                         } else {
 
                             Consulta2 = "SELECT F_IdLote, F_ExiLot, F_ClaLot, F_FecCad, F_FecFab, F_Cb, F_ClaMar, F_Origen, F_ClaOrg, F_Proyecto FROM tb_lote WHERE F_ClaPro = ? AND F_FolLot = ?;";
-                            ps2 = con.getConn().prepareStatement(Consulta2);
+                            ps2 = con.actual().prepareStatement(Consulta2);
                             ps2.setString(1, ClaPro);
                             ps2.setInt(2, Lote);
                             rs2 = ps2.executeQuery();
@@ -934,7 +934,7 @@ save = web;*/
 
                             if (IdLote1 > 0) {
                                 Consulta = "INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES(0,?,?,?,?,?,?,?,?,?,?,?,?,'131',?);";
-                                ps = con.getConn().prepareStatement(Consulta);
+                                ps = con.actual().prepareStatement(Consulta);
                                 ps.setString(1, ClaPro);
                                 ps.setString(2, ClaLot);
                                 ps.setString(3, FecCad);
@@ -956,7 +956,7 @@ save = web;*/
                         }
 
                         Consulta = "INSERT INTO tb_movinv VALUES(0,CURDATE(),?,?,?,?,?,?,'1',?,?,?,CURTIME(),?,'');";
-                        ps = con.getConn().prepareStatement(Consulta);
+                        ps = con.actual().prepareStatement(Consulta);
                         ps.setInt(1, IndDev);
                         ps.setString(2, Concepto);
                         ps.setString(3, ClaPro);
@@ -977,7 +977,7 @@ save = web;*/
                     }
 
                     Consulta2 = "DELETE FROM tb_devoglobalfact WHERE F_IdFact=? AND F_ClaDoc=?;";
-                    ps2 = con.getConn().prepareStatement(Consulta2);
+                    ps2 = con.actual().prepareStatement(Consulta2);
                     ps2.setInt(1, IdFact);
                     ps2.setString(2, Folio);
                     ps2.execute();
@@ -985,7 +985,7 @@ save = web;*/
 
                     int Existencia = 0;
                     Consulta = "SELECT SUM(F_CantSur) FROM tb_factura WHERE F_ClaDoc=? AND F_StsFact='A';";
-                    ps = con.getConn().prepareStatement(Consulta);
+                    ps = con.actual().prepareStatement(Consulta);
                     ps.setString(1, Folio);
                     rs = ps.executeQuery();
                     if (rs.next()) {
@@ -999,7 +999,7 @@ save = web;*/
                         } else {
                             Consulta2 = "UPDATE tb_factura SET F_StsFact=?,F_DocAnt=? WHERE F_ClaDoc=?;";
                         }
-                        ps2 = con.getConn().prepareStatement(Consulta2);
+                        ps2 = con.actual().prepareStatement(Consulta2);
                         ps2.setString(1, "C");
                         ps2.setString(2, DocAnt);
                         ps2.setString(3, Folio);
@@ -1011,7 +1011,7 @@ save = web;*/
                 }
 
                 Consulta = "INSERT INTO tb_devoluciones VALUES(CURRENT_TIMESTAMP(),?,?,?,?,?,0);";
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                 ps.setInt(1, IndDev);
                 ps.setString(2, Folio);
                 ps.setString(3, Obs);
@@ -1021,7 +1021,7 @@ save = web;*/
                 ps.clearParameters();
 
                 Consulta2 = "UPDATE tb_indice SET F_IndDev=?";
-                ps2 = con.getConn().prepareStatement(Consulta2);
+                ps2 = con.actual().prepareStatement(Consulta2);
                 ps2.setInt(1, IndDev + 1);
                 ps2.execute();
                 ps2.clearParameters();

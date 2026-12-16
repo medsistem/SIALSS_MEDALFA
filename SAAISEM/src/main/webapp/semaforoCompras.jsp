@@ -2,7 +2,7 @@
     Document   : semaforoCompras
     Created on : 02-jul-2014, 23:24:11
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="java.text.DecimalFormatSymbols"%>
@@ -153,9 +153,10 @@
                                             Cantidad = rset2.getInt(1);
                                             //monto = monto + monto1;
                                         }
-                                        con.cierraConexion();
                                     } catch (Exception e) {
                                         System.out.println(e.getMessage());
+                                    } finally {
+                                        con.cierraSegura();
                                     }
                                 %>
                             </tbody>

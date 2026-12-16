@@ -2,7 +2,7 @@
  * Document   : DevolucionesFacturas
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package Develuciones;
 
@@ -88,7 +88,7 @@ public class DevolucionesFacturas extends HttpServlet {
                     // Consulta = "SELECT DATE_FORMAT(D.F_FecDev, '%d/%m/%Y') AS F_FecDev, D.F_DocDev, F.F_ClaCli, U.F_NomCli, DATE_FORMAT(F.F_FecEnt, '%d/%m/%Y') AS F_FecEnt, D.F_DocRef, D.F_IdDev, D.F_Proyecto FROM tb_devoluciones D INNER JOIN tb_factura F ON D.F_DocRef = F.F_ClaDoc AND D.F_Proyecto = F.F_Proyecto INNER JOIN tb_uniatn U ON F.F_ClaCli = U.F_ClaCli WHERE D.F_FecDev BETWEEN ? AND ? GROUP BY D.F_DocDev ORDER BY D.F_DocDev;";
                     Consulta = "SELECT DATE_FORMAT(L.F_FecDev,'%d/%m/%Y') AS F_FecDev, L.F_DocDev, UA.F_ClaCli, UA.F_NomCli,DATE_FORMAT(L.F_FecEnt,'%d/%m/%Y') AS F_FecEnt, L.F_DocRef, L.F_IdDev, L.F_Proyecto FROM tb_uniatn AS UA INNER JOIN (SELECT D.F_FecDev,D.F_DocDev,D.F_DocRef,F.F_ClaCli,f.F_FecEnt,D.F_IdDev,D.F_Proyecto FROM tb_devoluciones AS D INNER JOIN tb_factura as f on D.F_DocRef = f.F_ClaDoc AND D.F_Proyecto = F.F_Proyecto WHERE D.F_FecDev BETWEEN ?  AND ? GROUP BY D.F_IdDev) AS L ON L.F_ClaCli = UA.F_ClaCli;";
 
-                    ps = con.getConn().prepareStatement(Consulta);
+                    ps = con.actual().prepareStatement(Consulta);
                     ps.setString(1, fechaSistema + " 00:00:00");
                     ps.setString(2, fechaSistema2 + " 23:59:59");
 
@@ -121,7 +121,7 @@ public class DevolucionesFacturas extends HttpServlet {
 
                 Consulta = "SELECT DATE_FORMAT(L.F_FecDev,'%d/%m/%Y') AS F_FecDev,L.F_DocDev,UA.F_ClaCli,UA.F_NomCli,DATE_FORMAT(L.F_FecEnt,'%d/%m/%Y') AS F_FecEnt,L.F_DocRef,L.F_IdDev FROM tb_uniatn AS UA INNER JOIN (SELECT D.F_FecDev,D.F_DocDev,D.F_DocRef,F.F_ClaCli,f.F_FecEnt,D.F_IdDev FROM tb_devoluciones AS D INNER JOIN tb_factura as f on D.F_DocRef = f.F_ClaDoc  WHERE D.F_FecDev BETWEEN ?  AND ? GROUP BY D.F_IdDev) AS L ON L.F_ClaCli = UA.F_ClaCli;";
 
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                 ps.setString(1, fecha_ini + " 00:00:00");
                 ps.setString(2, fecha_fin + " 23:59:59");
                 rs = ps.executeQuery();
@@ -152,18 +152,18 @@ public class DevolucionesFacturas extends HttpServlet {
                 }
 
                 Consulta2 = "DELETE FROM tb_devoglobalfact WHERE F_ClaDoc=?;";
-                ps2 = con.getConn().prepareStatement(Consulta2);
+                ps2 = con.actual().prepareStatement(Consulta2);
                 ps2.setString(1, Folio);
                 ps2.execute();
 
                 Consulta = "SELECT F.F_ClaPro,SUBSTR(M.F_DesPro,1,60) AS F_DesPro,L.F_ClaLot,F_FecCad,F.F_CantReq, F.F_Ubicacion,F.F_CantSur,F.F_Costo,F.F_Monto,F.F_ClaDoc, F.F_IdFact, F.F_Lote FROM tb_factura F INNER JOIN tb_medica M ON F.F_ClaPro=M.F_ClaPro INNER JOIN tb_lote L ON F.F_Lote=L.F_FolLot INNER JOIN tb_uniatn U ON F.F_ClaCli=U.F_ClaCli WHERE F.F_ClaDoc=? AND F_CantSur>0 AND F.F_StsFact='A' AND F.F_Proyecto = ? GROUP BY F.F_IdFact ORDER BY F.F_IdFact+0;";
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                 ps.setString(1, Folio);
                 ps.setString(2, Proyecto);
                 rs = ps.executeQuery();
                 while (rs.next()) {
                     Consulta2 = "INSERT INTO tb_devoglobalfact VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?);";
-                    ps2 = con.getConn().prepareStatement(Consulta2);
+                    ps2 = con.actual().prepareStatement(Consulta2);
                     ps2.setString(1, rs.getString(1));
                     ps2.setString(2, rs.getString(2));
                     ps2.setString(3, rs.getString(3));
@@ -181,7 +181,7 @@ public class DevolucionesFacturas extends HttpServlet {
                 }
 
                 Consulta = "SELECT F_ClaDoc,f.F_ClaCli,u.F_NomCli,DATE_FORMAT(F_FecEnt,'%d/%m/%Y') AS F_FecEnt FROM tb_factura f INNER JOIN tb_uniatn u on f.F_ClaCli=u.F_ClaCli WHERE F_ClaDoc=? AND f.F_Proyecto = ? GROUP BY F_ClaDoc,f.F_ClaCli;";
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                 ps.setString(1, Folio);
                 ps.setString(2, Proyecto);
                 rs = ps.executeQuery();
@@ -197,7 +197,7 @@ public class DevolucionesFacturas extends HttpServlet {
                 }
 
                 Consulta2 = "SELECT * FROM tb_devoglobalfact WHERE F_ClaDoc=?;";
-                ps2 = con.getConn().prepareStatement(Consulta2);
+                ps2 = con.actual().prepareStatement(Consulta2);
                 ps2.setString(1, Folio);
                 rs2 = ps2.executeQuery();
                 while (rs2.next()) {
@@ -235,12 +235,12 @@ public class DevolucionesFacturas extends HttpServlet {
                 }
 
                 Consulta2 = "DELETE FROM tb_devoglobalfact WHERE F_ClaDoc=?;";
-                ps2 = con.getConn().prepareStatement(Consulta2);
+                ps2 = con.actual().prepareStatement(Consulta2);
                 ps2.setString(1, Folio);
                 ps2.execute();
 
                 Consulta = "SELECT F_ClaDoc,f.F_ClaCli,u.F_NomCli,DATE_FORMAT(F_FecEnt,'%d/%m/%Y') AS F_FecEnt FROM tb_factura f INNER JOIN tb_uniatn u on f.F_ClaCli=u.F_ClaCli WHERE F_ClaDoc=? AND f.F_Proyecto = ? GROUP BY F_ClaDoc,f.F_ClaCli;";
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                 ps.setString(1, Folio);
                 ps.setString(2, Proyecto);
                 rs = ps.executeQuery();
@@ -279,14 +279,14 @@ public class DevolucionesFacturas extends HttpServlet {
                             out.println("<script>window.history.back()</script>");
                         } else {
                             Consulta = "UPDATE tb_devoglobalfact SET F_CantDevo =? WHERE F_IdFact=? AND F_ClaDoc=?;";
-                            ps = con.getConn().prepareStatement(Consulta);
+                            ps = con.actual().prepareStatement(Consulta);
                             ps.setString(1, Devolver);
                             ps.setString(2, IdFol);
                             ps.setString(3, Folio);
                             ps.execute();
 
                             Consulta = "SELECT F_ClaDoc,f.F_ClaCli,u.F_NomCli,DATE_FORMAT(F_FecEnt,'%d/%m/%Y') AS F_FecEnt FROM tb_factura f INNER JOIN tb_uniatn u on f.F_ClaCli=u.F_ClaCli WHERE F_ClaDoc = ? AND f.F_Proyecto = ? GROUP BY F_ClaDoc,f.F_ClaCli;";
-                            ps = con.getConn().prepareStatement(Consulta);
+                            ps = con.actual().prepareStatement(Consulta);
                             ps.setString(1, Folio);
                             ps.setString(2, proyecto);
                             rs = ps.executeQuery();
@@ -302,7 +302,7 @@ public class DevolucionesFacturas extends HttpServlet {
                             }
 
                             Consulta2 = "SELECT * FROM tb_devoglobalfact WHERE F_ClaDoc=?;";
-                            ps2 = con.getConn().prepareStatement(Consulta2);
+                            ps2 = con.actual().prepareStatement(Consulta2);
                             ps2.setString(1, Folio);
                             rs2 = ps2.executeQuery();
                             while (rs2.next()) {
@@ -355,14 +355,14 @@ public class DevolucionesFacturas extends HttpServlet {
                             out.println("<script>window.history.back()</script>");
                         } else {
                             Consulta = "UPDATE tb_devoglobalfact SET F_CantDevo =? WHERE F_IdFact=? AND F_ClaDoc=?;";
-                            ps = con.getConn().prepareStatement(Consulta);
+                            ps = con.actual().prepareStatement(Consulta);
                             ps.setString(1, Devolver);
                             ps.setString(2, IdFol);
                             ps.setString(3, Folio);
                             ps.execute();
 
                             Consulta = "SELECT F_ClaDoc,f.F_ClaCli,u.F_NomCli,DATE_FORMAT(F_FecEnt,'%d/%m/%Y') AS F_FecEnt FROM tb_factura f INNER JOIN tb_uniatn u on f.F_ClaCli=u.F_ClaCli WHERE F_ClaDoc = ? AND f.F_Proyecto = ? GROUP BY F_ClaDoc,f.F_ClaCli;";
-                            ps = con.getConn().prepareStatement(Consulta);
+                            ps = con.actual().prepareStatement(Consulta);
                             ps.setString(1, Folio);
                             ps.setString(2, proyecto);
                             rs = ps.executeQuery();
@@ -378,7 +378,7 @@ public class DevolucionesFacturas extends HttpServlet {
                             }
 
                             Consulta2 = "SELECT * FROM tb_devoglobalfact WHERE F_ClaDoc=?;";
-                            ps2 = con.getConn().prepareStatement(Consulta2);
+                            ps2 = con.actual().prepareStatement(Consulta2);
                             ps2.setString(1, Folio);
                             rs2 = ps2.executeQuery();
                             while (rs2.next()) {
@@ -417,7 +417,7 @@ public class DevolucionesFacturas extends HttpServlet {
                 String Proyecto = request.getParameter("Proyecto");
 
                 Consulta = "SELECT F_ClaDoc,f.F_ClaCli,u.F_NomCli,DATE_FORMAT(F_FecEnt,'%d/%m/%Y') AS F_FecEnt FROM tb_factura f INNER JOIN tb_uniatn u on f.F_ClaCli=u.F_ClaCli WHERE F_ClaDoc = ? and f.F_Proyecto = ? GROUP BY F_ClaDoc,f.F_ClaCli;";
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                 ps.setString(1, Folio);
                 ps.setString(2, Proyecto);
                 rs = ps.executeQuery();
@@ -433,7 +433,7 @@ public class DevolucionesFacturas extends HttpServlet {
                 }
 
                 Consulta2 = "SELECT * FROM tb_devoglobalfact WHERE F_ClaDoc=?;";
-                ps2 = con.getConn().prepareStatement(Consulta2);
+                ps2 = con.actual().prepareStatement(Consulta2);
                 ps2.setString(1, Folio);
                 rs2 = ps2.executeQuery();
                 while (rs2.next()) {
@@ -474,20 +474,20 @@ public class DevolucionesFacturas extends HttpServlet {
                 }
 
                 Consulta2 = "DELETE FROM tb_devoglobalfact WHERE F_ClaDoc=? AND F_ClaPro = ?;";
-                ps2 = con.getConn().prepareStatement(Consulta2);
+                ps2 = con.actual().prepareStatement(Consulta2);
                 ps2.setString(1, Folio);
                 ps2.setString(2, Clave);
                 ps2.execute();
 
                 Consulta = "SELECT F.F_ClaPro,SUBSTR(M.F_DesPro,1,60) AS F_DesPro,L.F_ClaLot,F_FecCad,F.F_CantReq, F.F_Ubicacion,F.F_CantSur,F.F_Costo,F.F_Monto,F.F_ClaDoc, F.F_IdFact, F.F_Lote FROM tb_factura F INNER JOIN tb_medica M ON F.F_ClaPro=M.F_ClaPro INNER JOIN tb_lote L ON F.F_Lote=L.F_FolLot INNER JOIN tb_uniatn U ON F.F_ClaCli=U.F_ClaCli WHERE F.F_ClaDoc=? AND F_CantSur>0 AND F.F_StsFact='A' AND F.F_Proyecto = ? AND F.F_ClaPro = ? GROUP BY F.F_IdFact ORDER BY F.F_IdFact+0;";
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                 ps.setString(1, Folio);
                 ps.setString(2, Proyecto);
                 ps.setString(3, Clave);
                 rs = ps.executeQuery();
                 while (rs.next()) {
                     Consulta2 = "INSERT INTO tb_devoglobalfact VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?);";
-                    ps2 = con.getConn().prepareStatement(Consulta2);
+                    ps2 = con.actual().prepareStatement(Consulta2);
                     ps2.setString(1, rs.getString(1));
                     ps2.setString(2, rs.getString(2));
                     ps2.setString(3, rs.getString(3));
@@ -505,7 +505,7 @@ public class DevolucionesFacturas extends HttpServlet {
                 }
 
                 Consulta = "SELECT F_ClaDoc,f.F_ClaCli,u.F_NomCli,DATE_FORMAT(F_FecEnt,'%d/%m/%Y') AS F_FecEnt FROM tb_factura f INNER JOIN tb_uniatn u on f.F_ClaCli=u.F_ClaCli WHERE F_ClaDoc=? AND f.F_Proyecto = ? GROUP BY F_ClaDoc,f.F_ClaCli;";
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                 ps.setString(1, Folio);
                 ps.setString(2, Proyecto);
                 rs = ps.executeQuery();
@@ -521,7 +521,7 @@ public class DevolucionesFacturas extends HttpServlet {
                 }
 
                 Consulta2 = "SELECT * FROM tb_devoglobalfact WHERE F_ClaDoc=?;";
-                ps2 = con.getConn().prepareStatement(Consulta2);
+                ps2 = con.actual().prepareStatement(Consulta2);
                 ps2.setString(1, Folio);
                 rs2 = ps2.executeQuery();
                 while (rs2.next()) {
@@ -555,7 +555,7 @@ public class DevolucionesFacturas extends HttpServlet {
                 String Proyecto = request.getParameter("Proyecto");
 
                 Consulta = "SELECT F_ClaDoc,f.F_ClaCli,u.F_NomCli,DATE_FORMAT(F_FecEnt,'%d/%m/%Y') AS F_FecEnt FROM tb_factura f INNER JOIN tb_uniatn u on f.F_ClaCli=u.F_ClaCli WHERE F_ClaDoc = ? and f.F_Proyecto = ? GROUP BY F_ClaDoc,f.F_ClaCli;";
-                ps = con.getConn().prepareStatement(Consulta);
+                ps = con.actual().prepareStatement(Consulta);
                 ps.setString(1, Folio);
                 ps.setString(2, Proyecto);
                 rs = ps.executeQuery();
@@ -571,7 +571,7 @@ public class DevolucionesFacturas extends HttpServlet {
                 }
 
                 Consulta2 = "SELECT * FROM tb_devoglobalfact WHERE F_ClaDoc=?;";
-                ps2 = con.getConn().prepareStatement(Consulta2);
+                ps2 = con.actual().prepareStatement(Consulta2);
                 ps2.setString(1, Folio);
                 rs2 = ps2.executeQuery();
                 while (rs2.next()) {
@@ -601,9 +601,10 @@ public class DevolucionesFacturas extends HttpServlet {
 
             }
 
-            con.cierraConexion();
         } catch (Exception e) {
             Logger.getLogger(DevolucionesFacturas.class.getName()).log(Level.SEVERE, null, e);
+        } finally {
+            con.cierraSegura();
         }
 
     }
