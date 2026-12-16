@@ -2,7 +2,7 @@
     Document   : ModificarFolio
     Created on : 14/12/2016, 09:34:46 AM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="java.text.SimpleDateFormat"%>
@@ -55,6 +55,9 @@
             <div class="row">
                 <h4 class="col-sm-6">Modificar Folio</h4>
             </div>
+            <c:if test="${not empty mensajeError}">
+                <div class="alert alert-danger" id="mensajeFolio" role="alert"><c:out value="${mensajeError}" /></div>
+            </c:if>
             <form name="forma1" id="forma1" action="ModificarFolio" method="post">
                 <div class="panel-footer">                
                     <div class="row">                    
@@ -104,6 +107,7 @@
                                     <!--td>Devolución</td>
                                     <td>Costo U</td>
                                     <td>Importe</td-->
+                                    <td>Modificar</td>
                                     <!--td>Eliminar</td-->
                                 </tr>
                             </thead>
@@ -115,13 +119,16 @@
                                         <td class="Clave">${detalle2.clavepro}</td>
                                         <td>${detalle2.descripcion}</td>
                                         <td class="Lote">${detalle2.lote}</td>
-                                        <td class="Caducidad">${detalle2.caducidad}</td>
+                                        <td class="Caducidad" style="white-space: nowrap">${detalle2.caducidad}</td>
                                         <td>${detalle2.requerido}</td>
                                         <td>${detalle2.ubicacion}</td>
                                         <td class="Cantidad">${detalle2.surtido}</td>
                                         <!--td>${detalle2.devolucion}</td>
                                         <td>${detalle2.costo}</td>
                                         <td>${detalle2.monto}</td-->
+                                        <td>
+                                            <button type="button" class="btn btn-block btn-warning rowButton" data-toggle="modal" data-target="#Devolucion${detalle2.iddocumento}" title="Modificar lote o caducidad" aria-label="Modificar lote o caducidad"><span class="glyphicon glyphicon-pencil"></span></button>
+                                        </td>
                                         <!--td>                                            
                                             <button class="btn btn-block btn-success" name="Accion" id="btnEliminar${detalle2.iddocumento}" type="button" value="btnEliminar"><span class="glyphicon glyphicon-trash"></span></button>                                                                                    
                                         </td-->

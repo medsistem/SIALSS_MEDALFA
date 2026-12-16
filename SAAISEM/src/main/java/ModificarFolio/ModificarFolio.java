@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -25,6 +26,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import modelos.DevolucionesFact;
+import mx.medalfa.sialss.config.ErrorBase;
 
 /**
  *
@@ -32,6 +34,11 @@ import modelos.DevolucionesFact;
  */
 @WebServlet(name = "ModificarFolio", urlPatterns = {"/ModificarFolio"})
 public class ModificarFolio extends HttpServlet {
+
+    // Con la lista de columnas: agregar una columna a la tabla ya no rompe el guardado.
+    static final String INSERTA_LOTE = "INSERT INTO tb_lote (F_IdLote,F_ClaPro,F_ClaLot,F_FecCad,F_ExiLot,F_FolLot,F_ClaOrg,F_Ubica,F_FecFab,F_Cb,F_ClaMar,F_Origen,F_ClaPrv,F_tarima,F_Proyecto) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+    static final String INSERTA_MOVIMIENTO = "INSERT INTO tb_movinv (F_IdMov,F_FecMov,F_DocMov,F_ConMov,F_ProMov,F_CantMov,F_CostMov,F_TotMov,F_SigMov,F_LotMov,F_UbiMov,F_ClaProve,F_hora,F_User,F_Comentarios) VALUES (?,CURDATE(),?,?,?,?,?,?,?,?,?,?,CURTIME(),?,'');";
+    static final String INSERTA_ABASTO = "INSERT INTO tb_abastos (F_ClaCli,F_Proyecto,F_ClaDoc,F_Clave,F_DesPro,F_Lote,F_Caducidad,F_Cantidad,F_Origen,F_Cb,F_Fecha,F_Usuario,F_Sts,F_Id,F_FactorEmpaque) VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0,?);";
 
     /**
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
@@ -66,6 +73,7 @@ public class ModificarFolio extends HttpServlet {
         ResultSet rs2 = null;
         String Consulta = "", Consulta2 = "";
         String TipoFact = "", usua = "", Concepto = "";
+        boolean enTransaccion = false;
         try {
             usua = (String) sesion.getAttribute("nombre");
             String Accion = request.getParameter("Accion");
@@ -379,13 +387,22 @@ public class ModificarFolio extends HttpServlet {
                         out.println("<script>alert('Datos Iguales agregar lote o caducidad diferentes')</script>");
                         out.println("<script>window.history.back()</script>");
                     } else {
-                        Consulta = "SELECT F_FolLot,F_ClaOrg,F_FecFab,F_Cb,F_ClaMar,F_ClaPrv FROM tb_lote WHERE F_ClaPro = ? AND F_ClaLot = ? AND F_FecCad = ? AND F_Proyecto = ? AND F_Origen = ? LIMIT 1;";
+                        // Todo el guardado va en una transacción: o se guarda completo o no se guarda nada.
+                        enTransaccion = true;
+                        if (con.actual() == null) {
+                            throw new SQLException("Sin conexión", "08001");
+                        }
+                        con.actual().setAutoCommit(false);
+
+                        // El mismo lote puede existir con varios folios de lote: primero el que tiene la remisión.
+                        Consulta = "SELECT F_FolLot,F_ClaOrg,F_FecFab,F_Cb,F_ClaMar,F_ClaPrv FROM tb_lote WHERE F_ClaPro = ? AND F_ClaLot = ? AND F_FecCad = ? AND F_Proyecto = ? AND F_Origen = ? ORDER BY F_FolLot = (SELECT F_Lote FROM tb_factura WHERE F_IdFact = ?) DESC LIMIT 1;";
                         ps = con.actual().prepareStatement(Consulta);
                         ps.setString(1, Clave);
                         ps.setString(2, Lote);
                         ps.setString(3, Caducidad);
                         ps.setString(4, Proyecto);
                         ps.setString(5, Origen);
+                        ps.setString(6, IdFol);
                         rs = ps.executeQuery();
                         if (rs.next()) {
                             FolLot = rs.getString(1);
@@ -449,7 +466,7 @@ public class ModificarFolio extends HttpServlet {
                                 ps.clearParameters();
 
                                 if (Ubicacion1.equals("NUEVA")) {
-                                    Consulta = "INSERT tb_lote VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+                                    Consulta = INSERTA_LOTE;
                                     ps = con.actual().prepareStatement(Consulta);
                                     ps.setInt(1, 0);
                                     ps.setString(2, Clave);
@@ -469,7 +486,7 @@ public class ModificarFolio extends HttpServlet {
                                     ps.execute();
                                 } else {
 
-                                    Consulta = "INSERT tb_lote VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+                                    Consulta = INSERTA_LOTE;
                                     ps = con.actual().prepareStatement(Consulta);
                                     ps.setInt(1, 0);
                                     ps.setString(2, Clave);
@@ -489,7 +506,7 @@ public class ModificarFolio extends HttpServlet {
                                     ps.execute();
                                     ps.clearParameters();
 
-                                    Consulta = "INSERT tb_lote VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+                                    Consulta = INSERTA_LOTE;
                                     ps = con.actual().prepareStatement(Consulta);
                                     ps.setInt(1, 0);
                                     ps.setString(2, Clave);
@@ -511,7 +528,7 @@ public class ModificarFolio extends HttpServlet {
                             }
 
                             ps.clearParameters();
-                            Consulta = "INSERT tb_movinv VALUES (?,CURDATE(),?,?,?,?,?,?,?,?,?,?,CURTIME(),?,'');";
+                            Consulta = INSERTA_MOVIMIENTO;
                             ps = con.actual().prepareStatement(Consulta);
                             ps.setInt(1, 0);
                             ps.setString(2, Folio);
@@ -529,7 +546,7 @@ public class ModificarFolio extends HttpServlet {
 
                             ps.clearParameters();
 
-                            Consulta = "INSERT tb_movinv VALUES (?,CURDATE(),?,?,?,?,?,?,?,?,?,?,CURTIME(),?,'');";
+                            Consulta = INSERTA_MOVIMIENTO;
                             ps = con.actual().prepareStatement(Consulta);
                             ps.setInt(1, 0);
                             ps.setString(2, Folio);
@@ -547,7 +564,7 @@ public class ModificarFolio extends HttpServlet {
 
                             ps.clearParameters();
 
-                            Consulta = "INSERT tb_movinv VALUES (?,CURDATE(),?,?,?,?,?,?,?,?,?,?,CURTIME(),?,'');";
+                            Consulta = INSERTA_MOVIMIENTO;
                             ps = con.actual().prepareStatement(Consulta);
                             ps.setInt(1, 0);
                             ps.setString(2, Folio);
@@ -565,7 +582,7 @@ public class ModificarFolio extends HttpServlet {
 
                             ps.clearParameters();
 
-                            Consulta = "INSERT tb_movinv VALUES (?,CURDATE(),?,?,?,?,?,?,?,?,?,?,CURTIME(),?,'');";
+                            Consulta = INSERTA_MOVIMIENTO;
                             ps = con.actual().prepareStatement(Consulta);
                             ps.setInt(1, 0);
                             ps.setString(2, Folio);
@@ -589,11 +606,11 @@ public class ModificarFolio extends HttpServlet {
                             ps.setString(3, Folio);
                             ps.setString(4, Clave);
                             ps.setString(5, FolLot);
-                            ps.execute();
+                            exigirCambio(ps.executeUpdate());
 
                         } else {
                             ps.clearParameters();
-                            Consulta = "SELECT F_IndLote FROM tb_indice;";
+                            Consulta = "SELECT F_IndLote FROM tb_indice FOR UPDATE;";
                             ps = con.actual().prepareStatement(Consulta);
                             rs = ps.executeQuery();
                             if (rs.next()) {
@@ -609,7 +626,7 @@ public class ModificarFolio extends HttpServlet {
                             ps.clearParameters();
 
                             if (Ubicacion1.equals("NUEVA")) {
-                                Consulta = "INSERT tb_lote VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+                                Consulta = INSERTA_LOTE;
                                 ps = con.actual().prepareStatement(Consulta);
                                 ps.setInt(1, 0);
                                 ps.setString(2, Clave);
@@ -630,7 +647,7 @@ public class ModificarFolio extends HttpServlet {
 
                             } else {
 
-                                Consulta = "INSERT tb_lote VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+                                Consulta = INSERTA_LOTE;
                                 ps = con.actual().prepareStatement(Consulta);
                                 ps.setInt(1, 0);
                                 ps.setString(2, Clave);
@@ -649,7 +666,7 @@ public class ModificarFolio extends HttpServlet {
                                 ps.setString(15, Proyecto);
                                 ps.execute();
 
-                                Consulta = "INSERT tb_lote VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+                                Consulta = INSERTA_LOTE;
                                 ps = con.actual().prepareStatement(Consulta);
                                 ps.setInt(1, 0);
                                 ps.setString(2, Clave);
@@ -670,7 +687,7 @@ public class ModificarFolio extends HttpServlet {
                             }
 
                             ps.clearParameters();
-                            Consulta = "INSERT tb_movinv VALUES (?,CURDATE(),?,?,?,?,?,?,?,?,?,?,CURTIME(),?,'');";
+                            Consulta = INSERTA_MOVIMIENTO;
                             ps = con.actual().prepareStatement(Consulta);
                             ps.setInt(1, 0);
                             ps.setString(2, Folio);
@@ -688,7 +705,7 @@ public class ModificarFolio extends HttpServlet {
 
                             ps.clearParameters();
 
-                            Consulta = "INSERT tb_movinv VALUES (?,CURDATE(),?,?,?,?,?,?,?,?,?,?,CURTIME(),?,'');";
+                            Consulta = INSERTA_MOVIMIENTO;
                             ps = con.actual().prepareStatement(Consulta);
                             ps.setInt(1, 0);
                             ps.setString(2, Folio);
@@ -706,7 +723,7 @@ public class ModificarFolio extends HttpServlet {
 
                             ps.clearParameters();
 
-                            Consulta = "INSERT tb_movinv VALUES (?,CURDATE(),?,?,?,?,?,?,?,?,?,?,CURTIME(),?,'');";
+                            Consulta = INSERTA_MOVIMIENTO;
                             ps = con.actual().prepareStatement(Consulta);
                             ps.setInt(1, 0);
                             ps.setString(2, Folio);
@@ -724,7 +741,7 @@ public class ModificarFolio extends HttpServlet {
 
                             ps.clearParameters();
 
-                            Consulta = "INSERT tb_movinv VALUES (?,CURDATE(),?,?,?,?,?,?,?,?,?,?,CURTIME(),?,'');";
+                            Consulta = INSERTA_MOVIMIENTO;
                             ps = con.actual().prepareStatement(Consulta);
                             ps.setInt(1, 0);
                             ps.setString(2, Folio);
@@ -748,64 +765,20 @@ public class ModificarFolio extends HttpServlet {
                             ps.setString(3, Folio);
                             ps.setString(4, Clave);
                             ps.setString(5, FolLot);
-                            ps.execute();
+                            exigirCambio(ps.executeUpdate());
 
                         }
 
-                        ps.clearParameters();
-
-                        Consulta = "SELECT F_ClaDoc,f.F_ClaCli,u.F_NomCli,DATE_FORMAT(F_FecEnt,'%d/%m/%Y') AS F_FecEnt FROM tb_factura f INNER JOIN tb_uniatn u on f.F_ClaCli=u.F_ClaCli WHERE F_ClaDoc=? AND f.F_Proyecto = ? GROUP BY F_ClaDoc,f.F_ClaCli;";
-                        ps = con.actual().prepareStatement(Consulta);
-                        ps.setString(1, Folio);
-                        ps.setString(2, ProyectoM);
-                        rs = ps.executeQuery();
-                        while (rs.next()) {
-                            Unidad = new DevolucionesFact();
-                            Unidad.setFolio(rs.getInt(1));
-                            Unidad.setClaveuni(rs.getString(2));
-                            Unidad.setUnidad(rs.getString(3));
-                            Unidad.setFechaentrega(rs.getString(4));
-                            Unidad.setUsuario(usua);
-                            Unidad.setProyectoM(Integer.parseInt(ProyectoM));
-                            DatosUnidad.add(Unidad);
-                        }
-
-                        Consulta2 = "SELECT F.F_ClaPro, SUBSTR(M.F_DesPro, 1, 60) AS F_DesPro, L.F_ClaLot, F_FecCad, F.F_CantReq, F.F_Ubicacion, F.F_CantSur, F.F_Costo, F.F_Monto, F.F_ClaDoc, L.F_Origen, L.F_Proyecto, F.F_IdFact FROM tb_factura F INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_lote L ON F.F_Lote = L.F_FolLot AND F.F_ClaPro = L.F_ClaPro AND F.F_Ubicacion = L.F_Ubica WHERE F.F_ClaDoc = ? AND F_CantSur>0 AND F.F_StsFact='A' AND F.F_Proyecto = ? GROUP BY F.F_IdFact ORDER BY F.F_IdFact+0;";
-                        ps2 = con.actual().prepareStatement(Consulta2);
-                        ps2.setString(1, Folio);
-                        ps2.setString(2, ProyectoM);
-                        rs2 = ps2.executeQuery();
-                        while (rs2.next()) {
-                            remisiones = new DevolucionesFact();
-                            remisiones.setClavepro(rs2.getString(1));
-                            remisiones.setDescripcion(rs2.getString(2));
-                            remisiones.setLote(rs2.getString(3));
-                            remisiones.setCaducidad(rs2.getString(4));
-                            remisiones.setRequerido(rs2.getString(5));
-                            remisiones.setUbicacion(rs2.getString(6));
-                            remisiones.setSurtido(rs2.getString(7));
-                            remisiones.setDevolucion(rs2.getString(7));
-                            remisiones.setCosto(rs2.getString(8));
-                            remisiones.setMonto(rs2.getString(9));
-                            remisiones.setDocumento(rs2.getString(10));
-                            remisiones.setOrigen(rs2.getInt(11));
-                            remisiones.setProyecto(rs2.getInt(12));
-                            remisiones.setIddocumento(rs2.getString(13));
-                            remisiones.setProyectoM(Integer.parseInt(ProyectoM));
-                            Listaremisiones.add(remisiones);
-                        }
+                        cargarFolio(con, Folio, ProyectoM, usua, DatosUnidad, Listaremisiones);
 
                        String queryElimina = "DELETE FROM tb_abastos WHERE F_Sts = 0 AND F_Proyecto = ? AND F_ClaDoc = ?;";
 
                         String ValidaAbasto = "SELECT COUNT(*) FROM tb_abastos WHERE F_Sts = 1 AND F_Proyecto = ? AND F_ClaDoc = ?;";
 
-                        String queryInserta = "INSERT INTO tb_abastos VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),?,0,0,?);";
-
                         String queryDatosCsV = "SELECT F.F_ClaCli, F.F_Proyecto, F.F_ClaDoc, LTRIM(RTRIM(F.F_ClaPro)), M.F_DesPro, LTRIM(RTRIM(L.F_ClaLot))  , DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(F.F_CantSur), CASE WHEN ORI.F_DesOri LIKE 'SC%' THEN '2' WHEN ORI.F_TipOri = 'AR' THEN '1' ELSE '0' END AS ORIGEN, SUBSTR(L.F_Cb, 1, 13) AS F_Cb, NOW(), F.F_Lote as LOTE FROM tb_factura F INNER JOIN tb_lote L ON F.F_Lote = L.F_FolLot AND F.F_ClaPro = L.F_ClaPro AND F.F_Ubicacion = L.F_Ubica INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen ORI ON ORI.F_ClaOri = L.F_Origen WHERE F_ClaDoc = ? AND F_CantSur > 0 AND F_StsFact = 'A' AND F.F_Proyecto = ? GROUP BY F.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen;";
 
                          String getFactorEmpaque = "SELECT IFNULL(F_FactorEmpaque, 0) as factor FROM tb_compra where F_Lote = ? order by F_IdCom DESC";
                          
-                        ps2.clearParameters();
                         int Cuenta = 0, Origenes2 = 0;
 /*
 
@@ -842,7 +815,7 @@ abasto.crearAbastoWeb(Integer.parseInt( Folio),  Integer.parseInt( ProyectoM), u
                                 }
                                 Origenes2 = 0;
                                 ps.clearParameters();
-                                ps = con.actual().prepareStatement(queryInserta);
+                                ps = con.actual().prepareStatement(INSERTA_ABASTO);
                                 ps.setString(1, rs2.getString(1));
                                 ps.setString(2, rs2.getString(2));
                                 ps.setString(3, rs2.getString(3));
@@ -860,6 +833,10 @@ abasto.crearAbastoWeb(Integer.parseInt( Folio),  Integer.parseInt( ProyectoM), u
                             }
                         }
 
+                        con.actual().commit();
+                        enTransaccion = false;
+                        con.actual().setAutoCommit(true);
+
                         request.setAttribute("DatosUnidad", DatosUnidad);
                         request.setAttribute("listaRemision", Listaremisiones);
                         request.getRequestDispatcher("/ModificarFolio.jsp").forward(request, response);
@@ -873,8 +850,86 @@ abasto.crearAbastoWeb(Integer.parseInt( Folio),  Integer.parseInt( ProyectoM), u
 
         } catch (Exception e) {
             Logger.getLogger(ModificarFolio.class.getName()).log(Level.SEVERE, null, e);
+            if (enTransaccion) {
+                deshacerYAvisar(con, e, usua, request, response);
+            }
         } finally {
             con.cierraSegura();
+        }
+    }
+
+    /** La remisión debe cambiar de lote; si no cambió, se corta la transacción para no dejar movimientos sueltos. */
+    private static void exigirCambio(int renglones) throws SQLException {
+        if (renglones == 0) {
+            throw ErrorBase.rechazo("El renglón de la remisión ya no tenía el lote que se quiso cambiar. Revise el lote actual e inténtelo de nuevo.");
+        }
+    }
+
+    /** Regresa todo lo del guardado y muestra otra vez el folio, como quedó en la base, con el motivo. */
+    private void deshacerYAvisar(ConectionDB con, Exception error, String usua, HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        List<DevolucionesFact> unidad = new ArrayList<DevolucionesFact>();
+        List<DevolucionesFact> remisiones = new ArrayList<DevolucionesFact>();
+        try {
+            if (con.actual() != null) {
+                con.actual().rollback();
+                con.actual().setAutoCommit(true);
+                cargarFolio(con, request.getParameter("Folio"), request.getParameter("proyectoM"), usua, unidad, remisiones);
+            }
+        } catch (SQLException | NumberFormatException e) {
+            // Si se perdió la conexión, la base deshace sola lo que no tuvo commit.
+            Logger.getLogger(ModificarFolio.class.getName()).log(Level.SEVERE, null, e);
+        }
+        request.setAttribute("mensajeError", error instanceof SQLException
+                ? ErrorBase.mensaje((SQLException) error)
+                : "Ocurrió un error inesperado. No se guardó ningún cambio. Avise a sistemas.");
+        request.setAttribute("DatosUnidad", unidad);
+        request.setAttribute("listaRemision", remisiones);
+        request.getRequestDispatcher("/ModificarFolio.jsp").forward(request, response);
+    }
+
+    /** Unidad y renglones del folio para la pantalla. */
+    private static void cargarFolio(ConectionDB con, String Folio, String ProyectoM, String usua,
+            List<DevolucionesFact> DatosUnidad, List<DevolucionesFact> Listaremisiones) throws SQLException {
+        String Consulta = "SELECT F_ClaDoc,f.F_ClaCli,u.F_NomCli,DATE_FORMAT(F_FecEnt,'%d/%m/%Y') AS F_FecEnt FROM tb_factura f INNER JOIN tb_uniatn u on f.F_ClaCli=u.F_ClaCli WHERE F_ClaDoc=? AND f.F_Proyecto = ? GROUP BY F_ClaDoc,f.F_ClaCli;";
+        PreparedStatement ps = con.actual().prepareStatement(Consulta);
+        ps.setString(1, Folio);
+        ps.setString(2, ProyectoM);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            DevolucionesFact Unidad = new DevolucionesFact();
+            Unidad.setFolio(rs.getInt(1));
+            Unidad.setClaveuni(rs.getString(2));
+            Unidad.setUnidad(rs.getString(3));
+            Unidad.setFechaentrega(rs.getString(4));
+            Unidad.setUsuario(usua);
+            Unidad.setProyectoM(Integer.parseInt(ProyectoM));
+            DatosUnidad.add(Unidad);
+        }
+
+        String Consulta2 = "SELECT F.F_ClaPro, SUBSTR(M.F_DesPro, 1, 60) AS F_DesPro, L.F_ClaLot, F_FecCad, F.F_CantReq, F.F_Ubicacion, F.F_CantSur, F.F_Costo, F.F_Monto, F.F_ClaDoc, L.F_Origen, L.F_Proyecto, F.F_IdFact FROM tb_factura F INNER JOIN tb_medica M ON F.F_ClaPro = M.F_ClaPro INNER JOIN tb_lote L ON F.F_Lote = L.F_FolLot AND F.F_ClaPro = L.F_ClaPro AND F.F_Ubicacion = L.F_Ubica WHERE F.F_ClaDoc = ? AND F_CantSur>0 AND F.F_StsFact='A' AND F.F_Proyecto = ? GROUP BY F.F_IdFact ORDER BY F.F_IdFact+0;";
+        PreparedStatement ps2 = con.actual().prepareStatement(Consulta2);
+        ps2.setString(1, Folio);
+        ps2.setString(2, ProyectoM);
+        ResultSet rs2 = ps2.executeQuery();
+        while (rs2.next()) {
+            DevolucionesFact remisiones = new DevolucionesFact();
+            remisiones.setClavepro(rs2.getString(1));
+            remisiones.setDescripcion(rs2.getString(2));
+            remisiones.setLote(rs2.getString(3));
+            remisiones.setCaducidad(rs2.getString(4));
+            remisiones.setRequerido(rs2.getString(5));
+            remisiones.setUbicacion(rs2.getString(6));
+            remisiones.setSurtido(rs2.getString(7));
+            remisiones.setDevolucion(rs2.getString(7));
+            remisiones.setCosto(rs2.getString(8));
+            remisiones.setMonto(rs2.getString(9));
+            remisiones.setDocumento(rs2.getString(10));
+            remisiones.setOrigen(rs2.getInt(11));
+            remisiones.setProyecto(rs2.getInt(12));
+            remisiones.setIddocumento(rs2.getString(13));
+            remisiones.setProyectoM(Integer.parseInt(ProyectoM));
+            Listaremisiones.add(remisiones);
         }
     }
 
