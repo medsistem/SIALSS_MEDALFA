@@ -114,17 +114,27 @@ Opciones para mover, consultar y ubicar el inventario.
 
 **Paso a paso:**
 1. Escribe la **clave**, el **lote** o el **folio** y da clic en **Buscar**. Se muestran hasta 200 lotes, primero los que tienen existencia.
-2. En la columna **Estado del lote**, elige el nuevo estado. Se guarda al elegirlo y arriba aparece la confirmación.
+2. En la columna **Estado del lote**, elige el nuevo estado. Entre dos estados surtibles se guarda al elegirlo.
+3. Si el cambio bloquea o libera el lote, escribe el **motivo**. Marca **Aplicar a todas las ubicaciones de este lote** si corresponde (ya viene marcada en CUARENTENA y RETIRO) y da clic en **Guardar estado**. Arriba aparece la confirmación.
+
+**Qué estados se pueden remisionar:**
+
+| Tipo de remisión | Estados que pueden salir |
+|---|---|
+| Normal y Próximos a caducar | VIGENTE, RED FRÍA, APE, CONTROLADO, PRÓXIMO A CADUCAR, PRORROGADO, OPERATIVO y DISPONIBLE |
+| Caducados | Los anteriores y CADUCADO |
+| Para destrucción | Todos, excepto CUARENTENA y RETIRO |
 
 **Estados:**
-- Medicamentos: VIGENTE (por defecto), CADUCADO, MERMA, CUARENTENA, DESTRUCCIÓN, RED FRÍA, APE, CONTROLADO, PRÓXIMO A CADUCAR, PRORROGADO, EN TRÁMITE, MODIFICADO, REVOCADO, CANCELADO, DAÑADO, OBSOLETO, MANTENIMIENTO y OPERATIVO.
-- Equipos: DISPONIBLE (por defecto), OPERATIVO, MANTENIMIENTO, DAÑADO, OBSOLETO, EN TRÁMITE, CANCELADO y REVOCADO.
+- Medicamentos: VIGENTE (por defecto), CADUCADO, MERMA, CUARENTENA, DESTRUCCIÓN, RED FRÍA, APE, CONTROLADO, PRÓXIMO A CADUCAR, PRORROGADO, EN TRÁMITE, MODIFICADO, REVOCADO, CANCELADO, DAÑADO, OBSOLETO, MANTENIMIENTO, OPERATIVO, RECHAZADO, DEVOLUCIÓN y RETIRO.
+- Equipos: DISPONIBLE (por defecto), OPERATIVO, MANTENIMIENTO, DAÑADO, OBSOLETO, EN TRÁMITE, CANCELADO, REVOCADO, RECHAZADO, DEVOLUCIÓN y RETIRO.
 
 **Mensajes y errores frecuentes:**
 - "Ese estado no aplica a un lote de medicamento." (o de equipo): elige un estado de su lista.
+- "Escriba el motivo del cambio de estado.": el motivo es obligatorio al bloquear o liberar un lote.
 - "La página caducó. Recárguela e intente de nuevo.": recarga la pantalla.
 
-**Notas:** El estado se captura al ingresar (Entrada Manual, Verificar OC y Entrada de Equipos) y se ve en la verificación y en Kardex Claves. Se registra y se muestra; no impide surtir el lote. Cada renglón es el lote en una ubicación.
+**Notas:** El estado se captura al ingresar (Entrada Manual, Verificar OC y Entrada de Equipos) y se ve en la verificación y en Kardex Claves. Cada renglón es el lote en una ubicación. Cada cambio guarda estado anterior, nuevo, motivo, usuario y fecha. Si un lote en CUARENTENA o RETIRO se pasa a una ubicación nueva, conserva su estado.
 
 ## Existencias por Proyecto
 

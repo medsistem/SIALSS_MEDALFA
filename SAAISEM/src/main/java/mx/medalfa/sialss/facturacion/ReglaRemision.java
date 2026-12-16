@@ -2,7 +2,7 @@
  * Document   : ReglaRemision
  * Created on : 02/12/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package mx.medalfa.sialss.facturacion;
 
@@ -14,6 +14,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import mx.medalfa.sialss.inventario.EstatusLote;
 
 /**
  * Tipo de remisión del "Parámetro Facturación" del usuario (tb_parametrousuario.F_TipoRemision) y la regla que deben
@@ -27,6 +28,7 @@ import java.util.regex.Pattern;
  * </table>
  * Una ubicación es de destrucción si su estatus (tb_ubica.Estatus → tb_ubicasts.Desc_Sts) es DESTRUCCION
  * (despliegue/tipo_remision.sql lo agrega al catálogo).
+ * Además, el estado del lote (tb_lote.F_IdEstatus) debe permitir la salida: {@link #estado}.
  * <p>
  * Las consultas de lotes reciben la regla de dos formas: {@link #ubicacion} cambia el filtro de ubicación del
  * parámetro (tb_ubicafact.F_UbicaSQL / F_UbicaSQL2, el "WHERE F_Ubica IN (...)" que ya llevan todas) y
@@ -109,13 +111,34 @@ public final class ReglaRemision {
         }
     }
 
-    /** Condición completa del lote (caducidad y ubicación de destrucción), sin la ubicación del parámetro. */
+    /**
+     * Condición del estado del lote (despliegue/estatus_lote_surtible.sql). NORMAL y PROXIMOS: solo estados surtibles;
+     * CADUCADOS: también CADUCADO; DESTRUCCION: cualquiera menos CUARENTENA y RETIRO.
+     */
+    public static String estado(Tipo t, String alias) {
+        String a = alias == null ? "" : alias;
+        if (t == Tipo.DESTRUCCION) {
+            return a + "F_IdEstatus NOT IN (" + EstatusLote.CUARENTENA + ", " + EstatusLote.RETIRO + ")";
+        }
+        return a + "F_IdEstatus IN (SELECT es.F_IdEstatus FROM tb_estatus_lote es WHERE es.F_Surtible = 1"
+                + (t == Tipo.CADUCADOS ? " OR es.F_IdEstatus = " + EstatusLote.CADUCADO : "") + ")";
+    }
+
+    /** Solo agrega el estado al filtro de ubicación; para las remisiones anteriores, que conservan su propia caducidad. */
+    public static String conEstado(String ubicaDesc, Tipo t) {
+        String u = ubicaDesc == null ? "" : ubicaDesc.trim();
+        Matcher m = PREFIJO.matcher(u);
+        String alias = m.find() && m.group(1) != null ? m.group(1) : "";
+        return " " + (u.isEmpty() ? "WHERE 1 = 1" : u) + " AND " + estado(t, alias) + " ";
+    }
+
+    /** Condición completa del lote (caducidad, estado y ubicación de destrucción), sin la ubicación del parámetro. */
     public static String condicionLote(Tipo t, String alias) {
         String a = alias == null ? "" : alias;
         if (t == Tipo.DESTRUCCION) {
-            return a + "F_Ubica IN " + UBICACIONES_DESTRUCCION;
+            return a + "F_Ubica IN " + UBICACIONES_DESTRUCCION + " AND " + estado(t, a);
         }
-        return a + "F_Ubica NOT IN " + UBICACIONES_DESTRUCCION + " AND " + caducidad(t, a);
+        return a + "F_Ubica NOT IN " + UBICACIONES_DESTRUCCION + " AND " + caducidad(t, a) + " AND " + estado(t, a);
     }
 
     /**

@@ -97,7 +97,7 @@ $(document).ready(function () {
                                                     window.location = "facturaAtomatica2Folio.jsp";
                                                 });
                                             } else {
-                                                swal("Datos no Registrados en Remision", "", "error");
+                                                swal("Datos no Registrados en Remision", data.motivo || "", "error");
                                             }
                                         }
                                     });

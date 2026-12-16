@@ -2,7 +2,7 @@
  * Document   : FacturacionTranDaoImpl
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package com.gnk.impl;
 
@@ -266,6 +266,55 @@ public static String BUSCA_UNIDADFACTURA2FOLIO2ONCORF = "SELECT f.F_ClaPro, SUM(
 
     
     private final ConectionDBTrans con = new ConectionDBTrans();
+    /** Por qué se rechazó la última remisión (lote no surtible); null si no fue por el estado de un lote. */
+    private String motivo;
+
+    @Override
+    public String getMotivo() {
+        return motivo;
+    }
+
+    private final List<Integer> requerimientosApartados = new ArrayList<>();
+
+    @Override
+    public List<Integer> getRequerimientosApartados() {
+        return requerimientosApartados;
+    }
+
+    @Override
+    public boolean reabrirRequerimientos(List<Integer> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return true;
+        }
+        try {
+            con.conectar();
+            con.getConn().setAutoCommit(false);
+            try (PreparedStatement ps = con.getConn().prepareStatement("UPDATE tb_unireq SET F_Status = '0' WHERE F_IdReq = ? AND F_Status = '2'")) {
+                for (Integer id : ids) {
+                    ps.setInt(1, id);
+                    ps.addBatch();
+                }
+                ps.executeBatch();
+            }
+            con.getConn().commit();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(FacturacionTranDaoImpl.class.getName()).log(Level.SEVERE, "No se reabrieron los requerimientos " + ids, ex);
+            return false;
+        } finally {
+            try {
+                con.cierraConexion();
+            } catch (Exception ex) {
+                Logger.getLogger(FacturacionTranDaoImpl.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+    }
+
+    /** Detiene la remisión (rollback en el catch de cada método) si un lote ya no se puede surtir. */
+    private void exigirSurtibles(String rechazo) throws SQLException {
+        motivo = rechazo;
+        mx.medalfa.sialss.facturacion.RevisionEstadoLote.exigir(rechazo);
+    }
 
     private ResultSet rs;
     private ResultSet rsBuscaUnidad;
@@ -442,6 +491,7 @@ public static String BUSCA_UNIDADFACTURA2FOLIO2ONCORF = "SELECT f.F_ClaPro, SUM(
                     if (!rsRegla.next()) {
                         Logger.getLogger(FacturacionTranDaoImpl.class.getName()).log(Level.WARNING,
                                 "Lote {0} rechazado: no cumple el tipo de remisión {1} del usuario {2}", new Object[]{IdLote, tipoRemision, Usuario});
+                        motivo = mx.medalfa.sialss.facturacion.RevisionEstadoLote.deLote(con.getConn(), Usuario, IdLote);
                         return false;
                     }
                 }
@@ -520,6 +570,7 @@ public static String BUSCA_UNIDADFACTURA2FOLIO2ONCORF = "SELECT f.F_ClaPro, SUM(
         try {
             con.conectar();
             con.getConn().setAutoCommit(false);
+            exigirSurtibles(mx.medalfa.sialss.facturacion.RevisionEstadoLote.deCaptura(con.getConn(), Usuario));
 
             psBuscaContrato = con.getConn().prepareStatement(BuscaContrato);
             psBuscaContrato.setInt(1, Proyecto);
@@ -875,6 +926,8 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
                 UbicaModu = rsConsulta.getInt(1); // id de parametro
                 Proyecto = rsConsulta.getInt(2);
                 UbicaDesc = rsConsulta.getString(3);
+                UbicaDesc = mx.medalfa.sialss.facturacion.ReglaRemision.conEstado(UbicaDesc,
+                        mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.getConn(), Usuario));
                 psConsulta.close();
                 psConsulta = null;
 //             
@@ -1288,6 +1341,7 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
         try {
             con.conectar();
             con.getConn().setAutoCommit(false);
+            exigirSurtibles(mx.medalfa.sialss.facturacion.RevisionEstadoLote.deCaptura(con.getConn(), Usuario));
 
             psBuscaTemp = con.getConn().prepareStatement(BUSCA_FACTEMP);
             psBuscaTemp.setString(1, Usuario);
@@ -2824,6 +2878,8 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
                 UbicaModu = rsConsulta.getInt(1);
                 Proyecto = rsConsulta.getInt(2);
                 UbicaDesc = rsConsulta.getString(3);
+                UbicaDesc = mx.medalfa.sialss.facturacion.ReglaRemision.conEstado(UbicaDesc,
+                        mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.getConn(), Usuario));
                 psConsulta.close();
                 psConsulta = null;
 //                switch (UbicaModu) {
@@ -3154,6 +3210,7 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
         try {
             con.conectar();
             con.getConn().setAutoCommit(false);
+            exigirSurtibles(mx.medalfa.sialss.facturacion.RevisionEstadoLote.deApartado(con.getConn(), Usuario, ClaUnidad));
 
             psActualizaIndice = con.getConn().prepareStatement(String.format(ACTUALIZA_INDICEFACT, Proyecto));
             psActualizaLote = con.getConn().prepareStatement(ACTUALIZA_EXILOTE);
@@ -5707,6 +5764,8 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
                         UbicaDesc = " WHERE F_Ubica IN ('AF3','APE','DENTAL','REDFRIA','CONTROLADO')";
                         break;
                 }
+                UbicaDesc = mx.medalfa.sialss.facturacion.ReglaRemision.conEstado(UbicaDesc,
+                        mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.getConn(), Usuario));
             }
 
             psActualizaIndice = con.getConn().prepareStatement(String.format(ACTUALIZA_INDICEFACT, Proyecto));
@@ -6080,6 +6139,7 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
         try {
             con.conectar();
             con.getConn().setAutoCommit(false);
+            exigirSurtibles(mx.medalfa.sialss.facturacion.RevisionEstadoLote.deCapturaLote(con.getConn(), Usuario, ClaCliSelect));
 
             psBuscaContrato = con.getConn().prepareStatement(BuscaContrato);
             psBuscaContrato.setInt(1, Proyecto);
@@ -6307,6 +6367,8 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
                 UbicaModu = rsConsulta.getInt(1);
                 Proyecto = rsConsulta.getInt(2);
                 UbicaDesc = rsConsulta.getString(3);
+                UbicaDesc = mx.medalfa.sialss.facturacion.ReglaRemision.conEstado(UbicaDesc,
+                        mx.medalfa.sialss.facturacion.ReglaRemision.deUsuario(con.getConn(), Usuario));
                 psConsulta.close();
                 psConsulta = null;
 //                switch (UbicaModu) {
@@ -6874,6 +6936,11 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
                     this.insertaFactTemp(params, false);
                 }
 
+                // Mismo filtro que ACTUALIZA_STSREQ: lo que se cierra aquí se puede reabrir si la remisión se rechaza.
+                for (mx.medalfa.sialss.dao.Fila f : mx.medalfa.sialss.dao.Consultas.lista(con.getConn(),
+                        "SELECT F_IdReq FROM tb_unireq WHERE F_ClaUni = ? AND F_Status = '0' AND F_Obs != '0'", Unidad2)) {
+                    requerimientosApartados.add(Integer.valueOf(f.get(1)));
+                }
                 psActualizaReq.setString(1, Unidad2);
                 psActualizaReq.addBatch();
                 psINSERTLOTE.executeBatch();
@@ -7145,6 +7212,7 @@ abasto.crearAbastoWeb(FolioFactura,  Proyecto, Usuario);*/
         try {
             con.conectar();
             con.getConn().setAutoCommit(false);
+            exigirSurtibles(mx.medalfa.sialss.facturacion.RevisionEstadoLote.deApartado(con.getConn(), Usuario, ClaUnidad));
 
             psActualizaIndice = con.getConn().prepareStatement(String.format(ACTUALIZA_INDICEFACT, Proyecto));
             psActualizaIndiceCero = con.getConn().prepareStatement(String.format(ACTUALIZA_INDICEFACTCERO, FolioCero));

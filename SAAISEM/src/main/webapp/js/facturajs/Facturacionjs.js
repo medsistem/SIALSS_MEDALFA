@@ -41,7 +41,7 @@ $(document).ready(function () {
                                     });
 
                                 } else {
-                                    swal("Datos no Registrados", "", "error");
+                                    swal("Datos no Registrados", data.motivo || "", "error");
                                     //location.reload();
                                 }
 
@@ -112,8 +112,13 @@ function obtenerIdreg() {
                                 if (data.msj) {
                                     window.location = "FacturacionTran?accion=RegresarCaptura";
                                 } else {
-                                    swal("Atención", "Datos no aplicados", "error");
-                                    location.reload();
+                                    swal({
+                                        title: "Atención",
+                                        text: data.motivo || "Datos no aplicados",
+                                        type: "error"
+                                    }, function () {
+                                        location.reload();
+                                    });
                                 }
 
                             }

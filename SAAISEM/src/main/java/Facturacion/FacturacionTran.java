@@ -2,7 +2,7 @@
  * Document   : FacturacionTran
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package Facturacion;
 
@@ -273,6 +273,7 @@ public class FacturacionTran extends HttpServlet {
                     }
                     boolean RegistrarFolio = RegistroFolio.RegistrarFolios(ClaUnidad, Catalogo, Tipo, FecEnt, Usuario, Obs, Proyecto, OC);
                     json.put("msj", RegistrarFolio);
+                    json.put("motivo", RegistroFolio.getMotivo());
                     out.print(json);
                     out.close();
                 }
@@ -289,6 +290,7 @@ public class FacturacionTran extends HttpServlet {
                     }
                     boolean RegistrarFolion1 = RegistroFolion1.RegistrarFoliosN1(ClaUnidad, Catalogo, Tipo, FecEnt, Usuario, Obs, Proyecto, OC);
                     json.put("msj", RegistrarFolion1);
+                    json.put("motivo", RegistroFolion1.getMotivo());
                     out.print(json);
                     out.close();
                 }
@@ -306,6 +308,7 @@ public class FacturacionTran extends HttpServlet {
                     }
                     boolean RegistrarFolio = RegistroFolio.RegistrarFoliosLote(ClaUnidad, Catalogo, Tipo, FecEnt, Usuario, Obs, Proyecto);
                     json.put("msj", RegistrarFolio);
+                    json.put("motivo", RegistroFolio.getMotivo());
                     out.print(json);
                     out.close();
                 }
@@ -324,6 +327,7 @@ public class FacturacionTran extends HttpServlet {
                     boolean RegistrarFolioApartMich = RegistroFoliomich.RegistrarFoliosApartarMich(ClaUnidad, Catalogo, Tipo, FecEnt, Usuario, Obs, Proyecto, OC);
 
                     json.put("msj", RegistrarFolioApartMich);
+                    json.put("motivo", RegistroFoliomich.getMotivo());
                     out.print(json);
                     out.close();
                 }
@@ -377,6 +381,7 @@ public class FacturacionTran extends HttpServlet {
                     boolean RegistrarFolioMich = RegistroFoliomich.RegistrarFoliosMich(ClaUnidad, Catalogo, Tipo, FecEnt, Usuario, Obs, Proyecto, OC);
 
                     json.put("msj", RegistrarFolioMich);
+                    json.put("motivo", RegistroFoliomich.getMotivo());
                     out.print(json);
                     out.close();
                 }
@@ -445,6 +450,7 @@ public class FacturacionTran extends HttpServlet {
                     }
                     boolean RegistroFolio2Folio = RegistroFolio2folio.RegistrarFoliosApartar2Folio(ClaUnidad, Catalogo, Tipo, FecEnt, Usuario, Obs, Proyecto, OC, agrupacion);
 
+                    sesion.setAttribute("reqApartados", RegistroFolio2folio.getRequerimientosApartados());
                     json.put("msj", RegistroFolio2Folio);
                     out.print(json);
                     out.close();
@@ -462,7 +468,15 @@ public class FacturacionTran extends HttpServlet {
                     }
                     boolean Registro2Folio = Registro2folio.Registro2Folio(ClaUnidad, Catalogo, Tipo, FecEnt, Usuario, Obs, Proyecto, OC);
 
+                    if (!Registro2Folio && Registro2folio.getMotivo() != null) {
+                        // El apartado ya cerró el requerimiento: se reabre para poder surtirlo con otro lote.
+                        @SuppressWarnings("unchecked")
+                        java.util.List<Integer> apartados = (java.util.List<Integer>) sesion.getAttribute("reqApartados");
+                        Registro2folio.reabrirRequerimientos(apartados);
+                    }
+                    sesion.removeAttribute("reqApartados");
                     json.put("msj", Registro2Folio);
+                    json.put("motivo", Registro2folio.getMotivo());
                     out.print(json);
                     out.close();
                 }
@@ -531,6 +545,8 @@ public class FacturacionTran extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        // Antes de getWriter(): el motivo del rechazo lleva acentos.
+        response.setContentType("text/html; charset=UTF-8");
         String accion = request.getParameter("accion");
         HttpSession sesion = request.getSession();
         PrintWriter out = response.getWriter();
@@ -555,6 +571,7 @@ public class FacturacionTran extends HttpServlet {
                 FacturacionTranDao facturacion = new FacturacionTranDaoImpl();
                 boolean insertFacTemp = facturacion.RegistraDatosFactTemp(FolioFact, ClaUni, IdLote, CantMov, FechaEnt, Usuario);
                 json.put("msj", insertFacTemp);
+                json.put("motivo", facturacion.getMotivo());
                 out.print(json);
                 out.close();
                 break;
@@ -579,6 +596,7 @@ public class FacturacionTran extends HttpServlet {
                 FacturacionTranDao registrarFactTemp = new FacturacionTranDaoImpl();
                 boolean RegisFacTemp = registrarFactTemp.ConfirmarFactTemp(Usuario, Observaciones, Tipo, Proyecto, OC);
                 json.put("msj", RegisFacTemp);
+                json.put("motivo", registrarFactTemp.getMotivo());
                 out.print(json);
                 out.close();
                 break;
@@ -594,6 +612,7 @@ public class FacturacionTran extends HttpServlet {
                 //FacturacionTranDao registrarFactTempL = new FacturacionTranDaoImpl();
                 //boolean RegisFacTempL = registrarFactTempL.ConfirmarFactTempLote(Usuario, ObservacionesL, Tipo, ProyectoL, OC, ClaCliSelect);
                 json.put("msj", RegisFacTempLote);
+                json.put("motivo", registrarFactTempL.getMotivo());
                 out.print(json);
                 out.close();
                 break;
@@ -629,6 +648,7 @@ public class FacturacionTran extends HttpServlet {
                 FacturacionTranDao registrarFactTempFOLIO = new FacturacionTranDaoImpl();
                 boolean RegisFacTempFOLIO = registrarFactTempFOLIO.ConfirmarFactTempFOLIO(Usuario, ProyectoFOLIO);
                 json.put("msj", RegisFacTempFOLIO);
+                json.put("motivo", registrarFactTempFOLIO.getMotivo());
                 out.print(json);
                 out.close();
                 break;

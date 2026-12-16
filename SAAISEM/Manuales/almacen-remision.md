@@ -67,6 +67,7 @@ Opciones para surtir a las unidades: generar, modificar y devolver remisiones.
 **Notas:**
 - La pantalla muestra el proyecto con el que estás trabajando.
 - Arriba aparece el **Tipo de remisión** de tu parámetro (Normal, Caducados, Próximos a caducar o Para destrucción) con su regla. Las existencias y los lotes que se surten son solo los que cumplen esa regla; para cambiarlo da clic en **Cambiar** (Menú › Usuario › Parámetro Facturación).
+- Un lote en un estado no surtible (cuarentena, retiro, rechazado, dañado…) no cuenta en las existencias ni se surte. Si cambia de estado mientras generas la remisión, no se crea el folio, aparece "El lote … está en CUARENTENA. No se puede remisionar." y el requerimiento sigue pendiente: vuelve a consultarlo. Los estados se cambian en Menú › Inventario › Estado de Lote.
 
 ## Facturación Manual
 
@@ -80,7 +81,7 @@ Opciones para surtir a las unidades: generar, modificar y devolver remisiones.
 1. Da clic en **Nuevo Folio**.
 2. Captura la **Unidad** (al escribir se sugieren unidades) y elige la **Fecha de entrega**. El **Proyecto** se muestra solo para consulta.
 3. Captura la clave en **Ingrese CLAVE** y da clic en **Buscar**.
-4. Captura la **Cantidad a Facturar** y da clic en **Seleccionar** para elegir el lote. Solo se listan los lotes que cumplen el **Tipo de remisión** de tu parámetro (se muestra arriba); si eliges otro, el sistema responde "Datos no aplicados".
+4. Captura la **Cantidad a Facturar** y da clic en **Seleccionar** para elegir el lote. Solo se listan los lotes que cumplen el **Tipo de remisión** de tu parámetro (se muestra arriba); si eliges otro, el sistema responde "Datos no aplicados". Tampoco se listan los lotes en un estado no surtible; si uno pasa a ese estado antes de confirmar, la remisión no se genera y el aviso dice qué lote quitar.
 5. Repite con cada clave. Para quitar una clave, da clic en el botón de eliminar del renglón y confirma.
 6. Captura las **Observaciones**, el número de **OC** (si lo tienes) y elige el **Tipo** (Ordinario, Complemento, Apoyo, Urgente, etcétera).
 7. Da clic en **Confirmar Factura** para terminar, o en **Cancelar Factura** para anularla.

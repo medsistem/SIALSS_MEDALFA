@@ -2,9 +2,9 @@
     Document   : EstadoLote
     Created on : 01/12/2026
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%><%-- Estado de lote: cambia tb_lote.F_IdEstatus (VIGENTE, CUARENTENA, CADUCADO…; en equipos DISPONIBLE, MANTENIMIENTO…).
-     Servlet /EstadoLote (mx.medalfa.sialss.inventario). Requiere despliegue/estatus_lote.sql. --%>
+     Servlet /EstadoLote (mx.medalfa.sialss.inventario). Requiere despliegue/estatus_lote.sql y estatus_lote_surtible.sql. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
     HttpSession sesion = request.getSession();
@@ -20,7 +20,7 @@
     String tipo = (String) sesion.getAttribute("Tipo");
     request.setAttribute("catSinSalir", Boolean.TRUE);
     String catTitulo = "Estado de lote";
-    String catDescripcion = "Busca un lote por clave, lote o folio y cambia su estado. Los medicamentos entran como VIGENTE y los equipos como DISPONIBLE; aquí se registra después si pasa a cuarentena, caducado, merma, mantenimiento, etc. El estado se registra y se muestra (Kardex, verificación de compras); no bloquea el surtido.";
+    String catDescripcion = "Busca un lote por clave, lote o folio y cambia su estado. Los medicamentos entran como VIGENTE y los equipos como DISPONIBLE; aquí se registra después si pasa a cuarentena, caducado, merma, mantenimiento, etc. Un lote en un estado no surtible (cuarentena, retiro, rechazado, dañado…) no se puede remisionar hasta que se libere; al bloquearlo o liberarlo se pide el motivo y queda en el historial.";
 %>
 <!DOCTYPE html>
 <html lang="es">
@@ -55,7 +55,7 @@
                 </table>
             </div>
         </div>
-        <script src="<%=request.getContextPath()%>/js/sialss-estado-lote.js?v=1" defer data-ctx="<%=request.getContextPath()%>"
+        <script src="<%=request.getContextPath()%>/js/sialss-estado-lote.js?v=2" defer data-ctx="<%=request.getContextPath()%>"
                 data-token="<%=mx.medalfa.sialss.inventario.EstadoLoteServlet.token(sesion)%>"></script>
         <%@include file="jspf/piePagina.jspf" %>
     </body>

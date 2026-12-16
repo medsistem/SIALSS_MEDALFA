@@ -1,0 +1,31 @@
+{
+  "modulo": "Estado de lote en remisiones (S07 BIRMEX 2027)",
+  "regla": {
+    "NORMAL": "Solo estados con F_Surtible = 1",
+    "PROXIMOS": "Solo estados con F_Surtible = 1",
+    "CADUCADOS": "F_Surtible = 1 y CADUCADO",
+    "DESTRUCCION": "Cualquiera excepto CUARENTENA y RETIRO"
+  },
+  "casos": [
+    {"id": "EL-01", "tipo": "unitaria", "caso": "NORMAL y PROXIMOS filtran por F_Surtible", "esperado": "La condición del lote lleva el estado"},
+    {"id": "EL-02", "tipo": "unitaria", "caso": "CADUCADOS", "esperado": "Surtibles y CADUCADO"},
+    {"id": "EL-03", "tipo": "unitaria", "caso": "DESTRUCCION", "esperado": "Todo menos CUARENTENA y RETIRO"},
+    {"id": "EL-04", "tipo": "unitaria", "caso": "Filtro del parámetro con y sin alias", "esperado": "El estado aparece una vez"},
+    {"id": "EL-05", "tipo": "unitaria", "caso": "Quitar caducidad fija", "esperado": "El estado se conserva"},
+    {"id": "EL-06", "tipo": "unitaria", "caso": "Filtro de las remisiones anteriores (conEstado)", "esperado": "Agrega el estado sin cambiar caducidad ni ubicación"},
+    {"id": "EL-07", "tipo": "unitaria", "caso": "Mensaje de lote no surtible", "esperado": "Dice clave, lote y estado"},
+    {"id": "EL-08", "tipo": "unitaria", "caso": "Motivo obligatorio al bloquear o liberar", "esperado": "Entre dos estados surtibles no se pide"},
+    {"id": "EL-10", "tipo": "base", "caso": "Script dos veces, reversa y script otra vez", "esperado": "Sin errores y con 22 estados"},
+    {"id": "EL-11", "tipo": "base", "caso": "Reversa con un lote en RETIRO", "esperado": "Se detiene sin borrar nada"},
+    {"id": "EL-12", "tipo": "base", "caso": "Alta de renglón de un lote en CUARENTENA sin decir estado", "esperado": "Nace en CUARENTENA"},
+    {"id": "EL-13", "tipo": "base", "caso": "Alta de renglón de un lote con una parte en MERMA y otra VIGENTE", "esperado": "Nace VIGENTE"},
+    {"id": "EL-20", "tipo": "pantalla", "caso": "Manual con lote VIGENTE", "esperado": "Se remisiona"},
+    {"id": "EL-21", "tipo": "pantalla", "caso": "Manual con lote en CUARENTENA", "esperado": "No aparece y por URL se rechaza con motivo"},
+    {"id": "EL-22", "tipo": "pantalla", "caso": "Manual: apartado y luego CUARENTENA", "esperado": "Al confirmar se rechaza; sin folio ni cambio de existencia"},
+    {"id": "EL-23", "tipo": "pantalla", "caso": "Automática con lote VIGENTE y con CUARENTENA", "esperado": "Surte el primero; el segundo no"},
+    {"id": "EL-24", "tipo": "pantalla", "caso": "Automática: apartado y luego CUARENTENA", "esperado": "Al generar se rechaza; sin folio"},
+    {"id": "EL-25", "tipo": "pantalla", "caso": "CADUCADOS y DESTRUCCION", "esperado": "Según la regla"},
+    {"id": "EL-26", "tipo": "pantalla", "caso": "Estado de Lote sin motivo / con motivo / en todas las ubicaciones", "esperado": "Rechaza / guarda con historial / cambia todas"},
+    {"id": "EL-27", "tipo": "pantalla", "caso": "Automática: tras el rechazo de EL-24, volver a consultar la unidad", "esperado": "El requerimiento sigue pendiente y se surte con otro lote"}
+  ]
+}

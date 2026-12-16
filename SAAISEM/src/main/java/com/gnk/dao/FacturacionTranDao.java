@@ -2,7 +2,7 @@
  * Document   : FacturacionTranDao
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package com.gnk.dao;
 
@@ -15,6 +15,15 @@ import org.json.simple.JSONArray;
  * @version 1.40
  */
 public interface FacturacionTranDao {
+
+    /** Por qué se rechazó la última remisión (lote en un estado no surtible), o null. */
+    public String getMotivo();
+
+    /** Requerimientos (tb_unireq.F_IdReq) que el último apartado marcó como atendidos. */
+    public java.util.List<Integer> getRequerimientosApartados();
+
+    /** Regresa a pendientes los requerimientos de un apartado que no llegó a remisión. */
+    public boolean reabrirRequerimientos(java.util.List<Integer> ids);
 
     public JSONArray getRegistro(String ClaPro);
 

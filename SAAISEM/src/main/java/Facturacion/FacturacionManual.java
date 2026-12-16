@@ -2,7 +2,7 @@
  * Document   : FacturacionManual
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package Facturacion;
 
@@ -37,6 +37,16 @@ import java.util.logging.Logger;
  * @version 1.40
  */
 public class FacturacionManual extends HttpServlet {
+
+    /** Si hay motivo (lote en un estado no surtible) lo avisa, regresa a la pantalla y devuelve true. */
+    private static boolean rechazada(String motivo, String pagina, PrintWriter out) {
+        if (motivo == null) {
+            return false;
+        }
+        out.println("<script>alert(" + new com.google.gson.Gson().toJson(motivo) + ")</script>");
+        out.println("<script>window.location='" + pagina + "'</script>");
+        return true;
+    }
 
     /**
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
@@ -571,6 +581,10 @@ public class FacturacionManual extends HttpServlet {
                         }
                     }
                     con.conectar();
+                    if (rechazada(mx.medalfa.sialss.facturacion.RevisionEstadoLote.deRenglones(con.actual(), String.valueOf(sesion.getAttribute("nombre")), request.getParameter("Nombre"), claveschk), "remisionarCamion.jsp", out)) {
+                        con.cierraConexion();
+                        return;
+                    }
                     //consql.conectar();
                     int FolioFactura = 0;
                     String FechaE = request.getParameter("Fecha");
@@ -708,6 +722,10 @@ public class FacturacionManual extends HttpServlet {
                 try {
 
                     con.conectar();
+                    if (rechazada(mx.medalfa.sialss.facturacion.RevisionEstadoLote.deCaptura(con.actual(), String.valueOf(sesion.getAttribute("nombre"))), "facturacion/generaTransferencias.jsp", out)) {
+                        con.cierraConexion();
+                        return;
+                    }
                     Obs = request.getParameter("obs");
                     ResultSet rsetFactTemp = con.consulta("select F_Id, F_IdFact, F_ClaCli from tb_facttemp where F_StsFact=3 AND F_User='" + sesion.getAttribute("nombre") + "' group by F_IdFact");
 //consql.conectar();
@@ -840,6 +858,10 @@ public class FacturacionManual extends HttpServlet {
                 try {
 
                     con.conectar();
+                    if (rechazada(mx.medalfa.sialss.facturacion.RevisionEstadoLote.deCaptura(con.actual(), String.valueOf(sesion.getAttribute("nombre"))), "facturacionManual.jsp", out)) {
+                        con.cierraConexion();
+                        return;
+                    }
 
                     ResultSet rsetFactTemp = con.consulta("select F_Id, F_IdFact, F_ClaCli from tb_facttemp where F_StsFact=3 and F_User = '" + (String) sesion.getAttribute("nombre") + "' group by F_IdFact  ");
 

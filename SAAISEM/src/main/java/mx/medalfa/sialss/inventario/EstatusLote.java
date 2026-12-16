@@ -2,7 +2,7 @@
  * Document   : EstatusLote
  * Created on : 01/12/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package mx.medalfa.sialss.inventario;
 
@@ -25,7 +25,10 @@ import mx.medalfa.sialss.dao.Fila;
 public final class EstatusLote {
 
     public static final int VIGENTE = 1;
+    public static final int CADUCADO = 2;
+    public static final int CUARENTENA = 4;
     public static final int DISPONIBLE = 19;
+    public static final int RETIRO = 22;
     public static final String MEDICAMENTO = "MEDICAMENTO";
     public static final String EQUIPO = "EQUIPO";
 
@@ -48,6 +51,15 @@ public final class EstatusLote {
             p.put("id", f.get(1));
             p.put("nombre", f.get(2));
             l.add(p);
+        }
+        return l;
+    }
+
+    /** Ids de los estados que se pueden remisionar (despliegue/estatus_lote_surtible.sql). */
+    public static List<Integer> surtibles(Connection c) throws SQLException {
+        List<Integer> l = new ArrayList<>();
+        for (Fila f : Consultas.lista(c, "SELECT F_IdEstatus FROM tb_estatus_lote WHERE F_Surtible = 1")) {
+            l.add(Integer.valueOf(f.get(1)));
         }
         return l;
     }
