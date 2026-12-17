@@ -2,7 +2,7 @@
     Document   : Editapassword
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 17/12/2026
 --%>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@page import="java.util.Date"%>
@@ -66,6 +66,9 @@
                 </div>
             </div>
             <hr/>
+            <c:if test="${errorUsuario != null}">
+                <div class="alert alert-danger" role="alert"><c:out value="${errorUsuario}" /></div>
+            </c:if>
             <form action="EditaPassword" method="post">
                 <%-- El estatus solo lo cambian superusuario, ADMINISTRADOR y ADMIN ALMACEN (EditaPassword lo valida). --%>
                 <div class="row"<%= mx.medalfa.sialss.seguridad.PoliticaSesion.esAdministrador(session) ? "" : " hidden style=\"display:none\"" %>>
@@ -140,7 +143,7 @@
                         <h4>Ingrese Correo: </h4>
                     </label>
                     <div class="col-sm-4">
-                        <input type="text" class="form-control" name="Correo" id="Correo" placeholder="Ingrese Correo" value="${usuario.correo}" />
+                        <input type="text" class="form-control" name="Correo" id="Correo" placeholder="Ingrese Correo" value="<c:out value="${usuario.correo}" />" />
                     </div>
                 </div>
                 <div class="row">

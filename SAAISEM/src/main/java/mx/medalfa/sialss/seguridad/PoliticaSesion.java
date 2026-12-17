@@ -128,6 +128,18 @@ public final class PoliticaSesion {
         return acceso(s) == Acceso.ALMACEN && ADMINISTRADORES.contains(perfil(s));
     }
 
+    /**
+     * ¿La sesión puede crear o modificar usuarios con ese perfil? Los administradores sí, salvo a los perfiles
+     * ADMINISTRADOR (1) y SUPERUSUARIO (100), que son solo del superusuario.
+     */
+    public static boolean puedeAdministrarPerfil(HttpSession s, String perfilDelUsuario) {
+        if (perfilDelUsuario == null || !esAdministrador(s)) {
+            return false;
+        }
+        String p = perfilDelUsuario.trim();
+        return esSuperusuario(s) || !(p.equals("1") || p.equals(SUPERUSUARIO));
+    }
+
     /** Acceso con el que se autenticó la sesión, o null si no pasó por ServicioAcceso. */
     public static Acceso acceso(HttpSession s) {
         Object a = s == null ? null : s.getAttribute(ACCESO);

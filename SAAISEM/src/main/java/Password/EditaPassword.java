@@ -6,12 +6,11 @@
  */
 package Password;
 
-import conn.ConectionDB;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import jakarta.servlet.ServletException;
@@ -25,14 +24,27 @@ import mx.medalfa.sialss.config.BaseDatos;
 import mx.medalfa.sialss.seguridad.Acceso;
 import mx.medalfa.sialss.seguridad.Contrasena;
 import mx.medalfa.sialss.seguridad.PoliticaSesion;
+import mx.medalfa.sialss.usuarios.AreaUsuario;
+import mx.medalfa.sialss.usuarios.EstatusUsuario;
 
 /**
- * Modifica Password usuarios
+ * Edición de usuarios (ListaUsuario.jsp y Editapassword.jsp): contraseña y correo, estatus y área. Un administrador no
+ * modifica a los perfiles 1 y 100, que son solo del superusuario; los demás solo cambian su propia contraseña. Lo que
+ * cambia datos entra solo por POST.
  *
  * @author sistemas_cedis
  * @version 1.40
  */
 public class EditaPassword extends HttpServlet {
+
+    private static final Logger LOG = Logger.getLogger(EditaPassword.class.getName());
+    private static final String LISTA = "/ListaUsuario?Accion=Listausuario";
+    /** Acciones que modifican a un usuario: solo por POST. "Modifica" solo abre la pantalla y sí llega por GET. */
+    private static final Set<String> CAMBIOS = Set.of("Actualizar", "ModificaSts", "ModificaArea");
+
+    /** Usuario que se va a modificar, leído de la base (no de los campos ocultos del formulario). */
+    private record Destino(int id, String usuario, String perfil, String estatus) {
+    }
 
     /**
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
@@ -46,28 +58,22 @@ public class EditaPassword extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-        PrintWriter out = response.getWriter();
-        ConectionDB con = new ConectionDB();
-        Usuarios usuario = new Usuarios();
-        PreparedStatement ps;
-        ResultSet rs = null;
-        String Consulta = "", Destino = "", accion = "", IdUsuario = "", Sts = "", Usuarios = "", StsActual = "";
-        int Contar = 0;
-        Destino = "/Password/Editapassword.jsp";
-        accion = request.getParameter("action");
+        String accion = request.getParameter("action");
         if (accion == null) {
             accion = "";
         }
+        // Por GET la contraseña quedaría en la dirección y en el registro de accesos, y el filtro no revisa el origen.
+        if (CAMBIOS.contains(accion) && !"POST".equals(request.getMethod())) {
+            response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+            return;
+        }
         // Quien no es superusuario, ADMINISTRADOR ni ADMIN ALMACEN solo cambia su propia contraseña y no el estatus.
-        jakarta.servlet.http.HttpSession sesionPermiso = request.getSession(false);
-        if (!mx.medalfa.sialss.seguridad.PoliticaSesion.esAdministrador(sesionPermiso)) {
-            Object propio = sesionPermiso == null ? null : sesionPermiso.getAttribute("IdUsu");
-            String pedido = request.getParameter("Id");
-            if (accion.equals("ModificaSts") || accion.equals("ModificaArea") || propio == null || pedido == null
-                    || !String.valueOf(propio).trim().equals(pedido.trim())) {
-                response.sendError(HttpServletResponse.SC_FORBIDDEN, "Solo puede modificar su propio usuario.");
-                return;
-            }
+        HttpSession sesion = request.getSession(false);
+        String pedido = request.getParameter("Id");
+        if (!PoliticaSesion.esAdministrador(sesion)
+                && (accion.equals("ModificaSts") || accion.equals("ModificaArea") || !esPropio(sesion, pedido))) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Solo puede modificar su propio usuario.");
+            return;
         }
         // Cambio de contraseña propio (a los 90 días), de Almacén, Auditoría y Compras.
         if (accion.equals("ActualizarPass") || accion.equals("ActualizarPassCompras")) {
@@ -75,14 +81,43 @@ public class EditaPassword extends HttpServlet {
             return;
         }
         try {
-            con.conectar();
             if (accion.equals("Modifica")) {
-                IdUsuario = request.getParameter("Id");
-                Consulta = "SELECT F_IdUsu,F_Usu,F_Nombre,F_Apellido,F_ApellidoM,F_Correo,F_Status,F_Acceso,F_Area FROM tb_usuarios WHERE F_IdUsu=?;";
-                ps = con.getConn().prepareStatement(Consulta);
-                ps.setString(1, IdUsuario);
-                rs = ps.executeQuery();
-                while (rs.next()) {
+                mostrar(request, response, pedido);
+            } else if (CAMBIOS.contains(accion)) {
+                modificar(request, response, sesion, accion, pedido);
+            } else {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Acción no válida.");
+            }
+        } catch (SQLException ex) {
+            throw new ServletException("EditaPassword: " + accion, ex);
+        }
+    }
+
+    /** ¿El Id pedido es el del usuario de la sesión? */
+    private static boolean esPropio(HttpSession sesion, String id) {
+        Object propio = sesion == null ? null : sesion.getAttribute("IdUsu");
+        return propio != null && id != null && String.valueOf(propio).trim().equals(id.trim());
+    }
+
+    /**
+     * ¿La sesión puede hacer ese cambio al usuario {@code id}, que tiene el perfil {@code perfil}? Su propia contraseña,
+     * siempre; lo demás, según {@link PoliticaSesion#puedeAdministrarPerfil}.
+     */
+    static boolean permitido(HttpSession sesion, String accion, String id, String perfil) {
+        return (accion.equals("Actualizar") && esPropio(sesion, id))
+                || PoliticaSesion.puedeAdministrarPerfil(sesion, perfil);
+    }
+
+    /** Pantalla "Editar Usuario" con los datos guardados. */
+    private void mostrar(HttpServletRequest request, HttpServletResponse response, String id)
+            throws SQLException, ServletException, IOException {
+        Usuarios usuario = new Usuarios();
+        try (Connection c = BaseDatos.GENERAL.conexion();
+             PreparedStatement ps = c.prepareStatement("SELECT F_IdUsu, F_Usu, F_Nombre, F_Apellido, F_ApellidoM, F_Correo, "
+                     + "F_Status, F_Acceso, F_Area FROM tb_usuarios WHERE F_IdUsu = ?")) {
+            ps.setString(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
                     usuario.setId(rs.getString(1));
                     usuario.setUsuario(rs.getString(2));
                     usuario.setNombre(rs.getString(3));
@@ -93,108 +128,123 @@ public class EditaPassword extends HttpServlet {
                     usuario.setAcceso(rs.getString(8));
                     usuario.setArea(rs.getString(9));
                 }
-
-                request.setAttribute("usuario", usuario);
-                request.getRequestDispatcher(Destino).forward(request, response);
             }
+        }
+        // Si se rechazó la contraseña, se conserva el correo que se había escrito.
+        if (request.getAttribute("errorUsuario") != null && request.getParameter("Correo") != null) {
+            usuario.setCorreo(request.getParameter("Correo"));
+        }
+        request.setAttribute("usuario", usuario);
+        request.getRequestDispatcher("/Password/Editapassword.jsp").forward(request, response);
+    }
 
-            // Área del usuario de Almacén (solo administradores; el bloqueo de arriba ya lo impide a los demás).
-            if (accion.equals("ModificaArea")) {
-                IdUsuario = request.getParameter("Id");
-                Integer area = mx.medalfa.sialss.usuarios.AreaUsuario.valida(con.getConn(), request.getParameter("Area"));
-                if (area == null || IdUsuario == null || !IdUsuario.trim().matches("\\d+")) {
-                    request.setAttribute("modificadoOk", "Seleccione un área válida.");
-                } else {
-                    ps = con.getConn().prepareStatement("UPDATE tb_usuarios SET F_Area=? WHERE F_IdUsu=? AND F_Acceso='ALMACEN'");
-                    ps.setInt(1, area);
-                    ps.setInt(2, Integer.parseInt(IdUsuario.trim()));
-                    request.setAttribute("modificadoOk", ps.executeUpdate() > 0 ? "Usuario Modificado Área"
-                            : "El área solo aplica a usuarios de Almacén.");
-                }
-                con.cierraConexion();
-                request.getRequestDispatcher("/ListaUsuario?Accion=Listausuario").forward(request, response);
+    private void modificar(HttpServletRequest request, HttpServletResponse response, HttpSession sesion, String accion,
+            String pedido) throws SQLException, ServletException, IOException {
+        // Solo dígitos: la base tomaría "9abc" como 9.
+        if (pedido == null || !pedido.trim().matches("\\d{1,9}")) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Usuario no válido.");
+            return;
+        }
+        String mensaje = null;
+        try (Connection c = BaseDatos.GENERAL.conexion()) {
+            Destino destino = buscar(c, Integer.parseInt(pedido.trim()));
+            if (destino == null) {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND, "El usuario no existe.");
                 return;
             }
-
-            if (accion.equals("ModificaSts")) {
-                IdUsuario = request.getParameter("Id");
-                Usuarios = request.getParameter("Usuarios");
-                StsActual = request.getParameter("StsActual");
-                // Estatus elegido (A Activo, S Suspendido, B Baja, V Vacaciones, R Revisión). Sin él, el interruptor anterior.
-                String nuevo = request.getParameter("estatus");
-                if (!mx.medalfa.sialss.usuarios.EstatusUsuario.valido(nuevo)) {
-                    nuevo = "on".equals(request.getParameter("stadoSwitch")) ? "A" : "S";
-                }
-                Sts = "A".equals(nuevo) ? "on" : "off";
-                Consulta = "UPDATE tb_usuarios SET F_Status=? WHERE F_IdUsu=?;";
-                ps = con.getConn().prepareStatement(Consulta);
-                ps.setString(1, nuevo);
-                ps.setString(2, IdUsuario);
-                ps.execute();
-                ps.clearParameters();
-                if (!"A".equals(StsActual) && (Sts.equals("on"))) {
-                    Consulta = "";
-                    Consulta = "SELECT COUNT(F_id) FROM tb_usuariosuspendidos WHERE F_FechaAct = '0000-00-00' AND F_Usuario = ?;";
-                    ps = con.getConn().prepareStatement(Consulta);
-                    ps.setString(1, Usuarios);
-                    //System.out.println("ContarUsuario" + ps);
-                    rs = ps.executeQuery();
-                    if (rs.next()) {
-                        Contar = rs.getInt(1);
+            if (!permitido(sesion, accion, pedido, destino.perfil())) {
+                response.sendError(HttpServletResponse.SC_FORBIDDEN, "Solo el superusuario puede modificar a ese usuario.");
+                return;
+            }
+            switch (accion) {
+                case "ModificaArea" -> mensaje = cambiarArea(c, destino, request.getParameter("Area"));
+                case "ModificaSts" -> mensaje = cambiarEstatus(c, destino, request);
+                default -> {
+                    if (!destino.usuario().equals(request.getParameter("Usuarios"))) {
+                        response.sendError(HttpServletResponse.SC_NOT_FOUND, "El usuario no existe.");
+                        return;
                     }
-
-                    if (Contar > 0) {
-                        ps.clearParameters();
-                        Consulta = "";
-                        Consulta = "UPDATE tb_usuariosuspendidos SET F_FechaAct = CURDATE() WHERE F_FechaAct = '0000-00-00' AND F_Usuario = ?;";
-                        ps = con.getConn().prepareStatement(Consulta);
-                        ps.setString(1, Usuarios);
-                        //System.out.println("Actualizafechasusp" + ps);
-                        ps.execute();
-                        ps.clearParameters();
-                        Consulta = "";
-                        Consulta = "DELETE FROM tb_registroentradas WHERE F_Usu = ? AND F_Correcto=0;";
-                        ps = con.getConn().prepareStatement(Consulta);
-                        ps.setString(1, Usuarios);
-                        //System.out.println("eliminareg" + ps);
-                        ps.execute();
-
+                    if (Contrasena.cumpleReglas(request.getParameter("pswd"))) {
+                        mensaje = cambiarContrasena(c, destino, request);
                     }
                 }
-
-                request.setAttribute("modificadoOk", "Usuario Modificado Estatus");
-                request.getRequestDispatcher("/ListaUsuario?Accion=Listausuario").forward(request, response);
             }
-
-            if (accion.equals("Actualizar")) {
-                String Id = request.getParameter("Id");
-                String Usu = request.getParameter("Usuarios");
-                String Nombre = request.getParameter("Nombre");
-                String ApellidoP = request.getParameter("ApellidoP");
-                String ApellidoM = request.getParameter("ApellidoM");
-                String Correo = request.getParameter("Correo");
-                String pswd = request.getParameter("pswd");
-                Consulta = "UPDATE tb_usuarios SET F_Pass=?,F_ApellidoM=?,F_Correo=? WHERE F_IdUsu=? AND F_Usu=?";
-                ps = con.getConn().prepareStatement(Consulta);
-                ps.setString(1, mx.medalfa.sialss.seguridad.Contrasena.cifrar(pswd));  // antes MD5(?); ahora PBKDF2 con sal
-                ps.setString(2, ApellidoM);
-                ps.setString(3, Correo);
-                ps.setString(4, Id);
-                ps.setString(5, Usu);
-                System.out.println("Password.EditaPassword.processRequest()"+ps);
-                ps.execute();
-                //con.actualizar("UPDATE tb_usuario SET F_Pass=MD5('" + pswd + "'),F_ApellidoM='" + ApellidoM + "',F_Correo='" + Correo + "' WHERE F_IdUsu='" + Id + "' AND F_Usu='" + Usu + "';");
-                //DESCOMENTAR CUANDO SE VALIDE LA CUENTA DE CORREO
-//                correo.enviaCorreo(Correo, Usu, pswd);
-                request.setAttribute("modificadoOk", "Usuario Modificado Password");
-                request.getRequestDispatcher("/ListaUsuario?Accion=Listausuario").forward(request, response);
-            }
-
-            con.cierraConexion();
-
-        } catch (SQLException ex) {
-            Logger.getLogger(EditaPassword.class.getName()).log(Level.SEVERE, null, ex);
         }
+        // Ya con la conexión cerrada: la pantalla a la que se pasa abre la suya.
+        if (mensaje == null) {
+            request.setAttribute("errorUsuario", "No se guardó. La contraseña debe tener de " + Contrasena.MINIMO + " a "
+                    + Contrasena.MAXIMO + " caracteres, con una letra mayúscula y un número.");
+            mostrar(request, response, pedido);
+            return;
+        }
+        request.setAttribute("modificadoOk", mensaje);
+        request.getRequestDispatcher(LISTA).forward(request, response);
+    }
+
+    private static Destino buscar(Connection c, int id) throws SQLException {
+        try (PreparedStatement ps = c.prepareStatement("SELECT F_Usu, F_TipUsu, F_Status FROM tb_usuarios WHERE F_IdUsu = ?")) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? new Destino(id, rs.getString(1), rs.getString(2), rs.getString(3)) : null;
+            }
+        }
+    }
+
+    /** Área (tb_area) del usuario de Almacén. */
+    private static String cambiarArea(Connection c, Destino destino, String valor) throws SQLException {
+        Integer area = AreaUsuario.valida(c, valor);
+        if (area == null) {
+            return "Seleccione un área válida.";
+        }
+        try (PreparedStatement ps = c.prepareStatement(
+                "UPDATE tb_usuarios SET F_Area = ? WHERE F_IdUsu = ? AND F_Acceso = 'ALMACEN'")) {
+            ps.setInt(1, area);
+            ps.setInt(2, destino.id());
+            return ps.executeUpdate() > 0 ? "Usuario Modificado Área" : "El área solo aplica a usuarios de Almacén.";
+        }
+    }
+
+    /** Estatus elegido (A Activo, S Suspendido, B Baja, V Vacaciones, R Revisión). Sin él, el interruptor anterior. */
+    private static String cambiarEstatus(Connection c, Destino destino, HttpServletRequest request) throws SQLException {
+        String nuevo = request.getParameter("estatus");
+        if (!EstatusUsuario.valido(nuevo)) {
+            nuevo = "on".equals(request.getParameter("stadoSwitch")) ? EstatusUsuario.ACTIVO : EstatusUsuario.SUSPENDIDO;
+        }
+        try (PreparedStatement ps = c.prepareStatement("UPDATE tb_usuarios SET F_Status = ? WHERE F_IdUsu = ?")) {
+            ps.setString(1, nuevo);
+            ps.setInt(2, destino.id());
+            ps.executeUpdate();
+        }
+        // Al reactivarlo se cierra su suspensión y se limpian sus intentos fallidos.
+        if (EstatusUsuario.ACTIVO.equals(nuevo) && !EstatusUsuario.ACTIVO.equals(destino.estatus())) {
+            int suspensiones;
+            try (PreparedStatement ps = c.prepareStatement("UPDATE tb_usuariosuspendidos SET F_FechaAct = CURDATE() "
+                    + "WHERE F_FechaAct = '0000-00-00' AND F_Usuario = ?")) {
+                ps.setString(1, destino.usuario());
+                suspensiones = ps.executeUpdate();
+            }
+            if (suspensiones > 0) {
+                try (PreparedStatement ps = c.prepareStatement(
+                        "DELETE FROM tb_registroentradas WHERE F_Usu = ? AND F_Correcto = 0")) {
+                    ps.setString(1, destino.usuario());
+                    ps.executeUpdate();
+                }
+            }
+        }
+        return "Usuario Modificado Estatus";
+    }
+
+    private static String cambiarContrasena(Connection c, Destino destino, HttpServletRequest request) throws SQLException {
+        // No escribir esta consulta en el log: lleva el hash de la contraseña.
+        try (PreparedStatement ps = c.prepareStatement(
+                "UPDATE tb_usuarios SET F_Pass = ?, F_ApellidoM = ?, F_Correo = ? WHERE F_IdUsu = ?")) {
+            ps.setString(1, Contrasena.cifrar(request.getParameter("pswd")));
+            ps.setString(2, request.getParameter("ApellidoM"));
+            ps.setString(3, request.getParameter("Correo"));
+            ps.setInt(4, destino.id());
+            ps.executeUpdate();
+        }
+        return "Usuario Modificado Password";
     }
 
     /** Guarda la contraseña nueva del usuario de la sesión, cierra la sesión y regresa al login para entrar con ella. */
@@ -240,7 +290,7 @@ public class EditaPassword extends HttpServlet {
                 }
             }
         } catch (SQLException ex) {
-            Logger.getLogger(EditaPassword.class.getName()).log(Level.SEVERE, "No se pudo cambiar la contraseña", ex);
+            LOG.log(Level.SEVERE, "No se pudo cambiar la contraseña", ex);
             response.sendRedirect(pagina + "base");
             return;
         }
