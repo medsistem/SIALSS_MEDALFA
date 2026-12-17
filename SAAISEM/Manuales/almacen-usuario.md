@@ -65,11 +65,14 @@
 | Usuario | Nombre de usuario | Sí |
 | Contraseña / Repita la contraseña | Máximo 8 caracteres, con una mayúscula y un número; deben ser iguales | Sí |
 | Tipo de usuario | Perfil del usuario | Sí |
-| Área | Área del usuario de Almacén; si no se elige, la de quien da de alta | No |
+| Área | Área del usuario de Almacén; si no se elige, la de quien da de alta; si tampoco tiene, queda sin área | No |
 | Proyectos | Proyectos a los que tendrá acceso | Sí |
 
 **Mensajes y errores frecuentes:**
 - "TE HA FALTADO INTRODUCIR LOS SIGUIENTES DATOS…": lista los campos vacíos; complétalos.
+- "Usuario creado correctamente": el usuario ya quedó dado de alta.
+- "Ese usuario ya existe…", "El correo no es válido", "No tiene permiso para crear usuarios con ese perfil": corrige el dato y vuelve a escribir la contraseña; lo demás se conserva.
+- "No se pudo crear el usuario…": no se guardó nada. Revisa los datos (por ejemplo, demasiados proyectos) e intenta de nuevo.
 - Si no tienes permiso, la pantalla marca "sin permiso".
 
 **Notas:**
