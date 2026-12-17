@@ -66,6 +66,13 @@
     if(F_Id == null){ F_Id = ""; }
     if(F_Usu == null){ F_Usu = ""; }
 
+    // Cuando ModificacionPass rechaza el alta regresa aquí con el motivo; se conserva lo capturado, menos la contraseña.
+    String errorAlta = (String) request.getAttribute("errorAlta");
+    java.util.Map<String, String> capturado = new java.util.HashMap<>();
+    for (String campo : new String[]{"Nombre", "ApellidoP", "ApellidoM", "Correo", "Usuario", "TipUsuario", "Area", "ListProyect"}) {
+        String v = errorAlta == null ? null : request.getParameter(campo);
+        capturado.put(campo, v == null ? "" : mx.medalfa.sialss.seguridad.Html.escapar(v));
+    }
 %>
 <html>
     <head>
@@ -98,30 +105,36 @@
                 @media (max-width: 560px) { .sialss-nuevo-usuario__proyectos { grid-template-columns: 1fr; } }
                 .sialss-nuevo-usuario #pswd_info { top: 100%; left: 0; right: auto; z-index: 20; margin-top: 8px; }
                 .sialss-nuevo-usuario #pswd_info::before { left: 20px; }
+                p.sialss-mensaje { margin: 0 0 16px; }
             </style>
             <h2>Nuevo Usuario</h2>
+            <% if (errorAlta != null) { %>
+            <p class="sialss-mensaje sialss-mensaje--error" role="alert"><%=mx.medalfa.sialss.seguridad.Html.escapar(errorAlta)%></p>
+            <% } else if ("1".equals(request.getParameter("creado"))) { %>
+            <p class="sialss-mensaje sialss-mensaje--ok" role="status">Usuario creado correctamente.</p>
+            <% } %>
             <form action="ModificacionPass" method="post" class="sialss-insumo sialss-nuevo-usuario">
                 <input type="hidden" name="action" value="AltaUsuario" />
                 <div class="sialss-insumo__rejilla">
                     <div class="sialss-insumo__campo">
                         <label for="Nombre">Nombre *</label>
-                        <input type="text" class="form-control" name="Nombre" id="Nombre" required="" />
+                        <input type="text" class="form-control" name="Nombre" id="Nombre" value="<%=capturado.get("Nombre")%>" required="" />
                     </div>
                     <div class="sialss-insumo__campo">
                         <label for="ApellidoP">Apellido paterno *</label>
-                        <input type="text" class="form-control" name="ApellidoP" id="ApellidoP" required="" />
+                        <input type="text" class="form-control" name="ApellidoP" id="ApellidoP" value="<%=capturado.get("ApellidoP")%>" required="" />
                     </div>
                     <div class="sialss-insumo__campo">
                         <label for="ApellidoM">Apellido materno *</label>
-                        <input type="text" class="form-control" name="ApellidoM" id="ApellidoM" required="" />
+                        <input type="text" class="form-control" name="ApellidoM" id="ApellidoM" value="<%=capturado.get("ApellidoM")%>" required="" />
                     </div>
                     <div class="sialss-insumo__campo">
                         <label for="Correo">Correo electrónico *</label>
-                        <input type="email" class="form-control" name="Correo" id="Correo" placeholder="nombre@empresa.com" required="" />
+                        <input type="email" class="form-control" name="Correo" id="Correo" value="<%=capturado.get("Correo")%>" placeholder="nombre@empresa.com" required="" />
                     </div>
                     <div class="sialss-insumo__campo">
                         <label for="Usuario">Usuario *</label>
-                        <input type="text" class="form-control" name="Usuario" id="Usuario" placeholder="Con el que inicia sesión" required="" />
+                        <input type="text" class="form-control" name="Usuario" id="Usuario" value="<%=capturado.get("Usuario")%>" placeholder="Con el que inicia sesión" required="" />
                     </div>
                     <div class="sialss-insumo__campo">
                         <label for="pswd">Contraseña *</label>
@@ -155,7 +168,7 @@
 
                                     while (rset.next()) {
                             %>
-                            <option value="<%=rset.getString(1)%>" ><%=rset.getString(2)%></option>
+                            <option value="<%=rset.getString(1)%>" <%=rset.getString(1).equals(capturado.get("TipUsuario")) ? "selected" : ""%>><%=rset.getString(2)%></option>
                             <%
                                     }
                                 } catch (Exception e) {
@@ -177,7 +190,7 @@
                         <select class="form-control" name="Area" id="Area">
                             <option value="">Seleccione el área</option>
                             <% try (java.sql.Connection nuCon = mx.medalfa.sialss.config.BaseDatos.GENERAL.conexion()) { %>
-                            <%= mx.medalfa.sialss.usuarios.AreaUsuario.opciones(nuCon, (String) session.getAttribute("Area")) %>
+                            <%= mx.medalfa.sialss.usuarios.AreaUsuario.opciones(nuCon, errorAlta == null ? (String) session.getAttribute("Area") : capturado.get("Area")) %>
                             <% } catch (java.sql.SQLException e) {
                                    Logger.getLogger("NuevoUsuario.jsp").log(Level.SEVERE, null, e);
                                } %>
@@ -187,7 +200,7 @@
                     <div class="sialss-insumo__campo sialss-insumo__campo--doble">
                         <label for="SelectProyect">Proyectos *</label>
                         <div class="sialss-nuevo-usuario__proyectos">
-                            <input type="text" name="ListProyect" class="form-control" id="ListProyect" readonly="true" placeholder="Ninguno elegido" required="true" aria-label="Proyectos elegidos"/>
+                            <input type="text" name="ListProyect" class="form-control" id="ListProyect" value="<%=capturado.get("ListProyect")%>" readonly="true" placeholder="Ninguno elegido" required="true" aria-label="Proyectos elegidos"/>
                             <select name="SelectProyect" id="SelectProyect" class="form-control" aria-label="Agregar proyecto">
                         <option value="">Agregar proyecto…</option>
                         <%
@@ -211,7 +224,7 @@
                 </div>
                 <div class="sialss-insumo__botones">
                     <input class="btn btn-success" type="submit" id="action" value="Crear usuario" onclick="return valida_alta();" />
-                    <input class="btn btn-default" type="reset" name="limpiar" id="limpiar" value="Limpiar" />
+                    <input class="btn btn-default" type="button" name="limpiar" id="limpiar" value="Limpiar" onclick="window.location = 'NuevoUsuario.jsp';" />
                 </div>
                 <p class="sialss-insumo__nota">Los campos marcados con * son obligatorios.</p>
             </form>
