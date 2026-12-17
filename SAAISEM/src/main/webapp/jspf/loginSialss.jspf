@@ -2,7 +2,7 @@
     Document   : loginSialss
     Created on : 12/11/2026
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 17/12/2026
 --%><%-- Pantalla de inicio de sesión común (diseño de SALPE, colores de Medalfa, fondo animado).
      La página que lo incluye define antes, con estos nombres exactos:
        String loginModulo  -> "Almacén", "Compras", "Auditoría" (lema bajo SIALSS y título de la pestaña)
@@ -13,6 +13,7 @@
 <%@ page pageEncoding="UTF-8" %>
 <%
     String mensajeLogin = (String) session.getAttribute("mensaje");
+    String mensajeOk = (String) session.getAttribute("mensajeOk"); // texto fijo: contraseña actualizada
     session.invalidate();
     if (mensajeLogin == null && "inactividad".equals(request.getParameter("motivo"))) {
         long minutosCierre = mx.medalfa.sialss.seguridad.PoliticaSesion.cierreMs() / 60000;
@@ -86,6 +87,9 @@
                 </div>
                 <% } %>
 
+                <% if (mensajeOk != null) { %>
+                <p class="sialss-mensaje sialss-mensaje--ok" role="status"><%=mensajeOk%></p>
+                <% } %>
                 <% if (mensajeLogin != null) { %>
                 <p class="sialss-mensaje sialss-mensaje--error" role="alert"><%=mensajeLogin%></p>
                 <% } %>

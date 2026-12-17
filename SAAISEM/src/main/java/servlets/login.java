@@ -2,7 +2,7 @@
  * Document   : login
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package servlets;
 
@@ -64,8 +64,8 @@ public class login extends HttpServlet {
         if (acceso() == Acceso.ALMACEN && mx.medalfa.sialss.citas.RecordatorioCitas.aplica(r.usuario().getArea())) {
             sesion.setAttribute(mx.medalfa.sialss.citas.RecordatorioCitas.ATRIBUTO, Boolean.TRUE);
         }
-        if (r.diasContrasena() == null || r.diasContrasena() > 90) {
-            response.sendRedirect("Password/EditaPasswordUsuario.jsp");
+        if (mx.medalfa.sialss.seguridad.PoliticaSesion.cambioPendiente(sesion)) {
+            response.sendRedirect(mx.medalfa.sialss.seguridad.PoliticaSesion.paginaCambio(acceso()));
             return;
         }
         if (r.cerroOtraSesion()) {

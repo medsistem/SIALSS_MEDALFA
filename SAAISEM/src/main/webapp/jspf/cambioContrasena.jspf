@@ -1,0 +1,106 @@
+<%--
+    Document   : cambioContrasena
+    Created on : 17/12/2026
+    Author     : sistemas_cedis
+    Updated on : 17/12/2026
+--%><%-- Cambio de la contraseña propia cuando caduca (90 días). La incluyen EditaPasswordUsuario.jsp (Almacén y Auditoría)
+     y EditaPasswordUsuarioCompras.jsp. Mientras esté pendiente, SesionFilter no abre ninguna otra pantalla. --%>
+<%@ page pageEncoding="UTF-8" %>
+<%@ page import="mx.medalfa.sialss.seguridad.Acceso, mx.medalfa.sialss.seguridad.Contrasena, mx.medalfa.sialss.seguridad.PoliticaSesion" %>
+<%
+    String ctxCambio = request.getContextPath();
+    Acceso accesoCambio = PoliticaSesion.acceso(session);
+    if (accesoCambio == null || session.getAttribute("IdUsu") == null) {
+        response.sendRedirect(ctxCambio + "/indexalmacen.jsp?motivo=sesion");
+        return;
+    }
+    java.util.function.UnaryOperator<String> attrCambio = t -> t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+    String errorCambio = request.getParameter("error");
+    String mensajeCambio = errorCambio == null ? null : switch (errorCambio) {
+        case "samePass" -> "La contraseña nueva no puede ser igual a la actual.";
+        case "distinta" -> "Las dos contraseñas no son iguales. Escríbalas de nuevo.";
+        case "reglas" -> "La contraseña no cumple los requisitos. Revíselos y escríbala de nuevo.";
+        default -> "No se pudo guardar la contraseña. Intente de nuevo.";
+    };
+%>
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>SIALSS · Cambiar contraseña</title>
+        <link href="<%=ctxCambio%>/css/sialss-app.css?v=2.0.66" rel="stylesheet">
+        <style>
+            .cambio-reglas { list-style: none; margin: 14px 0 0; padding: 0; font-size: 14px; color: var(--s-texto-2); }
+            .cambio-reglas li { padding: 2px 0; }
+            .cambio-reglas li::before { content: "○"; display: inline-block; width: 22px; }
+            .cambio-reglas li.cumple { color: var(--s-turquesa-osc); font-weight: 600; }
+            .cambio-reglas li.cumple::before { content: "✓"; }
+        </style>
+    </head>
+    <body class="sialss-login-pagina">
+        <div class="sialss-login-fondo" aria-hidden="true">
+            <img src="<%=ctxCambio%>/imagenes/login-fondo-cadena.gif" alt="" width="1144" height="748">
+        </div>
+        <main class="sialss-login" aria-labelledby="titulo-cambio">
+            <div class="sialss-login__titulo">
+                <img src="<%=ctxCambio%>/imagenes/mdf/LogoMedalfa.png" alt="Medalfa" width="175" height="34">
+                <div>
+                    <p class="sialss-login__sistema">SIALSS</p>
+                    <p class="sialss-login__lema">Administración y logística para servicios de salud</p>
+                </div>
+            </div>
+            <h1 id="titulo-cambio">Cambiar contraseña</h1>
+            <p class="sialss-secundario"><% if (PoliticaSesion.cambioPendiente(session)) { %>Su contraseña caducó. Cree una nueva para seguir usando el sistema.<% } else { %>Cree su contraseña nueva.<% } %>
+                Usuario: <strong><%=attrCambio.apply(String.valueOf(session.getAttribute("Usuario")))%></strong></p>
+
+            <form id="forma-cambio" action="<%=ctxCambio%>/EditaPassword" method="post" novalidate>
+                <input type="hidden" name="action" value="ActualizarPass">
+                <input type="hidden" name="Id" value="<%=attrCambio.apply(String.valueOf(session.getAttribute("IdUsu")))%>">
+                <label for="pswd">Contraseña nueva</label>
+                <input type="password" id="pswd" name="pswd" maxlength="<%=Contrasena.MAXIMO%>" autocomplete="new-password" required autofocus aria-describedby="reglas-cambio">
+                <label for="pswd2">Repita la contraseña nueva</label>
+                <input type="password" id="pswd2" name="pswd2" maxlength="<%=Contrasena.MAXIMO%>" autocomplete="new-password" required>
+                <ul id="reglas-cambio" class="cambio-reglas">
+                    <li id="regla-largo">De <%=Contrasena.MINIMO%> a <%=Contrasena.MAXIMO%> caracteres</li>
+                    <li id="regla-mayuscula">Una letra mayúscula</li>
+                    <li id="regla-numero">Un número</li>
+                    <li id="regla-igual">Las dos contraseñas son iguales</li>
+                </ul>
+                <p id="error-cambio" class="sialss-mensaje sialss-mensaje--error" role="alert"<%= mensajeCambio == null ? " hidden" : "" %>><%= mensajeCambio == null ? "" : mensajeCambio %></p>
+                <button type="submit" class="sialss-boton sialss-boton--primario sialss-boton--ancho">Guardar contraseña</button>
+            </form>
+            <div class="sialss-login__pie">
+                <span>Versión 2.0.0</span>
+                <a href="<%=ctxCambio%>/<%=accesoCambio.paginaLogin%>">Cerrar sesión</a>
+            </div>
+        </main>
+        <script>
+            (function () {
+                var una = document.getElementById('pswd'), otra = document.getElementById('pswd2');
+                var error = document.getElementById('error-cambio');
+                function revisar() {
+                    var v = una.value;
+                    var r = {
+                        largo: v.length >= <%=Contrasena.MINIMO%> && v.length <= <%=Contrasena.MAXIMO%>,
+                        mayuscula: /[A-Z]/.test(v),
+                        numero: /[0-9]/.test(v),
+                        igual: v !== '' && v === otra.value
+                    };
+                    Object.keys(r).forEach(function (k) { document.getElementById('regla-' + k).classList.toggle('cumple', r[k]); });
+                    return r.largo && r.mayuscula && r.numero && r.igual;
+                }
+                una.addEventListener('input', revisar);
+                otra.addEventListener('input', revisar);
+                document.getElementById('forma-cambio').addEventListener('submit', function (e) {
+                    if (!revisar()) {
+                        e.preventDefault();
+                        error.textContent = 'Falta cumplir los requisitos sin marcar de la lista.';
+                        error.hidden = false;
+                        una.focus();
+                    }
+                });
+            })();
+        </script>
+    </body>
+</html>

@@ -2,7 +2,7 @@
  * Document   : SesionFilter
  * Created on : 12/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package mx.medalfa.sialss.seguridad;
 
@@ -33,7 +33,7 @@ public class SesionFilter extends HttpFilter {
     @Override
     protected void doFilter(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
             throws IOException, ServletException {
-        String ruta = req.getRequestURI().substring(req.getContextPath().length());
+        String ruta = ruta(req);
         HttpSession s = req.getSession(false);
         if (LIBRES.matcher(ruta).find()) {
             chain.doFilter(req, res);
@@ -83,6 +83,20 @@ public class SesionFilter extends HttpFilter {
             if (!deFondo) {
                 PoliticaSesion.registrarActividad(s);
             }
+            // Contraseña caducada: nada se atiende hasta cambiarla (antes bastaba con escribir otra dirección).
+            Acceso accesoActual = PoliticaSesion.acceso(s);
+            if (PoliticaSesion.cambioPendiente(s) && !PoliticaSesion.permitidaConCambioPendiente(accesoActual, ruta,
+                    req.getMethod(), ruta.equals("/EditaPassword") ? req.getParameter("action") : null)) {
+                if (deFondo) {
+                    res.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                    res.setHeader("X-SIALSS-Sesion", "contrasena");
+                    res.setContentType("application/json;charset=UTF-8");
+                    res.getWriter().write("{\"error\":\"Su contraseña caducó. Cámbiela para continuar.\"}");
+                } else {
+                    res.sendRedirect(req.getContextPath() + "/" + PoliticaSesion.paginaCambio(accesoActual));
+                }
+                return;
+            }
             // Opción del menú bloqueada a este usuario (pantalla "Menús por Perfil y Usuario"): también se niega la página.
             if (mx.medalfa.sialss.menu.MenuSialss.paginaBloqueada(PoliticaSesion.acceso(s), PoliticaSesion.perfil(s),
                     mx.medalfa.sialss.menu.MenuSialss.idUsuario(s.getAttribute("IdUsu")), ruta, req.getQueryString())) {
@@ -110,6 +124,15 @@ public class SesionFilter extends HttpFilter {
                 ? ruta + (req.getQueryString() == null ? "" : "?" + req.getQueryString())
                 : "/" + PoliticaSesion.acceso(s).menu;
         res.sendRedirect(req.getContextPath() + "/bloqueo.jsp?volver=" + URLEncoder.encode(volver, StandardCharsets.UTF_8));
+    }
+
+    /**
+     * Ruta que de verdad se va a atender, ya sin ";parámetros" ni codificación. Con getRequestURI, "/Pagina.jsp;x.css"
+     * parecía una hoja de estilo y pasaba sin sesión.
+     */
+    private static String ruta(HttpServletRequest req) {
+        String info = req.getPathInfo();
+        return req.getServletPath() + (info == null ? "" : info);
     }
 
     /**

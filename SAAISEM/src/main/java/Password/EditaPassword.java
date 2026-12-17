@@ -2,11 +2,10 @@
  * Document   : EditaPassword
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package Password;
 
-import Correo.CorreoModiPass;
 import conn.ConectionDB;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -19,7 +18,13 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import java.sql.Connection;
 import modelos.Usuarios;
+import mx.medalfa.sialss.config.BaseDatos;
+import mx.medalfa.sialss.seguridad.Acceso;
+import mx.medalfa.sialss.seguridad.Contrasena;
+import mx.medalfa.sialss.seguridad.PoliticaSesion;
 
 /**
  * Modifica Password usuarios
@@ -44,7 +49,6 @@ public class EditaPassword extends HttpServlet {
         PrintWriter out = response.getWriter();
         ConectionDB con = new ConectionDB();
         Usuarios usuario = new Usuarios();
-        CorreoModiPass correo = new CorreoModiPass();
         PreparedStatement ps;
         ResultSet rs = null;
         String Consulta = "", Destino = "", accion = "", IdUsuario = "", Sts = "", Usuarios = "", StsActual = "";
@@ -64,6 +68,11 @@ public class EditaPassword extends HttpServlet {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Solo puede modificar su propio usuario.");
                 return;
             }
+        }
+        // Cambio de contraseña propio (a los 90 días), de Almacén, Auditoría y Compras.
+        if (accion.equals("ActualizarPass") || accion.equals("ActualizarPassCompras")) {
+            cambiarPropia(request, response);
+            return;
         }
         try {
             con.conectar();
@@ -181,48 +190,63 @@ public class EditaPassword extends HttpServlet {
                 request.getRequestDispatcher("/ListaUsuario?Accion=Listausuario").forward(request, response);
             }
 
-            // Cambio de contraseña propio (a los 90 días): Almacén y, con tb_usuarios, también Compras.
-            if (accion.equals("ActualizarPass") || accion.equals("ActualizarPassCompras")) {
-                String pagina = accion.equals("ActualizarPassCompras") ? "EditaPasswordUsuarioCompras.jsp" : "EditaPasswordUsuario.jsp";
-                String Id = request.getParameter("Id");
-                // Solo la propia contraseña: el Id del formulario debe ser el de la sesión.
-                Object idSesion = request.getSession().getAttribute("IdUsu");
-                if (Id == null || idSesion == null || !Id.trim().equals(String.valueOf(idSesion).trim())) {
-                    con.cierraConexion();
-                    response.sendError(HttpServletResponse.SC_FORBIDDEN, "Solo puede cambiar su propia contraseña.");
-                    return;
-                }
-                String pswd = request.getParameter("pswd");
-                String Correo = request.getParameter("Correo");
-                String Usu = request.getParameter("Usuarios");
-                Consulta = "SELECT F_Pass from tb_usuarios where F_IdUsu = ?";
-                ps = con.getConn().prepareStatement(Consulta);
-                ps.setString(1, Id);
-                ResultSet comparaPassRs = ps.executeQuery();
-                comparaPassRs.next();
-                String actual = comparaPassRs.getString(1);
-                if (mx.medalfa.sialss.seguridad.Contrasena.verificar(pswd, actual)) {
-                    // La nueva contraseña es igual a la actual.
-                    response.sendRedirect("Password/" + pagina + "?error=samePass");
-                } else {
-                    Consulta = "UPDATE tb_usuarios SET F_Pass=?, F_FecMod = curdate() WHERE F_IdUsu=?";
-                    ps = con.getConn().prepareStatement(Consulta);
-                    ps.setString(1, mx.medalfa.sialss.seguridad.Contrasena.cifrar(pswd));  // antes MD5(?); ahora PBKDF2 con sal
-                    ps.setString(2, Id);
-                    System.out.println("Password.EditaPassword.processRequest()" + ps);
-                    ps.execute();
-                    //con.actualizar("UPDATE tb_usuario SET F_Pass=MD5('" + pswd + "'),F_ApellidoM='" + ApellidoM + "',F_Correo='" + Correo + "' WHERE F_IdUsu='" + Id + "' AND F_Usu='" + Usu + "';");
-                    correo.enviaCorreo(Correo, Usu, pswd);
-                    request.setAttribute("modificadoOk", "Usuario Modificado Password");
-                    request.getRequestDispatcher("/").forward(request, response);
-                }
-            }
-            
             con.cierraConexion();
 
         } catch (SQLException ex) {
             Logger.getLogger(EditaPassword.class.getName()).log(Level.SEVERE, null, ex);
         }
+    }
+
+    /** Guarda la contraseña nueva del usuario de la sesión, cierra la sesión y regresa al login para entrar con ella. */
+    private void cambiarPropia(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        HttpSession sesion = request.getSession(false);
+        Acceso acceso = PoliticaSesion.acceso(sesion);
+        Object propio = sesion == null ? null : sesion.getAttribute("IdUsu");
+        String id = request.getParameter("Id");
+        if (acceso == null || id == null || propio == null || !id.trim().equals(String.valueOf(propio).trim())) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Solo puede cambiar su propia contraseña.");
+            return;
+        }
+        String pagina = request.getContextPath() + "/" + PoliticaSesion.paginaCambio(acceso) + "?error=";
+        String nueva = request.getParameter("pswd");
+        if (!Contrasena.cumpleReglas(nueva)) {
+            response.sendRedirect(pagina + "reglas");
+            return;
+        }
+        if (!nueva.equals(request.getParameter("pswd2"))) {
+            response.sendRedirect(pagina + "distinta");
+            return;
+        }
+        try (Connection c = BaseDatos.GENERAL.conexion()) {
+            String actual = null;
+            try (PreparedStatement ps = c.prepareStatement("SELECT F_Pass FROM tb_usuarios WHERE F_IdUsu = ?")) {
+                ps.setString(1, id.trim());
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        actual = rs.getString(1);
+                    }
+                }
+            }
+            if (Contrasena.verificar(nueva, actual)) {
+                response.sendRedirect(pagina + "samePass");
+                return;
+            }
+            try (PreparedStatement ps = c.prepareStatement("UPDATE tb_usuarios SET F_Pass = ?, F_FecMod = CURDATE() WHERE F_IdUsu = ?")) {
+                ps.setString(1, Contrasena.cifrar(nueva));
+                ps.setString(2, id.trim());
+                if (ps.executeUpdate() != 1) {
+                    response.sendRedirect(pagina + "base");
+                    return;
+                }
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(EditaPassword.class.getName()).log(Level.SEVERE, "No se pudo cambiar la contraseña", ex);
+            response.sendRedirect(pagina + "base");
+            return;
+        }
+        sesion.invalidate();
+        request.getSession(true).setAttribute("mensajeOk", "Su contraseña se actualizó. Inicie sesión con la nueva.");
+        response.sendRedirect(request.getContextPath() + "/" + acceso.paginaLogin);
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

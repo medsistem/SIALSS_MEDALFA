@@ -2,7 +2,7 @@
  * Document   : PoliticaSesion
  * Created on : 12/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package mx.medalfa.sialss.seguridad;
 
@@ -26,6 +26,10 @@ public final class PoliticaSesion {
     public static final String ULTIMA_ACTIVIDAD = "sialss.ultimaActividad";
     public static final String BLOQUEADA = "sialss.bloqueada";
     public static final String INTENTOS_DESBLOQUEO = "sialss.intentosDesbloqueo";
+    /** La contraseña caducó: hasta cambiarla, la sesión solo abre la pantalla de cambio (SesionFilter). */
+    public static final String CAMBIO_PENDIENTE = "sialss.cambioContrasena";
+    /** Días que dura una contraseña. */
+    public static final int DIAS_CONTRASENA = 90;
     /** Perfil real (F_TipUsu). "Tipo" puede valer "1" para el superusuario, por compatibilidad con pantallas antiguas. */
     public static final String PERFIL = "sialss.perfil";
 
@@ -72,6 +76,27 @@ public final class PoliticaSesion {
         s.removeAttribute(BLOQUEADA);
         s.removeAttribute(INTENTOS_DESBLOQUEO);
         s.setMaxInactiveInterval((int) (cierreMs() / 1000));
+    }
+
+    /** ¿Ya caducó? {@code dias} = días desde el último cambio; null = nunca se ha registrado un cambio. */
+    public static boolean contrasenaCaducada(Integer dias) {
+        return dias == null || dias > DIAS_CONTRASENA;
+    }
+
+    public static boolean cambioPendiente(HttpSession s) {
+        return s != null && Boolean.TRUE.equals(s.getAttribute(CAMBIO_PENDIENTE));
+    }
+
+    /** Pantalla para cambiar la contraseña caducada, según el acceso. */
+    public static String paginaCambio(Acceso acceso) {
+        return acceso == Acceso.COMPRAS ? "Password/EditaPasswordUsuarioCompras.jsp" : "Password/EditaPasswordUsuario.jsp";
+    }
+
+    /** Lo único que se atiende con el cambio pendiente: su pantalla y el envío de la contraseña nueva. */
+    public static boolean permitidaConCambioPendiente(Acceso acceso, String ruta, String metodo, String accion) {
+        return ruta.equals("/" + paginaCambio(acceso))
+                || (ruta.equals("/EditaPassword") && "POST".equals(metodo)
+                    && ("ActualizarPass".equals(accion) || "ActualizarPassCompras".equals(accion)));
     }
 
     /**

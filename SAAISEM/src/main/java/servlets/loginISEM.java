@@ -2,7 +2,7 @@
  * Document   : loginISEM
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package servlets;
 
@@ -61,10 +61,10 @@ public class loginISEM extends HttpServlet {
         sesion.setAttribute("ProyectoCL", u.getProyecto());
         sesion.setAttribute("posClave", "0");
         sesion.setAttribute("tipoIngreso", "compras");
-        if (r.diasContrasena() != null && r.diasContrasena() < 90) {
-            response.sendRedirect("main_menuCompras.jsp");
+        if (mx.medalfa.sialss.seguridad.PoliticaSesion.cambioPendiente(sesion)) {
+            response.sendRedirect(mx.medalfa.sialss.seguridad.PoliticaSesion.paginaCambio(mx.medalfa.sialss.seguridad.Acceso.COMPRAS));
         } else {
-            response.sendRedirect("Password/EditaPasswordUsuarioCompras.jsp");
+            response.sendRedirect("main_menuCompras.jsp");
         }
     }
 

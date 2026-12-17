@@ -2,7 +2,7 @@
  * Document   : ServicioAcceso
  * Created on : 12/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package mx.medalfa.sialss.seguridad;
 
@@ -87,8 +87,12 @@ public final class ServicioAcceso {
             }
             HttpSession s = request.getSession(true);
             PoliticaSesion.iniciar(s, acceso, u);
+            Integer dias = dao.diasDesdeCambioContrasena(u.getId());
+            if (PoliticaSesion.contrasenaCaducada(dias)) {
+                s.setAttribute(PoliticaSesion.CAMBIO_PENDIENTE, Boolean.TRUE);
+            }
             dao.registrarEntradaCorrecta(nombre);
-            return new Resultado(Estado.CORRECTO, u, s, dao.diasDesdeCambioContrasena(u.getId()), otra, null);
+            return new Resultado(Estado.CORRECTO, u, s, dias, otra, null);
         } catch (Exception e) {
             LOG.log(Level.SEVERE, "Error al validar el usuario en " + acceso, e);
             return new Resultado(Estado.ERROR, null, null, null, false, "No se pudo validar el usuario. Intente más tarde.");

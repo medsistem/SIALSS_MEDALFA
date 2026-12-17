@@ -2,7 +2,7 @@
  * Document   : Contrasena
  * Created on : 24/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package mx.medalfa.sialss.seguridad;
 
@@ -21,6 +21,15 @@ import java.security.NoSuchAlgorithmException;
 public final class Contrasena {
 
     private Contrasena() {
+    }
+
+    public static final int MINIMO = 8;
+    public static final int MAXIMO = 16;
+
+    /** Reglas de una contraseña nueva: de 8 a 16 caracteres, con una mayúscula y un número. */
+    public static boolean cumpleReglas(String nueva) {
+        return nueva != null && nueva.length() >= MINIMO && nueva.length() <= MAXIMO
+                && nueva.matches(".*[A-Z].*") && nueva.matches(".*[0-9].*");
     }
 
     /** ¿El valor guardado está en el formato MD5 viejo (32 dígitos hexadecimales)? */
