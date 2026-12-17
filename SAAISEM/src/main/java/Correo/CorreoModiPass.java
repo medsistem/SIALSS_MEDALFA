@@ -2,16 +2,14 @@
  * Document   : CorreoModiPass
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package Correo;
 
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.Properties;
 import jakarta.mail.Message;
 import jakarta.mail.Session;
-import jakarta.mail.Transport;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.servlet.ServletException;
@@ -19,6 +17,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import conn.*;
+import mx.medalfa.sialss.config.CuentaCorreo;
 
 /**
  * Envío de correo modificación de password
@@ -51,90 +50,67 @@ public class CorreoModiPass extends HttpServlet {
 
     }
 
-    public void enviaCorreo(String correo, String usuario, String password) {
+    /** Aviso de cambio de contraseña. Nunca lleva la contraseña ni copia a otra cuenta. */
+    public void enviaCorreo(String correo, String usuario) {
+        if (!CuentaCorreo.disponible("cambio de contraseña")) {
+            return;
+        }
         try {
             /* TODO output your page here. You may use following sample code. */
-            Properties props = new Properties();
-            props.setProperty("mail.smtp.host", "smtp.gmail.com");
-            props.setProperty("mail.smtp.starttls.enable", "true");
-            props.setProperty("mail.smtp.port", "587");
-            props.setProperty("mail.smtp.user", "medalfawms2@gmail.com");
-            props.setProperty("mail.smtp.auth", "true");
-
             // Preparamos la sesion
-            Session session = Session.getDefaultInstance(props);
+            Session session = CuentaCorreo.sesion();
 
             // Construimos el mensaje
             MimeMessage message = new MimeMessage(session);
             //Correo de donde se enviará el mensaje
-            message.setFrom(new InternetAddress("medalfawms2@gmail.com"));
+            message.setFrom(CuentaCorreo.remitente());
             //Direcciones de correo a enviar
             message.addRecipient(Message.RecipientType.TO, new InternetAddress(correo));
-            System.out.println(correo);
-//            message.addRecipient(Message.RecipientType.BCC, new InternetAddress("lodimed2018@gmail.com"));
-            message.addRecipient(Message.RecipientType.BCC, new InternetAddress("sistemasmedalfa@outlook.com"));
 
             // Cuerpo del mensaje
-            message.setSubject("Se Modificó su Password en el sistema SAA ");
-            String mensaje = "Se ha modificado su password para el ingreso al sistema SAA:  " + "\n";
-
-            mensaje = mensaje + "Usuario: " + usuario + "\n"
-                    + "Password: " + password + "\n";
+            message.setSubject("Se modificó su contraseña en el sistema SAA");
+            String mensaje = "Se modificó la contraseña de su usuario en el sistema SAA.\n"
+                    + "Usuario: " + usuario + "\n\n"
+                    + "Por seguridad, la contraseña no se envía por correo. "
+                    + "Si usted no pidió este cambio, avise al administrador del sistema.\n";
 
             message.setText(mensaje);
 
             // Lo enviamos.
-            Transport t = session.getTransport("smtp");
-//            t.connect("lodimed2018@gmail.com", "MedalfaHH2018");
-            t.connect("medalfawms2@gmail.com", "M3d&&Wms2020");
-            t.sendMessage(message, message.getAllRecipients());
-
-            // Cierre.
-            t.close();
+            CuentaCorreo.enviar(session, message);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
     }
 
-    public void NuevoUsuario(String correo, String usuario, String password) {
+    /** Aviso de usuario creado. Nunca lleva la contraseña: la entrega en persona quien dio de alta al usuario. */
+    public void NuevoUsuario(String correo, String usuario) {
+        if (!CuentaCorreo.disponible("usuario nuevo")) {
+            return;
+        }
         try {
             /* TODO output your page here. You may use following sample code. */
-            Properties props = new Properties();
-            props.setProperty("mail.smtp.host", "smtp.gmail.com");
-            props.setProperty("mail.smtp.starttls.enable", "true");
-            props.setProperty("mail.smtp.port", "587");
-            props.setProperty("mail.smtp.user", "medalfawms2@gmail.com");
-            props.setProperty("mail.smtp.auth", "true");
-
             // Preparamos la sesion
-            Session session = Session.getDefaultInstance(props);
+            Session session = CuentaCorreo.sesion();
 
             // Construimos el mensaje
             MimeMessage message = new MimeMessage(session);
             //Correo de donde se enviará el mensaje
-            message.setFrom(new InternetAddress("medalfawms2@gmail.com"));
+            message.setFrom(CuentaCorreo.remitente());
             //Direcciones de correo a enviar
-            message.addRecipient(Message.RecipientType.TO, new InternetAddress(correo));//Aqui se pone la direccion a donde se enviara el correo
-//            message.addRecipient(Message.RecipientType.BCC, new InternetAddress("lodimed2018@gmail.com"));
-            message.addRecipient(Message.RecipientType.BCC, new InternetAddress("sistemasmedalfa@outlook.com"));
+            message.addRecipient(Message.RecipientType.TO, new InternetAddress(correo));
 
             // Cuerpo del mensaje
-            message.setSubject("Nuevo Usuario creado sistema SAA ");
-            String mensaje = "Se ha creado nuevo usuario en el sistema SAA:  " + "\n";
-
-            mensaje = mensaje + "Usuario: " + usuario + "\n"
-                    + "Password: " + password + "\n";
+            message.setSubject("Usuario nuevo en el sistema SAA");
+            String mensaje = "Se creó su usuario en el sistema SAA.\n"
+                    + "Usuario: " + usuario + "\n\n"
+                    + "Por seguridad, la contraseña no se envía por correo: se la entregará en persona el administrador "
+                    + "que lo dio de alta. El sistema le pedirá cambiarla la primera vez que entre.\n";
 
             message.setText(mensaje);
 
             // Lo enviamos.
-            Transport t = session.getTransport("smtp");
-//          t.connect("medalfa.sistemas.isem@gmail.com", "medalfasistemas2019");// correo anterior
-            t.connect("medalfawms2@gmail.com", "M3d&&Wms2020");
-            t.sendMessage(message, message.getAllRecipients());
-
-            // Cierre.
-            t.close();
+            CuentaCorreo.enviar(session, message);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }

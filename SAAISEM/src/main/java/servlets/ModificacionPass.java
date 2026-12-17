@@ -2,7 +2,7 @@
  * Document   : ModificacionPass
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package servlets;
 
@@ -82,7 +82,7 @@ public class ModificacionPass extends HttpServlet {
                 String pswd = request.getParameter("pswd");
 
                 con.actualizar("UPDATE tb_usuarios SET F_Pass='" + mx.medalfa.sialss.seguridad.Contrasena.cifrar(pswd) + "',F_ApellidoM='" + ApellidoM + "',F_Correo='" + Correo + "' WHERE F_IdUsu='" + Id + "' AND F_Usu='" + Usu + "';");
-                correo.enviaCorreo(Correo, Usu, pswd);
+                correo.enviaCorreo(Correo, Usu);
                 response.sendRedirect("CambioContra.jsp");
             }
 
@@ -143,15 +143,17 @@ public class ModificacionPass extends HttpServlet {
 
                         if (Correo.matches(regex)) {
                             
+                            // F_FecMod nula = nunca la ha cambiado: en su primer acceso el sistema lo obliga a cambiar la
+                            // contraseña que le entregó en persona el administrador (PoliticaSesion.contrasenaCaducada).
                             if ("COMPRAS".equals(accesoAlta)) {
-                            con.insertar("INSERT INTO tb_usuarios (F_Acceso, F_Usu, F_Pass, F_Nombre, F_Apellido, F_ApellidoM, F_Status, F_TipUsu, F_Proyecto, F_Correo, F_FecMod) VALUES('COMPRAS','" + Usu + "','" + Password + "','" + Usu + "','" + Concat + "','" + ApellidoM + "','A','" + TipUsu + "','" + Proyecto + "','" + Correo + "',CURDATE());");
+                            con.insertar("INSERT INTO tb_usuarios (F_Acceso, F_Usu, F_Pass, F_Nombre, F_Apellido, F_ApellidoM, F_Status, F_TipUsu, F_Proyecto, F_Correo, F_FecMod) VALUES('COMPRAS','" + Usu + "','" + Password + "','" + Usu + "','" + Concat + "','" + ApellidoM + "','A','" + TipUsu + "','" + Proyecto + "','" + Correo + "',NULL);");
                             out.println("<script>alert('Usuario creado correctamente')</script>");
                             }else{
                             
-                            con.insertar("INSERT INTO tb_usuarios (F_Acceso, F_Usu, F_Pass, F_Nombre, F_Apellido, F_ApellidoM, F_Status, F_TipUsu, F_Juris, F_Correo, F_Area, F_Proyecto, F_FecMod) VALUES('ALMACEN','" + Usu + "','" + Password + "','" + Usu + "','" + Concat + "','" + ApellidoM + "','A','" + TipUsu + "','" + Juris + "','" + Correo + "','" + Area + "','" + Proyecto + "',CURDATE());");
+                            con.insertar("INSERT INTO tb_usuarios (F_Acceso, F_Usu, F_Pass, F_Nombre, F_Apellido, F_ApellidoM, F_Status, F_TipUsu, F_Juris, F_Correo, F_Area, F_Proyecto, F_FecMod) VALUES('ALMACEN','" + Usu + "','" + Password + "','" + Usu + "','" + Concat + "','" + ApellidoM + "','A','" + TipUsu + "','" + Juris + "','" + Correo + "','" + Area + "','" + Proyecto + "',NULL);");
                             out.println("<script>alert('Usuario creado correctamente')</script>");
                             }
-                            correo.NuevoUsuario(Correo, Usu, pswd);
+                            correo.NuevoUsuario(Correo, Usu);
 
                             Contar = 0;
                             Password = "";

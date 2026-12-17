@@ -2,21 +2,20 @@
  * Document   : CorreoFactIncidente
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package Correo;
 
 import conn.ConectionDB;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Properties;
 import jakarta.mail.Message;
 import jakarta.mail.MessagingException;
 import jakarta.mail.Session;
-import jakarta.mail.Transport;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.servlet.http.HttpServlet;
+import mx.medalfa.sialss.config.CuentaCorreo;
 
 
 
@@ -25,22 +24,18 @@ public class CorreoFactIncidente extends HttpServlet {
     ConectionDB obj = new ConectionDB();
 private ResultSet rset = null;
     public void enviaCorreoFactIncidente(int folioInct) {
+        if (!CuentaCorreo.disponible("incidencia en folios de remisión")) {
+            return;
+        }
 
         try {
             /* TODO output your page here. You may use following sample code. */
-            Properties props = new Properties();
-            props.setProperty("mail.smtp.host", "smtp.gmail.com");
-            props.setProperty("mail.smtp.starttls.enable", "true");
-            props.setProperty("mail.smtp.port", "587");
-            props.setProperty("mail.smtp.user", "medalfawms2@gmail.com");
-            props.setProperty("mail.smtp.auth", "true");
-
             // Preparamos la sesion
-            Session session = Session.getDefaultInstance(props);
+            Session session = CuentaCorreo.sesion();
 
             // Construimos el mensaje
             MimeMessage message = new MimeMessage(session);
-            message.setFrom(new InternetAddress("medalfawms2@gmail.com"));
+            message.setFrom(CuentaCorreo.remitente());
             
 //            message.addRecipient(Message.RecipientType.CC, new InternetAddress("norma.hernandez@medalfa.mx"));
 //             message.addRecipient(Message.RecipientType.BCC, new InternetAddress("supervisor.controlados@medalfa.mx"));
@@ -160,12 +155,7 @@ private ResultSet rset = null;
             message.setContent(body, "text/html; charset=utf-8");
 
             // Lo enviamos.
-            Transport t = session.getTransport("smtp");
-            t.connect("medalfawms2@gmail.com", "ezdwaltbtfwcfzef");
-            t.sendMessage(message, message.getAllRecipients());
-
-            // Cierre.
-            t.close();
+            CuentaCorreo.enviar(session, message);
         } catch (MessagingException e) {
             System.out.println(e.getMessage());
         }

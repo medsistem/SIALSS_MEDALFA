@@ -2,16 +2,14 @@
  * Document   : CorreoCambiaFecha
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package Correo;
 
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.Properties;
 import jakarta.mail.Message;
 import jakarta.mail.Session;
-import jakarta.mail.Transport;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.servlet.ServletException;
@@ -20,6 +18,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import conn.*;
 import java.sql.ResultSet;
+import mx.medalfa.sialss.config.CuentaCorreo;
 
 /**
  * Envío de correo cambio de fecha de recepción
@@ -53,22 +52,17 @@ public class CorreoCambiaFecha extends HttpServlet {
     }
 
     public void enviaCorreo(String folio, String usuario, String email, String FA1, String FA2, String HA1, String HA2) {
+        if (!CuentaCorreo.disponible("cambio de fecha de entrega")) {
+            return;
+        }
         try {
             /* TODO output your page here. You may use following sample code. */
-            Properties props = new Properties();
-            props.setProperty("mail.smtp.host", "smtp.gmail.com");
-            props.setProperty("mail.smtp.starttls.enable", "true");
-            props.setProperty("mail.smtp.port", "587");
-//            props.setProperty("mail.smtp.user", "lodimed2018@gmail.com");
-            props.setProperty("mail.smtp.user", "medalfawms2@gmail.com");
-            props.setProperty("mail.smtp.auth", "true");
-
             // Preparamos la sesion
-            Session session = Session.getDefaultInstance(props);
+            Session session = CuentaCorreo.sesion();
 
             // Construimos el mensaje
             MimeMessage message = new MimeMessage(session);
-            message.setFrom(new InternetAddress("medalfawms2@gmail.com"));
+            message.setFrom(CuentaCorreo.remitente());
             message.addRecipient(Message.RecipientType.TO, new InternetAddress("sistemasmedalfa@outlook.com"));
 //            message.addRecipient(Message.RecipientType.TO, new InternetAddress("mdotor@medalfa.mx"));
 //            message.addRecipient(Message.RecipientType.TO, new InternetAddress(email));
@@ -98,12 +92,7 @@ public class CorreoCambiaFecha extends HttpServlet {
             message.setText(mensaje);
 
             // Lo enviamos.
-            Transport t = session.getTransport("smtp");
-            t.connect("medalfawms2@gmail.com", "M3d&&Wms2020");
-            t.sendMessage(message, message.getAllRecipients());
-
-            // Cierre.
-            t.close();
+            CuentaCorreo.enviar(session, message);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }

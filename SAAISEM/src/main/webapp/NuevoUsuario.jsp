@@ -2,7 +2,7 @@
     Document   : NuevoUsuario
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 16/12/2026
+    Updated on : 17/12/2026
 --%>
 
 <%@page import="java.util.logging.Logger"%>
@@ -139,6 +139,7 @@
                     <div class="sialss-insumo__campo">
                         <label for="pswd2">Repita la contraseña *</label>
                         <input type="password" class="form-control" min="6" maxlength="8" name="pswd2" id="pswd2" autocomplete="new-password" required="" />
+                        <span class="sialss-insumo__ayuda">Entréguela en persona: no se envía por correo y el sistema pedirá cambiarla en el primer acceso.</span>
                     </div>
                     <div class="sialss-insumo__campo">
                         <label for="TipUsu">Tipo de usuario *</label>

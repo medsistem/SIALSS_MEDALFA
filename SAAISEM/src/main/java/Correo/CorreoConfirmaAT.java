@@ -2,16 +2,14 @@
  * Document   : CorreoConfirmaAT
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package Correo;
 
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.Properties;
 import jakarta.mail.Message;
 import jakarta.mail.Session;
-import jakarta.mail.Transport;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.servlet.ServletException;
@@ -20,6 +18,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import conn.*;
 import java.sql.ResultSet;
+import mx.medalfa.sialss.config.CuentaCorreo;
 
 /**
  * Envío de correo confirmación de registro de ordenes de compras
@@ -53,22 +52,18 @@ public class CorreoConfirmaAT extends HttpServlet {
     }
         public void enviaCorreoAT(String claveAT, int CantMov, String Ubicacion, String Usuario,String Proy ,String LoteDesc, String UbicaAn, String Cadu) {
 //    public void enviaCorreoAT(String claveAT, int CantMov, String Ubicacion, String Usuario,String Proy,String LoteDesc, String UbicaAn ) {
+        if (!CuentaCorreo.disponible("redistribución")) {
+            return;
+        }
         try {
             /* TODO output your page here. You may use following sample code. */
-            Properties props = new Properties();
-            props.setProperty("mail.smtp.host", "smtp.gmail.com");
-            props.setProperty("mail.smtp.starttls.enable", "true");
-            props.setProperty("mail.smtp.port", "587");
-            props.setProperty("mail.smtp.user", "medalfawms2@gmail.com");
-            props.setProperty("mail.smtp.auth", "true");
-
             // Preparamos la sesion
-            Session session = Session.getDefaultInstance(props);
+            Session session = CuentaCorreo.sesion();
 
 //            // Construimos el mensaje
             MimeMessage message;
             message = new MimeMessage(session);
-            message.setFrom(new InternetAddress("medalfawms2@gmail.com"));
+            message.setFrom(CuentaCorreo.remitente());
 //            
             message.addRecipient(Message.RecipientType.TO, new InternetAddress("sistemasmedalfa@outlook.com"));
             message.addRecipient(Message.RecipientType.CC, new InternetAddress("gerente.operaciones@medalfa.mx"));//GABRIEL
@@ -122,12 +117,7 @@ public class CorreoConfirmaAT extends HttpServlet {
          mensaje = "El Usuario: "+Usuario+" redistribuyo en el Proyecto: "+Proy+" la siguiente clave a la ubicacion "+Ubicacion+" \n\nClave\t\tLote\t\tCaducidad\t\tCantidad\t\tTipo\t\tCosto\t\tUbicacion\t\tFecha\n\n"+mensaje2+"\nDescripcion\n"+mensaje3;             
             message.setText(mensaje);
             // Lo enviamos.
-            Transport t = session.getTransport("smtp");
-            t.connect("medalfawms2@gmail.com", "M3d&&Wms2020");
-            t.sendMessage(message, message.getAllRecipients());
-
-            // Cierre.
-            t.close();
+            CuentaCorreo.enviar(session, message);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }

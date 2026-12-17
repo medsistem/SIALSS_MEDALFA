@@ -2,16 +2,14 @@
  * Document   : Correo
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 17/12/2026
  */
 package Correo;
 
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.Properties;
 import jakarta.mail.Message;
 import jakarta.mail.Session;
-import jakarta.mail.Transport;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.servlet.ServletException;
@@ -20,6 +18,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import conn.*;
 import java.sql.ResultSet;
+import mx.medalfa.sialss.config.CuentaCorreo;
 
 /**
  * Envío de correo Registro de ordenes de compras
@@ -53,21 +52,17 @@ public class Correo extends HttpServlet {
     }
 
     public void enviaCorreo(String folio) {
+        if (!CuentaCorreo.disponible("orden de compra")) {
+            return;
+        }
         try {
             /* TODO output your page here. You may use following sample code. */
-            Properties props = new Properties();
-            props.setProperty("mail.smtp.host", "smtp.gmail.com");
-            props.setProperty("mail.smtp.starttls.enable", "true");
-            props.setProperty("mail.smtp.port", "587");
-            props.setProperty("mail.smtp.user", "medalfawms2@gmail.com");
-            props.setProperty("mail.smtp.auth", "true");
-
             // Preparamos la sesion
-            Session session = Session.getDefaultInstance(props);
+            Session session = CuentaCorreo.sesion();
 
             // Construimos el mensaje
             MimeMessage message = new MimeMessage(session);
-            message.setFrom(new InternetAddress("medalfawms2@gmail.com"));
+            message.setFrom(CuentaCorreo.remitente());
             message.addRecipient(Message.RecipientType.TO, new InternetAddress("sistemasmedalfa@outlook.com"));
 //            message.addRecipient(Message.RecipientType.BCC, new InternetAddress("sistemasmedalfa@outlook.com"));
             message.setSubject("Recibimos su orden de compra / MEDALFA");
@@ -98,18 +93,16 @@ public class Correo extends HttpServlet {
             message.setText(mensaje);
 
             // Lo enviamos.
-            Transport t = session.getTransport("smtp");
-            t.connect("medalfawms2@gmail.com", "M3d&&Wms2020");
-            t.sendMessage(message, message.getAllRecipients());
-
-            // Cierre.
-            t.close();
+            CuentaCorreo.enviar(session, message);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
     }
 
     public void enviaCorreoSugerencia(String ObsGral, String Solicitante) {
+        if (!CuentaCorreo.disponible("sugerencia")) {
+            return;
+        }
         try {
             ConectionDB con = new ConectionDB();
             con.conectar();
@@ -133,19 +126,12 @@ public class Correo extends HttpServlet {
             }
             CorreoNotifica = CorreoNotifica;
 
-            Properties props = new Properties();
-            props.setProperty("mail.smtp.host", "smtp.gmail.com");
-            props.setProperty("mail.smtp.starttls.enable", "true");
-            props.setProperty("mail.smtp.port", "587");
-            props.setProperty("mail.smtp.user", "medalfawms2@gmail.com");
-            props.setProperty("mail.smtp.auth", "true");
-
             // Preparamos la sesion
-            Session session = Session.getDefaultInstance(props);
+            Session session = CuentaCorreo.sesion();
 
             // Construimos el mensaje
             MimeMessage message = new MimeMessage(session);
-            message.setFrom(new InternetAddress("medalfawms2@gmail.com"));
+            message.setFrom(CuentaCorreo.remitente());
 
             String[] recipientList = CorreoNotifica.split(",");
             InternetAddress[] recipientAddress = new InternetAddress[recipientList.length];
@@ -167,12 +153,7 @@ public class Correo extends HttpServlet {
             message.setText(mensaje);
 
             // Lo enviamos.
-            Transport t = session.getTransport("smtp");
-            t.connect("medalfawms2@gmail.com", "M3d&&Wms2020");
-            t.sendMessage(message, message.getAllRecipients());
-
-            // Cierre.
-            t.close();
+            CuentaCorreo.enviar(session, message);
             con.cierraConexion();
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -180,6 +161,9 @@ public class Correo extends HttpServlet {
     }
 
     public void enviaCorreoSugerenciaCompra(String ObsGral, String Solicitante) {
+        if (!CuentaCorreo.disponible("sugerencia de Compras")) {
+            return;
+        }
         try {
             ConectionDB con = new ConectionDB();
             con.conectar();
@@ -203,19 +187,12 @@ public class Correo extends HttpServlet {
             }
             CorreoNotifica = CorreoNotifica;
 
-            Properties props = new Properties();
-            props.setProperty("mail.smtp.host", "smtp.gmail.com");
-            props.setProperty("mail.smtp.starttls.enable", "true");
-            props.setProperty("mail.smtp.port", "587");
-            props.setProperty("mail.smtp.user", "medalfawms2@gmail.com");
-            props.setProperty("mail.smtp.auth", "true");
-
             // Preparamos la sesion
-            Session session = Session.getDefaultInstance(props);
+            Session session = CuentaCorreo.sesion();
 
             // Construimos el mensaje
             MimeMessage message = new MimeMessage(session);
-            message.setFrom(new InternetAddress("medalfawms2@gmail.com"));
+            message.setFrom(CuentaCorreo.remitente());
 
             String[] recipientList = CorreoNotifica.split(",");
             InternetAddress[] recipientAddress = new InternetAddress[recipientList.length];
@@ -237,12 +214,7 @@ public class Correo extends HttpServlet {
             message.setText(mensaje);
 
             // Lo enviamos.
-            Transport t = session.getTransport("smtp");
-            t.connect("medalfawms2@gmail.com", "M3d&&Wms2020");
-            t.sendMessage(message, message.getAllRecipients());
-
-            // Cierre.
-            t.close();
+            CuentaCorreo.enviar(session, message);
             con.cierraConexion();
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -250,6 +222,9 @@ public class Correo extends HttpServlet {
     }
 
     public void enviaCorreoOC(String OC, String Solicitante) {
+        if (!CuentaCorreo.disponible("orden de reposición de inventario")) {
+            return;
+        }
         try {
             ConectionDB con = new ConectionDB();
             con.conectar();
@@ -273,19 +248,12 @@ public class Correo extends HttpServlet {
             }
             CorreoNotifica = CorreoNotifica;
 
-            Properties props = new Properties();
-            props.setProperty("mail.smtp.host", "smtp.gmail.com");
-            props.setProperty("mail.smtp.starttls.enable", "true");
-            props.setProperty("mail.smtp.port", "587");
-            props.setProperty("mail.smtp.user", "medalfawms2@gmail.com");
-            props.setProperty("mail.smtp.auth", "true");
-
             // Preparamos la sesion
-            Session session = Session.getDefaultInstance(props);
+            Session session = CuentaCorreo.sesion();
 
             // Construimos el mensaje
             MimeMessage message = new MimeMessage(session);
-            message.setFrom(new InternetAddress("medalfawms2@gmail.com"));
+            message.setFrom(CuentaCorreo.remitente());
 
             String[] recipientList = CorreoNotifica.split(",");
             InternetAddress[] recipientAddress = new InternetAddress[recipientList.length];
@@ -317,13 +285,7 @@ public class Correo extends HttpServlet {
             message.setText(mensaje);
 
             // Lo enviamos.
-            Transport t = session.getTransport("smtp");
-//            t.connect("medalfa.sistemas.isem@gmail.com", "medalfasistemas2019");// correo anterior
-            t.connect("medalfawms2@gmail.com", "M3d&&Wms2020");
-            t.sendMessage(message, message.getAllRecipients());
-
-            // Cierre.
-            t.close();
+            CuentaCorreo.enviar(session, message);
             con.cierraConexion();
         } catch (Exception e) {
             System.out.println(e.getMessage());
