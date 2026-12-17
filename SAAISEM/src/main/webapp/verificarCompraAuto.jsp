@@ -2,7 +2,7 @@
     Document   : verificarCompraAuto
     Created on : 26/02/2025
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%><%@page import="java.lang.String"%>
 <%@page import="java.util.logging.Logger"%>
 <%@page import="java.sql.SQLException"%>
@@ -836,7 +836,7 @@
     <script src="js/jquery-ui.js" type="text/javascript"></script>
     <script src="js/bootstrap.js"></script>
     <script src="js/dataTables.bootstrap.js"></script>
-    <script src="js/recepcion/recepcionEdit.js?v=2"></script>
+    <script src="js/recepcion/recepcionEdit.js?v=3"></script>
     <script src="js/select2.js" type="text/javascript"></script>        
     <script src="js/sweetalert.min.js" type="text/javascript"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>

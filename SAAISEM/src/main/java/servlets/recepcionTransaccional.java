@@ -2,7 +2,7 @@
  * Document   : recepcionTransaccional
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package servlets;
 
@@ -95,8 +95,27 @@ public class recepcionTransaccional extends HttpServlet {
         JSONObject json = new JSONObject();
         JSONArray jsona;
 
+        // Caducidad mínima del proyecto (Reglas por Proyecto), al editar un lote y al ingresarlo a existencias.
+        String avisoCaducidad = null;
+        if ("EditarLotes".equals(accion)) {
+            avisoCaducidad = mx.medalfa.sialss.reglas.CaducidadMinima.deEdicion(request.getParameter("id"), request.getParameter("lote"),
+                    request.getParameter("caducidad"));
+        } else if ("IngresarRemision".equals(accion)) {
+            avisoCaducidad = mx.medalfa.sialss.reglas.CaducidadMinima.deIngreso(request.getParameter("ordenCompra"), request.getParameter("remision"), null);
+        } else if ("RegistrarDatosParcial".equals(accion)) {
+            avisoCaducidad = mx.medalfa.sialss.reglas.CaducidadMinima.deIngreso(request.getParameter("vOrden"), request.getParameter("vRemi"),
+                    String.valueOf(request.getParameter("IdReg")));
+        }
+        if (avisoCaducidad != null) {
+            json.put("msj", false);
+            json.put("error", avisoCaducidad);
+            out.print(json);
+            out.close();
+            return;
+        }
+
         switch (accion) {
-            
+
             case "Editar":
                 int id = Integer.parseInt(request.getParameter("id"));
                 

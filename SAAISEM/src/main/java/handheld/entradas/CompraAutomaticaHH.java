@@ -2,7 +2,7 @@
  * Document   : CompraAutomaticaHH
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package handheld.entradas;
 
@@ -244,6 +244,10 @@ public class CompraAutomaticaHH extends HttpServlet {
                 } else if (request.getParameter("folioRemi") != null && request.getParameter("folioRemi").trim().length() > 40) {
                     // tb_compratemp.F_FolRemi y tb_compra.F_FolRemi son VARCHAR(40).
                     avisoCaptura = "El Folio de Remisión no puede tener más de 40 caracteres. No se guardó el lote.";
+                } else {
+                    // Caducidad mínima del proyecto (Reglas por Proyecto), con o sin carta canje del lote.
+                    avisoCaptura = mx.medalfa.sialss.reglas.CaducidadMinima.deCaptura(Proyectos, request.getParameter("folio"),
+                            request.getParameter("folioRemi"), request.getParameter("claPro"), Clave, lote, request.getParameter("cad"));
                 }
                 if (avisoCaptura != null) {
                     con.cierraConexion();

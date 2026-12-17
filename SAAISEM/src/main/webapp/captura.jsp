@@ -2,7 +2,7 @@
     Document   : captura
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 16/12/2026
 --%>
 
 <%@page import="java.util.logging.Level"%>
@@ -1296,6 +1296,20 @@
                             document.formulario1.cmm.focus();
                         }
                     }
+                    // Proyectos con caducidad mínima propia (Reglas por Proyecto): la revisa el servidor al capturar.
+                    var proyectosConRegla = <%=mx.medalfa.sialss.reglas.CaducidadMinima.proyectosConRegla()%>;
+
+                    // Los demás conservan el límite de 9 meses de esta pantalla.
+                    function caducidadCorta() {
+                        if (proyectosConRegla.indexOf(Number(document.formulario1.F_Proyectos.value)) !== -1) {
+                            return false;
+                        }
+                        var limite = new Date();
+                        limite.setDate(limite.getDate() + 276);
+                        var f = document.formulario1;
+                        return Date.parse(limite) > Date.parse(f.caa.value + "-" + f.cmm.value + "-" + f.cdd.value);
+                    }
+
                     function putYearss() {
                         var year = document.formulario1.caa.value.length + 1;
                         var yearv = document.formulario1.caa.value;
@@ -1305,16 +1319,8 @@
 //                            document.formulario1.TarimasC.focus()
                         }
                         if (year === 5) {
-                            var dtFechaActual = new Date();
-                            var sumarDias = parseInt(276);
-                            dtFechaActual.setDate(dtFechaActual.getDate() + sumarDias);
-                            var d = new Date();
-                            var day = document.formulario1.cdd.value;
-                            var month = document.formulario1.cmm.value;
-                            var years = document.formulario1.caa.value;
-                            var cadu = years + "-" + month + "-" + day;
-
-                            if (Date.parse(dtFechaActual) > Date.parse(cadu)) {
+                            // El proyecto se elige después: si alguno tiene regla, se espera a Capturar.
+                            if (proyectosConRegla.length === 0 && caducidadCorta()) {
                                 alert("La fecha de caducidad no puede ser menor a 9 meses próximos");
                                 document.formulario1.cdd.value = "";
                                 document.formulario1.cmm.value = "";
@@ -1341,6 +1347,11 @@
                     }
 
                     function validaCapturaVacios() {
+                        if (caducidadCorta()) {
+                            alert("La fecha de caducidad no puede ser menor a 9 meses próximos");
+                            document.formulario1.cdd.focus();
+                            return false;
+                        }
 
                         var origen = $('#F_Origen').val();
                         if (origen === '4' || origen === '5' || origen === '10' || origen === '11' || origen === '14' || origen === '15' || origen === '16' || origen === '17' || origen === '18') {

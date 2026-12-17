@@ -2,7 +2,7 @@
  * Document   : Modificaciones
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package servlets;
 
@@ -50,6 +50,15 @@ public class Modificaciones extends HttpServlet {
         if (mx.medalfa.sialss.seguridad.Entrada.revisarTodos(request) != null) {
             response.sendError(400, "Hay un dato con caracteres no válidos.");
             return;
+        }
+        // Caducidad mínima del proyecto (Reglas por Proyecto) al editar el lote o la caducidad de un renglón.
+        if (java.util.Set.of("actualizar", "actualizarCompraAuto", "actualizarVerifica").contains(String.valueOf(request.getParameter("accion")))) {
+            String avisoCaducidad = mx.medalfa.sialss.reglas.CaducidadMinima.deEdicion(request.getParameter("id"),
+                    request.getParameter("Lote"), request.getParameter("Caducidad"));
+            if (avisoCaducidad != null) {
+                out.println("<script>alert('" + mx.medalfa.sialss.reglas.CaducidadMinima.paraScript(avisoCaducidad) + "'); history.back();</script>");
+                return;
+            }
         }
         try {
             if (request.getParameter("accion").equals("actualizarRemi")) {

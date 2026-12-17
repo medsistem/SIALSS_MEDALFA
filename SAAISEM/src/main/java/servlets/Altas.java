@@ -2,7 +2,7 @@
  * Document   : Altas
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package servlets;
 
@@ -145,6 +145,14 @@ public class Altas extends HttpServlet {
                 String bloqueoRemision = mx.medalfa.sialss.inventario.ValidacionRemision.bloqueo(request);
                 if (bloqueoRemision != null) {
                     out.println("<script>alert('" + bloqueoRemision.replace("'", "\\'") + "'); history.back();</script>");
+                    return;
+                }
+                // Caducidad mínima del proyecto (Reglas por Proyecto), con o sin carta canje del lote.
+                String avisoCaducidad = mx.medalfa.sialss.reglas.CaducidadMinima.deCaptura(request.getParameter("F_Proyectos"), request.getParameter("orden"),
+                        request.getParameter("folio_remi"), request.getParameter("provee"), request.getParameter("clave1"),
+                        request.getParameter("Lote"), request.getParameter("caa") + "-" + request.getParameter("cmm") + "-" + request.getParameter("cdd"));
+                if (avisoCaducidad != null) {
+                    out.println("<script>alert('" + mx.medalfa.sialss.reglas.CaducidadMinima.paraScript(avisoCaducidad) + "'); history.back();</script>");
                     return;
                 }
                 ban1 = 1;
@@ -295,6 +303,14 @@ public class Altas extends HttpServlet {
                 String bloqueoRemision = mx.medalfa.sialss.inventario.ValidacionRemision.bloqueo(request);
                 if (bloqueoRemision != null) {
                     out.println("<script>alert('" + bloqueoRemision.replace("'", "\\'") + "'); history.back();</script>");
+                    return;
+                }
+                // Caducidad mínima del proyecto (Reglas por Proyecto), con o sin carta canje del lote.
+                String avisoCaducidad = mx.medalfa.sialss.reglas.CaducidadMinima.deCaptura(request.getParameter("F_Proyectos"), request.getParameter("orden"),
+                        request.getParameter("folio_remi"), request.getParameter("provee"), request.getParameter("clave1"),
+                        request.getParameter("Lote"), request.getParameter("cdd"));
+                if (avisoCaducidad != null) {
+                    out.println("<script>alert('" + mx.medalfa.sialss.reglas.CaducidadMinima.paraScript(avisoCaducidad) + "'); history.back();</script>");
                     return;
                 }
                 ban1 = 1;

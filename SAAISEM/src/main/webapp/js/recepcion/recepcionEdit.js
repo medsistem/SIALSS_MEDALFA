@@ -154,6 +154,11 @@ $(function () {
                     {
 
                         alert("Modificación realizada con éxito");
+                    } else if (data.error)
+                    {
+                        // Rechazo con motivo (caducidad mínima del proyecto): se queda el modal abierto para corregir.
+                        alert(data.error);
+                        return;
                     } else
                     {
                         alert("Error en la modificación contactar al departamento de sistemas.");
@@ -221,6 +226,9 @@ $(function () {
                                         location.reload();
                                         //window.location = "verificarCompraAuto.jsp?vOrden=" + vOrden + "&vRemi=" + vRemi + "";
                                     });
+                                } else if (data.error) {
+                                    swal("No se ingresó la remisión", data.error, "warning");
+                                    return;
                                 } else {
                                     alert("Error en la Validación contactar al departamento de sistemas.");
                                 }
@@ -299,7 +307,7 @@ function obtenerIdreg() {
                                                     //window.location = "verificarCompraAuto.jsp?vOrden=" + vOrden + "&vRemi=" + vRemi + "";
                                                 });
                                             } else {
-                                                swal("Atención", "Datos no aplicados", "error");
+                                                swal("Atención", data.error || "Datos no aplicados", data.error ? "warning" : "error");
                                                 $('#Validar_' + elem.IdReg).prop('disabled', false);
                                                 //location.reload();
                                             }

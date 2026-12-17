@@ -2,7 +2,7 @@
  * Document   : ModificacionesHH
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 16/12/2026
  */
 package handheld.entradas;
 
@@ -50,6 +50,15 @@ public class ModificacionesHH extends HttpServlet {
         }
         PrintWriter out = response.getWriter();
         HttpSession sesion = request.getSession(true);
+        // Caducidad mínima del proyecto (Reglas por Proyecto) al editar el lote o la caducidad de un renglón.
+        if (java.util.Set.of("actualizar", "actualizarCompraAuto", "actualizarVerifica").contains(String.valueOf(request.getParameter("accion")))) {
+            String avisoCaducidad = mx.medalfa.sialss.reglas.CaducidadMinima.deEdicion(request.getParameter("id"),
+                    request.getParameter("Lote"), request.getParameter("Caducidad"));
+            if (avisoCaducidad != null) {
+                out.println("<script>alert('" + mx.medalfa.sialss.reglas.CaducidadMinima.paraScript(avisoCaducidad) + "'); history.back();</script>");
+                return;
+            }
+        }
         try {
             if (request.getParameter("accion").equals("modificarVerifica")) {
                 System.out.println("modificar");
