@@ -2,7 +2,7 @@
     Document   : reimp_transferencia
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 21/12/2026
 --%>
 
 <%@page import="java.sql.ResultSet"%>
@@ -89,11 +89,7 @@
                                     <!--td>Ver Factura</td-->
                                     <!--td>Devolución</td-->
                                     <!--td>Reportes</td-->
-                                    <%
-                                        if (usua.equals("remision")) {
-                                            //    out.println("<td>Reintegrar Insumo</td>");
-                                        }
-                                    %>
+                                    <%-- Columna "Reintegrar Insumo": solo para el usuario remision y ya estaba comentada; se quitó. --%>
                                     <!--td>Excel</td-->
                                 </tr>
                             </thead>
@@ -153,25 +149,7 @@
                                             <button class="btn btn-block btn-success" id="btn_capturar" name="btn_capturar" value="<%=rset.getString(1)%>" onclick="return confirm('¿Esta Ud. Seguro de Iniciar proceso de Generación?')">Generar</button>
                                         </form>
                                     </td-->
-                                    <%
-                                        if (usua.equals("remision")) {
-                                    %>
-                                    <!--td>
-                                    <%
-                                        ResultSet rset2 = con.consulta("select * from tb_factdevol where F_ClaDoc = '" + rset.getString(1) + "' group by F_ClaDoc");
-                                        while (rset2.next()) {
-                                    %>
-                                    <form action="reintegrarDevolFact.jsp" method="post">
-                                        <input class="hidden" name="fol_gnkl" value="<%=rset2.getString(2)%>">
-                                        <button class="btn btn-block btn-info"><span class="glyphicon glyphicon-log-in"></span></button>  
-                                    </form>
-                                    <%
-                                        }
-                                    %>
-                                </td-->
-                                    <%
-                                        }
-                                    %>
+                                    <%-- Columna "Reintegrar Insumo" (usuario remision): el HTML estaba comentado pero la consulta sí corría; se quitó. --%>
                                     <!--td>
                                         <a class="btn btn-block btn-success" href="gnrFacturaExcel.jsp?fol_gnkl=<%=rset.getString(1)%>"><span class="glyphicon glyphicon-save"></span></a>
                                     </td-->

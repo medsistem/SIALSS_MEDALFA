@@ -2,7 +2,7 @@
  * Document   : CapturaPedidosCosto
  * Created on : 06/03/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package ISEM;
 
@@ -38,7 +38,6 @@ import jakarta.servlet.http.HttpSession;
  */
 public class CapturaPedidosCosto extends HttpServlet {
 
-    ConectionDB con = new ConectionDB();
     DateFormat df2 = new SimpleDateFormat("dd/MM/yyyy");
     DateFormat df = new SimpleDateFormat("yyyy-MM-dd");
 
@@ -66,6 +65,8 @@ public class CapturaPedidosCosto extends HttpServlet {
         }
         PrintWriter out = response.getWriter();
         HttpSession sesion = request.getSession(true);
+        // Una conexión por petición: antes era un campo del servlet y la compartían todos los usuarios.
+        ConectionDB con = new ConectionDB();
 
         String clave = "", descr = "", Tipo = "", Marca = "", moneda = "", noCompra = "";
         String Cuenta = "", codbar2 = "", PresPro = "", tipo = "";
@@ -138,14 +139,14 @@ public class CapturaPedidosCosto extends HttpServlet {
                     String Obser = (new String(a, "UTF-8")).toUpperCase();
                     try {
                         //con.insertar("update tb_pedido_sialss set F_StsPed = '2' where F_NoCompra = '" + request.getParameter("NoCompra") + "'  ");
-                        PreparedStatement ps = con.getConn().prepareStatement("UPDATE tb_pedido_sialss SET F_StsPed = '2' WHERE F_NoCompra = ? ");
+                        PreparedStatement ps = con.actual().prepareStatement("UPDATE tb_pedido_sialss SET F_StsPed = '2' WHERE F_NoCompra = ? ");
                         ps.setString(1, request.getParameter("NoCompra"));
                         ps.executeUpdate();
                     } catch (Exception e) {
                     }
                     try {
                         //con.insertar("INSERT INTO tb_obscancela VALUES('" + request.getParameter("NoCompra") + "','" + Obser + "')");
-                        PreparedStatement ps = con.getConn().prepareStatement("INSERT INTO tb_obscancela VALUES(?,?)");
+                        PreparedStatement ps = con.actual().prepareStatement("INSERT INTO tb_obscancela VALUES(?,?)");
                         ps.setString(1, request.getParameter("NoCompra"));
                         ps.setString(2, Obser);
                         ps.executeUpdate();
@@ -173,7 +174,7 @@ public class CapturaPedidosCosto extends HttpServlet {
 //            if (request.getParameter("accion").equals("verFolio")) {
 //                con.conectar();
 //                
-//                PreparedStatement ps = con.getConn().prepareStatement("SELECT F_ClaPro, F_DesPro FROM tb_medica where F_ClaPro = ?");
+//                PreparedStatement ps = con.actual().prepareStatement("SELECT F_ClaPro, F_DesPro FROM tb_medica where F_ClaPro = ?");
 //                ps.setString(1, request.getParameter("NoCompra"));
 //                ResultSet rset = ps.executeQuery();
 //                //ResultSet rset = con.consulta("SELECT o.F_NoCompra, p.F_NomPro, DATE_FORMAT(o.F_FecSur, '%d/%m/%Y'), F_HorSur, p.F_ClaProve FROM tb_pedido_sialss o, tb_proveedor p WHERE o.F_Provee = p.F_ClaProve AND F_NoCompra = '" + request.getParameter("NoCompra") + "'  GROUP BY o.F_NoCompra");
@@ -203,7 +204,7 @@ public class CapturaPedidosCosto extends HttpServlet {
                 IdOC = request.getParameter("IdOC");
                 BanOC = request.getParameter("BanOC");
                 //con.insertar("delete from tb_pedido_sialss where F_IdIsem = '" + request.getParameter("id") + "' ");
-                PreparedStatement ps = con.getConn().prepareStatement("DELETE FROM tb_pedido_sialss WHERE F_IdIsem = ? ");
+                PreparedStatement ps = con.actual().prepareStatement("DELETE FROM tb_pedido_sialss WHERE F_IdIsem = ? ");
                 ps.setString(1, request.getParameter("id"));
                 ps.executeUpdate();
 
@@ -283,7 +284,7 @@ public class CapturaPedidosCosto extends HttpServlet {
 
                     if ((NoCompra != null && NoCompra != "") && (Proveedor != null && Proveedor != "") && (Fecha != null && Fecha != "") && (FechaVencimiento != null && FechaVencimiento != "") && (dias != null && dias != "")) {
                         System.out.println("entre a query ");
-                        psvoc = con.getConn().prepareStatement("SELECT IFNULL(COUNT(F_NoCompra),0) as OC FROM tb_pedido_sialss pi LEFT JOIN tb_compra c ON pi.F_NoCompra = c.F_OrdCom WHERE pi.F_NoCompra = ? GROUP BY pi.F_NoCompra ORDER BY pi.F_NoCompra;");
+                        psvoc = con.actual().prepareStatement("SELECT IFNULL(COUNT(F_NoCompra),0) as OC FROM tb_pedido_sialss pi LEFT JOIN tb_compra c ON pi.F_NoCompra = c.F_OrdCom WHERE pi.F_NoCompra = ? GROUP BY pi.F_NoCompra ORDER BY pi.F_NoCompra;");
                         psvoc.setString(1, request.getParameter("NoCompra"));
                         rsenvalidaoc = psvoc.executeQuery();
 
@@ -362,7 +363,7 @@ public class CapturaPedidosCosto extends HttpServlet {
 
                 try {
                     con.conectar();
-                    ps = con.getConn().prepareStatement("SELECT F_ClaPro, F_DesPro FROM tb_medica where F_ClaPro = ?");
+                    ps = con.actual().prepareStatement("SELECT F_ClaPro, F_DesPro FROM tb_medica where F_ClaPro = ?");
                     ps.setString(1, request.getParameter("Clave"));
                     ResultSet rset = ps.executeQuery();
 
@@ -443,7 +444,7 @@ public class CapturaPedidosCosto extends HttpServlet {
                     }
 
                     if (i == 1) {
-                        ps = con.getConn().prepareStatement("UPDATE tb_pedido_sialss SET F_Cant = ? WHERE F_IdIsem= ?");
+                        ps = con.actual().prepareStatement("UPDATE tb_pedido_sialss SET F_Cant = ? WHERE F_IdIsem= ?");
                         ps.setInt(1, (cantAnt + Integer.parseInt(Cant)));
                         ps.setString(2, F_IdIsem);
                         ps.executeUpdate();
@@ -496,7 +497,7 @@ public class CapturaPedidosCosto extends HttpServlet {
                     if ((BanOC.equals("3")) && (!(NomOC.equals("")))) {
                         ProyectoS = Integer.parseInt(Proyecto);
                         System.out.println("ProyectoS: " + ProyectoS);
-                        ps = con.getConn().prepareStatement("SELECT F_IdOC FROM tb_proyectos WHERE F_Id = ?;");
+                        ps = con.actual().prepareStatement("SELECT F_IdOC FROM tb_proyectos WHERE F_Id = ?;");
                         ps.setInt(1, ProyectoS);
                         rset = ps.executeQuery();
                         if (rset.next()) {
@@ -508,7 +509,7 @@ public class CapturaPedidosCosto extends HttpServlet {
                         noCompra2 = NomOC + IdOC1;
                         System.out.println("noCompra2: " + noCompra2);
 
-                        ps = con.getConn().prepareStatement("UPDATE tb_proyectos SET F_IdOC = ? WHERE F_Id = ?;");
+                        ps = con.actual().prepareStatement("UPDATE tb_proyectos SET F_IdOC = ? WHERE F_Id = ?;");
                         ps.setInt(1, IdOC1 + 1);
                         ps.setString(2, Proyecto);
                         ps.execute();
@@ -516,7 +517,7 @@ public class CapturaPedidosCosto extends HttpServlet {
                         ps.clearParameters();
 
                         System.out.println("noCompra: " + noCompra + "  / " + (String) sesion.getAttribute("IdUsu"));
-                        ps = con.getConn().prepareStatement("UPDATE tb_pedido_sialss SET F_StsPed = '1', F_Obser = ? WHERE F_NoCompra = ?  AND F_IdUsu = ? ");
+                        ps = con.actual().prepareStatement("UPDATE tb_pedido_sialss SET F_StsPed = '1', F_Obser = ? WHERE F_NoCompra = ?  AND F_IdUsu = ? ");
                         ps.setString(1, Observaciones);
                         ps.setString(2, noCompra);
                         ps.setString(3, (String) sesion.getAttribute("IdUsu"));
@@ -527,7 +528,7 @@ public class CapturaPedidosCosto extends HttpServlet {
 
                         System.out.println(" no se encuentra la oc");
 
-                        ps = con.getConn().prepareStatement("UPDATE tb_pedido_sialss SET F_StsPed = '1', F_Obser = ? WHERE F_NoCompra = ?  AND F_IdUsu = ? ");
+                        ps = con.actual().prepareStatement("UPDATE tb_pedido_sialss SET F_StsPed = '1', F_Obser = ? WHERE F_NoCompra = ?  AND F_IdUsu = ? ");
                         ps.setString(1, Observaciones);
                         ps.setString(2, noCompra);
                         ps.setString(3, (String) sesion.getAttribute("IdUsu"));
@@ -546,11 +547,7 @@ public class CapturaPedidosCosto extends HttpServlet {
                 } catch (Exception e) {
                     Logger.getLogger(CapturaPedidosCosto.class.getName()).log(Level.SEVERE, null, e);
                 } finally {
-                    try {
-                        con.cierraConexion();
-                    } catch (SQLException ex) {
-                        Logger.getLogger(CapturaPedidosCosto.class.getName()).log(Level.SEVERE, null, ex);
-                    }
+                    con.cierraSegura();
                 }
                 response.sendRedirect("crearOC.jsp");
             }
@@ -563,7 +560,7 @@ public class CapturaPedidosCosto extends HttpServlet {
                     DesProyecto = request.getParameter("DesProyecto");
                     Campo = request.getParameter("Campo");
                     //con.insertar("delete from tb_pedido_sialss where F_IdUsu = '" + (String) sesion.getAttribute("Usuario") + "'  ");
-                    PreparedStatement ps = con.getConn().prepareStatement("DELETE FROM tb_pedido_sialss WHERE F_IdUsu = ? AND F_StsPed=0 ");
+                    PreparedStatement ps = con.actual().prepareStatement("DELETE FROM tb_pedido_sialss WHERE F_IdUsu = ? AND F_StsPed=0 ");
                     ps.setString(1, (String) sesion.getAttribute("IdUsu"));
                     ps.executeUpdate();
                     sesion.setAttribute("clave", "");
@@ -583,7 +580,7 @@ public class CapturaPedidosCosto extends HttpServlet {
                 con.conectar();
                 try {
                     //con.insertar("delete from tb_pedido_sialss where F_NoCompra = '" + request.getParameter("F_NoCompra") + "'");
-                    PreparedStatement ps = con.getConn().prepareStatement("DELETE FROM tb_pedido_sialss WHERE F_NoCompra = ?");
+                    PreparedStatement ps = con.actual().prepareStatement("DELETE FROM tb_pedido_sialss WHERE F_NoCompra = ?");
                     ps.setString(1, request.getParameter("F_NoCompra"));
                     ps.executeUpdate();
                 } catch (Exception e) {
@@ -598,7 +595,7 @@ public class CapturaPedidosCosto extends HttpServlet {
                 con.conectar();
                 try {
                     //con.insertar("update tb_pedido_sialss set F_StsPed = '1' where F_NoCompra = '" + request.getParameter("F_NoCompra") + "'");
-                    PreparedStatement ps = con.getConn().prepareStatement("update tb_pedido_sialss set F_StsPed = '1' where F_NoCompra = ?");
+                    PreparedStatement ps = con.actual().prepareStatement("update tb_pedido_sialss set F_StsPed = '1' where F_NoCompra = ?");
                     ps.setString(1, request.getParameter("F_NoCompra"));
                     ps.executeUpdate();
                 } catch (Exception e) {
@@ -613,7 +610,7 @@ public class CapturaPedidosCosto extends HttpServlet {
                 con.conectar();
                 try {
                     //con.insertar("update tb_pedido_sialss set F_Recibido='0' where F_NoCompra = '" + request.getParameter("NoCompra") + "'  ");
-                    PreparedStatement ps = con.getConn().prepareStatement("UPDATE tb_pedido_sialss SET F_Recibido='0' WHERE F_NoCompra = ?  ");
+                    PreparedStatement ps = con.actual().prepareStatement("UPDATE tb_pedido_sialss SET F_Recibido='0' WHERE F_NoCompra = ?  ");
                     ps.setString(1, request.getParameter("NoCompra"));
                     ps.executeUpdate();
                 } catch (Exception e) {
@@ -627,12 +624,12 @@ public class CapturaPedidosCosto extends HttpServlet {
                 con.conectar();
                 try {
                     //con.insertar("update tb_pedido_sialss set F_Recibido='1' where F_NoCompra = '" + request.getParameter("NoCompra") + "'  ");
-                    PreparedStatement ps = con.getConn().prepareStatement("UPDATE tb_pedido_sialss SET F_Recibido='1' WHERE F_NoCompra = ?  ");
+                    PreparedStatement ps = con.actual().prepareStatement("UPDATE tb_pedido_sialss SET F_Recibido='1' WHERE F_NoCompra = ?  ");
                     ps.setString(1, request.getParameter("NoCompra"));
                     ps.executeUpdate();
                     ps.clearParameters();
                     //con.insertar("delete from tb_compratemp where F_OrdCom = '" + request.getParameter("NoCompra") + "'  ");
-                    ps = con.getConn().prepareStatement("DELETE FROM tb_compratemp WHERE F_OrdCom = ?  ");
+                    ps = con.actual().prepareStatement("DELETE FROM tb_compratemp WHERE F_OrdCom = ?  ");
                     ps.setString(1, request.getParameter("NoCompra"));
                     ps.executeUpdate();
                     mx.medalfa.sialss.inventario.RegistroSanitarioCaptura.quitarCancelados(); // vínculo del registro sanitario de lo cancelado
@@ -698,7 +695,7 @@ public class CapturaPedidosCosto extends HttpServlet {
                         if (!(Fecha.equals(""))) {
                             con.conectar();
                             try {
-                                ps = con.getConn().prepareStatement("SELECT F_ClaPro, F_DesPro FROM tb_medica where F_ClaPro = ?");
+                                ps = con.actual().prepareStatement("SELECT F_ClaPro, F_DesPro FROM tb_medica where F_ClaPro = ?");
                                 ps.setString(1, request.getParameter("Clave"));
                                 ResultSet rset = ps.executeQuery();
 
@@ -757,24 +754,21 @@ public class CapturaPedidosCosto extends HttpServlet {
         } catch (SQLException | IOException e) {
             Logger.getLogger(CapturaPedidosCosto.class.getName()).log(Level.SEVERE, null, e);
         } finally {
-            try {
-                con.cierraConexion();
-            } catch (SQLException ex) {
-                Logger.getLogger(CapturaPedidosCosto.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            con.cierraSegura();
         }
 
     }
 
     public String noCompra() {
         String indice = "0";
+        ConectionDB con = new ConectionDB();
         try {
             con.conectar();
             ResultSet rset = con.consulta("select F_IndIsem from tb_indice");
             while (rset.next()) {
                 indice = rset.getString(1);
                 //con.insertar("update tb_indice set F_IndIsem = '" + (rset.getInt(1) + 1) + "'");
-                PreparedStatement ps = con.getConn().prepareStatement("UPDATE tb_indice SET F_IndIsem = ?");
+                PreparedStatement ps = con.actual().prepareStatement("UPDATE tb_indice SET F_IndIsem = ?");
                 ps.setInt(1, (rset.getInt(1) + 1));
                 ps.executeUpdate();
 
@@ -782,11 +776,7 @@ public class CapturaPedidosCosto extends HttpServlet {
         } catch (Exception e) {
             Logger.getLogger(CapturaPedidosCosto.class.getName()).log(Level.SEVERE, null, e);
         } finally {
-            try {
-                con.cierraConexion();
-            } catch (Exception ex) {
-                Logger.getLogger(CapturaPedidosCosto.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            con.cierraSegura();
         }
         return indice;
     }

@@ -2,7 +2,7 @@
     Document   : Consultas
     Created on : 28/11/2013, 09:35:40 AM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 21/12/2026
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8" session="true"%>
@@ -150,7 +150,7 @@
                     <br/>
                     <div class="text-center">
                         <%if (Tipo == 3) {
-                            if ((usua.equals("Ana")) || (usua.equals("salvador"))){%>
+                            if (mx.medalfa.sialss.config.PermisosUsuario.tiene(usua, mx.medalfa.sialss.config.PermisosUsuario.UBICA_CONSULTA_CH)) { // antes, lista fija de usuarios %>
                         <button class="btn btn-sm btn-success" id="btn-buscarq">BUSCAR&nbsp;<label class="glyphicon glyphicon-search"></label></button>&nbsp;&nbsp;<button class="btn btn-sm btn-success" id="btn-ubi">POR UBICAR&nbsp;<label class="glyphicon glyphicon-search"></label></button>&nbsp;&nbsp;<button class="btn btn-sm btn-success" id="btn-mostrarq">MOSTRAR TODAS&nbsp;<label class="glyphicon glyphicon-search"></label></button>&nbsp;&nbsp;<button class="btn btn-sm btn-success" id="btn-clave">AGREGAR CLAVE&nbsp;<label class="glyphicon glyphicon-search"></label></button>&nbsp;&nbsp;<button class="btn btn-sm btn-success" id="btn-inv">INVENTARIO&nbsp;<label class="glyphicon glyphicon-search"></label></button>&nbsp;&nbsp;<button class="btn btn-sm btn-success" id="btn-compara">COMPARACIÓN&nbsp;<label class="glyphicon glyphicon-search"></label></button>&nbsp;&nbsp;<!--button class="btn btn-sm btn-success" id="btn-kardex">IR KARDEX&nbsp;<label class="icon-th-list"></label></button-->      
                         <%}else{%>
                         <button class="btn btn-sm btn-success" id="btn-buscar">BUSCAR&nbsp;<label class="glyphicon glyphicon-search"></label></button>&nbsp;&nbsp;<button class="btn btn-sm btn-success" id="btn-ubi">POR UBICAR&nbsp;<label class="glyphicon glyphicon-search"></label></button>&nbsp;&nbsp;<button class="btn btn-sm btn-success" id="btn-mostrar">MOSTRAR TODAS&nbsp;<label class="glyphicon glyphicon-search"></label></button>&nbsp;&nbsp;<button class="btn btn-sm btn-success" id="btn-clave">AGREGAR CLAVE&nbsp;<label class="glyphicon glyphicon-search"></label></button>&nbsp;&nbsp;<button class="btn btn-sm btn-success" id="btn-inv">INVENTARIO&nbsp;<label class="glyphicon glyphicon-search"></label></button>&nbsp;&nbsp;<button class="btn btn-sm btn-success" id="btn-compara">COMPARACIÓN&nbsp;<label class="glyphicon glyphicon-search"></label></button>&nbsp;&nbsp;<!--button class="btn btn-sm btn-success" id="btn-kardex">IR KARDEX&nbsp;<label class="icon-th-list"></label></button-->  

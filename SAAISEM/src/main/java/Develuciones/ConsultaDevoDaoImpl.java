@@ -2,7 +2,7 @@
  * Document   : ConsultaDevoDaoImpl
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 16/12/2026
+ * Updated on : 21/12/2026
  */
 package Develuciones;
 
@@ -98,7 +98,7 @@ public class ConsultaDevoDaoImpl implements ConsultaDevoDao {
             psInsertDevo = con.getConn().prepareStatement(InsertDevolucion);
             psActIndice = con.getConn().prepareStatement(ActualizaIndice);
 
-            if ((Usuario.equals("Francisco")) || (Usuario.equals("carolina")) || (Usuario.equals("MariaC")) || (Usuario.equals("GenaroC")) || (Usuario.equals("HeidiA"))) {
+            if (mx.medalfa.sialss.config.PermisosUsuario.tiene(Usuario, mx.medalfa.sialss.config.PermisosUsuario.DEVO_CANCELACION)) { // antes, lista fija de usuarios
                 Concepto = "4";
                 DocAnt = "1";
             } else {
@@ -671,7 +671,7 @@ save = web;*/
         JSONArray jsonArray = new JSONArray();
         JSONObject jsonObj;
 
-        if ((Usuario.equals("Francisco")) || (Usuario.equals("carolina")) || (Usuario.equals("MCarmen")) || (Usuario.equals("GenaroC")) || (Usuario.equals("HeidiA"))) {
+        if (mx.medalfa.sialss.config.PermisosUsuario.tiene(Usuario, mx.medalfa.sialss.config.PermisosUsuario.DEVO_CANCELACION)) { // antes, lista fija de usuarios
             Concepto = "4";
             DocAnt = "1";
         } else {

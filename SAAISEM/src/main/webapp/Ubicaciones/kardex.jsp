@@ -2,7 +2,7 @@
     Document   : kardex
     Created on : 28/11/2013, 09:35:40 AM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 21/12/2026
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8" session="true"%>
@@ -100,15 +100,7 @@
                                         <%
                                             }
                                         %>
-                                        <%
-                                            if (usua.equals("oscar")) {
-                                        %>
-                                    <li class="divider"></li>
-                                    <li><a href="#"  onclick="window.open('devolucionesInsumo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Cambio Físico</a></li>
-                                    <li class="divider"></li>
-                                        <%
-                                            }
-                                        %>
+                                        <%-- "Cambio Físico" era solo para el usuario oscar y apuntaba a devolucionesInsumo.jsp, que ya no existe: se quitó. --%>
                                     <li><a href="#"  onclick="window.open('Ubicaciones/index_Marbete.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Marbete de Salida</a></li>
                                     <li><a href="#"  onclick="window.open('Ubicaciones/index_Marbete_resto.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Marbete de Resto</a></li>
                                     <!--li><a href="#"  onclick="window.open('verDevolucionesEntrada.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Imprimir Devoluciones</a></li>

@@ -2,7 +2,7 @@
     Document   : reimp_factura
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 21/12/2026
 --%>
 
 <%@page import="java.text.SimpleDateFormat"%>
@@ -208,7 +208,8 @@
                                     <!--td>Ver Fact</td-->
                                     <!--td>Devolución</td-->
                                     <td>Reportes</td>
-                                    <% if ((usua.equals("ricardo")) || (usua.equals("Francisco")) || (usua.equals("sistemas")) || (usua.equals("marlene"))) {
+                                    <% boolean devolucionGlobal = mx.medalfa.sialss.config.PermisosUsuario.tiene(usua, mx.medalfa.sialss.config.PermisosUsuario.DEVOLUCION_GLOBAL); // antes, lista fija de usuarios
+                                       if (devolucionGlobal) {
                                             //out.println("<td>Reintegrar Insumo</td>");
                                             out.println("<td>Devoluciones</td>");
                                         }
@@ -283,7 +284,7 @@
                                         </form>
                                     </td>
                                     <%
-                                        if((usua.equals("ricardo")) || (usua.equals("Francisco")) || (usua.equals("sistemas")) || (usua.equals("marlene"))) {
+                                        if (devolucionGlobal) {
                                     %>
                                     <!--td>
                                         <%

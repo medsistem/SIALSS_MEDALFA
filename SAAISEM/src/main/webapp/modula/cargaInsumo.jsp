@@ -2,7 +2,7 @@
     Document   : cargaInsumo
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 21/12/2026
 --%>
 
 <%@page import="java.util.Date"%>
@@ -163,18 +163,7 @@
                                     <li><a href="reimpresion.jsp">Reimpresión de Docs</a></li>
                                 </ul>
                             </li-->
-                            <%
-                                if (usua.equals("root")) {
-                            %>
-                            <li class="dropdown">
-                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Usuario<b class="caret"></b></a>
-                                <ul class="dropdown-menu">
-                                    <li><a href="../usuarios/usuario_nuevo.jsp">Nuevo Usuario</a></li>
-                                    <li><a href="../usuarios/edita_usuario.jsp">Edicion de Usuarios</a></li>
-                                </ul>
-                            </li>
-                            <%                                }
-                            %>
+                            <%-- El menú "Usuario" era solo para el usuario root y apuntaba a usuarios/usuario_nuevo.jsp y edita_usuario.jsp, que ya no existen: se quitó. --%>
                         </ul>
                         <ul class="nav navbar-nav navbar-right">
                             <li><a href="#"><span class="glyphicon glyphicon-user"></span> <%=usua%></a></li>

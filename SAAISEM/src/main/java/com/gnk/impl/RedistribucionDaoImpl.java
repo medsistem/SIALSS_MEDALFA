@@ -2,7 +2,7 @@
  * Document   : RedistribucionDaoImpl
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package com.gnk.impl;
 
@@ -95,16 +95,10 @@ public class RedistribucionDaoImpl implements RedistribucionDao {
         try {
             con.conectar();
             con.getConn().setAutoCommit(false);
-            if (Usuario.equals("AGomezFa") ) {
+            // Antes había un if por usuario (AGomezFa) con las dos ramas iguales.
             psValidaUbica = con.getConn().prepareStatement(VALIDA_UBICACION);
             psValidaUbica.setString(1, Ubicacion);
-            rs = psValidaUbica.executeQuery(); 
-            }
-            else{
-            psValidaUbica = con.getConn().prepareStatement(VALIDA_UBICACION);
-            psValidaUbica.setString(1, Ubicacion);
-            rs = psValidaUbica.executeQuery(); 
-            }
+            rs = psValidaUbica.executeQuery();
   
            
             if (rs.next()) {

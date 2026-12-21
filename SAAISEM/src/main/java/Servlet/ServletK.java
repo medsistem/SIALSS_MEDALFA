@@ -2,7 +2,7 @@
  * Document   : ServletK
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package Servlet;
 
@@ -24,6 +24,11 @@ import jakarta.servlet.http.HttpSession;
  * @version 1.40
  */
 public class ServletK extends HttpServlet {
+
+    /** ¿Ya se generó hoy el marbete de esa unidad, folio y total de cajas? */
+    static final String EXISTE_MARBETE_CAJAS = "SELECT 1 FROM tb_marbetes_cajas WHERE F_Fecha = CURDATE() AND F_NomUni = ? AND F_Folio = ? AND F_Paq = ? LIMIT 1";
+    /** Un renglón por caja. Jurisdicción, municipio y tipo no se capturan en esta pantalla (van vacíos). */
+    static final String INSERTA_MARBETE_CAJAS = "INSERT INTO tb_marbetes_cajas (F_NomUni, F_Folio, F_Paq, F_Cajas, F_Fecha, F_Juris, F_Muni, F_Tipo) VALUES (?, ?, ?, ?, CURDATE(), '', '', '')";
 
     /**
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
@@ -431,16 +436,29 @@ public class ServletK extends HttpServlet {
                     response.sendRedirect("jsp/IngresoM.jsp");
                     break;
                 case 7:
-                    Query = "SELECT * from tb_marbetes_cajas where F_Fecha=CURDATE() and F_NomUni='" + Unidad + "' and F_Folio='" + Cadena + "' and F_Paq='" + Cajas + "'";
-                    Consultas = ObjMySQL.consulta(Query);
-                    if (Consultas.next()) {
-                        posi++;
+                    // Marbete de cajas: un renglón por caja, una vez al día por unidad, folio y total de cajas.
+                    // Antes el INSERT llevaba 6 valores sin lista de columnas y la tabla tiene 12: nunca guardaba.
+                    try (java.sql.PreparedStatement psM = ObjMySQL.getConn().prepareStatement(EXISTE_MARBETE_CAJAS)) {
+                        psM.setString(1, Unidad);
+                        psM.setString(2, Cadena);
+                        psM.setString(3, Cajas);
+                        try (ResultSet rsM = psM.executeQuery()) {
+                            if (rsM.next()) {
+                                posi++;
+                            }
+                        }
                     }
                     if (posi == 0) {
-                        CajasN = Integer.parseInt(Cajas);
-                        for (x = 1; x <= CajasN; x++) {
-                            out.println(x);
-                            ObjMySQL.actualizar("Insert into tb_marbetes_cajas values('" + Unidad + "','" + Cadena + "','" + Cajas + "','" + x + "',curdate(),0)");
+                        CajasN = Integer.parseInt(Cajas.trim());
+                        try (java.sql.PreparedStatement psM = ObjMySQL.getConn().prepareStatement(INSERTA_MARBETE_CAJAS)) {
+                            for (x = 1; x <= CajasN; x++) {
+                                psM.setString(1, Unidad);
+                                psM.setString(2, Cadena);
+                                psM.setString(3, Cajas);
+                                psM.setString(4, String.valueOf(x));
+                                psM.addBatch();
+                            }
+                            psM.executeBatch();
                         }
                         Session.setAttribute("marbeteUnidad", Unidad); // antes en "nombre": reemplazaba al usuario de la sesión
                         Session.setAttribute("cajas", Cajas);

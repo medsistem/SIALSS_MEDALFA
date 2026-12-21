@@ -2,7 +2,7 @@
  * Document   : JQInvenCiclico
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package Inventario;
 
@@ -95,13 +95,8 @@ public class JQInvenCiclico extends HttpServlet {
                     if (rsetUbica.next()) {
                         UbiCrossd = rsetUbica.getString(1);
                     }
-                     if (usua.equals("AGomezFa")) {
+                    // Antes había un if por usuario (AGomezFa) con las dos ramas iguales.
                     rset = con.consulta("select F_ClaUbi from tb_ubica where F_ClaUbi like '%" + request.getParameter("descrip") + "%' AND F_ClaUbi NOT IN ('COVID','MERMAREDFRIA'," + UbiCrossd + ") limit 0,10");
-                     }
-                     else{
-                      rset = con.consulta("select F_ClaUbi from tb_ubica where F_ClaUbi like '%" + request.getParameter("descrip") + "%' AND F_ClaUbi NOT IN ('COVID','MERMAREDFRIA'," + UbiCrossd + ") limit 0,10");// and F_ClaUbi NOT LIKE '%ACOPIO%' limit 0,10");
-                       
-                     }
                     
                     while (rset.next()) {
                         json.put("F_ClaUbi", rset.getString(1));
@@ -121,13 +116,8 @@ public class JQInvenCiclico extends HttpServlet {
                     if (rsetUbica.next()) {
                         UbiCrossd = rsetUbica.getString(1);
                     }
-                     if (usua.equals("cmartinezg")) {
-                    rset = con.consulta("select F_ClaUbi from tb_ubica where F_ClaUbi like '%" + request.getParameter("descrip") + "%' AND F_ClaUbi NOT IN ('COVID','MERMAREDFRIA'" + UbiCrossd + ") limit 0,10");
-                     }
-                     else{
-                      rset = con.consulta("select F_ClaUbi from tb_ubica where F_ClaUbi like '%" + request.getParameter("descrip") + "%' AND F_ClaUbi NOT IN ('COVID','MERMAREDFRIA'," + UbiCrossd + ")  limit 0,10");
-                       
-                     }
+                    // Antes había un if por usuario (cmartinezg) cuya rama no llevaba la coma antes del crossdock.
+                    rset = con.consulta("select F_ClaUbi from tb_ubica where F_ClaUbi like '%" + request.getParameter("descrip") + "%' AND F_ClaUbi NOT IN ('COVID','MERMAREDFRIA'," + UbiCrossd + ")  limit 0,10");
                      while (rset.next()) {
                         json.put("F_ClaUbi2", rset.getString(1));
                         jsona.add(json);

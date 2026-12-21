@@ -2,7 +2,7 @@
  * Document   : ImprimeFolioCostos
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package Impresiones;
 
@@ -12,6 +12,7 @@ import java.io.File;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.util.HashMap;
 import java.util.Map;
@@ -64,9 +65,12 @@ public class ImprimeFolioCostos extends HttpServlet {
         String IdProyecto = request.getParameter("idProyecto");
         usua = (String) sesion.getAttribute("nombre");
         ConectionDB con = new ConectionDB();
-        Connection conexion;
+        Connection conexion = null;
         try {
             conexion = con.getConn();
+            if (conexion == null) {
+                throw new SQLException("No se pudo abrir la conexión a la base de datos.");
+            }
 
             ResultSet RsetNomenc = con.consulta("SELECT F_Nomenclatura, F_Encabezado FROM tb_proyectos WHERE F_Id='" + IdProyecto + "';");
             while (RsetNomenc.next()) {
@@ -655,9 +659,20 @@ public class ImprimeFolioCostos extends HttpServlet {
                     ouputStream.close();
                 }
             }
-            conexion.close();
         } catch (Exception e) {
-            e.printStackTrace();
+            // Antes solo se imprimía la traza (página en blanco) y la conexión no se cerraba si fallaba.
+            String referencia = Long.toString(System.currentTimeMillis(), 36).toUpperCase();
+            java.util.logging.Logger.getLogger(ImprimeFolioCostos.class.getName()).log(java.util.logging.Level.SEVERE,
+                    "Referencia " + referencia + ": no se pudo imprimir con costos el folio " + remis + " (proyecto " + IdProyecto + ")", e);
+            ImprimeFolio.mostrarError(response, remis, e, referencia);
+        } finally {
+            if (conexion != null) {
+                try {
+                    conexion.close();
+                } catch (SQLException e) {
+                    // la conexión ya estaba cerrada
+                }
+            }
         }
     }
 

@@ -2,7 +2,7 @@
     Document   : devolucionesFacturas
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 21/12/2026
 --%>
 
 <%@page import="java.text.DecimalFormatSymbols"%>
@@ -30,7 +30,7 @@
         usua = (String) sesion.getAttribute("nombre");
         tipo = (String) sesion.getAttribute("Tipo");
         username = (String) sesion.getAttribute("Usuario");
-         if(!tipo.equals("1") && !username.equals("Francisco")  && !username.equals("carolina") && !username.equals("LuisJ") && !username.equals("MariaC") && !username.equals("GenaroC")){
+         if (!tipo.equals("1") && !mx.medalfa.sialss.config.PermisosUsuario.tiene(username, mx.medalfa.sialss.config.PermisosUsuario.DEVO_FACTURAS)) { // antes, lista fija de usuarios
             response.sendRedirect("./index.jsp");
         }} else {
         response.sendRedirect("index.jsp");
@@ -122,15 +122,7 @@
                                         <%
                                             }
                                         %>
-                                        <%
-                                            if (usua.equals("oscar")) {
-                                        %>
-                                    <li class="divider"></li>
-                                    <li><a href="#"  onclick="window.open('devolucionesInsumo.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Cambio Físico</a></li>
-                                    <li class="divider"></li>
-                                        <%
-                                            }
-                                        %>
+                                        <%-- "Cambio Físico" era solo para el usuario oscar y apuntaba a devolucionesInsumo.jsp, que ya no existe: se quitó. --%>
                                     <li><a href="#"  onclick="window.open('Ubicaciones/index_Marbete.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Marbete de Salida</a></li>
                                     <li><a href="#"  onclick="window.open('Ubicaciones/index_Marbete_resto.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Marbete de Resto</a></li>
                                     <!--li><a href="#"  onclick="window.open('verDevolucionesEntrada.jsp', '', 'width=1200,height=800,left=50,top=50,toolbar=no')">Imprimir Devoluciones</a></li>

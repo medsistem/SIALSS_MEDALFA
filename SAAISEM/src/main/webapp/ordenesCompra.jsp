@@ -2,7 +2,7 @@
     Document   : ordenesCompra
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 16/12/2026
+    Updated on : 21/12/2026
 --%>
 
 <%@page import="java.sql.SQLException"%>
@@ -33,6 +33,8 @@
         response.sendRedirect("index.jsp");
     }
     ConectionDB con = new ConectionDB();
+    // Abrir una clave ya recibida: perfil 11 o permiso en tb_permiso_usuario (antes, lista fija de usuarios).
+    boolean puedeAbrirClave = "11".equalsIgnoreCase(tipo) || mx.medalfa.sialss.config.PermisosUsuario.tiene(usuario, mx.medalfa.sialss.config.PermisosUsuario.OC_ABRIR_CLAVE);
     String NoCompra = "", Fecha = "";
 
     try {
@@ -403,7 +405,7 @@
                                         <td><%=formatter.format(rset.getInt(5))%></td>
                                         <td>
                                             <% if (rset.getInt("F_Recibido") == 1) {
-                                            if(tipo.equalsIgnoreCase("11") ||usuario.equals("sistemas")|| usuario.equals("dotor") || usuario.equals("ricardoa") || usuario.equals("DanielH")){
+                                            if (puedeAbrirClave) {
                                             %>
                                             <button class="btn btn-success btn-block" name="detallePedido" value="<%=rset.getString("F_IdIsem")%>" onclick="aplicar(this)"> Abrir </button>
                                             <%}} else {%>

@@ -2,7 +2,7 @@
  * Document   : ImprimeFolio
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package Impresiones;
 
@@ -481,7 +481,7 @@ public class ImprimeFolio extends HttpServlet {
      * Página con el motivo general del error y la referencia del log, si todavía no se envió nada (por ejemplo, el PDF).
      * No muestra el mensaje de la excepción: puede traer SQL o nombres de tablas.
      */
-    private static void mostrarError(HttpServletResponse response, String folio, Exception e, String referencia) throws IOException {
+    static void mostrarError(HttpServletResponse response, String folio, Exception e, String referencia) throws IOException {
         if (response.isCommitted()) {
             return;
         }

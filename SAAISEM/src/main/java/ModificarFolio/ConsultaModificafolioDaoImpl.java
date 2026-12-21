@@ -2,7 +2,7 @@
  * Document   : ConsultaModificafolioDaoImpl
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package ModificarFolio;
 
@@ -101,9 +101,7 @@ public class ConsultaModificafolioDaoImpl implements ConsultaModificafolioDao {
         JSONArray jsonArray = new JSONArray();
         JSONObject jsonObj;
 
-//        if ((Usuario.equals("Francisco")) || (Usuario.equals("dotor")) ) {
-if ((Usuario.equals("Francisco")) || (Usuario.equals("carolina")) || (Usuario.equals("LuisJ")) || (Usuario.equals("MariaC")) || (Usuario.equals("GenaroC"))  ) {
-            
+        if (mx.medalfa.sialss.config.PermisosUsuario.tiene(Usuario, mx.medalfa.sialss.config.PermisosUsuario.MODFOLIO_CANCELACION)) { // antes, lista fija de usuarios
             Concepto = "4";
             DocAnt = "1";
         } else {
