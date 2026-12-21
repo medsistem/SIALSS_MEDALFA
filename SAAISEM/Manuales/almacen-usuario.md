@@ -35,7 +35,7 @@
 - "El área solo aplica a usuarios de Almacén.": el usuario es de Compras.
 - "Solo puede modificar su propio usuario.": con tu perfil solo puedes cambiar tu propia contraseña y no el estatus.
 
-**Notas:** Al regresar a un usuario a **Activo** se limpian sus intentos fallidos de entrada. La contraseña del alta de usuario lleva hasta 8 caracteres (ver **Nuevo Usuario**); aquí al cambiarla se aceptan de 8 a 16.
+**Notas:** Si cambias la contraseña de otro usuario, el sistema le pedirá cambiarla la primera vez que entre; entrégasela en persona. Si cambias la tuya, cuenta como cambio de hoy. Al regresar a un usuario a **Activo** se limpian sus intentos fallidos de entrada. La contraseña del alta de usuario lleva hasta 8 caracteres (ver **Nuevo Usuario**); aquí al cambiarla se aceptan de 8 a 16.
 
 ## Nuevo Usuario
 

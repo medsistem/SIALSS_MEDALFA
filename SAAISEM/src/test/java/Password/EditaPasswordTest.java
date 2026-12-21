@@ -2,7 +2,7 @@
  * Document   : EditaPasswordTest
  * Created on : 17/12/2026
  * Author     : sistemas_cedis
- * Updated on : 17/12/2026
+ * Updated on : 21/12/2026
  */
 package Password;
 
@@ -113,5 +113,19 @@ class EditaPasswordTest {
         "Actualizar, ALMACEN, 2, 9, 2, false", "Actualizar, ALMACEN, 5, 9, , false"})
     void permitido(String accion, String acceso, String perfil, String id, String perfilDestino, boolean esperado) {
         assertEquals(esperado, EditaPassword.permitido(sesion(acceso, perfil), accion, id, perfilDestino));
+    }
+
+    @ParameterizedTest(name = "{0} solo por POST = {1}")
+    @CsvSource({"ActualizarPass, true", "ActualizarPassCompras, true", "Actualizar, true", "ModificaSts, true",
+        "ModificaArea, true", "Modifica, false", "'', false"})
+    void accionesQueGuardanSoloPorPost(String accion, boolean esperado) {
+        assertEquals(esperado, EditaPassword.soloPost(accion));
+    }
+
+    @Test
+    @DisplayName("Fecha de cambio: hoy si es la propia, nula si la puso un administrador")
+    void fechaDeCambio() {
+        assertEquals("IF(?, CURDATE(), NULL)", PoliticaSesion.FEC_MOD_SQL);
+        assertEquals(true, PoliticaSesion.contrasenaCaducada(null));
     }
 }

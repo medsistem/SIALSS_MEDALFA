@@ -2,7 +2,7 @@
  * Document   : ModificacionPass
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 17/12/2026
+ * Updated on : 21/12/2026
  */
 package servlets;
 
@@ -130,13 +130,17 @@ public class ModificacionPass extends HttpServlet {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Solo el superusuario puede modificar a ese usuario.");
                 return;
             }
-            try (PreparedStatement ps = c.prepareStatement(
-                    "UPDATE tb_usuarios SET F_Pass = ?, F_ApellidoM = ?, F_Correo = ? WHERE F_IdUsu = ? AND F_Usu = ?")) {
+            // Puesta por un administrador: F_FecMod nula, el usuario la cambia al entrar. La propia cuenta como de hoy.
+            Object propio = sesion == null ? null : sesion.getAttribute("IdUsu");
+            boolean propia = propio != null && String.valueOf(propio).trim().equals(id.trim());
+            try (PreparedStatement ps = c.prepareStatement("UPDATE tb_usuarios SET F_Pass = ?, F_ApellidoM = ?, F_Correo = ?, "
+                    + "F_FecMod = " + PoliticaSesion.FEC_MOD_SQL + " WHERE F_IdUsu = ? AND F_Usu = ?")) {
                 ps.setString(1, Contrasena.cifrar(contrasena));
                 ps.setString(2, texto(request, "ApellidoM"));
                 ps.setString(3, correo);
-                ps.setString(4, id);
-                ps.setString(5, usuario);
+                ps.setBoolean(4, propia);
+                ps.setString(5, id);
+                ps.setString(6, usuario);
                 ps.executeUpdate();
             }
         }

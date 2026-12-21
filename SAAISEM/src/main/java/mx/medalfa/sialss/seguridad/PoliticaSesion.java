@@ -2,7 +2,7 @@
  * Document   : PoliticaSesion
  * Created on : 12/11/2026
  * Author     : sistemas_cedis
- * Updated on : 17/12/2026
+ * Updated on : 21/12/2026
  */
 package mx.medalfa.sialss.seguridad;
 
@@ -30,6 +30,11 @@ public final class PoliticaSesion {
     public static final String CAMBIO_PENDIENTE = "sialss.cambioContrasena";
     /** Días que dura una contraseña. */
     public static final int DIAS_CONTRASENA = 90;
+    /**
+     * F_FecMod al guardar una contraseña, con un parámetro booleano: hoy si el usuario cambió la suya; nula si se la puso
+     * un administrador, para que la cambie al entrar (igual que un usuario nuevo).
+     */
+    public static final String FEC_MOD_SQL = "IF(?, CURDATE(), NULL)";
     /** Perfil real (F_TipUsu). "Tipo" puede valer "1" para el superusuario, por compatibilidad con pantallas antiguas. */
     public static final String PERFIL = "sialss.perfil";
 

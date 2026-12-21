@@ -2,7 +2,7 @@
  * Document   : EditaPassword
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 17/12/2026
+ * Updated on : 21/12/2026
  */
 package Password;
 
@@ -41,6 +41,8 @@ public class EditaPassword extends HttpServlet {
     private static final String LISTA = "/ListaUsuario?Accion=Listausuario";
     /** Acciones que modifican a un usuario: solo por POST. "Modifica" solo abre la pantalla y sí llega por GET. */
     private static final Set<String> CAMBIOS = Set.of("Actualizar", "ModificaSts", "ModificaArea");
+    /** Cambio de la propia contraseña (pantalla de cambio a los 90 días): también solo por POST. */
+    private static final Set<String> CAMBIO_PROPIO = Set.of("ActualizarPass", "ActualizarPassCompras");
 
     /** Usuario que se va a modificar, leído de la base (no de los campos ocultos del formulario). */
     private record Destino(int id, String usuario, String perfil, String estatus) {
@@ -63,7 +65,7 @@ public class EditaPassword extends HttpServlet {
             accion = "";
         }
         // Por GET la contraseña quedaría en la dirección y en el registro de accesos, y el filtro no revisa el origen.
-        if (CAMBIOS.contains(accion) && !"POST".equals(request.getMethod())) {
+        if (soloPost(accion) && !"POST".equals(request.getMethod())) {
             response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
             return;
         }
@@ -76,7 +78,7 @@ public class EditaPassword extends HttpServlet {
             return;
         }
         // Cambio de contraseña propio (a los 90 días), de Almacén, Auditoría y Compras.
-        if (accion.equals("ActualizarPass") || accion.equals("ActualizarPassCompras")) {
+        if (CAMBIO_PROPIO.contains(accion)) {
             cambiarPropia(request, response);
             return;
         }
@@ -91,6 +93,11 @@ public class EditaPassword extends HttpServlet {
         } catch (SQLException ex) {
             throw new ServletException("EditaPassword: " + accion, ex);
         }
+    }
+
+    /** Acciones que guardan algo: por GET se rechazan (405). */
+    static boolean soloPost(String accion) {
+        return CAMBIOS.contains(accion) || CAMBIO_PROPIO.contains(accion);
     }
 
     /** ¿El Id pedido es el del usuario de la sesión? */
@@ -165,7 +172,7 @@ public class EditaPassword extends HttpServlet {
                         return;
                     }
                     if (Contrasena.cumpleReglas(request.getParameter("pswd"))) {
-                        mensaje = cambiarContrasena(c, destino, request);
+                        mensaje = cambiarContrasena(c, destino, request, esPropio(sesion, pedido));
                     }
                 }
             }
@@ -234,14 +241,20 @@ public class EditaPassword extends HttpServlet {
         return "Usuario Modificado Estatus";
     }
 
-    private static String cambiarContrasena(Connection c, Destino destino, HttpServletRequest request) throws SQLException {
+    /**
+     * Contraseña puesta desde Editar Usuario. Si es la propia, cuenta como cambio de hoy; si la puso un administrador,
+     * F_FecMod queda nula y el usuario debe cambiarla al entrar ({@link PoliticaSesion#contrasenaCaducada}).
+     */
+    private static String cambiarContrasena(Connection c, Destino destino, HttpServletRequest request, boolean propia)
+            throws SQLException {
         // No escribir esta consulta en el log: lleva el hash de la contraseña.
-        try (PreparedStatement ps = c.prepareStatement(
-                "UPDATE tb_usuarios SET F_Pass = ?, F_ApellidoM = ?, F_Correo = ? WHERE F_IdUsu = ?")) {
+        try (PreparedStatement ps = c.prepareStatement("UPDATE tb_usuarios SET F_Pass = ?, F_ApellidoM = ?, F_Correo = ?, "
+                + "F_FecMod = " + PoliticaSesion.FEC_MOD_SQL + " WHERE F_IdUsu = ?")) {
             ps.setString(1, Contrasena.cifrar(request.getParameter("pswd")));
             ps.setString(2, request.getParameter("ApellidoM"));
             ps.setString(3, request.getParameter("Correo"));
-            ps.setInt(4, destino.id());
+            ps.setBoolean(4, propia);
+            ps.setInt(5, destino.id());
             ps.executeUpdate();
         }
         return "Usuario Modificado Password";

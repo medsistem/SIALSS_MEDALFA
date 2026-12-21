@@ -1,0 +1,99 @@
+<%--
+    Document   : catalogoSimple
+    Created on : 21/12/2026
+    Author     : sistemas_cedis
+    Updated on : 21/12/2026
+--%><%-- Pantalla común de los catálogos de clave y descripción (mx.medalfa.sialss.catalogos.CatalogoSimple): lista con
+     buscador y alta sin repetidos. La página que lo incluye define antes "cat" (CatalogoSimple). Servlet: cat.ruta. --%>
+<%@ page pageEncoding="UTF-8" %>
+<%
+    HttpSession sesion = request.getSession();
+    if (sesion.getAttribute("nombre") == null) {
+        response.sendRedirect(request.getContextPath() + "/indexalmacen.jsp");
+        return;
+    }
+    mx.medalfa.sialss.seguridad.Acceso menuAcceso = mx.medalfa.sialss.seguridad.PoliticaSesion.acceso(sesion);
+    if (menuAcceso == null) {
+        menuAcceso = mx.medalfa.sialss.seguridad.Acceso.ALMACEN;
+    }
+    if (!mx.medalfa.sialss.catalogos.CatalogosSimplesServlet.permitido(sesion, cat)) {
+        response.sendRedirect(request.getContextPath() + "/" + menuAcceso.menu);
+        return;
+    }
+    String tipo = (String) sesion.getAttribute("Tipo");
+    String csEsc = mx.medalfa.sialss.seguridad.Html.escapar(cat.titulo);
+%>
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="css/bootstrap.css" rel="stylesheet">
+        <title>SIALSS · <%=csEsc%></title>
+    </head>
+    <body>
+        <%@include file="sialssBarra.jspf"%>
+        <%@include file="menuSialss.jspf"%>
+        <div class="container sialss-mr sialss-cat">
+            <header class="sialss-cat__cabeza">
+                <div>
+                    <h1><%=csEsc%></h1>
+                    <p class="sialss-secundario"><%=mx.medalfa.sialss.seguridad.Html.escapar(cat.descripcion)%> Busque antes de dar de alta:
+                        no se repite <%=cat.conArticulo%> igual<%=cat == mx.medalfa.sialss.catalogos.CatalogoSimple.TIPO_MEDICAMENTO ? " o parecido" : ""%>.
+                        Los registros no se modifican ni se borran, porque ya están en uso.</p>
+                </div>
+                <div class="sialss-cat__acciones">
+                <a class="sialss-boton sialss-cat__salir" id="cs-salir" href="<%=request.getContextPath() + "/" + menuAcceso.menu%>">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>
+                    <span id="cs-salir-texto">Salir</span>
+                </a>
+                </div>
+            </header>
+
+            <p class="sialss-mr__estado" id="cs-estado" role="status" aria-live="polite"></p>
+
+            <div class="sialss-cat__columnas">
+                <form id="cs-forma" class="sialss-pin__tarjeta sialss-cat__alta" novalidate>
+                    <h2><%=cat.tituloAlta%></h2>
+                    <label for="cs-nombre"><%=cat.etiquetaNombre%></label>
+                    <input type="text" id="cs-nombre" name="nombre" maxlength="<%=cat.largoNombre%>" required autocomplete="off"
+                           class="sialss-cat__mayus" aria-describedby="cs-ayuda cs-aviso">
+                    <% if (cat.tieneTipo()) { %>
+                    <label for="cs-tipo"><%=cat.etiquetaTipo%></label>
+                    <input type="text" id="cs-tipo" name="tipo" maxlength="<%=cat.largoTipo%>" required autocomplete="off"
+                           class="sialss-cat__mayus" list="cs-tipos">
+                    <datalist id="cs-tipos"></datalist>
+                    <% } %>
+                    <p class="sialss-pin__ayuda" id="cs-ayuda">Hasta <%=cat.largoNombre%> caracteres; se guarda en mayúsculas. La clave
+                        la asigna el sistema (la siguiente a la mayor).</p>
+                    <p class="sialss-cat__aviso" id="cs-aviso" hidden></p>
+                    <button type="submit" class="sialss-boton sialss-boton--primario sialss-boton--ancho" id="cs-guardar">Dar de alta</button>
+                </form>
+
+                <section class="sialss-cat__lista" aria-labelledby="cs-titulo-lista">
+                    <div class="sialss-cat__barra">
+                        <h2 id="cs-titulo-lista">Registrados <span class="sialss-cat__total" id="cs-total"></span></h2>
+                        <label class="sialss-cat__buscar">
+                            <span class="sr-only">Buscar</span>
+                            <input type="search" id="cs-buscar" placeholder="Buscar por clave o descripción" autocomplete="off">
+                        </label>
+                    </div>
+                    <div class="sialss-mr__desplaza" tabindex="0" aria-label="Registros del catálogo, con desplazamiento">
+                        <table class="sialss-mr__tabla">
+                            <caption class="sr-only"><%=csEsc%>, 50 por página</caption>
+                            <thead><tr><th scope="col" class="sialss-cat__clave">Clave</th><th scope="col"><%=cat.etiquetaNombre%></th>
+                                <% if (cat.tieneTipo()) { %><th scope="col"><%=cat.etiquetaTipo%></th><% } %></tr></thead>
+                            <tbody id="cs-registros"><tr><td colspan="<%=cat.tieneTipo() ? 3 : 2%>" class="sialss-mr__vacio">Cargando…</td></tr></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <script src="<%=request.getContextPath()%>/js/sialss-tabla-paginada.js?v=1" defer></script>
+        <script src="<%=request.getContextPath()%>/js/sialss-catalogo-simple.js?v=1" defer
+                data-url="<%=request.getContextPath() + cat.ruta%>" data-tipo="<%=cat.tieneTipo()%>"
+                data-token="<%=mx.medalfa.sialss.catalogos.CatalogosSimplesServlet.token(sesion)%>"></script>
+        <%@include file="piePagina.jspf" %>
+    </body>
+</html>

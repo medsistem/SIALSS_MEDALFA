@@ -99,6 +99,33 @@ La tabla muestra las columnas **CLAVE**, **Descripción** y **Sts** (estatus del
 
 **Notas:** Muestra solo medicamento y material de curación; los equipos están en **Catálogo de Equipos**. La **CLAVE** debe ser exacta; la **Descripción** busca por cualquier parte del texto. Si capturas ambas se usa solo la descripción. Sin datos se listan todos. La tabla muestra **CLAVE**, **CLAVE SS**, **Descripción**, **Presentación**, **Sts**, **Tipo** y **Origen**. El botón **Carga por Excel** lleva a **Carga de Productos** si tienes esa opción. El perfil 1 también ve el botón **Nuevo Insumo**; los perfiles 1 y 12 ven el **Costo** y el botón de lápiz para modificar cada insumo.
 
+## Catálogo de Origen
+
+**Para qué sirve:** Consultar los orígenes del insumo (tabla tb_origen, que usan lotes y claves) y dar de alta uno nuevo.
+
+**Quién la ve:** Perfiles 100, 1 y 5, o el usuario al que se le asigne la opción en **Menús por Perfil y Usuario**.
+
+**Cómo llegar:** Menú › Catálogos › Catálogo de Origen.
+
+**Paso a paso:**
+1. Revisa la lista de la derecha o escribe en el buscador la clave, el origen o el tipo.
+2. En **Nuevo origen**, captura el **Origen** y el **Tipo de origen** (al escribir se sugieren los tipos que ya existen).
+3. Da clic en **Dar de alta**. El nuevo renglón queda resaltado en la lista.
+
+**Campos:**
+
+| Campo | Qué capturar | Obligatorio |
+|---|---|---|
+| Origen | Hasta 50 caracteres: letras, números, espacios y . , - / ( ) & | Sí |
+| Tipo de origen | Hasta 50 caracteres, con los mismos signos | Sí |
+
+**Mensajes y errores frecuentes:**
+- "Ya existe …" (debajo del campo, mientras escribes): ese origen ya está registrado.
+- "No se dio de alta "…": ya existe el origen "…".": no se repiten orígenes iguales, sin importar acentos, mayúsculas, signos ni espacios.
+- "Se dio de alta el origen … con la clave N.": quedó guardado.
+
+**Notas:** La clave la asigna el sistema: la siguiente a la mayor. Se guarda en mayúsculas. Los orígenes no se modifican ni se borran, porque los usan lotes y claves.
+
 ## Catálogo de Equipos
 
 **Para qué sirve:** Buscar los equipos, enseres y consumibles del catálogo general (todo lo que no es medicamento ni material de curación).
@@ -161,6 +188,31 @@ La tabla muestra las columnas **CLAVE**, **Descripción** y **Sts** (estatus del
 - "Proveedor capturado correctamente.": el proveedor quedó dado de alta.
 
 **Notas:** Los campos marcados con * son obligatorios. El teléfono y el fax se escriben con formato (XXX) XXX-XXXX y el C.P. solo acepta números (5 dígitos). Los datos se guardan en mayúsculas. Abajo aparece la lista de proveedores con **Clave**, **Nombre**, **Dirección** y **Teléfono**. El formulario para guardar solo aparece a los perfiles 1, 11 y 13; los demás solo consultan la lista.
+
+## Catálogo de Tipo de Medicamento
+
+**Para qué sirve:** Consultar los tipos de producto de las claves (tabla tb_tipmed: medicamento, material de curación y tipos de equipo) y dar de alta uno nuevo.
+
+**Quién la ve:** Perfiles 100, 1 y 5, o el usuario al que se le asigne la opción en **Menús por Perfil y Usuario**.
+
+**Cómo llegar:** Menú › Catálogos › Catálogo de Tipo de Medicamento.
+
+**Paso a paso:**
+1. Revisa la lista de la derecha o escribe en el buscador la clave o el tipo.
+2. En **Nuevo tipo**, captura el **Tipo**.
+3. Da clic en **Dar de alta**. El nuevo renglón queda resaltado en la lista.
+
+**Campos:**
+
+| Campo | Qué capturar | Obligatorio |
+|---|---|---|
+| Tipo | Hasta 50 caracteres: letras, números, espacios y . , - / ( ) & | Sí |
+
+**Mensajes y errores frecuentes:**
+- "No se dio de alta "…": ya existe el tipo "…"." o "se parece al tipo "…"": no se repiten tipos iguales ni con una letra distinta.
+- "Se dio de alta el tipo … con la clave N.": quedó guardado.
+
+**Notas:** La clave la asigna el sistema: la siguiente a la mayor. Se guarda en mayúsculas. Los tipos no se modifican ni se borran, porque los usan las claves. Toda clave que no sea 2504 (medicamento) ni 2505 (material de curación) se trata como equipo al dar de alta lotes, así que un tipo nuevo cuenta como equipo.
 
 ## Catálogo de Unidades
 
