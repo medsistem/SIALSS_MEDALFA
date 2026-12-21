@@ -2,7 +2,7 @@
  * Document   : CargaTransferencia
  * Created on : 07/12/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package mx.medalfa.sialss.cargas;
 
@@ -66,9 +66,9 @@ public final class CargaTransferencia implements CargaArchivo {
     @Override
     public void plantilla(Connection c, OutputStream salida) throws IOException, SQLException {
         Excel.plantilla(salida, "Transferencia", COLUMNAS, OBLIGATORIAS, ejemplos(),
-                List.of(new Excel.Bloque("Proyecto (columnas A y G)", Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos ORDER BY F_Id"))),
+                List.of(Excel.Bloque.lista("Proyecto (columnas A y G)", Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos ORDER BY F_Id"), 0, 6)),
                 List.of("Carga de Transferencia entre Proyectos SIALSS: un renglón por lote que pasa de un proyecto a otro.",
-                        "Las columnas con * son obligatorias. Proyecto actual y Proyecto nuevo: el número de la hoja Catálogos; deben ser distintos.",
+                        "Las columnas con * son obligatorias. Proyecto actual y Proyecto nuevo: elija de la lista (número - nombre) o escriba el número o el nombre; deben ser distintos.",
                         "Proyecto actual, Clave, Lote, Caducidad (dd/mm/aaaa) y Ubicación actual identifican el lote con existencia; la ubicación "
                                 + "se escribe con su clave o su código de barras.",
                         "Cantidad: piezas enteras mayores a 0, sin pasar de lo disponible (existencia menos lo apartado en remisiones). "
@@ -90,6 +90,9 @@ public final class CargaTransferencia implements CargaArchivo {
         } catch (Excel.Ilegible e) {
             return Revision.conError(e.getMessage());
         }
+        Catalogo proyectosCat = Catalogo.de(c, "SELECT F_Id, F_DesProy FROM tb_proyectos"); // número, nombre o "número - nombre" → número
+        proyectosCat.normalizar(crudos, 0);
+        proyectosCat.normalizar(crudos, 6);
         Map<String, String> proyectos = new HashMap<>();
         for (Fila f : Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos")) {
             proyectos.put(f.get(1), f.get(2));
@@ -182,7 +185,7 @@ public final class CargaTransferencia implements CargaArchivo {
             return null;
         }
         if (!proyectos.containsKey(p)) {
-            mal.add(que + " " + p + " no existe (use el número de la hoja Catálogos)");
+            mal.add(que + " " + p + " no existe (hoja Catálogos)");
             return null;
         }
         return p;

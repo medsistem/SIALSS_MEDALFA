@@ -2,7 +2,7 @@
  * Document   : CargaProductos
  * Created on : 18/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package mx.medalfa.sialss.cargas;
 
@@ -43,6 +43,9 @@ public final class CargaProductos implements CargaArchivo {
     /** Columnas F_N de nivel de unidad, en el orden de Alta de Claves. */
     static final List<String> NIVELES = List.of("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15",
             "16", "17", "217", "18", "19", "20", "30");
+    private static final String SQL_TIPOS = "SELECT F_TipMed, F_DesMed FROM tb_tipmed";
+    private static final String SQL_ORIGENES = "SELECT F_ClaOri, F_DesOri FROM tb_origen";
+    private static final String SQL_PROYECTOS = "SELECT F_Id, F_DesProy FROM tb_proyectos";
     private static final Set<String> ORIGEN_NIM = Set.of("LP", "CC", "CC/LP");
 
     record Producto(String clave, String descripcion, int tipo, int origen, String precio, ArrayList<String> proyectos,
@@ -78,14 +81,15 @@ public final class CargaProductos implements CargaArchivo {
     public void plantilla(Connection c, OutputStream salida) throws IOException, SQLException {
         Excel.plantilla(salida, "Productos", COLUMNAS, 6,
                 ejemplos(),
-                List.of(new Excel.Bloque("Tipo de insumo (columna C)", Consultas.lista(c, "SELECT F_TipMed, F_DesMed FROM tb_tipmed ORDER BY F_TipMed")),
-                        new Excel.Bloque("Origen (columna D)", Consultas.lista(c, "SELECT F_ClaOri, F_DesOri FROM tb_origen ORDER BY F_ClaOri")),
-                        new Excel.Bloque("Proyectos (columna F, uno o varios separados por coma)",
-                                Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos ORDER BY F_Id")),
+                List.of(Excel.Bloque.lista("Tipo de insumo (columna C)", Consultas.lista(c, SQL_TIPOS + " ORDER BY F_TipMed"), 2),
+                        Excel.Bloque.lista("Origen (columna D)", Consultas.lista(c, SQL_ORIGENES + " ORDER BY F_ClaOri"), 3),
+                        Excel.Bloque.varios("Proyectos (columna F, uno o varios separados por coma)",
+                                Consultas.lista(c, SQL_PROYECTOS + " ORDER BY F_Id"), 5),
                         new Excel.Bloque("Grupo terapéutico (columna J, el nombre)", Consultas.lista(c, "SELECT F_idGT, F_Grupo FROM tb_gruptera ORDER BY F_Grupo"))),
                 List.of("Carga del catálogo de productos (insumos) SIALSS. Un renglón por clave.",
                         "Obligatorias: Clave (hasta 20 caracteres), Descripción, Tipo de insumo, Origen, Precio y Proyectos.",
-                        "Tipo, Origen y Proyectos: números de la hoja Catálogos. Proyectos: uno o varios separados por coma (1,2).",
+                        "Tipo, Origen y Proyectos: elija de la lista (número - nombre) o escriba el número o el nombre de la hoja Catálogos. "
+                                + "Proyectos: uno o varios separados por coma (1 - Proyecto_Mdf, 2).",
                         "Opcionales: Clave SS (vacía = la clave), Presentación, Origen NIM (LP, CC o CC/LP), Grupo terapéutico (vacío = POR DEFINIR), "
                                 + "Cantidad máxima (vacía = 100,000), Catálogo (vacío = año actual), Estatus (A o S; vacío = A).",
                         "Niveles de unidad: vacío = todos; o los números separados por coma (" + String.join(", ", NIVELES) + ").",
@@ -102,6 +106,10 @@ public final class CargaProductos implements CargaArchivo {
         } catch (Excel.Ilegible e) {
             return Revision.conError(e.getMessage());
         }
+        // Número, nombre o "número - nombre" → número.
+        Catalogo.de(c, SQL_TIPOS).normalizar(crudos, 2);
+        Catalogo.de(c, SQL_ORIGENES).normalizar(crudos, 3);
+        Catalogo.de(c, SQL_PROYECTOS).normalizarVarios(crudos, 5);
         Map<String, String> insumos = new HashMap<>();
         Parecidos descripciones = new Parecidos(false);
         Map<String, String> clavePorDescripcion = new HashMap<>();
@@ -110,8 +118,8 @@ public final class CargaProductos implements CargaArchivo {
             descripciones.agregar(f.get(2));
             clavePorDescripcion.putIfAbsent(f.get(2), f.get(1));
         }
-        Map<String, String> tipos = mapa(c, "SELECT F_TipMed, F_DesMed FROM tb_tipmed");
-        Map<String, String> origenes = mapa(c, "SELECT F_ClaOri, F_DesOri FROM tb_origen");
+        Map<String, String> tipos = mapa(c, SQL_TIPOS);
+        Map<String, String> origenes = mapa(c, SQL_ORIGENES);
         Map<String, String> proyectoColumna = new HashMap<>();
         Map<String, String> proyectoNombre = new HashMap<>();
         for (CamposProyecto.Campo cp : CamposProyecto.listar(c)) {

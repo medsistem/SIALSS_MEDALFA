@@ -2,7 +2,7 @@
  * Document   : CargaEquipos
  * Created on : 17/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package mx.medalfa.sialss.cargas;
 
@@ -36,6 +36,10 @@ import mx.medalfa.sialss.seguridad.Acceso;
  */
 public final class CargaEquipos implements CargaArchivo {
 
+    private static final String SQL_MARCAS = "SELECT F_ClaMar, F_DesMar FROM tb_marca";
+    private static final String SQL_PROYECTOS = "SELECT F_Id, F_DesProy FROM tb_proyectos";
+    private static final String SQL_ORIGENES = "SELECT F_ClaOri, F_DesOri FROM tb_origen";
+    private static final String SQL_PROVEEDORES = "SELECT F_ClaProve, F_NomPro FROM tb_proveedor";
     static final String[] COLUMNAS = {"Clave", "Marca", "Proyecto", "Origen", "Proveedor", "Ubicación",
             "No. de serie o lote", "Código de barras", "Modelo", "Categoría", "Condición", "Costo", "Fecha de compra",
             "Garantía hasta", "Accesorios", "Notas", "No. de tarima", "Tarimas completas", "Cajas por tarima",
@@ -87,18 +91,19 @@ public final class CargaEquipos implements CargaArchivo {
     public void plantilla(Connection c, OutputStream salida) throws IOException, SQLException {
         Excel.plantilla(salida, "Equipos", COLUMNAS, OBLIGATORIAS,
                 ejemplos(),
-                List.of(new Excel.Bloque("Marca (columna B: número o nombre)", Consultas.lista(c, "SELECT F_ClaMar, F_DesMar FROM tb_marca ORDER BY F_DesMar")),
-                        new Excel.Bloque("Proyecto (columna C)", Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos ORDER BY F_Id")),
-                        new Excel.Bloque("Origen (columna D)", Consultas.lista(c, "SELECT F_ClaOri, F_DesOri FROM tb_origen ORDER BY F_ClaOri")),
-                        new Excel.Bloque("Proveedor (columna E)", Consultas.lista(c, "SELECT F_ClaProve, F_NomPro FROM tb_proveedor ORDER BY F_ClaProve")),
+                List.of(Excel.Bloque.lista("Marca (columna B: número o nombre)", Consultas.lista(c, SQL_MARCAS + " ORDER BY F_DesMar"), 1),
+                        Excel.Bloque.lista("Proyecto (columna C)", Consultas.lista(c, SQL_PROYECTOS + " ORDER BY F_Id"), 2),
+                        Excel.Bloque.lista("Origen (columna D)", Consultas.lista(c, SQL_ORIGENES + " ORDER BY F_ClaOri"), 3),
+                        Excel.Bloque.lista("Proveedor (columna E)", Consultas.lista(c, SQL_PROVEEDORES + " ORDER BY F_ClaProve"), 4),
                         new Excel.Bloque("Ubicación de ingreso (columna F) · proyecto (- = todos)",
                                 Consultas.lista(c, "SELECT DescUbi, F_ClaCli FROM tb_ubicanueva WHERE Status = 'A' ORDER BY F_ClaCli <> '-', DescUbi")),
-                        new Excel.Bloque("Modelo · marca (columna I: número o nombre, opcional)", Consultas.lista(c,
+                        Excel.Bloque.lista("Modelo · marca (columna I: número o nombre, opcional)", Consultas.lista(c,
                                 "SELECT mo.F_ClaModelo, CONCAT(mo.F_DesModelo, IFNULL(CONCAT(' · ', ma.F_DesMar), '')) FROM tb_modelo mo "
-                                + "LEFT JOIN tb_marca ma ON ma.F_ClaMar = mo.F_ClaMar WHERE mo.F_Activo = 1 ORDER BY mo.F_DesModelo, ma.F_DesMar")),
-                        new Excel.Bloque("Condición (columna K, opcional)", condiciones(c))),
+                                + "LEFT JOIN tb_marca ma ON ma.F_ClaMar = mo.F_ClaMar WHERE mo.F_Activo = 1 ORDER BY mo.F_DesModelo, ma.F_DesMar"), 8),
+                        Excel.Bloque.lista("Condición (columna K, opcional)", condiciones(c), 10)),
                 List.of("Carga de equipos SIALSS: igual que la pantalla Entrada de Equipos, un renglón por entrada. Los marcados con * son obligatorios.",
-                        "Marca y Modelo: el número o el nombre exacto de la hoja Catálogos (no se dan de alta desde el archivo). "
+                        "Marca, Proyecto, Origen, Proveedor y Modelo: elija de la lista (número - nombre) o escriba el número o el nombre de la hoja "
+                                + "Catálogos (no se dan de alta desde el archivo). "
                                 + "Por nombre, el modelo se busca en la marca del renglón (un mismo modelo puede existir en dos marcas).",
                         "Ubicación: una de ingreso (tb_ubicanueva) general o del mismo proyecto del renglón.",
                         "Empaque (como Entrada Manual): cajas = tarimas completas × cajas por tarima + cajas incompletas; piezas = cajas × piezas por caja + resto. Sin empaque entra 1 pieza.",
@@ -123,10 +128,16 @@ public final class CargaEquipos implements CargaArchivo {
         } catch (Excel.Ilegible e) {
             return Revision.conError(e.getMessage());
         }
+        // Número, nombre o "número - nombre" → número. El modelo por nombre lo resuelve modelo() con la marca del renglón.
+        Catalogo.de(c, SQL_MARCAS).normalizar(crudos, 1);
+        Catalogo.de(c, SQL_PROYECTOS).normalizar(crudos, 2);
+        Catalogo.de(c, SQL_ORIGENES).normalizar(crudos, 3);
+        Catalogo.de(c, SQL_PROVEEDORES).normalizar(crudos, 4);
+        Catalogo.de(c, "SELECT F_ClaModelo, F_DesModelo FROM tb_modelo").normalizarNumeros(crudos, 8);
         Map<String, String> insumos = mapa(c, "SELECT F_ClaPro, F_DesPro FROM tb_medica");
         Map<String, String> marcas = new HashMap<>();
         Map<String, String> marcaPorNombre = new HashMap<>();
-        for (Fila f : Consultas.lista(c, "SELECT F_ClaMar, F_DesMar FROM tb_marca")) {
+        for (Fila f : Consultas.lista(c, SQL_MARCAS)) {
             marcas.put(f.get(1), f.get(2));
             marcaPorNombre.putIfAbsent(clave(f.get(2)), f.get(1));
         }
@@ -141,9 +152,9 @@ public final class CargaEquipos implements CargaArchivo {
             modeloPorNombre.putIfAbsent(clave(f.get(2)) + "|" + f.get(3), f.get(1));
             modeloPorNombre.putIfAbsent("etiqueta|" + clave(f.get(4)), f.get(1));
         }
-        Map<String, String> proyectos = mapa(c, "SELECT F_Id, F_DesProy FROM tb_proyectos");
-        Set<String> origenes = mapa(c, "SELECT F_ClaOri, F_DesOri FROM tb_origen").keySet();
-        Set<String> proveedores = mapa(c, "SELECT F_ClaProve, F_NomPro FROM tb_proveedor").keySet();
+        Map<String, String> proyectos = mapa(c, SQL_PROYECTOS);
+        Set<String> origenes = mapa(c, SQL_ORIGENES).keySet();
+        Set<String> proveedores = mapa(c, SQL_PROVEEDORES).keySet();
         Map<String, String> ubicaciones = new HashMap<>(); // DescUbi (minúsculas) -> {DescUbi, proyecto}
         Map<String, String> ubicacionReal = new HashMap<>();
         for (Fila f : Consultas.lista(c, "SELECT DescUbi, F_ClaCli FROM tb_ubicanueva WHERE Status = 'A'")) {

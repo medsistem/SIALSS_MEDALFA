@@ -2,7 +2,7 @@
  * Document   : CargaOC
  * Created on : 17/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package mx.medalfa.sialss.cargas;
 
@@ -72,11 +72,11 @@ public final class CargaOC implements CargaArchivo {
     public void plantilla(Connection c, OutputStream salida) throws IOException, SQLException {
         Excel.plantilla(salida, "OC", COLUMNAS, 2,
                 ejemplos(),
-                List.of(new Excel.Bloque("Proveedor (columna B)", Consultas.lista(c, "SELECT F_ClaProve, F_NomPro FROM tb_proveedor ORDER BY F_ClaProve")),
-                        new Excel.Bloque("Proyecto (columna F)", Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos ORDER BY F_Id"))),
+                List.of(Excel.Bloque.lista("Proveedor (columna B)", Consultas.lista(c, "SELECT F_ClaProve, F_NomPro FROM tb_proveedor ORDER BY F_ClaProve"), 1),
+                        Excel.Bloque.lista("Proyecto (columna F)", Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos ORDER BY F_Id"), 5)),
                 List.of("Carga de órdenes de compra SIALSS. Un renglón por orden y clave.",
                         "Obligatorias: Orden de compra, Proveedor, Clave, Cantidad y Proyecto. El nombre del proveedor es solo de referencia.",
-                        "Proveedor y Proyecto: el número de la hoja Catálogos. La clave debe existir y no estar suspendida.",
+                        "Proveedor y Proyecto: elija de la lista (número - nombre) o escriba el número o el nombre de la hoja Catálogos. La clave debe existir y no estar suspendida.",
                         "Fuente de financiamiento: opcional; si va vacía se guarda \"Pendiente\".",
                         "Si la orden ya está cargada, sus claves se conservan: una orden + clave ya cargada, o repetida en el archivo, se omite y solo se agregan las claves nuevas.",
                         "Máximo " + Excel.MAXIMO_RENGLONES + " renglones. Si un renglón tiene error no se carga nada: corrija el archivo y vuelva a subirlo."));
@@ -95,6 +95,9 @@ public final class CargaOC implements CargaArchivo {
         } catch (Excel.Ilegible e) {
             return Revision.conError(e.getMessage());
         }
+        // Número, nombre o "número - nombre" → número.
+        Catalogo.de(c, "SELECT F_ClaProve, F_NomPro FROM tb_proveedor").normalizar(crudos, 1);
+        Catalogo.de(c, "SELECT F_Id, F_DesProy FROM tb_proyectos").normalizar(crudos, 5);
         Map<String, String> proveedores = new HashMap<>();
         for (Fila f : Consultas.lista(c, "SELECT F_ClaProve, F_NomPro FROM tb_proveedor")) {
             proveedores.put(f.get(1), f.get(2));

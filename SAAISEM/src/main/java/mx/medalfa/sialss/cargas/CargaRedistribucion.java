@@ -2,7 +2,7 @@
  * Document   : CargaRedistribucion
  * Created on : 07/12/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package mx.medalfa.sialss.cargas;
 
@@ -67,9 +67,9 @@ public final class CargaRedistribucion implements CargaArchivo {
     @Override
     public void plantilla(Connection c, OutputStream salida) throws IOException, SQLException {
         Excel.plantilla(salida, "Redistribucion", COLUMNAS, OBLIGATORIAS, ejemplos(),
-                List.of(new Excel.Bloque("Proyecto (columna A)", Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos ORDER BY F_Id"))),
+                List.of(Excel.Bloque.lista("Proyecto (columna A)", Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos ORDER BY F_Id"), 0)),
                 List.of("Carga de Redistribución SIALSS: un renglón por movimiento (piezas de un lote que pasan de una ubicación a otra).",
-                        "Las columnas con * son obligatorias. Proyecto: el número de la hoja Catálogos. Todo el archivo debe ser de un solo proyecto: "
+                        "Las columnas con * son obligatorias. Proyecto: elija de la lista (número - nombre) o escriba el número o el nombre. Todo el archivo debe ser de un solo proyecto: "
                                 + "los lotes no cambian de proyecto ni pueden ir a una ubicación propia de otro proyecto.",
                         "Clave, Lote, Caducidad (dd/mm/aaaa) y Ubicación actual identifican el lote con existencia; la ubicación se escribe con su clave "
                                 + "o con su código de barras.",
@@ -92,6 +92,7 @@ public final class CargaRedistribucion implements CargaArchivo {
         } catch (Excel.Ilegible e) {
             return Revision.conError(e.getMessage());
         }
+        Catalogo.de(c, "SELECT F_Id, F_DesProy FROM tb_proyectos").normalizar(crudos, 0); // número, nombre o "número - nombre" → número
         Map<String, String> proyectos = new HashMap<>();
         for (Fila f : Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos")) {
             proyectos.put(f.get(1), f.get(2));
@@ -114,7 +115,7 @@ public final class CargaRedistribucion implements CargaArchivo {
             if (proyecto.isEmpty()) {
                 mal.add("falta el proyecto");
             } else if (!proyectos.containsKey(proyecto)) {
-                mal.add("el proyecto " + proyecto + " no existe (use el número de la hoja Catálogos)");
+                mal.add("el proyecto " + proyecto + " no existe (hoja Catálogos)");
             } else if (proyectoArchivo == null) {
                 proyectoArchivo = proyecto;
                 renglonProyecto = cr.numero();

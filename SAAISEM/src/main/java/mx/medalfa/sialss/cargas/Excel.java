@@ -2,7 +2,7 @@
  * Document   : Excel
  * Created on : 17/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package mx.medalfa.sialss.cargas;
 
@@ -21,6 +21,9 @@ import mx.medalfa.sialss.dao.Fila;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.ss.usermodel.DataValidation;
+import org.apache.poi.ss.usermodel.DataValidationConstraint;
+import org.apache.poi.ss.usermodel.DataValidationHelper;
 import org.apache.poi.ss.usermodel.DataFormatter;
 import org.apache.poi.ss.usermodel.DateUtil;
 import org.apache.poi.ss.usermodel.Font;
@@ -28,6 +31,8 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
+import org.apache.poi.ss.util.CellRangeAddressList;
+import org.apache.poi.ss.util.CellReference;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 /**
@@ -45,8 +50,30 @@ public final class Excel {
     public record Renglon(int numero, String[] v) {
     }
 
-    /** Bloque de la hoja "Catálogos" de la plantilla: título y pares (clave, descripción). */
-    public record Bloque(String titulo, List<Fila> filas) {
+    /**
+     * Bloque de la hoja "Catálogos" de la plantilla: título y pares (clave, descripción). Si trae {@code columnas}
+     * (0 = A), esas columnas de la hoja de datos llevan la lista desplegable "número - nombre" y el ejemplo se escribe
+     * así; {@code varios}: la columna admite varios valores separados por coma.
+     */
+    public record Bloque(String titulo, List<Fila> filas, List<Integer> columnas, boolean varios) {
+
+        public Bloque(String titulo, List<Fila> filas) {
+            this(titulo, filas, List.of(), false);
+        }
+
+        /** Bloque con lista desplegable en las columnas indicadas. */
+        public static Bloque lista(String titulo, List<Fila> filas, Integer... columnas) {
+            return new Bloque(titulo, filas, List.of(columnas), false);
+        }
+
+        /** Bloque con lista desplegable en una columna que admite varios valores separados por coma. */
+        public static Bloque varios(String titulo, List<Fila> filas, int columna) {
+            return new Bloque(titulo, filas, List.of(columna), true);
+        }
+
+        Catalogo catalogo() {
+            return new Catalogo(filas);
+        }
     }
 
     /** El archivo no se pudo leer o no tiene renglones válidos; el mensaje se muestra al usuario. */
@@ -116,14 +143,17 @@ public final class Excel {
         return r;
     }
 
-    /** ¿Es el renglón igual a un ejemplo de la plantilla? Sin contar las columnas de fecha ni mayúsculas. */
+    /**
+     * ¿Es el renglón igual a un ejemplo de la plantilla? Sin contar las columnas de fecha ni mayúsculas. Un valor
+     * "1 - Proyecto_Mdf" cuenta igual que el "1" del ejemplo (la plantilla escribe el ejemplo con el nombre).
+     */
     public static boolean esEjemplo(String[] v, String[][] ejemplos, Set<Integer> fechas) {
         for (String[] e : ejemplos) {
             boolean igual = true;
             for (int j = 0; j < v.length && igual; j++) {
                 if (!fechas.contains(j)) {
                     String ej = j < e.length && e[j] != null ? e[j].trim() : "";
-                    igual = ej.equalsIgnoreCase(v[j]);
+                    igual = ej.equalsIgnoreCase(v[j]) || igualConNombre(v[j], ej);
                 }
             }
             if (igual) {
@@ -131,6 +161,27 @@ public final class Excel {
             }
         }
         return false;
+    }
+
+    private static boolean igualConNombre(String valor, String ejemplo) {
+        if (ejemplo.isEmpty()) {
+            return false;
+        }
+        // Un solo valor: "90004 - PROVEEDOR, S.A. DE C.V." (el nombre puede traer comas). Varios: "1 - X, 2 - Y" contra "1,2".
+        boolean varios = ejemplo.contains(",") || ejemplo.contains(";");
+        String[] partes = varios ? valor.split("[,;]") : new String[]{valor};
+        String[] ids = varios ? ejemplo.split("[,;]") : new String[]{ejemplo};
+        if (partes.length != ids.length) {
+            return false;
+        }
+        for (int i = 0; i < partes.length; i++) {
+            String p = partes[i].trim().toUpperCase(java.util.Locale.ROOT);
+            String id = ids[i].trim().toUpperCase(java.util.Locale.ROOT);
+            if (!p.equals(id) && !p.startsWith(id + Catalogo.SEPARADOR)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static String celda(Cell cel, DataFormatter fmt, boolean esFecha) {
@@ -215,6 +266,7 @@ public final class Excel {
                 s.setColumnWidth(i, 20 * 256);
                 s.setDefaultColumnStyle(i, texto); // texto: las claves no pierden ceros ni decimales
             }
+            ejemplos = conNombres(ejemplos, catalogos);
             for (int r = 0; r < ejemplos.length; r++) {
                 Row e = s.createRow(r + 1);
                 for (int i = 0; i < ejemplos[r].length; i++) {
@@ -242,12 +294,83 @@ public final class Excel {
             }
             Sheet ayuda = wb.createSheet("Instrucciones");
             instrucciones = new ArrayList<>(instrucciones);
+            if (catalogos.stream().anyMatch(b -> !b.columnas().isEmpty())) {
+                instrucciones.add("Columnas con lista: elija \"número - nombre\" o escriba solo el número o solo el nombre; "
+                        + "las tres formas se aceptan. Donde se permiten varios, sepárelos con coma.");
+            }
             instrucciones.add("El renglón de ejemplo no se carga: escriba sus datos debajo de los títulos (puede borrarlo). Un archivo sin datos se rechaza.");
             for (int i = 0; i < instrucciones.size(); i++) {
                 ayuda.createRow(i).createCell(0).setCellValue(instrucciones.get(i));
             }
             ayuda.setColumnWidth(0, 130 * 256);
+            listas(wb, s, catalogos);
             wb.write(salida);
+        }
+    }
+
+    /** Ejemplos con "número - nombre" en las columnas de los bloques con lista (los que no están se dejan igual). */
+    public static String[][] conNombres(String[][] ejemplos, List<Bloque> bloques) {
+        String[][] r = new String[ejemplos.length][];
+        for (int i = 0; i < ejemplos.length; i++) {
+            r[i] = ejemplos[i].clone();
+        }
+        for (Bloque b : bloques) {
+            if (b.columnas().isEmpty()) {
+                continue;
+            }
+            Catalogo cat = b.catalogo();
+            for (String[] e : r) {
+                for (int col : b.columnas()) {
+                    if (col < e.length && e[col] != null && !e[col].isBlank()) {
+                        List<String> partes = new ArrayList<>();
+                        for (String p : b.varios() ? e[col].split(",") : new String[]{e[col]}) {
+                            partes.add(cat.opcion(p.trim()));
+                        }
+                        e[col] = String.join(", ", partes);
+                    }
+                }
+            }
+        }
+        return r;
+    }
+
+    /**
+     * Listas desplegables "número - nombre" en la hoja de datos, tomadas de una hoja oculta "Listas". No bloquean lo
+     * que se escribe a mano (número, nombre o varios separados por coma): la carga lo revisa.
+     */
+    public static void listas(Workbook wb, Sheet datos, List<Bloque> bloques) {
+        Sheet listas = null;
+        int k = 0;
+        for (Bloque b : bloques) {
+            if (b.columnas().isEmpty() || b.filas().isEmpty()) {
+                continue;
+            }
+            if (listas == null) {
+                listas = wb.createSheet("Listas");
+            }
+            List<String> opciones = b.catalogo().opciones();
+            for (int i = 0; i < opciones.size(); i++) {
+                Row row = listas.getRow(i) != null ? listas.getRow(i) : listas.createRow(i);
+                row.createCell(k).setCellValue(opciones.get(i));
+            }
+            String letra = CellReference.convertNumToColString(k);
+            DataValidationHelper ayuda = datos.getDataValidationHelper();
+            for (int col : b.columnas()) {
+                DataValidationConstraint lista = ayuda.createFormulaListConstraint(
+                        "Listas!$" + letra + "$1:$" + letra + "$" + opciones.size());
+                DataValidation dv = ayuda.createValidation(lista, new CellRangeAddressList(1, MAXIMO_RENGLONES, col, col));
+                dv.setShowErrorBox(false);
+                dv.setSuppressDropDownArrow(datos instanceof org.apache.poi.xssf.usermodel.XSSFSheet); // XSSF: true = con flecha
+                dv.createPromptBox("Elija de la lista", b.varios()
+                        ? "O escriba números o nombres separados por coma."
+                        : "O escriba solo el número o solo el nombre.");
+                dv.setShowPromptBox(true);
+                datos.addValidationData(dv);
+            }
+            k++;
+        }
+        if (listas != null) {
+            wb.setSheetHidden(wb.getSheetIndex(listas), true);
         }
     }
 }

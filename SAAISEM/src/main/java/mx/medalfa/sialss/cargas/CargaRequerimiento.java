@@ -2,7 +2,7 @@
  * Document   : CargaRequerimiento
  * Created on : 17/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package mx.medalfa.sialss.cargas;
 
@@ -68,10 +68,10 @@ public final class CargaRequerimiento implements CargaArchivo {
     public void plantilla(Connection c, OutputStream salida) throws IOException, SQLException {
         Excel.plantilla(salida, "Requerimiento", COLUMNAS, 4,
                 ejemplos(),
-                List.of(new Excel.Bloque("Unidad (columna A) y nivel", Consultas.lista(c,
-                        "SELECT F_ClaCli, CONCAT(F_NomCli, ' · nivel ', F_NivelUni, IF(F_StsCli = 'A', '', ' · SUSPENDIDA')) FROM tb_uniatn ORDER BY F_ClaCli"))),
+                List.of(Excel.Bloque.lista("Unidad (columna A) y nivel", Consultas.lista(c,
+                        "SELECT F_ClaCli, CONCAT(F_NomCli, ' · nivel ', F_NivelUni, IF(F_StsCli = 'A', '', ' · SUSPENDIDA')) FROM tb_uniatn ORDER BY F_ClaCli"), 0)),
                 List.of("Carga de requerimiento SIALSS. Un renglón por unidad, clave y fecha de entrega; todas las columnas son obligatorias.",
-                        "Unidad: la clave de la unidad (hoja Catálogos). Clave: la del catálogo de insumos, activa y autorizada para el nivel de la unidad.",
+                        "Unidad: elija de la lista (clave - nombre) o escriba la clave o el nombre de la unidad (hoja Catálogos). Clave: la del catálogo de insumos, activa y autorizada para el nivel de la unidad.",
                         "Fecha de entrega: fecha de Excel o texto dd/mm/aaaa. Cantidad: piezas, entero mayor a 0.",
                         "Los pendientes se conservan: un renglón con la misma unidad, clave y fecha de entrega que un requerimiento pendiente, o repetido en el archivo, se omite; solo se agregan los nuevos.",
                         "Máximo " + Excel.MAXIMO_RENGLONES + " renglones. Si un renglón tiene error no se carga nada: corrija el archivo y vuelva a subirlo."));
@@ -85,6 +85,7 @@ public final class CargaRequerimiento implements CargaArchivo {
         } catch (Excel.Ilegible e) {
             return Revision.conError(e.getMessage());
         }
+        Catalogo.de(c, "SELECT F_ClaCli, F_NomCli FROM tb_uniatn").normalizar(crudos, 0); // clave, nombre o "clave - nombre" → clave
         Map<String, Fila> unidades = new HashMap<>();
         for (Fila f : Consultas.lista(c, "SELECT F_ClaCli, F_NomCli, F_StsCli, F_NivelUni FROM tb_uniatn")) {
             unidades.put(f.get(1), f);

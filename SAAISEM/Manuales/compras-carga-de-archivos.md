@@ -27,11 +27,11 @@ Columnas del Excel:
 | Columna | Qué capturar | Obligatorio |
 |---|---|---|
 | Orden de compra | Número de la orden (máximo 50 caracteres) | Sí |
-| Proveedor | Número del proveedor, como aparece en la hoja de catálogos | Sí |
+| Proveedor | Elige de la lista (número - nombre) o escribe el número o el nombre del proveedor | Sí |
 | Nombre del proveedor | Solo de referencia | No |
 | Clave | Clave del insumo; debe existir y no estar suspendida | Sí |
 | Cantidad | Piezas pedidas | Sí |
-| Proyecto | Número del proyecto, como aparece en la hoja de catálogos | Sí |
+| Proyecto | Elige de la lista (número - nombre) o escribe el número o el nombre del proyecto | Sí |
 | Fuente de financiamiento | Fuente (máximo 50 caracteres); si la dejas vacía se guarda como "Pendiente" | No |
 
 **Mensajes y errores frecuentes:**

@@ -2,6 +2,8 @@
 
 Todas las cargas se hacen con un archivo de Excel y siguen el mismo modelo: primero se **revisa** el archivo sin guardar nada y después se **confirma** con tu contraseña.
 
+**Columnas con lista:** en la plantilla, las columnas de catálogo (tipo de insumo, origen, proyecto, proveedor, marca, unidad, municipio, etcétera) traen una lista para elegir con el formato "número - nombre", por ejemplo **2504 - MEDICAMENTO** o **1 - Proyecto_Mdf**. También puedes escribir solo el número (2504) o solo el nombre (MEDICAMENTO, sin importar acentos ni mayúsculas); las tres formas se aceptan. Si un nombre se repite en el catálogo, escribe el número. El renglón de ejemplo ya viene en este formato y no se carga.
+
 **Renglones repetidos:** ninguna carga duplica información. Si un renglón ya está cargado, o se repite más arriba en el mismo archivo, **no es un error**: la revisión lo omite y carga solo lo nuevo. Verás el aviso "Se omite 1 renglón repetido" (o "Se omiten N renglones repetidos") con la opción **Ver la lista**, que indica el renglón y el motivo. Al confirmar, el mensaje final dice cuántos renglones repetidos no se cargaron. Si todos los renglones están repetidos, verás un aviso "No hay … nuevos … No se guardó nada." y no hay nada que confirmar.
 
 **Vista previa por páginas:** al revisar un archivo, la **Vista previa** muestra los renglones válidos de 50 en 50, dentro de un recuadro con desplazamiento. Debajo aparece el rango ("Renglones 1–50 de N") y los botones **« Primera**, **‹ Anterior**, **Siguiente ›** y **Última »** con el número de página. Los botones solo aparecen si hay más de una página. La vista previa muestra como máximo los primeros 5,000 renglones; si el archivo llega a ese tope, el aviso lo indica y, al confirmar, se cargan todos los renglones.
@@ -69,7 +71,7 @@ En el Excel son obligatorias Clave, Lote, Caducidad, Cantidad, Ubicación, Proye
 | Excel (.xlsx o .xls) | Archivo con las columnas Unidad, Clave, Fecha de entrega y Cantidad, un renglón por unidad, clave y fecha | Sí |
 | Contraseña | Tu contraseña, para confirmar | Sí |
 
-Las cuatro columnas del Excel son obligatorias. Unidad es la clave de la unidad (la hoja de catálogos de la plantilla trae la lista con su nivel). La fecha puede ser fecha de Excel o texto dd/mm/aaaa. La cantidad son piezas, un entero mayor a 0.
+Las cuatro columnas del Excel son obligatorias. Unidad: elige de la lista (número - nombre) o escribe solo el número o solo el nombre de la unidad (la hoja de catálogos de la plantilla trae la lista con su nivel). La fecha puede ser fecha de Excel o texto dd/mm/aaaa. La cantidad son piezas, un entero mayor a 0.
 
 **Mensajes y errores frecuentes:**
 - "Renglón N: falta la unidad", "la unidad … no existe", "la unidad … está suspendida": usa una unidad activa del catálogo.
@@ -128,7 +130,7 @@ Las cinco columnas del Excel son obligatorias. El lote puede tener hasta 30 cara
 | Excel (.xlsx o .xls) | Archivo con las columnas Orden de compra, Proveedor, Nombre del proveedor, Clave, Cantidad, Proyecto y Fuente de financiamiento | Sí |
 | Contraseña | Tu contraseña, para confirmar | Sí |
 
-En el Excel son obligatorias Orden de compra, Proveedor, Clave, Cantidad y Proyecto. El nombre del proveedor es solo de referencia y la fuente de financiamiento es opcional (si va vacía se guarda "Pendiente"). Proveedor y Proyecto llevan el número que aparece en la hoja de catálogos de la plantilla.
+En el Excel son obligatorias Orden de compra, Proveedor, Clave, Cantidad y Proyecto. El nombre del proveedor es solo de referencia y la fuente de financiamiento es opcional (si va vacía se guarda "Pendiente"). Proveedor y Proyecto: elige de la lista (número - nombre) o escribe solo el número o solo el nombre.
 
 **Mensajes y errores frecuentes:**
 - "Renglón N: falta la orden de compra" o "la orden de compra pasa de 50 caracteres": corrige el número de orden.
@@ -160,7 +162,7 @@ En el Excel son obligatorias Orden de compra, Proveedor, Clave, Cantidad y Proye
 
 Columnas del Excel: Clave, Marca, Proyecto, Origen, Proveedor, Ubicación, No. de serie o lote, Código de barras, Modelo, Categoría, Condición, Costo, Fecha de compra, Garantía hasta, Accesorios, Notas, No. de tarima, Tarimas completas, Cajas por tarima, Piezas por caja, Tarimas incompletas, Cajas incompletas, Resto, Orden de compra y Remisión o factura.
 
-Las primeras seis (Clave, Marca, Proyecto, Origen, Proveedor y Ubicación) son obligatorias; las demás son opcionales. Marca y Modelo se capturan con el número o el nombre exacto de la hoja de catálogos (no se dan de alta desde el archivo). Proyecto, Origen y Proveedor llevan el número de esa hoja. La Ubicación debe ser una de ingreso, general o del mismo proyecto del renglón.
+Las primeras seis (Clave, Marca, Proyecto, Origen, Proveedor y Ubicación) son obligatorias; las demás son opcionales. Marca, Proyecto, Origen, Proveedor y Modelo: elige de la lista (número - nombre) o escribe solo el número o solo el nombre de la hoja de catálogos (no se dan de alta desde el archivo). La Ubicación debe ser una de ingreso, general o del mismo proyecto del renglón.
 
 **Mensajes y errores frecuentes:**
 - "Renglón N: falta la clave", "la clave … no existe", "falta la marca", "la marca … no existe (hoja Catálogos)", "falta el proyecto", "el proyecto … no existe", "falta el origen", "falta el proveedor": corrige el dato con los catálogos de la plantilla.
@@ -250,11 +252,11 @@ Columnas del Excel: Nombre o razón social (hasta 150 caracteres, obligatoria), 
 | Excel (.xlsx o .xls) | Archivo con las columnas de la plantilla (abajo) | Sí |
 | Contraseña | Tu contraseña, para confirmar | Sí |
 
-Columnas del Excel: Clave de la unidad (hasta 10 caracteres), Nombre (150), Tipo de unidad, Municipio, Proyecto, Dirección (250), CLUES (100), Nivel de unidad y Ruta (20). Son obligatorias Clave, Nombre, Tipo de unidad, Municipio y Proyecto; Tipo de unidad, Municipio y Proyecto llevan el número de la hoja de catálogos de la plantilla. Si dejas vacío Nivel de unidad se usa el del tipo de unidad (1 a 99 si lo capturas); si dejas vacía la Ruta se usa R1001.
+Columnas del Excel: Clave de la unidad (hasta 10 caracteres), Nombre (150), Tipo de unidad, Municipio, Proyecto, Dirección (250), CLUES (100), Nivel de unidad y Ruta (20). Son obligatorias Clave, Nombre, Tipo de unidad, Municipio y Proyecto; En Tipo de unidad, Municipio y Proyecto elige de la lista (número - nombre) o escribe solo el número o solo el nombre. Si dejas vacío Nivel de unidad se usa el del tipo de unidad (1 a 99 si lo capturas); si dejas vacía la Ruta se usa R1001.
 
 **Mensajes y errores frecuentes:**
 - "Renglón N: falta la clave", "falta el nombre", "falta el tipo de unidad", "falta el municipio", "falta el proyecto": completa el dato.
-- "el tipo de unidad … no existe (hoja Catálogos)", "el municipio … no existe (hoja Catálogos)", "el proyecto … no existe": usa un número de la hoja de catálogos.
+- "el tipo de unidad … no existe (hoja Catálogos)", "el municipio … no existe (hoja Catálogos)", "el proyecto … no existe": usa un valor de la lista o de la hoja de catálogos.
 - "el nivel de unidad debe ser de 1 a 99" o "el nivel de unidad (…) no es un número": corrige el nivel.
 - "Se omite N renglón repetido": la clave o la CLUES ya son de otra unidad, el nombre ya existe o se parece a una unidad registrada, o se repite en el archivo. No es error.
 - "No hay unidades nuevas: … No se guardó nada.": todos los renglones ya existían o se repetían.
@@ -279,11 +281,11 @@ Columnas del Excel: Clave de la unidad (hasta 10 caracteres), Nombre (150), Tipo
 | Excel (.xlsx o .xls) | Archivo con las columnas de la plantilla (abajo) | Sí |
 | Contraseña | Tu contraseña, para confirmar | Sí |
 
-Columnas del Excel: Proyecto, Clave, Lote, Caducidad (dd/mm/aaaa), Ubicación actual, Cantidad, Ubicación nueva y Motivo. Son obligatorias las siete primeras. **Proyecto** lleva el número de la hoja de catálogos; las ubicaciones se escriben con su clave o con su código de barras. **Motivo** (de 5 a 100 letras) es obligatorio solo cuando la **Ubicación nueva** es de merma, destrucción, cuarentena o resguardo; queda en la observación del kardex.
+Columnas del Excel: Proyecto, Clave, Lote, Caducidad (dd/mm/aaaa), Ubicación actual, Cantidad, Ubicación nueva y Motivo. Son obligatorias las siete primeras. En **Proyecto** elige de la lista (número - nombre) o escribe solo el número o solo el nombre; las ubicaciones se escriben con su clave o con su código de barras. **Motivo** (de 5 a 100 letras) es obligatorio solo cuando la **Ubicación nueva** es de merma, destrucción, cuarentena o resguardo; queda en la observación del kardex.
 
 **Mensajes y errores frecuentes:**
 - "Renglón N: falta el proyecto", "falta la clave", "falta la ubicación actual", "falta la ubicación nueva": completa el dato.
-- "el proyecto … no existe (use el número de la hoja Catálogos)": usa un número de la hoja de catálogos.
+- "el proyecto … no existe (hoja Catálogos)": usa un valor de la lista o de la hoja de catálogos.
 - "es del proyecto … y el archivo es del proyecto …: todo el archivo debe ser de un solo proyecto": separa el archivo por proyecto.
 - "no hay existencia de la clave … lote … con caducidad … en …": revisa clave, lote, caducidad y ubicación actual.
 - "hay N registros de ese lote en … (folios distintos): muévalo desde la pantalla Redistribución HH": ese lote se mueve desde allá.
@@ -311,11 +313,11 @@ Columnas del Excel: Proyecto, Clave, Lote, Caducidad (dd/mm/aaaa), Ubicación ac
 | Excel (.xlsx o .xls) | Archivo con las columnas de la plantilla (abajo) | Sí |
 | Contraseña | Tu contraseña, para confirmar | Sí |
 
-Columnas del Excel: Proyecto actual, Clave, Lote, Caducidad (dd/mm/aaaa), Ubicación actual, Cantidad, Proyecto nuevo, Motivo y Ubicación nueva. Son obligatorias las ocho primeras. Los proyectos llevan el número de la hoja de catálogos y deben ser distintos. Las ubicaciones se escriben con su clave o código de barras. Si dejas vacía la **Ubicación nueva**, el lote se queda donde está. El **Motivo** lleva de 5 a 100 letras y queda en la observación del kardex.
+Columnas del Excel: Proyecto actual, Clave, Lote, Caducidad (dd/mm/aaaa), Ubicación actual, Cantidad, Proyecto nuevo, Motivo y Ubicación nueva. Son obligatorias las ocho primeras. En los proyectos elige de la lista (número - nombre) o escribe solo el número o solo el nombre; deben ser distintos. Las ubicaciones se escriben con su clave o código de barras. Si dejas vacía la **Ubicación nueva**, el lote se queda donde está. El **Motivo** lleva de 5 a 100 letras y queda en la observación del kardex.
 
 **Mensajes y errores frecuentes:**
 - "Renglón N: falta el proyecto actual", "falta la clave", "falta la ubicación actual", "falta el motivo": completa el dato.
-- "el proyecto … no existe (use el número de la hoja Catálogos)": usa un número de la hoja de catálogos.
+- "el proyecto … no existe (hoja Catálogos)": usa un valor de la lista o de la hoja de catálogos.
 - "la clave … no existe": revisa la clave.
 - "no hay existencia de la clave … lote … con caducidad … en … para el proyecto …": revisa clave, lote, caducidad, ubicación actual y proyecto actual.
 - "hay N registros de ese lote en … (folios distintos): transfiéralo desde la pantalla Transferencia entre Proyectos": ese lote se transfiere desde allá.
@@ -345,7 +347,7 @@ Columnas del Excel: Proyecto actual, Clave, Lote, Caducidad (dd/mm/aaaa), Ubicac
 
 Columnas del Excel: Clave (hasta 20 caracteres), Descripción, Tipo de insumo, Origen, Precio, Proyectos, Clave SS, Presentación, Origen NIM, Grupo terapéutico, Cantidad máxima a recibir, Catálogo (año), Niveles de unidad y Estatus.
 
-Son obligatorias Clave, Descripción, Tipo de insumo, Origen, Precio y Proyectos. Tipo de insumo, Origen y Proyectos llevan el número de la hoja de catálogos; en Proyectos puedes poner varios separados por coma (1,2). Las demás son opcionales:
+Son obligatorias Clave, Descripción, Tipo de insumo, Origen, Precio y Proyectos. En Tipo de insumo, Origen y Proyectos elige de la lista (número - nombre) o escribe solo el número o solo el nombre; en Proyectos puedes poner varios separados por coma (1 - Proyecto_Mdf, 2 - Medica_Renacer, o 1,2). Las demás son opcionales:
 - **Clave SS** vacía: se usa la misma clave.
 - **Origen NIM**: LP, CC o CC/LP.
 - **Grupo terapéutico**: el nombre de la hoja de catálogos; vacío = POR DEFINIR.

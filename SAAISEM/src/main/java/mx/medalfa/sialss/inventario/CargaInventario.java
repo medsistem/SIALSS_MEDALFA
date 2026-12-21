@@ -2,7 +2,7 @@
  * Document   : CargaInventario
  * Created on : 17/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package mx.medalfa.sialss.inventario;
 
@@ -25,6 +25,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import mx.medalfa.sialss.cargas.Catalogo;
+import mx.medalfa.sialss.cargas.Excel;
 import mx.medalfa.sialss.dao.Consultas;
 import mx.medalfa.sialss.dao.Fila;
 import org.apache.poi.ss.usermodel.Cell;
@@ -86,6 +88,10 @@ public final class CargaInventario {
     }
 
     /** Renglón de ejemplo de la plantilla: no se carga si el archivo lo trae tal cual. */
+    private static final String SQL_PROYECTOS = "SELECT F_Id, F_DesProy FROM tb_proyectos";
+    private static final String SQL_ORIGENES = "SELECT F_ClaOri, F_DesOri FROM tb_origen";
+    private static final String SQL_PROVEEDORES = "SELECT F_ClaProve, F_NomPro FROM tb_proveedor";
+    private static final String SQL_MARCAS = "SELECT F_ClaMar, F_DesMar FROM tb_marca";
     static final String[] EJEMPLO = {"200962.02", "S/L", "31/12/2030", "10", "NUEVA", "1", "1", "", "", "", "", ""};
 
     // ------------------------------------------------------------------ plantilla
@@ -105,7 +111,12 @@ public final class CargaInventario {
                 cel.setCellStyle(negritas);
                 s.setColumnWidth(i, 18 * 256);
             }
-            String[] ejemplo = EJEMPLO;
+            List<Excel.Bloque> listas = List.of(
+                    Excel.Bloque.lista("Proyecto (columna F)", Consultas.lista(c, SQL_PROYECTOS + " ORDER BY F_Id"), 5),
+                    Excel.Bloque.lista("Origen (columna G)", Consultas.lista(c, SQL_ORIGENES + " ORDER BY F_ClaOri"), 6),
+                    Excel.Bloque.lista("Proveedor (columna H, opcional)", Consultas.lista(c, SQL_PROVEEDORES + " ORDER BY F_ClaProve"), 7),
+                    Excel.Bloque.lista("Marca (columna I, opcional)", Consultas.lista(c, SQL_MARCAS + " ORDER BY F_ClaMar"), 8));
+            String[] ejemplo = Excel.conNombres(new String[][]{EJEMPLO}, listas)[0];
             Row e = s.createRow(1);
             for (int i = 0; i < ejemplo.length; i++) {
                 e.createCell(i).setCellValue(ejemplo[i]);
@@ -113,10 +124,9 @@ public final class CargaInventario {
 
             Sheet cat = wb.createSheet("Catálogos");
             int r = 0;
-            r = bloque(cat, r, negritas, "Proyecto (columna F)", Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos ORDER BY F_Id"));
-            r = bloque(cat, r, negritas, "Origen (columna G)", Consultas.lista(c, "SELECT F_ClaOri, F_DesOri FROM tb_origen ORDER BY F_ClaOri"));
-            r = bloque(cat, r, negritas, "Proveedor (columna H, opcional)", Consultas.lista(c, "SELECT F_ClaProve, F_NomPro FROM tb_proveedor ORDER BY F_ClaProve"));
-            bloque(cat, r, negritas, "Marca (columna I, opcional)", Consultas.lista(c, "SELECT F_ClaMar, F_DesMar FROM tb_marca ORDER BY F_ClaMar"));
+            for (Excel.Bloque b : listas) {
+                r = bloque(cat, r, negritas, b.titulo(), b.filas());
+            }
             cat.setColumnWidth(0, 14 * 256);
             cat.setColumnWidth(1, 50 * 256);
 
@@ -124,7 +134,7 @@ public final class CargaInventario {
             String[] lineas = {
                 "Carga de inventario SIALSS. Un renglón por lote y ubicación; los marcados con * son obligatorios.",
                 "Caducidad y Fabricación: fecha de Excel o texto dd/mm/aaaa. Si no hay fabricación se usa la fecha de la carga.",
-                "Proyecto, Origen, Proveedor y Marca: el número de la hoja Catálogos.",
+                "Proyecto, Origen, Proveedor y Marca: elija de la lista (número - nombre) o escriba el número o el nombre de la hoja Catálogos.",
                 "Mismo lote = misma clave, lote, caducidad, proyecto y origen: conserva su folio.",
                 "Un lote (clave, lote y caducidad) que ya tiene existencia en esa ubicación, o repetido en el archivo, se omite: solo se cargan los lotes nuevos.",
                 "Código de barras vacío: se usa el del lote existente o se genera uno nuevo.",
@@ -134,6 +144,7 @@ public final class CargaInventario {
                 ayuda.createRow(i).createCell(0).setCellValue(lineas[i]);
             }
             ayuda.setColumnWidth(0, 120 * 256);
+            Excel.listas(wb, s, listas);
             wb.write(salida);
         }
     }
@@ -202,6 +213,17 @@ public final class CargaInventario {
 
         Map<String, String> insumos = mapa(c, "SELECT F_ClaPro, F_DesPro FROM tb_medica");
         Set<String> ubicaciones = conjunto(c, "SELECT F_ClaUbi FROM tb_ubica");
+        // Número, nombre o "número - nombre" → número (lo que no se reconoce se deja y abajo sale como error).
+        Catalogo[] catalogos = {Catalogo.de(c, SQL_PROYECTOS), Catalogo.de(c, SQL_ORIGENES), Catalogo.de(c, SQL_PROVEEDORES),
+            Catalogo.de(c, SQL_MARCAS)};
+        for (String[] v : crudos) {
+            for (int k = 0; k < catalogos.length; k++) {
+                String id = catalogos[k].id(v[5 + k]);
+                if (id != null) {
+                    v[5 + k] = id;
+                }
+            }
+        }
         Set<String> proyectos = conjunto(c, "SELECT F_Id FROM tb_proyectos");
         Set<String> origenes = conjunto(c, "SELECT F_ClaOri FROM tb_origen");
         Set<String> proveedores = conjunto(c, "SELECT F_ClaProve FROM tb_proveedor");

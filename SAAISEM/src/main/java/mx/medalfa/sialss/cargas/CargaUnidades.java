@@ -2,7 +2,7 @@
  * Document   : CargaUnidades
  * Created on : 18/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package mx.medalfa.sialss.cargas;
 
@@ -66,14 +66,14 @@ public final class CargaUnidades implements CargaArchivo {
     public void plantilla(Connection c, OutputStream salida) throws IOException, SQLException {
         Excel.plantilla(salida, "Unidades", COLUMNAS, 5,
                 ejemplos(),
-                List.of(new Excel.Bloque("Tipo de unidad (columna C)", Consultas.lista(c,
-                                "SELECT F_idTipUni, CONCAT(F_NomUni, ' (', F_NomeUnidad, ', nivel ', F_NivelUni, ')') FROM tb_tipunidad ORDER BY F_idTipUni")),
-                        new Excel.Bloque("Municipio (columna D)", Consultas.lista(c,
-                                "SELECT F_ClaMunIS, CONCAT(F_DesMunIS, ' · jurisdicción ', F_JurMunIS) FROM tb_muniis ORDER BY F_ClaMunIS")),
-                        new Excel.Bloque("Proyecto (columna E)", Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos ORDER BY F_Id")),
+                List.of(Excel.Bloque.lista("Tipo de unidad (columna C)", Consultas.lista(c,
+                                "SELECT F_idTipUni, CONCAT(F_NomUni, ' (', F_NomeUnidad, ', nivel ', F_NivelUni, ')') FROM tb_tipunidad ORDER BY F_idTipUni"), 2),
+                        Excel.Bloque.lista("Municipio (columna D)", Consultas.lista(c,
+                                "SELECT F_ClaMunIS, CONCAT(F_DesMunIS, ' · jurisdicción ', F_JurMunIS) FROM tb_muniis ORDER BY F_ClaMunIS"), 3),
+                        Excel.Bloque.lista("Proyecto (columna E)", Consultas.lista(c, "SELECT F_Id, F_DesProy FROM tb_proyectos ORDER BY F_Id"), 4),
                         new Excel.Bloque("Unidades ya registradas", Consultas.lista(c, "SELECT F_ClaCli, F_NomCli FROM tb_uniatn ORDER BY F_ClaCli"))),
                 List.of("Carga del catálogo de unidades SIALSS. Un renglón por unidad.",
-                        "Obligatorias: Clave (hasta 10 caracteres), Nombre, Tipo de unidad, Municipio y Proyecto (números de la hoja Catálogos).",
+                        "Obligatorias: Clave (hasta 10 caracteres), Nombre, Tipo de unidad, Municipio y Proyecto (elija de la lista número - nombre, o escriba el número o el nombre de la hoja Catálogos).",
                         "La jurisdicción sale del municipio. Nivel de unidad vacío = el del tipo de unidad. Ruta vacía = R1001.",
                         "No se duplican: una unidad con la misma clave, la misma CLUES o el nombre igual o parecido a una registrada "
                                 + "se omite, igual que las repetidas en el archivo. La revisión dice a cuál se parece.",
@@ -88,6 +88,10 @@ public final class CargaUnidades implements CargaArchivo {
         } catch (Excel.Ilegible e) {
             return Revision.conError(e.getMessage());
         }
+        // Número, nombre o "número - nombre" → número.
+        Catalogo.de(c, "SELECT F_idTipUni, F_NomUni FROM tb_tipunidad").normalizar(crudos, 2);
+        Catalogo.de(c, "SELECT F_ClaMunIS, F_DesMunIS FROM tb_muniis").normalizar(crudos, 3);
+        Catalogo.de(c, "SELECT F_Id, F_DesProy FROM tb_proyectos").normalizar(crudos, 4);
         Map<String, Fila> tipos = new HashMap<>();
         for (Fila f : Consultas.lista(c, "SELECT F_idTipUni, F_NivelUni, F_NomeUnidad, F_NomUni FROM tb_tipunidad")) {
             tipos.put(f.get(1), f);

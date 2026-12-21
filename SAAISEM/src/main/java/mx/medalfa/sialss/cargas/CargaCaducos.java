@@ -2,7 +2,7 @@
  * Document   : CargaCaducos
  * Created on : 17/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package mx.medalfa.sialss.cargas;
 
@@ -77,10 +77,10 @@ public final class CargaCaducos implements CargaArchivo {
     public void plantilla(Connection c, OutputStream salida) throws IOException, SQLException {
         Excel.plantilla(salida, "Caducos", COLUMNAS, 5,
                 ejemplos(),
-                List.of(new Excel.Bloque("Unidad (columna A)", Consultas.lista(c,
-                        "SELECT F_ClaCli, CONCAT(F_NomCli, IF(F_StsCli = 'A', '', ' · SUSPENDIDA')) FROM tb_uniatn ORDER BY F_ClaCli"))),
+                List.of(Excel.Bloque.lista("Unidad (columna A)", Consultas.lista(c,
+                        "SELECT F_ClaCli, CONCAT(F_NomCli, IF(F_StsCli = 'A', '', ' · SUSPENDIDA')) FROM tb_uniatn ORDER BY F_ClaCli"), 0)),
                 List.of("Carga de caducos SIALSS. Un renglón por unidad, clave, lote y caducidad; todas las columnas son obligatorias.",
-                        "Unidad: la clave de la unidad que devuelve (hoja Catálogos). Caducidad: fecha de Excel o texto dd/mm/aaaa.",
+                        "Unidad: la que devuelve; elija de la lista (clave - nombre) o escriba la clave o el nombre (hoja Catálogos). Caducidad: fecha de Excel o texto dd/mm/aaaa.",
                         "Las piezas entran a la ubicación " + UBICACION + " (concepto 30). Si el lote se le facturó a esa unidad conserva su folio.",
                         "Un renglón con la misma unidad, clave, lote y caducidad que ya se cargó a " + UBICACION + ", o repetido en el archivo, se omite: solo entran los caducos nuevos.",
                         "Máximo " + Excel.MAXIMO_RENGLONES + " renglones. Si un renglón tiene error no se carga nada: corrija el archivo y vuelva a subirlo."));
@@ -94,6 +94,7 @@ public final class CargaCaducos implements CargaArchivo {
         } catch (Excel.Ilegible e) {
             return Revision.conError(e.getMessage());
         }
+        Catalogo.de(c, "SELECT F_ClaCli, F_NomCli FROM tb_uniatn").normalizar(crudos, 0); // clave, nombre o "clave - nombre" → clave
         if (Consultas.lista(c, "SELECT 1 FROM tb_ubica WHERE F_ClaUbi = ?", UBICACION).isEmpty()) {
             return Revision.conError("No existe la ubicación " + UBICACION + " en tb_ubica.");
         }
