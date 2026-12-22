@@ -2,7 +2,7 @@
  * Document   : marbetesGenerar
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 22/12/2026
  */
 package Marbetes;
 
@@ -11,6 +11,11 @@ import com.gnk.impl.marbeteDaoImpl;
 import com.google.gson.Gson;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.List;
+import mx.medalfa.sialss.config.BaseDatos;
+import mx.medalfa.sialss.marbetes.DatosFolioMarbete;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.logging.Level;
@@ -83,6 +88,19 @@ public class marbetesGenerar extends HttpServlet {
 
         int accion = Integer.parseInt(request.getParameter("ban"));
         switch (accion) {
+            case 3:
+                // Con solo el folio: proyectos donde existe, unidad, ruta sugerida y aproximado de marbetes.
+                try (Connection c = BaseDatos.GENERAL.conexion()) {
+                    int folio = Integer.parseInt(request.getParameter("folio").trim());
+                    json(response, Map.of("proyectos", DatosFolioMarbete.buscar(c, folio)));
+                } catch (NumberFormatException | NullPointerException e) {
+                    json(response, Map.of("proyectos", List.of()));
+                } catch (SQLException e) {
+                    Logger.getLogger(marbetesGenerar.class.getName()).log(Level.SEVERE, "Marbetes: datos del folio", e);
+                    response.setStatus(500);
+                    json(response, Map.of("error", "No se pudieron leer los datos del folio."));
+                }
+                break;
             case 0:
                 try {
                     int folio = Integer.parseInt(request.getParameter("folio"));
@@ -92,6 +110,11 @@ public class marbetesGenerar extends HttpServlet {
                     String nombreUnidad = marbete.nombreUnidad(folio, Proyecto);
                     System.out.println(nombreUnidad);
                     int posi = nombreUnidad.indexOf('/');
+                    if (posi < 0) {
+                        // Folio que no existe en ese proyecto: antes tronaba aquí y la pantalla decía "Error Contactar".
+                        json(response, Map.of("unidad", "", "RF", 0, "Ct", 0));
+                        break;
+                    }
                     String Cantidad = nombreUnidad.substring(0, posi);
                     nombreUnidad = nombreUnidad.substring(posi + 1, nombreUnidad.length());
 //                    String TipoM = nombreUnidad.substring(posi + 2, nombreUnidad.length());
@@ -127,9 +150,14 @@ public class marbetesGenerar extends HttpServlet {
                     int Proyecto = Integer.parseInt(request.getParameter("Proyecto"));
                     String ruta = request.getParameter("ruta");
                     String RutaN = request.getParameter("RutaN");
+                    if (marbeteCantidad < 1 || marbeteCantidad > DatosFolioMarbete.MAXIMO) {
+                        json(response, Map.of("msj", "cantidad", "error",
+                                "El número de marbetes debe ser de 1 a " + DatosFolioMarbete.MAXIMO + "."));
+                        break;
+                    }
                     Map marbeteMap = new LinkedHashMap();
                     marbetesDao marbete = new marbeteDaoImpl();
-                    
+
                     System.out.println("rutaN: "+RutaN);
                     boolean guardado = marbete.insertar(unidad, folio, marbeteCantidad, Proyecto, ruta, RutaN);
                     if (guardado) {
@@ -146,6 +174,9 @@ public class marbetesGenerar extends HttpServlet {
                 } catch (NumberFormatException | IOException e) {
                     Logger.getLogger(marbetesGenerar.class.getName()).log(Level.SEVERE, null, e);
                 }
+                // Sin este break seguía al case 2 y escribía un segundo JSON: el navegador no podía leer la
+                // respuesta y mostraba "Error Contactar al departamento de sistemas" aunque sí se guardara.
+                break;
             case 2:
                 try {
                     String Clave = request.getParameter("Clave");
@@ -174,6 +205,12 @@ public class marbetesGenerar extends HttpServlet {
                 break;
         }
 
+    }
+
+    private static void json(HttpServletResponse response, Object cuerpo) throws IOException {
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(new Gson().toJson(cuerpo));
     }
 
     /**

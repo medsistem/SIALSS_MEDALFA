@@ -2,7 +2,7 @@
     Document   : genMarbete
     Created on : 11/05/2016, 12:47:24 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 22/12/2026
 --%>
 
 <%@page import="java.sql.ResultSet"%>
@@ -30,7 +30,7 @@
         <script src="../js/jquery-1.9.1.js" type="text/javascript"></script>
         <script src="../js/bootstrap.js"></script>
         <script src="../js/jquery-ui.js"></script>
-        <script src="../js/marbetes/marbetesGeneracion.js"></script>
+        <script src="../js/marbetes/marbetesGeneracion.js?v=2"></script>
     </head>
     <body>
         <div class="container">
@@ -109,7 +109,7 @@
                     <div class="row" >
                         <h4 class="col-lg-3 col-md-3 col-sm-3  text-success" style="font-weight: bold;" >Número de marbetes:</h4>
                         <div class="col-lg-2 col-md-2 col-sm-2" >
-                            <input class="form-control" type="number" id="marbetNumber" min="1" step="1" maxlength = "4" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);">
+                            <input class="form-control" type="number" id="marbetNumber" value="1" min="1" step="1" maxlength = "4" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);">
                         </div>
                         <h4 class="col-lg-3 col-md-3 col-sm-3  text-success" style="font-weight: bold; text-align: right" >Ruta:</h4>
                         <div class="col-lg-2 col-md-2 col-sm-2" >
