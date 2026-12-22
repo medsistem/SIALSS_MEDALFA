@@ -1,8 +1,9 @@
 /* Vista previa de las cargas por Excel: 50 renglones por página, con la tabla dentro de un marco con desplazamiento
    (.sialss-mr__desplaza) y botones Primera · Anterior · Página N de M · Siguiente · Última debajo.
-   Uso: SialssTablaPaginada.mostrar(tbody, filas, columnas, aCeldas, maximo)
+   Uso: SialssTablaPaginada.mostrar(tbody, filas, columnas, aCeldas, maximo, alPintar)
      filas: arreglo de renglones; aCeldas(fila) devuelve el arreglo de textos de cada celda;
-     maximo: tope de renglones que manda el servidor (avisa si se llegó a él). Sin dependencias. */
+     maximo: tope de renglones que manda el servidor (avisa si se llegó a él);
+     alPintar(tr, fila): opcional, para agregar botones o clases a cada renglón pintado. Sin dependencias. */
 (function () {
   'use strict';
   var POR_PAGINA = 50;
@@ -45,7 +46,7 @@
     return nav;
   }
 
-  function mostrar(tbody, filas, columnas, aCeldas, maximo) {
+  function mostrar(tbody, filas, columnas, aCeldas, maximo, alPintar) {
     var nav = barra(tbody);
     var marco = tbody.closest('.sialss-mr__desplaza');
     filas = filas || [];
@@ -65,6 +66,7 @@
       for (var i = desde; i < hasta; i++) {
         var tr = document.createElement('tr');
         aCeldas(filas[i]).forEach(function (v) { tr.appendChild(celda(v)); });
+        if (alPintar) { alPintar(tr, filas[i]); }
         tbody.appendChild(tr);
       }
       nav.querySelector('.sialss-paginas__rango').textContent = 'Renglones ' + miles(desde + 1) + '–' + miles(hasta) + ' de '

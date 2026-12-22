@@ -1,0 +1,23 @@
+/* Catálogo de ubicaciones (catalogoUbicaciones.jsp). Complementa .sialss-cat de css/sialss-app.css.
+   Autor: sistemas_cedis, 21/12/2026. */
+.sialss-ub .sialss-cat__columnas { grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); }
+@media (max-width: 820px) { .sialss-ub .sialss-cat__columnas { grid-template-columns: 1fr; } }
+.sialss-ub__rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+@media (max-width: 420px) { .sialss-ub__rejilla { grid-template-columns: 1fr; } }
+.sialss-ub select {
+  width: 100%; min-height: 42px; padding: 8px 10px; font: inherit; color: var(--s-texto);
+  background: var(--s-superficie); border: 1px solid var(--s-borde); border-radius: var(--s-radio);
+}
+.sialss-ub select:focus-visible, .sialss-ub input[type=checkbox]:focus-visible, .sialss-ub__modificar:focus-visible {
+  outline: 3px solid var(--s-lima); outline-offset: 2px;
+}
+.sialss-ub.sialss-cat input[readonly] { background: var(--s-superficie-2); color: var(--s-texto-2); }
+.sialss-ub__req { font-weight: 400; color: var(--s-texto-2); font-size: 13px; }
+.sialss-ub label.sialss-ub__casilla { display: flex; gap: 8px; align-items: center; font-weight: 600; margin: 16px 0 0; }
+.sialss-ub__casilla input { width: 18px; height: 18px; margin: 0; }
+.sialss-ub__botones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.sialss-ub__botones .sialss-boton--primario { flex: 1 1 160px; }
+.sialss-ub__filtro { margin: 0 !important; flex: 0 1 200px; }
+.sialss-ub__modificar { min-height: 32px; padding: 4px 10px; font-size: 13px; white-space: nowrap; }
+.sialss-ub .sialss-mr__tabla tr.sialss-ub--suspendida td { color: var(--s-texto-2); }
+.sialss-ub .sialss-mr__tabla tr.sialss-ub--suspendida td:nth-child(6) { font-weight: 700; color: var(--s-error); }

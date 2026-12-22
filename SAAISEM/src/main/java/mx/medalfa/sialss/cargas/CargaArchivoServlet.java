@@ -2,7 +2,7 @@
  * Document   : CargaArchivoServlet
  * Created on : 17/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 21/12/2026
  */
 package mx.medalfa.sialss.cargas;
 
@@ -37,7 +37,7 @@ import mx.medalfa.sialss.menu.MenuSialss;
  */
 @WebServlet({"/CargaArchivoRequerimiento", "/CargaArchivoCaducos", "/CargaArchivoOC", "/CargaArchivoEquipos",
         "/CargaArchivoMarcas", "/CargaArchivoProveedores", "/CargaArchivoUnidades", "/CargaArchivoProductos",
-        "/CargaArchivoRedistribucion", "/CargaArchivoTransferencia"})
+        "/CargaArchivoRedistribucion", "/CargaArchivoTransferencia", "/CargaArchivoUbicaciones"})
 @MultipartConfig(maxFileSize = 10 * 1024 * 1024, maxRequestSize = 11 * 1024 * 1024)
 public class CargaArchivoServlet extends HttpServlet {
 
@@ -56,7 +56,8 @@ public class CargaArchivoServlet extends HttpServlet {
             Map.entry("/CargaArchivoUnidades", new CargaUnidades()),
             Map.entry("/CargaArchivoProductos", new CargaProductos()),
             Map.entry("/CargaArchivoRedistribucion", new CargaRedistribucion()),
-            Map.entry("/CargaArchivoTransferencia", new CargaTransferencia()));
+            Map.entry("/CargaArchivoTransferencia", new CargaTransferencia()),
+            Map.entry("/CargaArchivoUbicaciones", new CargaUbicaciones()));
 
     /** ¿Puede la sesión usar la carga de esta página? (lo usan también las JSP). */
     public static boolean autorizado(HttpSession s, String ruta) {

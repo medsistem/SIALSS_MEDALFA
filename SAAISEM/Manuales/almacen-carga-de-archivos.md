@@ -367,3 +367,34 @@ Son obligatorias Clave, Descripción, Tipo de insumo, Origen, Precio y Proyectos
 - Los mensajes de archivo, contraseña y sesión son los mismos que en **Carga de Inventario**.
 
 **Notas:** Dos descripciones se consideran parecidas solo si tienen los mismos números: "PARACETAMOL 500 MG" y "PARACETAMOL 750 MG" son productos distintos. La plantilla trae un ejemplo y las listas de tipo de insumo, origen, proyectos y grupo terapéutico. Se permiten hasta 5,000 renglones y, si un renglón tiene error, no se carga nada.
+
+## Carga de Ubicaciones
+
+**Para qué sirve:** Dar de alta muchas ubicaciones del almacén a la vez desde un Excel, con las mismas reglas que el **Catálogo de Ubicaciones**.
+
+**Quién la ve:** Perfiles 100, 1 y 5.
+
+**Cómo llegar:** Menú › Carga de Archivos › Carga de Ubicaciones (también con el botón **Carga por Excel** del **Catálogo de Ubicaciones**).
+
+**Paso a paso:** Igual que en **Carga de Inventario**: da clic en **Descargar plantilla**, llénala (un renglón por ubicación), elige el archivo, da clic en **Revisar archivo**, escribe tu contraseña y da clic en **Confirmar carga**.
+
+**Campos:**
+
+| Campo | Qué capturar | Obligatorio |
+|---|---|---|
+| Excel (.xlsx o .xls) | Archivo con las columnas de la plantilla (abajo) | Sí |
+| Contraseña | Tu contraseña, para confirmar | Sí |
+
+Columnas del Excel: Clave de la ubicación (hasta 20 caracteres: letras, números, guion, guion bajo o punto, sin espacios), Tipo, Bodega, Descripción (40), Estatus, Clasificación, Sección (10), Letra o pasillo (20), Nivel (0 a 255), Posición en el mapa y Temporal (SÍ o NO). Son obligatorias Clave, Tipo y Bodega. En Tipo, Bodega, Estatus y Clasificación elige de la lista (número - nombre) o escribe solo el número o solo el nombre. Descripción vacía = la clave; Estatus vacío = NORMAL; Clasificación vacía = RECIBO; Temporal vacío = NO.
+
+**Mensajes y errores frecuentes:**
+- "Renglón N: falta la clave de la ubicación", "falta el tipo de ubicación", "falta la bodega": completa el dato.
+- "la clave … solo puede llevar letras, números, guion (-), guion bajo (_) o punto": quita espacios, acentos y otros signos.
+- "el tipo de ubicación … no existe en su catálogo" (o la bodega, el estatus o la clasificación): usa un valor de la lista.
+- "el nivel (…) debe ser un número entero de 0 a 255", "temporal (…) debe ser SÍ o NO": corrige el dato.
+- "Se omite N renglón repetido": la ubicación ya está registrada (sin importar mayúsculas) o se repite en el archivo. No es error.
+- "No hay ubicaciones nuevas: … No se guardó nada.": todas ya existían o se repetían.
+- "Mientras revisaba el archivo se dio de alta la ubicación …": alguien la dio de alta entre la revisión y la confirmación; vuelve a revisar el archivo.
+- Los mensajes de archivo, contraseña y sesión son los mismos que en **Carga de Inventario**.
+
+**Notas:** La carga solo da de alta: no modifica ubicaciones que ya existen (eso se hace en el **Catálogo de Ubicaciones**). El código de barras lo asigna el sistema. La plantilla trae las listas de tipo, bodega, estatus y clasificación, y las ubicaciones ya registradas. Se permiten hasta 5,000 renglones y, si un renglón tiene error, no se carga nada.

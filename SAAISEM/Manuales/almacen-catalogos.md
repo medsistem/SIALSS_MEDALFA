@@ -214,6 +214,44 @@ La tabla muestra las columnas **CLAVE**, **Descripción** y **Sts** (estatus del
 
 **Notas:** La clave la asigna el sistema: la siguiente a la mayor. Se guarda en mayúsculas. Los tipos no se modifican ni se borran, porque los usan las claves. Toda clave que no sea 2504 (medicamento) ni 2505 (material de curación) se trata como equipo al dar de alta lotes, así que un tipo nuevo cuenta como equipo.
 
+## Catálogo de Ubicaciones
+
+**Para qué sirve:** Consultar las ubicaciones del almacén (tabla tb_ubica), dar de alta una nueva y modificar sus datos.
+
+**Quién la ve:** Perfiles 100, 1 y 5, o el usuario al que se le asigne la opción en **Menús por Perfil y Usuario**.
+
+**Cómo llegar:** Menú › Catálogos › Catálogo de Ubicaciones.
+
+**Paso a paso:**
+1. Revisa la lista de la derecha. Escribe en el buscador la clave, la descripción, la sección o el código de barras, o filtra por **Estatus**. La lista se muestra de 50 en 50.
+2. Para dar de alta, captura los datos en **Nueva ubicación** y da clic en **Dar de alta**. Mientras escribes la clave, un aviso dice si ya existe.
+3. Para modificar, da clic en **Modificar** en el renglón de la ubicación. Sus datos pasan al formulario; cambia lo necesario y da clic en **Guardar cambios**. **Limpiar** regresa a dar de alta.
+4. La ubicación guardada queda resaltada en la lista.
+
+**Campos:**
+
+| Campo | Qué capturar | Obligatorio |
+|---|---|---|
+| Clave | Hasta 20 caracteres: letras, números, guion (-), guion bajo (_) o punto, sin espacios ni acentos | Sí |
+| Descripción | Hasta 40 caracteres; si la dejas vacía se usa la clave | No |
+| Tipo | Tipo de ubicación (almacén de medicamento, controlado, red fría, recibo, remisión…) | Sí |
+| Bodega | Bodega donde está | Sí |
+| Estatus | NORMAL, SUSPENDIDO, CUARENTENA, etc. Al dar de alta viene en NORMAL | No |
+| Clasificación | Recibo, Almacén o Surtido. Al dar de alta viene en Recibo | No |
+| Sección, Letra o pasillo | Hasta 10 y 20 caracteres | No |
+| Nivel | Número de 0 a 255 | No |
+| Posición en el mapa | Número entero | No |
+| Ubicación temporal | Marca la casilla si es temporal | No |
+
+**Mensajes y errores frecuentes:**
+- "Ya existe la ubicación …" (debajo de la clave, mientras escribes): elígela en la lista para modificarla.
+- "No se dio de alta: ya existe la ubicación …": la clave ya está registrada, sin importar mayúsculas.
+- "No se guardó: la clave … solo puede llevar letras, números…", "falta el tipo de ubicación", "falta la bodega": corrige el dato.
+- "Se dio de alta la ubicación …" o "Se guardaron los cambios de la ubicación …": quedó guardado.
+- "Cambió el estatus y la ubicación tiene N lotes con existencia.": el cambio se guardó; revisa si esos lotes deben moverse con **Redistribución HH**.
+
+**Notas:** La clave no se modifica y las ubicaciones no se borran, porque las usan los lotes, el kardex y las remisiones; para dejar de usar una, cambia su estatus a **SUSPENDIDO** (se ve en gris en la lista). El código de barras (CB) lo asigna el sistema y es el que imprime **Etiquetas de Ubicación**. El botón **Carga por Excel**, arriba a la derecha, lleva a **Carga de Ubicaciones** si tienes esa opción en tu menú. Cada cambio queda en el log del servidor con el usuario y los datos antes y después.
+
 ## Catálogo de Unidades
 
 **Para qué sirve:** Dar de alta y modificar las unidades a las que se surte.

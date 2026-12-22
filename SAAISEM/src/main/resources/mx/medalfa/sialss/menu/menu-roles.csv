@@ -61,6 +61,7 @@ ALMACEN;CATÁLOGOS;Catálogo de Equipos;catalogoEquipos.jsp;1;100,1,2,3,4,5,6
 ALMACEN;CATÁLOGOS;Catálogo por Unidad;CatalogoPorUnidad.jsp;0;100,1,5
 ALMACEN;CATÁLOGOS;Catálogo de Origen;catalogoOrigen.jsp;0;100,1,5
 ALMACEN;CATÁLOGOS;Catálogo de Tipo de Medicamento;catalogoTipoMedicamento.jsp;0;100,1,5
+ALMACEN;CATÁLOGOS;Catálogo de Ubicaciones;catalogoUbicaciones.jsp;0;100,1,5
 ALMACEN;CATÁLOGOS;Catálogo de Proveedores;catalogo.jsp;1;100,1,2,3,4,5,6
 ALMACEN;CATÁLOGOS;Catálogo de Unidades;catalogoUnidades.jsp;1;100,1,2,3,4,5,6
 ALMACEN;USUARIO;Cambio Contraseña;ListaUsuario?Accion=Listausuario;0;100,1,2,3,4,5,6,7,17
@@ -118,6 +119,7 @@ ALMACEN;CARGA DE ARCHIVOS;Carga de Marcas;CargaArchivoMarcas.jsp;0;100,1,5
 ALMACEN;CARGA DE ARCHIVOS;Carga de Proveedores;CargaArchivoProveedores.jsp;0;100,1,5
 ALMACEN;CARGA DE ARCHIVOS;Carga de Unidades;CargaArchivoUnidades.jsp;0;100,1,5
 ALMACEN;CARGA DE ARCHIVOS;Carga de Productos;CargaArchivoProductos.jsp;0;100,1,5
+ALMACEN;CARGA DE ARCHIVOS;Carga de Ubicaciones;CargaArchivoUbicaciones.jsp;0;100,1,5
 # Carga de Redistribución: mover lotes de ubicación por Excel; mismos perfiles que Redistribución HH (Almacén › INVENTARIO).
 ALMACEN;CARGA DE ARCHIVOS;Carga de Redistribución;CargaArchivoRedistribucion.jsp;0;100,1
 # Transferencia entre Proyectos (Almacén › INVENTARIO) y su carga por Excel: mismos perfiles que Redistribución HH.
