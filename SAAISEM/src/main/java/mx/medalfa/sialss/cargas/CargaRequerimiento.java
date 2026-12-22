@@ -31,6 +31,9 @@ import mx.medalfa.sialss.seguridad.Acceso;
  * Carga de requerimiento de unidades (reemplaza requerimiento.jsp → FileUploadServlet → LeeExcel).
  * Columnas como el archivo de siempre: Unidad (tb_uniatn.F_ClaCli), Clave, Fecha de entrega, Cantidad (piezas).
  * <p>
+ * Desde el 21/12/2026 (menú PROCESAR, como SIALSS IMSS) lo cargado entra como CARGADO XLX (tb_unireq F_Status 6) y se
+ * remisiona hasta que Procesar Farmacia lo pasa a PROCESADO (0). Pendiente = estatus 0, 5 o 6.
+ * <p>
  * Al aplicar, por cada unidad del archivo: los requerimientos pendientes anteriores (tb_unireq F_Status 0) pasan
  * a 1 y se registra el nuevo (una fila por unidad, clave y fecha, sumando cantidades); también se guarda el detalle
  * en tb_cargareq (con el usuario) y una marca en tb_monitor_req por unidad y fecha, como la carga anterior.
@@ -95,9 +98,9 @@ public final class CargaRequerimiento implements CargaArchivo {
             insumos.put(f.get(1), f);
         }
 
-        // Pendientes (F_Status 0) por unidad|clave|fecha: lo que ya está cargado no se vuelve a subir.
+        // Pendientes (0 procesado, 5 recibido, 6 cargado) por unidad|clave|fecha: lo que ya está cargado no se vuelve a subir.
         Set<String> pendientes = new java.util.HashSet<>();
-        for (Fila f : Consultas.lista(c, "SELECT F_ClaUni, F_ClaPro, F_Fecha FROM tb_unireq WHERE F_Status = 0")) {
+        for (Fila f : Consultas.lista(c, "SELECT F_ClaUni, F_ClaPro, F_Fecha FROM tb_unireq WHERE F_Status IN (0, 5, 6)")) {
             pendientes.add(f.get(1) + "|" + f.get(2) + "|" + f.get(3));
         }
         Set<String> enArchivo = new java.util.HashSet<>();
@@ -216,7 +219,7 @@ public final class CargaRequerimiento implements CargaArchivo {
             // Ya no se cierran los pendientes de la unidad: solo se agregan los renglones nuevos (los repetidos se omitieron).
             try (PreparedStatement alta = c.prepareStatement(
                          "INSERT INTO tb_unireq (F_ClaUni, F_ClaPro, F_CajasReq, F_PiezasReq, F_FecCarg, F_Status, F_Fecha, F_Solicitado, F_Obs) "
-                         + "VALUES (?, ?, 0, ?, CURDATE(), 0, ?, ?, '')")) {
+                         + "VALUES (?, ?, 0, ?, CURDATE(), 6, ?, ?, 'Carga xlx')")) {
                 for (Map.Entry<String, Map<String, Integer>> e : porUnidad.entrySet()) {
                     for (Map.Entry<String, Integer> cf : e.getValue().entrySet()) {
                         String[] p = cf.getKey().split("\\|", 2);
@@ -239,7 +242,7 @@ public final class CargaRequerimiento implements CargaArchivo {
             c.setAutoCommit(auto);
         }
         return "Requerimiento cargado: " + Texto.cuantos(porUnidad.size(), "unidad", "unidades") + ", "
-                + Texto.cuantos(registros, "clave nueva", "claves nuevas") + " (por unidad y fecha). Los pendientes anteriores se conservan."
+                + Texto.cuantos(registros, "clave nueva", "claves nuevas") + " (por unidad y fecha), como CARGADO XLX: procéselas en Procesar › Procesar Farmacia para poder remisionarlas. Los pendientes anteriores se conservan."
                 + Omitidos.mensajeFinal(datos.omitidos());
     }
 }

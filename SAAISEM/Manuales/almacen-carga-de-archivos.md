@@ -81,7 +81,7 @@ Las cuatro columnas del Excel son obligatorias. Unidad: elige de la lista (núme
 - "la cantidad debe ser un entero mayor a 0" o "la cantidad (…) no es un número": corrige la cantidad.
 - Los mensajes de archivo, contraseña y sesión son los mismos que en **Carga de Inventario**.
 
-**Notas:** Si un renglón tiene error no se carga nada. Los requerimientos pendientes se conservan: un renglón con la misma unidad, clave y fecha de entrega que uno pendiente, o repetido en el archivo, se omite con aviso y solo se agregan los nuevos. Al terminar, el sistema indica cuántos renglones se cargaron y cuántos repetidos no se cargaron. Se permiten hasta 5,000 renglones.
+**Notas:** Si un renglón tiene error no se carga nada. Los requerimientos pendientes se conservan: un renglón con la misma unidad, clave y fecha de entrega que uno pendiente, o repetido en el archivo, se omite con aviso y solo se agregan los nuevos. Al terminar, el sistema indica cuántos renglones se cargaron y cuántos repetidos no se cargaron. Se permiten hasta 5,000 renglones. Lo cargado queda como **CARGADO XLX**: para remisionarlo, primero procésalo en **Procesar › Procesar Farmacia**.
 
 ## Carga de Caducos
 

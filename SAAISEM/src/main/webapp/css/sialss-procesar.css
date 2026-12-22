@@ -1,0 +1,22 @@
+/* Menú PROCESAR: Procesar Farmacia (procesarFarmacia.jsp) y Generar Concentrado (generarConcentrado.jsp).
+   Usa las variables y clases de css/sialss-app.css. Autor: sistemas_cedis. Actualizado: 21/12/2026. */
+.sialss-pf__filtros { margin: 0 0 16px; }
+.sialss-pf__filtros h2 { margin-top: 0; }
+.sialss-pf__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 18px; }
+.sialss-pf__rejilla label { display: block; font-weight: 600; margin-bottom: 4px; }
+.sialss-pf__rejilla select, .sialss-pf__rejilla input { width: 100%; min-height: 38px; padding: 6px 10px;
+  border: 1px solid var(--s-borde, #c9d6da); border-radius: 8px; background: #fff; }
+.sialss-pf__rango { display: flex; gap: 8px; }
+.sialss-pf__botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.sialss-pf__chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  white-space: nowrap; background: #e8f1f3; color: #134e55; }
+.sialss-pf__chip--pendiente { background: #fff4d6; color: #7a5200; }
+.sialss-pf__chip--procesado { background: #dff3e4; color: #1d6b34; }
+.sialss-pf__chip--controlado { background: #fde3e3; color: #8a1f1f; }
+.sialss-pf__num { text-align: right; white-space: nowrap; }
+.sialss-pf__accion { min-width: 0; padding: 4px 10px; font-size: 13px; }
+.sialss-pf__falta { color: var(--s-error, #b42318); font-weight: 700; }
+.sialss-pf__correo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sialss-pf__correo input { flex: 1 1 260px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--s-borde, #c9d6da); border-radius: 8px; }
+.sialss-pf__detalle { margin-top: 18px; }
+.sialss-pf__fila-activa td { background: #eef7f8; }
