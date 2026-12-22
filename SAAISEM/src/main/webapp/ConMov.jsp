@@ -2,288 +2,108 @@
     Document   : ConMov
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 16/12/2026
---%>
-
-<%@page import="java.text.DecimalFormatSymbols"%>
-<%@page import="java.text.DecimalFormat"%>
-<%@page import="java.sql.ResultSet"%>
+    Updated on : 22/12/2026
+--%><%-- Conceptos de movimiento al inventario (tb_coninv) divididos por clave: Entradas 1 a 49, Salidas 50 a 100 y
+     Movimientos 1000 en adelante (mx.medalfa.sialss.catalogos.ConceptosMovimiento). Servlet /ConceptosMovimiento. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="conn.*" %>
-<!DOCTYPE html>
-<%java.text.DateFormat df = new java.text.SimpleDateFormat("yyyyMMddhhmmss"); %>
-<%java.text.DateFormat df2 = new java.text.SimpleDateFormat("yyyy-MM-dd"); %>
-<%java.text.DateFormat df3 = new java.text.SimpleDateFormat("dd/MM/yyyy"); %>
 <%
-    DecimalFormat formatter = new DecimalFormat("#,###,###");
-    DecimalFormat formatterDecimal = new DecimalFormat("#,###,##0.00");
-    DecimalFormatSymbols custom = new DecimalFormatSymbols();
-    custom.setDecimalSeparator('.');
-    custom.setGroupingSeparator(',');
-    formatter.setDecimalFormatSymbols(custom);
-    formatterDecimal.setDecimalFormatSymbols(custom);
     HttpSession sesion = request.getSession();
-    String usua = "";
-    if (sesion.getAttribute("nombre") != null) {
-        usua = (String) sesion.getAttribute("nombre");
-    } else {
-        response.sendRedirect("index.jsp");
+    if (sesion.getAttribute("nombre") == null) {
+        response.sendRedirect(request.getContextPath() + "/indexalmacen.jsp");
+        return;
     }
-    String Clave = "", Descripcion = "", Btn = "";
-    
-    Clave = request.getParameter("Clave");
-    Descripcion = request.getParameter("Descripcion");
-    Btn = request.getParameter("guardar");
-    if(Clave == null){
-        Clave = "";
+    mx.medalfa.sialss.seguridad.Acceso menuAcceso = mx.medalfa.sialss.seguridad.PoliticaSesion.acceso(sesion);
+    if (menuAcceso == null) {
+        menuAcceso = mx.medalfa.sialss.seguridad.Acceso.ALMACEN;
     }
-    if(Descripcion == null){
-        Descripcion = "";
+    if (!mx.medalfa.sialss.catalogos.ConceptosMovimientoServlet.permitido(sesion)) {
+        response.sendRedirect(request.getContextPath() + "/" + menuAcceso.menu);
+        return;
     }
-    
-    System.out.println("Clave: "+ Clave + " Desc: "+ Descripcion + " Btn :" + Btn );
-    
-    ConectionDB con = new ConectionDB();
-    
-    try{
-        con.conectar();
-        
-        if (Btn.equals("guardar")){
-            if(Clave !="" && Descripcion !=""){
-                con.insertar("INSERT INTO tb_coninv VALUES ('"+Clave+"','"+Descripcion+"')");
-                 System.out.println("Registro correcto");
-            }else{
-                System.out.println("Falta datos");
-            }
-        }
-        
-    }catch(Exception e){
-        System.out.println(e.getMessage());
-    } finally {
-        con.cierraSegura();
-    }
+    String tipo = (String) sesion.getAttribute("Tipo");
 %>
-<html>
+<!DOCTYPE html>
+<html lang="es">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <!-- Estilos CSS -->
         <link href="css/bootstrap.css" rel="stylesheet">
-        <link rel="stylesheet" href="css/cupertino/jquery-ui-1.10.3.custom.css" />
-        <link rel="stylesheet" type="text/css" href="css/dataTables.bootstrap.css">
-        <link rel="stylesheet" href="css/select2.css" />
-        <!---->
-        <title>SIALSS</title>
-            <%-- Tablas anchas con scroll horizontal (css/sialss-app.css + js/sialss-tablas.js) --%>
-        <link href="<%=request.getContextPath()%>/css/sialss-app.css?v=2.0.63" rel="stylesheet">
-        <script src="<%=request.getContextPath()%>/js/sialss-tablas.js?v=3" defer></script>
-</head>
-    <body class="sialss-clasica">
-        <div class="container">
-            <hr/>
-            <div class="panel panel-success">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Conceptos Movimientos al Inventario</h3>
+        <title>SIALSS · Conceptos de movimiento al inventario</title>
+    </head>
+    <body>
+        <%@include file="jspf/sialssBarra.jspf"%>
+        <%@include file="jspf/menuSialss.jspf"%>
+        <div class="container sialss-mr sialss-cat">
+            <header class="sialss-cat__cabeza">
+                <div>
+                    <h1>Conceptos de movimiento al inventario</h1>
+                    <p class="sialss-secundario">Conceptos de tb_coninv divididos por clave: <strong>Entradas</strong> de la 1 a la 49,
+                        <strong>Salidas</strong> de la 50 a la 100 y <strong>Movimientos</strong> de la 1000 en adelante.
+                        Los conceptos no se modifican ni se borran, porque ya están en uso.</p>
                 </div>
-                <div class="panel-body ">
-                    <form class="form-horizontal" role="form" name="formulario1" id="formulario1" method="post" action="ConMov.jsp">
-                        <div class="row">
-                            <div class="form-group">                                
-                                <label for="Clave" class="col-xs-1 control-label">CLAVE</label>
-                                <div class="col-xs-3">
-                                    <input type="text" class="form-control" id="Clave" name="Clave" maxlength="60" placeholder="CLAVE" onKeyPress="return tabular(event, this)"  />
-                                </div>                      
-                                
-                                <label for="Descripcion" class="col-xs-1 control-label">Descripción</label>
-                                <div class="col-xs-3">
-                                    <input type="text" class="form-control" id="Descripcion" maxlength="40" name="Descripcion" placeholder="Descripción" onKeyPress="return tabular(event, this)"  />
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <br/>                     
-                        
-                        <button class="btn btn-block btn-success" type="submit" name="guardar" value="guardar" onclick="return valida_alta();"> Guardar</button> 
+                <div class="sialss-cat__acciones">
+                <a class="sialss-boton sialss-cat__salir" id="cm-salir" href="<%=request.getContextPath() + "/" + menuAcceso.menu%>">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>
+                    <span id="cm-salir-texto">Salir</span>
+                </a>
+                </div>
+            </header>
 
-                    </form>
-                    <div>
-                        <h6>Los campos marcados con * son obligatorios</h6>
+            <p class="sialss-mr__estado" id="cm-estado" role="status" aria-live="polite"></p>
+
+            <div class="sialss-cat__columnas">
+                <form id="cm-forma" class="sialss-pin__tarjeta sialss-cat__alta" novalidate>
+                    <h2>Nuevo concepto</h2>
+                    <label for="cm-tipo">Tipo</label>
+                    <select id="cm-tipo" name="tipo" required>
+                        <option value="entradas">Entrada (1 a 49)</option>
+                        <option value="salidas">Salida (50 a 100)</option>
+                        <option value="movimientos">Movimiento (1000 en adelante)</option>
+                    </select>
+                    <label for="cm-clave">Clave</label>
+                    <input type="text" id="cm-clave" name="clave" inputmode="numeric" maxlength="9" required autocomplete="off"
+                           aria-describedby="cm-ayuda-clave">
+                    <p class="sialss-pin__ayuda" id="cm-ayuda-clave">Se propone la primera clave libre del rango; puede cambiarla
+                        dentro del mismo rango.</p>
+                    <label for="cm-descripcion">Descripción</label>
+                    <input type="text" id="cm-descripcion" name="descripcion" maxlength="60" required autocomplete="off"
+                           class="sialss-cat__mayus" aria-describedby="cm-ayuda cm-aviso">
+                    <p class="sialss-pin__ayuda" id="cm-ayuda">Hasta 60 caracteres; se guarda en mayúsculas.</p>
+                    <p class="sialss-cat__aviso" id="cm-aviso" hidden></p>
+                    <button type="submit" class="sialss-boton sialss-boton--primario sialss-boton--ancho" id="cm-guardar">Dar de alta</button>
+                </form>
+
+                <section class="sialss-cat__lista" aria-label="Conceptos registrados">
+                    <div class="sialss-pestanas" role="tablist" aria-label="Tipo de concepto">
+                        <button type="button" role="tab" id="cm-p-entradas" data-tipo="entradas" aria-selected="true" aria-controls="cm-panel">Entradas <span class="sialss-cat__total"></span></button>
+                        <button type="button" role="tab" id="cm-p-salidas" data-tipo="salidas" aria-selected="false" aria-controls="cm-panel" tabindex="-1">Salidas <span class="sialss-cat__total"></span></button>
+                        <button type="button" role="tab" id="cm-p-movimientos" data-tipo="movimientos" aria-selected="false" aria-controls="cm-panel" tabindex="-1">Movimientos <span class="sialss-cat__total"></span></button>
+                        <button type="button" role="tab" id="cm-p-otros" data-tipo="otros" aria-selected="false" aria-controls="cm-panel" tabindex="-1" hidden>Fuera de rango <span class="sialss-cat__total"></span></button>
                     </div>
-                </div>
-                <div class="panel-footer">
-                    <form method="post" action="ConMov.jsp">
-                        <div style="width:100%; height:400px; overflow:auto;">
-                        <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered">
-                            <thead>
-                                <tr>
-                                    <td>CLAVE</td>
-                                    <td>Descripción</td>                                    
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <%
-                                    try {
-                                        con.conectar();
-                                        
-                                       //ResultSet rset = con.consulta("SELECT F_IdCon,F_DesCon FROM tb_coninv ORDER BY F_IdCon+0");
-                                        ResultSet rset = con.consulta("SELECT F_IdCon,F_DesCon FROM tb_coninv where  F_IdCon in (11,62,3,19,18,16,1,4,5,20,64,51,1000) ORDER BY F_IdCon+0");
-                                       
-                                        while (rset.next()) {
-                                            
-                                %>
-                                <tr>
-                                    <td><small><%=rset.getString(1)%></small></td>
-                                    <td><small><%=rset.getString(2)%></small></td>                                    
-                                </tr>
-                                <%
-                                        }
-                                    } catch (Exception e) {
-                                        System.out.println(e.getMessage());
-                                    } finally {
-                                        con.cierraSegura();
-                                    }
-                                %>
-                            </tbody>
-                        </table>
+                    <div id="cm-panel" role="tabpanel" aria-labelledby="cm-p-entradas">
+                        <div class="sialss-cat__barra">
+                            <h2 id="cm-titulo-lista">Entradas <span class="sialss-secundario" id="cm-rango">(claves 1 a 49)</span></h2>
+                            <label class="sialss-cat__buscar">
+                                <span class="sr-only">Buscar</span>
+                                <input type="search" id="cm-buscar" placeholder="Buscar por clave o descripción" autocomplete="off">
+                            </label>
                         </div>
-                        
-                    </form>
-                </div>
+                        <div class="sialss-mr__desplaza" tabindex="0" aria-label="Conceptos del tipo elegido, con desplazamiento">
+                            <table class="sialss-mr__tabla">
+                                <caption class="sr-only">Conceptos de movimiento del tipo elegido, 50 por página</caption>
+                                <thead><tr><th scope="col" class="sialss-cat__clave">Clave</th><th scope="col">Descripción</th></tr></thead>
+                                <tbody id="cm-registros"><tr><td colspan="2" class="sialss-mr__vacio">Cargando…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
             </div>
         </div>
+        <script src="<%=request.getContextPath()%>/js/sialss-tabla-paginada.js?v=1" defer></script>
+        <script src="<%=request.getContextPath()%>/js/sialss-conceptos-movimiento.js?v=1" defer
+                data-url="<%=request.getContextPath()%>/ConceptosMovimiento"
+                data-token="<%=mx.medalfa.sialss.catalogos.CatalogosSimplesServlet.token(sesion)%>"></script>
         <%@include file="jspf/piePagina.jspf" %>
-        <!-- 
-================================================== -->
-        <!-- Se coloca al final del documento para que cargue mas rapido -->
-        <!-- Se debe de seguir ese orden al momento de llamar los JS -->
-        <script src="js/jquery-1.9.1.js"></script>
-        <script src="js/bootstrap.js"></script>
-        <script src="js/jquery-ui-1.10.3.custom.js"></script>
-        <script src="js/jquery.dataTables.js"></script>
-        <script src="js/dataTables.bootstrap.js"></script>
-        <script src="js/select2.js"></script>
-        <script>
-                            $(document).ready(function() {
-                                $('#datosProv').dataTable();
-                                $('#datosProv').dataTable();
-                            });
-        </script>
-        <script>
-
-
-            function isNumberKey(evt, obj)
-            {
-                var charCode = (evt.which) ? evt.which : event.keyCode;
-                if (charCode === 13 || charCode > 31 && (charCode < 48 || charCode > 57)) {
-                    if (charCode === 13) {
-                        frm = obj.form;
-                        for (i = 0; i < frm.elements.length; i++)
-                            if (frm.elements[i] === obj)
-                            {
-                                if (i === frm.elements.length - 1)
-                                    i = -1;
-                                break
-                            }
-                        /*ACA ESTA EL CAMBIO*/
-                        if (frm.elements[i + 1].disabled === true)
-                            tabular(e, frm.elements[i + 1]);
-                        else
-                            frm.elements[i + 1].focus();
-                        return false;
-                    }
-                    return false;
-                }
-                return true;
-
-            }
-
-
-            function valida_alta() {
-                var missinginfo = "";
-                if ($("#Clave").val() == "") {
-                    missinginfo += "\n El campo Clave no debe de estar vacío";
-                }
-                if ($("#Descripcion").val() == "") {
-                    missinginfo += "\n El campo Descripcion no debe de estar vacío";
-                }
-                
-                if (missinginfo != "") {
-                    missinginfo = "\n TE HA FALTADO INTRODUCIR LOS SIGUIENTES DATOS PARA ENVIAR PETICIÓN DE SOPORTE:\n" + missinginfo + "\n\n ¡INGRESA LOS DATOS FALTANTES Y TRATA OTRA VEZ!\n";
-                    alert(missinginfo);
-
-                    return false;
-                } else {
-
-                    return true;
-                }
-
-            }
-        </script>
-        <script language="javascript">
-            function justNumbers(e)
-            {
-                var keynum = window.event ? window.event.keyCode : e.which;
-                if ((keynum == 8) || (keynum == 46))
-                    return true;
-
-                return /\d/.test(String.fromCharCode(keynum));
-            }
-            otro = 0;
-            function LP_data() {
-                var key = window.event.keyCode;//codigo de tecla. 
-                if (key < 48 || key > 57) {//si no es numero 
-                    window.event.keyCode = 0;//anula la entrada de texto. 
-                }
-            }
-            function anade(esto) {
-                if (esto.value.length === 0) {
-                    if (esto.value.length == 0) {
-                        esto.value += "(";
-                    }
-                }
-                if (esto.value.length > otro) {
-                    if (esto.value.length == 4) {
-                        esto.value += ") ";
-                    }
-                }
-                if (esto.value.length > otro) {
-                    if (esto.value.length == 9) {
-                        esto.value += "-";
-                    }
-                }
-                if (esto.value.length < otro) {
-                    if (esto.value.length == 4 || esto.value.length == 9) {
-                        esto.value = esto.value.substring(0, esto.value.length - 1);
-                    }
-                }
-                otro = esto.value.length
-            }
-
-
-            function tabular(e, obj)
-            {
-                tecla = (document.all) ? e.keyCode : e.which;
-                if (tecla != 13)
-                    return;
-                frm = obj.form;
-                for (i = 0; i < frm.elements.length; i++)
-                    if (frm.elements[i] == obj)
-                    {
-                        if (i == frm.elements.length - 1)
-                            i = -1;
-                        break
-                    }
-                /*ACA ESTA EL CAMBIO*/
-                if (frm.elements[i + 1].disabled == true)
-                    tabular(e, frm.elements[i + 1]);
-                else
-                    frm.elements[i + 1].focus();
-                return false;
-            }
-
-        </script> 
     </body>
 </html>
-
-
-

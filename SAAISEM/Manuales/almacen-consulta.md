@@ -49,28 +49,31 @@ Opciones para consultar requerimientos, existencias, movimientos y órdenes de c
 
 ## Concepto Movimiento
 
-**Para qué sirve:** Dar de alta los conceptos que se usan en los movimientos al inventario.
+**Para qué sirve:** Consultar y dar de alta los conceptos que se usan en los movimientos al inventario, divididos por clave en **Entradas** (1 a 49), **Salidas** (50 a 100) y **Movimientos** (1000 en adelante).
 
 **Quién la ve:** Perfiles 100, 1, 2 y 5.
 
-**Cómo llegar:** Menú › Consulta › Concepto Movimiento (se abre en una ventana aparte).
+**Cómo llegar:** Menú › Consulta › Concepto Movimiento.
 
 **Paso a paso:**
-1. Captura la **CLAVE** del concepto.
-2. Captura la **Descripción**.
-3. Da clic en **Guardar**.
+1. Da clic en la pestaña **Entradas**, **Salidas** o **Movimientos** para ver sus conceptos; el número junto a cada pestaña dice cuántos hay. Usa **Buscar por clave o descripción** para filtrar.
+2. Para dar de alta, en **Nuevo concepto** elige el **Tipo**. La **Clave** se llena con la primera libre de su rango; puedes cambiarla dentro del mismo rango.
+3. Captura la **Descripción** y da clic en **Dar de alta**. El concepto nuevo queda resaltado en su pestaña.
 
 **Campos:**
 
 | Campo | Qué capturar | Obligatorio |
 |---|---|---|
-| CLAVE | Clave del concepto (hasta 60 caracteres) | Sí |
-| Descripción | Nombre del concepto (hasta 40 caracteres) | Sí |
+| Tipo | Entrada (1 a 49), Salida (50 a 100) o Movimiento (1000 en adelante) | Sí |
+| Clave | Número dentro del rango del tipo, que no esté usado | Sí |
+| Descripción | Nombre del concepto, hasta 60 caracteres; se guarda en mayúsculas | Sí |
 
 **Mensajes y errores frecuentes:**
-- "TE HA FALTADO INTRODUCIR LOS SIGUIENTES DATOS…" con "El campo Clave no debe de estar vacío" o "El campo Descripcion no debe de estar vacío": captura los dos campos y vuelve a dar clic en **Guardar**.
+- "La clave 51 no es de entradas (claves 1 a 49); es de salidas.": la clave no corresponde al tipo elegido; cambia el tipo o la clave. Las claves 101 a 999 no se usan.
+- "La clave 1 ya es de ENTRADA POR COMPRA. Use otra clave.": esa clave ya existe.
+- "Ya existe el concepto …": hay un concepto con la misma descripción (sin importar acentos, espacios ni mayúsculas).
 
-**Notas:** Los conceptos se usan en **Captura Movimiento**. La tabla de abajo muestra solo los conceptos de uso común (**CLAVE** y **Descripción**), no todos los que existen. Si capturas una clave que ya existe, el sistema no la guarda y no muestra aviso; revisa que aparezca en el catálogo.
+**Notas:** Los conceptos se usan en **Captura Movimiento** y en el kardex. No se modifican ni se borran desde aquí, porque ya están en uso.
 
 ## Consulta Existencia en Cedis
 
