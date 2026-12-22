@@ -2,7 +2,7 @@
     Document   : gnrKardexClaveReload
     Created on : 26/02/2025
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 22/12/2026
 --%><%--
     Kardex por clave o por lote (se descarga como Excel). Lo abre kardex/kardex.jsp.
     Las consultas están en mx.medalfa.sialss.dao.kardex.KardexDao; esta página solo las pinta.
@@ -107,6 +107,7 @@
                 <td>Ubicacion</td>
                 <td>Cantidad</td>
                 <td>Ubicación temporal</td>
+                <td>Estado del lote</td>
             </tr>
             <%
                 try {
@@ -119,6 +120,7 @@
                 <td><%=h(f.get(4))%></td>
                 <td><%=h(f.get(5))%></td>
                 <td><%=h(f.get(6))%></td>
+                <td><%=h(f.get("estado"))%></td>
             </tr>
             <%
                     }
@@ -150,6 +152,7 @@
                     <th>Origen</th>
                     <th>Proyecto</th>
                     <th>Tarima</th>
+                    <th>Estado del lote</th>
                     <th>Fecha Aplicacion</th>
                     <th>Fecha Entrega</th>
                     <th>Hora</th>
@@ -179,6 +182,7 @@
                     <td><%=h(f.get("origen"))%></td>
                     <td><%=h(f.get("proyecto"))%></td>
                     <td style="mso-number-format:'@';"><%=h(f.get("tarima"))%></td>
+                    <td><%=h(f.get("estado"))%></td>
                     <td><%=h(f.get("fechaMovimiento"))%></td>
                     <td><%=h(f.get("fechaEnt"))%></td>
                     <td><%=h(f.get("hora"))%></td>
@@ -216,6 +220,7 @@
                     <th>Origen</th>
                     <th>Proyecto</th>
                     <th>Tarima</th>
+                    <th>Estado del lote</th>
                     <th>Fecha Aplicacion</th>
                     <th>Fecha Entrega</th>
                     <th>Hora</th>
@@ -245,6 +250,7 @@
                     <td><%=h(f.get("origen"))%></td>
                     <td><%=h(f.get("descProyecto"))%></td>
                     <td style="mso-number-format:'@';"><%=h(f.get("tarima"))%></td>
+                    <td><%=h(f.get("estado"))%></td>
                     <td><%=h(f.get("fechaMovimiento"))%></td>
                     <td></td>
                     <td><%=h(f.get("hora"))%></td>

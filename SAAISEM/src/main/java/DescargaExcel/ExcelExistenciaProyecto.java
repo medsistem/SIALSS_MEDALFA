@@ -2,7 +2,7 @@
  * Document   : ExcelExistenciaProyecto
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 22/12/2026
  */
 package DescargaExcel;
 
@@ -192,7 +192,8 @@ public class ExcelExistenciaProyecto extends HttpServlet {
                     rowHeadInv.createCell((int) 7).setCellValue("Origen");
                     rowHeadInv.createCell((int) 8).setCellValue("Proveedor");
                     rowHeadInv.createCell((int) 9).setCellValue("Tarima");
-                    for (int i = 0; i <= 9; i++) {
+                    rowHeadInv.createCell((int) 10).setCellValue("Estado del lote");
+                    for (int i = 0; i <= 10; i++) {
                         rowHeadInv.getCell(i).setCellStyle(style);
                     }
                     break;
@@ -209,7 +210,8 @@ public class ExcelExistenciaProyecto extends HttpServlet {
                     rowHeadInv.createCell((int) 9).setCellValue("Bodega");
                  
                     rowHeadInv.createCell((int) 10).setCellValue("Tarima");
-                    for (int i = 0; i <= 10; i++) {
+                    rowHeadInv.createCell((int) 11).setCellValue("Estado del lote");
+                    for (int i = 0; i <= 11; i++) {
                         rowHeadInv.getCell(i).setCellStyle(style);
                     }
                     break;
@@ -236,10 +238,10 @@ public class ExcelExistenciaProyecto extends HttpServlet {
                         qry = "SELECT P.F_DesProy, L.F_ClaPro, M.F_DesPro, L.F_ClaLot, DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(L.F_ExiLot) AS F_ExiLot, O.F_DesOri, L.F_Ubica,M.F_PrePro,tb_proveedor.F_ClaProve,tb_proveedor.F_NomPro, b.Nombre_Bodega as lugar, IFNULL(M.F_NomGen,'') AS NomGen FROM tb_lote L INNER JOIN tb_medica M ON L.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen O ON L.F_Origen = O.F_ClaOri INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id INNER JOIN tb_proveedor ON tb_proveedor.F_ClaProve = L.F_ClaPrv LEFT JOIN tb_ubica as u ON u.F_ClaUbi=L.F_Ubica LEFT JOIN tb_bodegas AS b ON b.Id_Bodega = u.Id_Bodega WHERE L.F_ExiLot > 0 " + AND + "  AND u.Estatus=1 AND b.Estatus=1 GROUP BY L.F_ClaPro, L.F_Proyecto;";
                         break;
                     case "2":
-                        qry = "SELECT P.F_DesProy, L.F_ClaPro, M.F_DesPro, L.F_ClaLot, DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(L.F_ExiLot) AS F_ExiLot, O.F_DesOri, L.F_Ubica,M.F_PrePro,tb_proveedor.F_ClaProve,tb_proveedor.F_NomPro, b.Nombre_Bodega as lugar, IFNULL(M.F_NomGen,'') AS NomGen, GROUP_CONCAT(DISTINCT NULLIF(TRIM(L.F_tarima),'') ORDER BY L.F_tarima SEPARATOR ', ') AS Tarima FROM tb_lote L INNER JOIN tb_medica M ON L.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen O ON L.F_Origen = O.F_ClaOri INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id INNER JOIN tb_proveedor ON tb_proveedor.F_ClaProve = L.F_ClaPrv LEFT JOIN tb_ubica as u ON u.F_ClaUbi=L.F_Ubica LEFT JOIN tb_bodegas AS b ON b.Id_Bodega = u.Id_Bodega WHERE L.F_ExiLot > 0 " + AND + "  AND u.Estatus=1 AND b.Estatus=1 GROUP BY L.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen, L.F_Proyecto,tb_proveedor.F_NomPro;";
+                        qry = "SELECT P.F_DesProy, L.F_ClaPro, M.F_DesPro, L.F_ClaLot, DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(L.F_ExiLot) AS F_ExiLot, O.F_DesOri, L.F_Ubica,M.F_PrePro,tb_proveedor.F_ClaProve,tb_proveedor.F_NomPro, b.Nombre_Bodega as lugar, IFNULL(M.F_NomGen,'') AS NomGen, GROUP_CONCAT(DISTINCT NULLIF(TRIM(L.F_tarima),'') ORDER BY L.F_tarima SEPARATOR ', ') AS Tarima, IFNULL(GROUP_CONCAT(DISTINCT EL.F_Estatus ORDER BY EL.F_Estatus SEPARATOR ', '),'') AS EstadoLote FROM tb_lote L INNER JOIN tb_medica M ON L.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen O ON L.F_Origen = O.F_ClaOri INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id INNER JOIN tb_proveedor ON tb_proveedor.F_ClaProve = L.F_ClaPrv LEFT JOIN tb_estatus_lote EL ON EL.F_IdEstatus = L.F_IdEstatus LEFT JOIN tb_ubica as u ON u.F_ClaUbi=L.F_Ubica LEFT JOIN tb_bodegas AS b ON b.Id_Bodega = u.Id_Bodega WHERE L.F_ExiLot > 0 " + AND + "  AND u.Estatus=1 AND b.Estatus=1 GROUP BY L.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen, L.F_Proyecto,tb_proveedor.F_NomPro;";
                         break;
                     case "3":
-                        qry = "SELECT P.F_DesProy, L.F_ClaPro, M.F_DesPro, L.F_ClaLot, DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(L.F_ExiLot) AS F_ExiLot, O.F_DesOri, L.F_Ubica,M.F_PrePro,tb_proveedor.F_ClaProve,tb_proveedor.F_NomPro, b.Nombre_Bodega as lugar, C.F_FuenteFinanza , IFNULL(M.F_NomGen,'') AS NomGen, GROUP_CONCAT(DISTINCT NULLIF(TRIM(L.F_tarima),'') ORDER BY L.F_tarima SEPARATOR ', ') AS Tarima FROM tb_lote L INNER JOIN tb_medica M ON L.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen O ON L.F_Origen = O.F_ClaOri INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id INNER JOIN tb_proveedor ON tb_proveedor.F_ClaProve = L.F_ClaPrv LEFT JOIN tb_compra C ON C.F_Lote = L.F_FolLot AND C.F_ClaPro = L.F_ClaPro LEFT JOIN tb_ubica as u ON u.F_ClaUbi=L.F_Ubica LEFT JOIN tb_bodegas AS b ON b.Id_Bodega = u.Id_Bodega WHERE L.F_ExiLot > 0 " + AND + "  AND u.Estatus=1 AND b.Estatus=1 GROUP BY L.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen, L.F_Proyecto, L.F_Ubica;";
+                        qry = "SELECT P.F_DesProy, L.F_ClaPro, M.F_DesPro, L.F_ClaLot, DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(L.F_ExiLot) AS F_ExiLot, O.F_DesOri, L.F_Ubica,M.F_PrePro,tb_proveedor.F_ClaProve,tb_proveedor.F_NomPro, b.Nombre_Bodega as lugar, C.F_FuenteFinanza , IFNULL(M.F_NomGen,'') AS NomGen, GROUP_CONCAT(DISTINCT NULLIF(TRIM(L.F_tarima),'') ORDER BY L.F_tarima SEPARATOR ', ') AS Tarima, IFNULL(GROUP_CONCAT(DISTINCT EL.F_Estatus ORDER BY EL.F_Estatus SEPARATOR ', '),'') AS EstadoLote FROM tb_lote L INNER JOIN tb_medica M ON L.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen O ON L.F_Origen = O.F_ClaOri INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id INNER JOIN tb_proveedor ON tb_proveedor.F_ClaProve = L.F_ClaPrv LEFT JOIN tb_compra C ON C.F_Lote = L.F_FolLot AND C.F_ClaPro = L.F_ClaPro LEFT JOIN tb_estatus_lote EL ON EL.F_IdEstatus = L.F_IdEstatus LEFT JOIN tb_ubica as u ON u.F_ClaUbi=L.F_Ubica LEFT JOIN tb_bodegas AS b ON b.Id_Bodega = u.Id_Bodega WHERE L.F_ExiLot > 0 " + AND + "  AND u.Estatus=1 AND b.Estatus=1 GROUP BY L.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen, L.F_Proyecto, L.F_Ubica;";
                         break;
                     default:
                         break;
@@ -250,10 +252,10 @@ public class ExcelExistenciaProyecto extends HttpServlet {
                         qry = "SELECT P.F_DesProy, L.F_ClaPro, M.F_DesPro, L.F_ClaLot, DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(L.F_ExiLot) AS F_ExiLot, O.F_DesOri, L.F_Ubica,M.F_PrePro,tb_proveedor.F_ClaProve,tb_proveedor.F_NomPro, b.Nombre_Bodega as lugar, IFNULL(M.F_NomGen,'') AS NomGen  FROM tb_lote L INNER JOIN tb_medica M ON L.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen O ON L.F_Origen = O.F_ClaOri INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id INNER JOIN tb_proveedor ON tb_proveedor.F_ClaProve = L.F_ClaPrv LEFT JOIN tb_ubica as u ON u.F_ClaUbi=L.F_Ubica LEFT JOIN tb_bodegas AS b ON b.Id_Bodega = u.Id_Bodega WHERE L.F_Proyecto = '" + Proyecto + "' AND L.F_ExiLot>0 " + AND + "  AND L.F_Origen <> '19' AND u.Estatus=1 AND b.Estatus=1 GROUP BY L.F_ClaPro, L.F_Proyecto;";
                         break;
                     case "2":
-                        qry = "SELECT P.F_DesProy, L.F_ClaPro, M.F_DesPro, L.F_ClaLot, DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(L.F_ExiLot) AS F_ExiLot, O.F_DesOri, L.F_Ubica,M.F_PrePro,tb_proveedor.F_ClaProve,tb_proveedor.F_NomPro, b.Nombre_Bodega as lugar, IFNULL(M.F_NomGen,'') AS NomGen, GROUP_CONCAT(DISTINCT NULLIF(TRIM(L.F_tarima),'') ORDER BY L.F_tarima SEPARATOR ', ') AS Tarima FROM tb_lote L INNER JOIN tb_medica M ON L.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen O ON L.F_Origen = O.F_ClaOri INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id INNER JOIN tb_proveedor ON tb_proveedor.F_ClaProve = L.F_ClaPrv LEFT JOIN tb_ubica as u ON u.F_ClaUbi=L.F_Ubica LEFT JOIN tb_bodegas AS b ON b.Id_Bodega = u.Id_Bodega WHERE L.F_Proyecto = '" + Proyecto + "' AND L.F_ExiLot>0 " + AND + "  AND L.F_Origen <> '19'  AND u.Estatus=1 AND b.Estatus=1 GROUP BY L.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen, L.F_Proyecto,tb_proveedor.F_NomPro;";
+                        qry = "SELECT P.F_DesProy, L.F_ClaPro, M.F_DesPro, L.F_ClaLot, DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(L.F_ExiLot) AS F_ExiLot, O.F_DesOri, L.F_Ubica,M.F_PrePro,tb_proveedor.F_ClaProve,tb_proveedor.F_NomPro, b.Nombre_Bodega as lugar, IFNULL(M.F_NomGen,'') AS NomGen, GROUP_CONCAT(DISTINCT NULLIF(TRIM(L.F_tarima),'') ORDER BY L.F_tarima SEPARATOR ', ') AS Tarima, IFNULL(GROUP_CONCAT(DISTINCT EL.F_Estatus ORDER BY EL.F_Estatus SEPARATOR ', '),'') AS EstadoLote FROM tb_lote L INNER JOIN tb_medica M ON L.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen O ON L.F_Origen = O.F_ClaOri INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id INNER JOIN tb_proveedor ON tb_proveedor.F_ClaProve = L.F_ClaPrv LEFT JOIN tb_estatus_lote EL ON EL.F_IdEstatus = L.F_IdEstatus LEFT JOIN tb_ubica as u ON u.F_ClaUbi=L.F_Ubica LEFT JOIN tb_bodegas AS b ON b.Id_Bodega = u.Id_Bodega WHERE L.F_Proyecto = '" + Proyecto + "' AND L.F_ExiLot>0 " + AND + "  AND L.F_Origen <> '19'  AND u.Estatus=1 AND b.Estatus=1 GROUP BY L.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen, L.F_Proyecto,tb_proveedor.F_NomPro;";
                         break;
                     case "3":
-                        qry = "SELECT P.F_DesProy, L.F_ClaPro, M.F_DesPro, L.F_ClaLot, DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(L.F_ExiLot) AS F_ExiLot, O.F_DesOri, L.F_Ubica,M.F_PrePro,tb_proveedor.F_ClaProve,tb_proveedor.F_NomPro, b.Nombre_Bodega as lugar, '' AS F_FuenteFinanza, IFNULL(M.F_NomGen,'') AS NomGen, GROUP_CONCAT(DISTINCT NULLIF(TRIM(L.F_tarima),'') ORDER BY L.F_tarima SEPARATOR ', ') AS Tarima FROM tb_lote L INNER JOIN tb_medica M ON L.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen O ON L.F_Origen = O.F_ClaOri INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id INNER JOIN tb_proveedor ON tb_proveedor.F_ClaProve = L.F_ClaPrv LEFT JOIN tb_ubica as u ON u.F_ClaUbi=L.F_Ubica LEFT JOIN tb_bodegas AS b ON b.Id_Bodega = u.Id_Bodega WHERE L.F_Proyecto = '" + Proyecto + "' AND L.F_ExiLot>0 " + AND + "  AND L.F_Origen <> '19' AND u.Estatus=1 AND b.Estatus=1 GROUP BY L.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen, L.F_Proyecto, L.F_Ubica;";
+                        qry = "SELECT P.F_DesProy, L.F_ClaPro, M.F_DesPro, L.F_ClaLot, DATE_FORMAT(L.F_FecCad, '%d/%m/%Y') AS F_FecCad, SUM(L.F_ExiLot) AS F_ExiLot, O.F_DesOri, L.F_Ubica,M.F_PrePro,tb_proveedor.F_ClaProve,tb_proveedor.F_NomPro, b.Nombre_Bodega as lugar, '' AS F_FuenteFinanza, IFNULL(M.F_NomGen,'') AS NomGen, GROUP_CONCAT(DISTINCT NULLIF(TRIM(L.F_tarima),'') ORDER BY L.F_tarima SEPARATOR ', ') AS Tarima, IFNULL(GROUP_CONCAT(DISTINCT EL.F_Estatus ORDER BY EL.F_Estatus SEPARATOR ', '),'') AS EstadoLote FROM tb_lote L INNER JOIN tb_medica M ON L.F_ClaPro = M.F_ClaPro INNER JOIN tb_origen O ON L.F_Origen = O.F_ClaOri INNER JOIN tb_proyectos P ON L.F_Proyecto = P.F_Id INNER JOIN tb_proveedor ON tb_proveedor.F_ClaProve = L.F_ClaPrv LEFT JOIN tb_estatus_lote EL ON EL.F_IdEstatus = L.F_IdEstatus LEFT JOIN tb_ubica as u ON u.F_ClaUbi=L.F_Ubica LEFT JOIN tb_bodegas AS b ON b.Id_Bodega = u.Id_Bodega WHERE L.F_Proyecto = '" + Proyecto + "' AND L.F_ExiLot>0 " + AND + "  AND L.F_Origen <> '19' AND u.Estatus=1 AND b.Estatus=1 GROUP BY L.F_ClaPro, L.F_ClaLot, L.F_FecCad, L.F_Origen, L.F_Proyecto, L.F_Ubica;";
                         break;
                     default:
                         break;
@@ -295,7 +297,8 @@ public class ExcelExistenciaProyecto extends HttpServlet {
                         row.createCell((int) 7).setCellValue(rsTemp.getString(7));
                         row.createCell((int) 8).setCellValue(rsTemp.getString(11));
                         row.createCell((int) 9).setCellValue(rsTemp.getString("Tarima") == null ? "" : rsTemp.getString("Tarima"));
-                        for (int i = 0; i <= 9; i++) {
+                        row.createCell((int) 10).setCellValue(rsTemp.getString("EstadoLote") == null ? "" : rsTemp.getString("EstadoLote"));
+                        for (int i = 0; i <= 10; i++) {
                             row.getCell(i).setCellStyle(styleBorder);
                         }
                         break;
@@ -312,7 +315,8 @@ public class ExcelExistenciaProyecto extends HttpServlet {
                         row.createCell((int) 9).setCellValue(rsTemp.getString(12));
                      
                         row.createCell((int) 10).setCellValue(rsTemp.getString("Tarima") == null ? "" : rsTemp.getString("Tarima"));
-                        for (int i = 0; i <= 10; i++) {
+                        row.createCell((int) 11).setCellValue(rsTemp.getString("EstadoLote") == null ? "" : rsTemp.getString("EstadoLote"));
+                        for (int i = 0; i <= 11; i++) {
                             row.getCell(i).setCellStyle(styleBorder);
                         }
                         break;

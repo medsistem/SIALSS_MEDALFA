@@ -2,7 +2,7 @@
     Document   : kardexAuditoria
     Created on : 10/04/2019, 09:36:54 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 22/12/2026
 --%>
 <%@page import="com.medalfa.saa.utils.StaticText" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
@@ -308,7 +308,7 @@
        
       
        
-        <script src="${generalContext}/js/kardex/kardexReload.js" ></script>
+        <script src="${generalContext}/js/kardex/kardexReload.js?v=2" ></script>
               
          
     </body>

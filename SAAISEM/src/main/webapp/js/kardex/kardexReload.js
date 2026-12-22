@@ -38,7 +38,8 @@ function loadDataToDoom(data)
     $selectLote.find('option').remove();
     $('<option>').val("-").text("-Seleccione-").appendTo($selectLote);
     $.each(data.body, function (key, value) {
-        $('<option>').val(value.idLote).text(value.lote).appendTo($selectLote);
+        /* data-estado: estado del lote (tb_estatus_lote), lo muestra el autocompletar del lote. */
+        $('<option>').val(value.idLote).text(value.lote).attr("data-estado", value.estado || "").appendTo($selectLote);
 
     });
 
@@ -142,6 +143,7 @@ function MostrarKardexIngresos(data) {
         var origen = json[i].origen;
         var proyecto = json[i].proyecto;
         var tarima = json[i].tarima || '';
+        var estado = json[i].estado || '';
         var fechaMovimiento = json[i].fechaMovimiento;
         var hora = json[i].hora;
         var comentarios= json[i].comentarios;
@@ -149,7 +151,7 @@ function MostrarKardexIngresos(data) {
         var fechaEnt = json[i].fechaEnt;
         
         aDataSet.push([noMov, usuario, ori, remision, proveedor, folioSalida, folioReferencia, puntoEntrega, concepto, clave,
-            lote, caducidad, cantidadMovimiento, ubicacion, origen, proyecto, tarima, fechaMovimiento, fechaEnt, hora, comentarios]);
+            lote, caducidad, cantidadMovimiento, ubicacion, origen, proyecto, tarima, estado, fechaMovimiento, fechaEnt, hora, comentarios]);
     }
     $(document).ready(function () {
         $('#dynamic').html('<table class="table table-borded table-condensed table-striped " width="100%" id="example"></table>');
@@ -174,6 +176,7 @@ function MostrarKardexIngresos(data) {
                 {"sTitle": "Origen", "sClass": "center"},
                 {"sTitle": "Proyecto", "sClass": "center"},
                 {"sTitle": "Tarima", "sClass": "center"},
+                {"sTitle": "Estado del lote", "sClass": "center"},
                 {"sTitle": "Fecha Aplicacion", "sClass": "center"},
                 {"sTitle": "Fecha Entrega", "sClass": "center"},
                 {"sTitle": "Hora", "sClass": "center"},
@@ -205,12 +208,13 @@ function MostrarKardexRedistribucion(data) {
          var origen = json[i].origen;
         var proyecto = json[i].proyecto;
         var tarima = json[i].tarima || '';
+        var estado = json[i].estado || '';
         var fechaMovimiento = json[i].fechaMovimiento;
         var hora = json[i].hora;
         var comentarios = json[i].comentarios;
 
         aDataSet.push([noMov, usuario, concepto, clave,
-            lote, caducidad, cantidadMovimiento, ubicacion,origen, proyecto, tarima, fechaMovimiento, hora, comentarios]);
+            lote, caducidad, cantidadMovimiento, ubicacion,origen, proyecto, tarima, estado, fechaMovimiento, hora, comentarios]);
     }
     $(document).ready(function () {
         $('#dynamicRedistribucion').html('<table class="table table-borded table-condensed table-striped " width="100%" id="exampleRedistribucion"></table>');
@@ -229,6 +233,7 @@ function MostrarKardexRedistribucion(data) {
                 {"sTitle": "Origen", "sClass": "center"},
                 {"sTitle": "Proyecto", "sClass": "center"},
                 {"sTitle": "Tarima", "sClass": "center"},
+                {"sTitle": "Estado del lote", "sClass": "center"},
                 {"sTitle": "Fecha", "sClass": "center"},
                 {"sTitle": "Hora", "sClass": "center"},
                 {"sTitle": "Observ", "sClass": "center"}

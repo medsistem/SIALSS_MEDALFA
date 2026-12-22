@@ -134,7 +134,7 @@ Opciones para mover, consultar y ubicar el inventario.
 - "Escriba el motivo del cambio de estado.": el motivo es obligatorio al bloquear o liberar un lote.
 - "La página caducó. Recárguela e intente de nuevo.": recarga la pantalla.
 
-**Notas:** El estado se captura al ingresar (Entrada Manual, Verificar OC y Entrada de Equipos) y se ve en la verificación y en Kardex Claves. Cada renglón es el lote en una ubicación. Cada cambio guarda estado anterior, nuevo, motivo, usuario y fecha. Si un lote en CUARENTENA o RETIRO se pasa a una ubicación nueva, conserva su estado.
+**Notas:** El estado se captura al ingresar (Entrada Manual, Verificar OC y Entrada de Equipos) y se ve en la verificación, en Existencias por Proyecto (Por lote y Por ubicación), Kardex Claves, Kardex por día y Ubicaciones, y en sus archivos de Excel. Cada renglón es el lote en una ubicación. Cada cambio guarda estado anterior, nuevo, motivo, usuario y fecha. Si un lote en CUARENTENA o RETIRO se pasa a una ubicación nueva, conserva su estado.
 
 ## Existencias por Proyecto
 
@@ -160,7 +160,7 @@ Opciones para mover, consultar y ubicar el inventario.
 **Mensajes y errores frecuentes:**
 - "Error grave contactar con el departamento de sistemas": repórtalo.
 
-**Notas:** Ninguna.
+**Notas:** En **Lote** y **Ubicación** la tabla y el Excel traen la columna **Estado del lote** (VIGENTE, CUARENTENA, etc.). Si un lote está en varias ubicaciones con estados distintos, en **Lote** salen todos separados por coma. En **Global** no sale, porque junta todos los lotes de la clave.
 
 ## Kardex Claves
 
@@ -191,7 +191,7 @@ Opciones para mover, consultar y ubicar el inventario.
 - "Atención: Favor de verificar criterios de búsqueda": captura la clave o la descripción, o busca primero la clave antes de buscar por lote o descargar.
 - "Error Contactar al departamento de sistemas": repórtalo.
 
-**Notas:** Ninguna.
+**Notas:** La lista de **Lote** muestra el estado de cada lote; al elegirlo sale arriba en **Estado del lote**. Las tablas de movimientos y el archivo descargado también traen la columna **Estado del lote** (el estado actual del lote, no el que tenía el día del movimiento).
 
 ## Kardex por día
 
@@ -213,7 +213,7 @@ Opciones para mover, consultar y ubicar el inventario.
 
 **Mensajes y errores frecuentes:** Ninguno identificado.
 
-**Notas:** Ninguna.
+**Notas:** Las tablas y el archivo descargado traen la columna **Estado del lote** (el estado actual del lote).
 
 ## Planeación de Inventarios
 
@@ -443,5 +443,5 @@ Opciones para mover, consultar y ubicar el inventario.
 
 **Mensajes y errores frecuentes:** La pantalla no muestra avisos propios. Si la tabla queda vacía, no hay existencia con esos criterios.
 
-**Notas:** La tabla muestra **Proyecto**, **CLAVE**, **Presentacion**, **Origen**, **Lote**, **Caducidad**, **Ubicación**, **Piezas**, **Proveedor** y **Bodega**. Con **Descargar Inventario** obtienes el inventario completo en un archivo.
+**Notas:** La tabla muestra **Proyecto**, **CLAVE**, **Presentacion**, **Origen**, **Lote**, **Caducidad**, **Estado del lote**, **Ubicación**, **Piezas**, **Proveedor** y **Bodega**. Con **Descargar Inventario** obtienes el inventario completo en un archivo, también con el **Estado del lote**.
 

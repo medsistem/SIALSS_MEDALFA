@@ -2,7 +2,7 @@
     Document   : kardexPorDia
     Created on : 8/08/2019, 05:11:25 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 22/12/2026
 --%>
 <%@page import="com.medalfa.saa.utils.StaticText" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
@@ -95,6 +95,6 @@
             $("#fechaBusquedaInput").datepicker({dateFormat: 'yy-mm-dd'});
             var porFecha = <%=StaticText.KARDEX_POR_FECHA%>;
         </script>
-        <script src="${generalContext}/js/kardex/kardexByFecha.js"></script>
+        <script src="${generalContext}/js/kardex/kardexByFecha.js?v=2"></script>
     </body>
 </html>

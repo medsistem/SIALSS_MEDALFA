@@ -2,7 +2,7 @@
     Document   : kardex
     Created on : 10/04/2019, 09:36:54 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 22/12/2026
 --%>
 <%@page import="com.medalfa.saa.utils.StaticText" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
@@ -294,7 +294,8 @@
                 $("#loteKardex option").each(function (i) {
                     if (this.value === "-") return;
                     var cad = $("#caducidadKardex option").eq(i).text();
-                    lista.push({label: $(this).text() + "  ·  Cad. " + cad + "  ·  Folio " + this.value, value: $(this).text(), idLote: this.value, indice: i});
+                    var estado = $(this).attr("data-estado");
+                    lista.push({label: $(this).text() + "  ·  Cad. " + cad + "  ·  Folio " + this.value + (estado ? "  ·  " + estado : ""), value: $(this).text(), idLote: this.value, indice: i});
                 });
                 return lista;
             }

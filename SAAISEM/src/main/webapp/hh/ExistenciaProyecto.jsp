@@ -2,7 +2,7 @@
     Document   : ExistenciaProyecto
     Created on : 17/02/2014, 03:34:46 PM
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 22/12/2026
 --%>
 
 <%@page import="java.text.DecimalFormatSymbols"%>
@@ -97,7 +97,7 @@
         <script src="../js/jquery.dataTables.min_1.js"></script>
         <script src="../js/select2.js" type="text/javascript"></script>
         <script src="../js/sweetalert.min.js" type="text/javascript"></script>
-        <script src="../js/existencia/ExistenciaProyecto_1.js?v=2"></script>
+        <script src="../js/existencia/ExistenciaProyecto_1.js?v=3"></script>
         <!--script src="js/jquery-1.9.1.js"></script-->
     </body>
 

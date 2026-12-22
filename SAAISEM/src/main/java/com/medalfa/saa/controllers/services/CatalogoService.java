@@ -2,7 +2,7 @@
  * Document   : CatalogoService
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 22/12/2026
  */
 package com.medalfa.saa.controllers.services;
 
@@ -126,6 +126,7 @@ public class CatalogoService {
                     json.put("origen", rsetBody.getString("origen"));
                     json.put("idLote", rsetBody.getInt("idLote"));
                     json.put("idOrigen", rsetBody.getInt("idOrigen"));
+                    json.put("estado", rsetBody.getString("estado"));
                     lotesCaducidad.put(json);
                 }
             }

@@ -2,7 +2,7 @@
  * Document   : KardexDao
  * Created on : 12/11/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 22/12/2026
  */
 package mx.medalfa.sialss.dao.kardex;
 
@@ -77,18 +77,20 @@ public class KardexDao {
         try (Connection c = BaseDatos.GENERAL.conexion()) {
             if (f.sinLote()) {
                 return Consultas.lista(c, "SELECT m.F_ProMov AS clave, l.F_ClaLot, l.F_FecCad, m.F_UbiMov, (SUM(m.F_CantMov*m.F_SigMov)) AS existencia, "
-                        + "IF(u.es_temporal = 1, 'SI', 'NO') AS esTemporal, l.F_IdLote FROM tb_movinv AS m "
+                        + "IF(u.es_temporal = 1, 'SI', 'NO') AS esTemporal, l.F_IdLote, IFNULL(es.F_Estatus, '') AS estado FROM tb_movinv AS m "
                         + "INNER JOIN tb_ubica AS u ON u.F_ClaUbi = m.F_UbiMov "
                         + "INNER JOIN tb_lote l ON m.F_LotMov = l.F_FolLot AND m.F_UbiMov = l.F_Ubica AND m.F_ProMov = l.F_ClaPro "
-                        + "WHERE m.F_ProMov = ? GROUP BY m.F_LotMov, m.F_UbiMov HAVING existencia <> 0", f.clave());
+                        + "LEFT JOIN tb_estatus_lote es ON es.F_IdEstatus = l.F_IdEstatus "
+                        + "WHERE m.F_ProMov = ? GROUP BY m.F_LotMov, m.F_UbiMov, es.F_Estatus HAVING existencia <> 0", f.clave());
             }
             CondicionProyecto p = condicionProyecto(f.proyectos());
             String sql = "SELECT m.F_ProMov AS clave, l.F_ClaLot, l.F_FecCad, m.F_UbiMov, (SUM(m.F_CantMov*m.F_SigMov)) AS existencia, "
-                    + "IF(u.es_temporal = 1, 'SI', 'NO') AS esTemporal, l.F_IdLote FROM tb_movinv AS m "
+                    + "IF(u.es_temporal = 1, 'SI', 'NO') AS esTemporal, l.F_IdLote, IFNULL(es.F_Estatus, '') AS estado FROM tb_movinv AS m "
                     + "INNER JOIN tb_ubica AS u ON u.F_ClaUbi = m.F_UbiMov "
                     + "INNER JOIN tb_lote l ON m.F_LotMov = l.F_FolLot AND m.F_UbiMov = l.F_Ubica AND m.F_ProMov = l.F_ClaPro "
                     + "AND l.F_ClaPro = ? AND l.F_ClaLot = ? AND l.F_FecCad = ? AND l.F_Origen = ? AND l.F_ExiLot <> 0 " + p.sql()
-                    + " WHERE m.F_ProMov = ? GROUP BY m.F_LotMov, m.F_UbiMov, l.F_IdLote HAVING existencia <> 0";
+                    + " LEFT JOIN tb_estatus_lote es ON es.F_IdEstatus = l.F_IdEstatus"
+                    + " WHERE m.F_ProMov = ? GROUP BY m.F_LotMov, m.F_UbiMov, l.F_IdLote, es.F_Estatus HAVING existencia <> 0";
             return Consultas.lista(c, sql, f.clave(), f.lote(), f.caducidad(), f.origen(), p.parametros(), f.clave());
         }
     }

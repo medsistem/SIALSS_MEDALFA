@@ -2,7 +2,7 @@
  * Document   : KardexService
  * Created on : 26/02/2025
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 22/12/2026
  */
 package com.medalfa.saa.controllers.services;
 
@@ -69,6 +69,7 @@ public class KardexService {
                     json.put("origen", rs.getString("origen"));
                     json.put("proyecto", rs.getString("proyecto"));
                     json.put("tarima", rs.getString("tarima"));
+                    json.put("estado", rs.getString("estado"));
                     json.put("fechaMovimiento", rs.getString("fechaMovimiento"));
                     json.put("hora", rs.getString("hora"));
                     json.put("comentarios", rs.getString("comentarios"));
@@ -101,6 +102,7 @@ public class KardexService {
                     json.put("origen", rsRedistribucion.getString("origen"));
                     json.put("proyecto", rsRedistribucion.getString("descProyecto"));
                     json.put("tarima", rsRedistribucion.getString("tarima"));
+                    json.put("estado", rsRedistribucion.getString("estado"));
                     json.put("fechaMovimiento", rsRedistribucion.getString("fechaMovimiento"));
                     json.put("hora", rsRedistribucion.getString("hora"));
                     json.put("comentarios", rsRedistribucion.getString("F_Comentarios"));
@@ -168,6 +170,7 @@ public class KardexService {
                     json.put("origen", rs.getString("origen"));
                     json.put("proyecto", rs.getString("proyecto"));
                     json.put("tarima", rs.getString("tarima"));
+                    json.put("estado", rs.getString("estado"));
                     json.put("fechaMovimiento", rs.getString("fechaMovimiento"));
                     json.put("hora", rs.getString("hora"));
                     json.put("comentarios", rs.getString("comentarios"));
@@ -202,6 +205,7 @@ public class KardexService {
                     json.put("origen", rsRedistribucion.getString("origen"));
                     json.put("proyecto", rsRedistribucion.getString("descProyecto"));
                     json.put("tarima", rsRedistribucion.getString("tarima"));
+                    json.put("estado", rsRedistribucion.getString("estado"));
                     json.put("fechaMovimiento", rsRedistribucion.getString("fechaMovimiento"));
                     json.put("hora", rsRedistribucion.getString("hora"));
                     json.put("comentarios", rsRedistribucion.getString("F_Comentarios"));
@@ -256,6 +260,7 @@ public class KardexService {
                     json.put("origen", rs.getString("origen"));
                     json.put("proyecto", rs.getString("proyecto"));
                     json.put("tarima", rs.getString("tarima"));
+                    json.put("estado", rs.getString("estado"));
                     json.put("fechaMovimiento", rs.getString("fechaMovimiento"));
                     json.put("hora", rs.getString("hora"));
                     json.put("comentarios", rs.getString("comentarios"));
@@ -283,6 +288,7 @@ public class KardexService {
                     json.put("origen", rsRedistribucion.getString("origen"));
                     json.put("proyecto", rsRedistribucion.getString("descProyecto"));
                     json.put("tarima", rsRedistribucion.getString("tarima"));
+                    json.put("estado", rsRedistribucion.getString("estado"));
                     json.put("fechaMovimiento", rsRedistribucion.getString("fechaMovimiento"));
                     json.put("hora", rsRedistribucion.getString("hora"));
                     json.put("comentarios", rsRedistribucion.getString("F_Comentarios"));

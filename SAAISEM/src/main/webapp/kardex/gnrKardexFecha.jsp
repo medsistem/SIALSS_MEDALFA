@@ -2,7 +2,7 @@
     Document   : gnrKardexFecha
     Created on : 22-oct-2014, 8:39:49
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 22/12/2026
 --%>
 
 <%@page import="java.util.Calendar"%>
@@ -90,6 +90,7 @@
                 <th>Origen</th>
                 <th>Proyecto</th>
                 <th>Tarima</th>
+                <th>Estado del lote</th>
                 <th>Fecha Aplicacion</th>
                 <th>Fecha Entrega</th>
                 <th>Hora</th>
@@ -130,6 +131,7 @@
                 <td><%=rs.getString("origen")%></td>
                 <td><%=rs.getString("proyecto")%></td>
                 <td style="mso-number-format:'@';"><%=rs.getString("tarima")%></td>
+                <td><%=rs.getString("estado")%></td>
                 <td><%=rs.getString("fechaMovimiento")%></td
                 <td><%=rs.getString("fechaEnt")%></td>
                 <td><%=rs.getString("hora")%></td>
@@ -166,6 +168,7 @@
                     <th>Origen</th>
                     <th>Proyecto</th>
                     <th>Tarima</th>
+                    <th>Estado del lote</th>
                     <th>Fecha Aplicacion</th>
                     <th>Fecha Entrega</th>
                     <th>Hora</th>
@@ -200,6 +203,7 @@
                     <td><%=rs.getString("origen")%></td>
                     <td><%=rs.getString("descProyecto")%></td>
                     <td style="mso-number-format:'@';"><%=rs.getString("tarima")%></td>
+                    <td><%=rs.getString("estado")%></td>
                     <td><%=rs.getString("fechaMovimiento")%></td>
                     <td></td>
                     <td><%=rs.getString("hora")%></td>

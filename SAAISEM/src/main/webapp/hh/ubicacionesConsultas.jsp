@@ -2,7 +2,7 @@
     Document   : ubicacionesConsultas
     Created on : 26/11/2014, 07:39:54 AM
     Author     : sistemas_cedis
-    Updated on : 16/12/2026
+    Updated on : 22/12/2026
 --%>
 
 <%@page import="conn.ConectionDB_SQLServer"%>
@@ -39,36 +39,36 @@
     try {
         if (request.getParameter("accion").equals("buscar")) {
             if (!request.getParameter("F_ClaPro").equals("") && request.getParameter("F_ClaPro") != null) {
-                qry2 = "select F_ClaPro, F_DesPro,F_PrePro, F_ClaLot, DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy,F_NomPro,Lugar from v_existencias where F_ClaPro = '" + request.getParameter("F_ClaPro") + "' and F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
+                qry2 = "select F_ClaPro, F_DesPro,F_PrePro, F_ClaLot, DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy,F_NomPro,Lugar, IFNULL((SELECT es.F_Estatus FROM tb_lote lx INNER JOIN tb_estatus_lote es ON es.F_IdEstatus = lx.F_IdEstatus WHERE lx.F_IdLote = v_existencias.F_IdLote), '') AS EstadoLote from v_existencias where F_ClaPro = '" + request.getParameter("F_ClaPro") + "' and F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
                 qry1 = "select sum(F_ExiLot) as totalPiezas from v_existencias where F_ClaPro = '" + request.getParameter("F_ClaPro") + "' AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
             }
             if (!request.getParameter("F_ClaLot").equals("") && request.getParameter("F_ClaLot") != null) {
-                qry2 = "select F_ClaPro, F_DesPro,F_PrePro, F_ClaLot,  DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy,F_NomPro,Lugar from v_existencias where F_ClaLot = '" + request.getParameter("F_ClaLot") + "' and F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
+                qry2 = "select F_ClaPro, F_DesPro,F_PrePro, F_ClaLot,  DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy,F_NomPro,Lugar, IFNULL((SELECT es.F_Estatus FROM tb_lote lx INNER JOIN tb_estatus_lote es ON es.F_IdEstatus = lx.F_IdEstatus WHERE lx.F_IdLote = v_existencias.F_IdLote), '') AS EstadoLote from v_existencias where F_ClaLot = '" + request.getParameter("F_ClaLot") + "' and F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
                 qry1 = "select sum(F_ExiLot) as totalPiezas from v_existencias where F_ClaLot = '" + request.getParameter("F_ClaLot") + "' AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
             }
             if (!request.getParameter("F_ClaUbi2").equals("") && request.getParameter("F_ClaUbi2") != null) {
-                qry2 = "select F_ClaPro, F_DesPro, F_PrePro, F_ClaLot,  DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy, F_NomPro,Lugar from v_existencias where F_DesUbi = '" + request.getParameter("F_ClaUbi2") + "' and F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
+                qry2 = "select F_ClaPro, F_DesPro, F_PrePro, F_ClaLot,  DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy, F_NomPro,Lugar, IFNULL((SELECT es.F_Estatus FROM tb_lote lx INNER JOIN tb_estatus_lote es ON es.F_IdEstatus = lx.F_IdEstatus WHERE lx.F_IdLote = v_existencias.F_IdLote), '') AS EstadoLote from v_existencias where F_DesUbi = '" + request.getParameter("F_ClaUbi2") + "' and F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
                 qry1 = "select sum(F_ExiLot) as totalPiezas from v_existencias where F_DesUbi = '" + request.getParameter("F_ClaUbi2") + "' AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
             }
             if (!request.getParameter("F_Cb").equals("") && request.getParameter("F_Cb") != null) {
-                qry2 = "select F_ClaPro, F_DesPro,F_PrePro, F_ClaLot,  DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy,F_NomPro,Lugar from v_existencias where F_Cb = '" + request.getParameter("F_Cb") + "' and F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
+                qry2 = "select F_ClaPro, F_DesPro,F_PrePro, F_ClaLot,  DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy,F_NomPro,Lugar, IFNULL((SELECT es.F_Estatus FROM tb_lote lx INNER JOIN tb_estatus_lote es ON es.F_IdEstatus = lx.F_IdEstatus WHERE lx.F_IdLote = v_existencias.F_IdLote), '') AS EstadoLote from v_existencias where F_Cb = '" + request.getParameter("F_Cb") + "' and F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
                 qry1 = "select sum(F_ExiLot) as totalPiezas from v_existencias where F_Cb = '" + request.getParameter("F_Cb") + "' AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
             }
         }
         if (request.getParameter("accion").equals("porUbicar")) {
 
-            qry2 = "select F_ClaPro, F_DesPro,F_PrePro, F_ClaLot,  DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy,F_NomPro,Lugar from v_existencias where  F_Ubica='NUEVA' and F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
+            qry2 = "select F_ClaPro, F_DesPro,F_PrePro, F_ClaLot,  DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy,F_NomPro,Lugar, IFNULL((SELECT es.F_Estatus FROM tb_lote lx INNER JOIN tb_estatus_lote es ON es.F_IdEstatus = lx.F_IdEstatus WHERE lx.F_IdLote = v_existencias.F_IdLote), '') AS EstadoLote from v_existencias where  F_Ubica='NUEVA' and F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
             qry1 = "select sum(F_ExiLot) as totalPiezas from v_existencias where  F_Ubica='NUEVA' AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
         }
 
         if (request.getParameter("accion").equals("porUbicarCross")) {
 
-            qry2 = "select F_ClaPro, F_DesPro,F_PrePro, F_ClaLot,  DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy,F_NomPro,Lugar from v_existencias where  F_Ubica='NUEVACROSS' and F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
+            qry2 = "select F_ClaPro, F_DesPro,F_PrePro, F_ClaLot,  DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy,F_NomPro,Lugar, IFNULL((SELECT es.F_Estatus FROM tb_lote lx INNER JOIN tb_estatus_lote es ON es.F_IdEstatus = lx.F_IdEstatus WHERE lx.F_IdLote = v_existencias.F_IdLote), '') AS EstadoLote from v_existencias where  F_Ubica='NUEVACROSS' and F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
             qry1 = "select sum(F_ExiLot) as totalPiezas from v_existeselect sum(F_ExiLot) as totalPiezas from ncias where  F_Ubica='NUEVACROSS' AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
         }
 
         if (request.getParameter("accion").equals("mostrarTodas")) {
-            qry2 = "select F_ClaPro, F_DesPro,F_PrePro, F_ClaLot,  DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy, F_NomPro,Lugar from v_existencias where F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
+            qry2 = "select F_ClaPro, F_DesPro,F_PrePro, F_ClaLot,  DATE_FORMAT(F_FecCad, '%d/%m/%Y') as F_FecCad, F_DesUbi, F_ExiLot, F_IdLote, F_Ubica, F_FolLot, F_Origen, F_DesOri, F_DesProy, F_NomPro,Lugar, IFNULL((SELECT es.F_Estatus FROM tb_lote lx INNER JOIN tb_estatus_lote es ON es.F_IdEstatus = lx.F_IdEstatus WHERE lx.F_IdLote = v_existencias.F_IdLote), '') AS EstadoLote from v_existencias where F_ExiLot!=0 AND F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
             qry1 = "select sum(F_ExiLot) as totalPiezas from v_existencias WHERE F_ClaPro NOT IN ('9999', '9998', '9996', '9995');";
         }
 
@@ -150,6 +150,7 @@
                     <td>Origen</td>
                     <td>Lote</td>
                     <td>Caducidad</td>
+                    <td>Estado del lote</td>
                     <td>Ubicación</td>
                     <td>Piezas</td>
                     <td>Proveedor</td>
@@ -189,6 +190,7 @@
                     <td><%=rset2.getString("F_DesOri")%></td>
                     <td><%=rset2.getString("F_ClaLot")%></td>
                     <td><%=rset2.getString("F_FecCad")%></td>
+                    <td><%=rset2.getString("EstadoLote")%></td>
                     <td><%=rset2.getString("F_DesUbi")%></td>
                     <td><%=formatter.format(rset2.getInt("F_ExiLot"))%></td>
                     <td><%=rset2.getString("F_NomPro")%></td>
