@@ -1,12 +1,17 @@
 /* Menú PROCESAR: Procesar Farmacia (procesarFarmacia.jsp) y Generar Concentrado (generarConcentrado.jsp).
-   Usa las variables y clases de css/sialss-app.css. Autor: sistemas_cedis. Actualizado: 21/12/2026. */
+   Usa las variables y clases de css/sialss-app.css. Autor: sistemas_cedis. Actualizado: 23/12/2026. */
 .sialss-pf__filtros { margin: 0 0 16px; }
 .sialss-pf__filtros h2 { margin-top: 0; }
-.sialss-pf__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 18px; }
+.sialss-pf__rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; align-items: end; }
+@media (max-width: 720px) { .sialss-pf__rejilla { grid-template-columns: minmax(0, 1fr); } }
 .sialss-pf__rejilla label { display: block; font-weight: 600; margin-bottom: 4px; }
 .sialss-pf__rejilla select, .sialss-pf__rejilla input { width: 100%; min-height: 38px; padding: 6px 10px;
   border: 1px solid var(--s-borde, #c9d6da); border-radius: 8px; background: #fff; }
-.sialss-pf__rango { display: flex; gap: 8px; }
+.sialss-pf__rango { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.sialss-pf__rango legend { grid-column: 1 / -1; float: left; width: 100%; margin: 0 0 2px; padding: 0; border: 0;
+  font-size: inherit; font-weight: 600; color: inherit; }
+.sialss-pf__rango label { font-weight: 400; font-size: 13px; color: var(--s-texto-2, #4a5a60); margin-bottom: 2px; }
+.sialss-pf__rango > div { min-width: 0; }
 .sialss-pf__botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .sialss-pf__chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600;
   white-space: nowrap; background: #e8f1f3; color: #134e55; }

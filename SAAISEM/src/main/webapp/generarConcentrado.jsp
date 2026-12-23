@@ -2,7 +2,7 @@
     Document   : generarConcentrado
     Created on : 21/12/2026
     Author     : sistemas_cedis
-    Updated on : 21/12/2026
+    Updated on : 23/12/2026
 --%><%-- Almacén › PROCESAR › Generar Concentrado: por fecha de entrega, lo procesado en Procesar Farmacia (tb_unireq
      estatus 0) por clave contra la existencia; imprimir (PDF), exportar a Excel o enviar por correo.
      Servlet /GenerarConcentrado (mx.medalfa.sialss.procesar.ProcesarServlet). --%>
@@ -29,7 +29,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link href="css/bootstrap.css" rel="stylesheet">
-        <link href="css/sialss-procesar.css?v=1" rel="stylesheet">
+        <link href="css/sialss-procesar.css?v=2" rel="stylesheet">
         <title>SIALSS · Generar Concentrado</title>
     </head>
     <body>

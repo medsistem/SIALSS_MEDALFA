@@ -2,7 +2,7 @@
     Document   : procesarFarmacia
     Created on : 21/12/2026
     Author     : sistemas_cedis
-    Updated on : 21/12/2026
+    Updated on : 23/12/2026
 --%><%-- Almacén › PROCESAR › Procesar Farmacia: requerimientos cargados (tb_unireq estatus 6) o recibidos (5) que pasan a
      PROCESADO (0) para poder remisionarlos. Servlet /ProcesarFarmacia (mx.medalfa.sialss.procesar.ProcesarServlet). --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
@@ -28,7 +28,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link href="css/bootstrap.css" rel="stylesheet">
-        <link href="css/sialss-procesar.css?v=1" rel="stylesheet">
+        <link href="css/sialss-procesar.css?v=2" rel="stylesheet">
         <title>SIALSS · Procesar Farmacia</title>
     </head>
     <body>
@@ -38,16 +38,10 @@
             <header class="sialss-cat__cabeza">
                 <div>
                     <h1>Procesar Farmacia</h1>
-                    <p class="sialss-secundario">Requerimientos de las unidades por fecha de entrega y tipo de insumo. Los que están
-                        <strong>CARGADO XLX</strong> (Carga de Requerimiento) o <strong>RECIBIDO</strong> se procesan con
-                        el botón Procesar; solo lo <strong>PROCESADO</strong> se puede remisionar y sale en Generar Concentrado.</p>
-                </div>
-                <div class="sialss-cat__acciones">
-                    <a class="sialss-boton sialss-cat__salir" href="<%=request.getContextPath() + "/" + menuAcceso.menu%>">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
-                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>
-                        <span>Salir</span>
-                    </a>
+                    <p class="sialss-secundario">Requerimientos de las unidades agrupados por fecha de entrega y tipo de insumo.
+                        Procese los que están <strong>CARGADO XLX</strong> (subidos en Carga de Requerimiento) o
+                        <strong>RECIBIDO</strong>. Solo los <strong>PROCESADOS</strong> se pueden remisionar y aparecen
+                        en Generar Concentrado.</p>
                 </div>
             </header>
 
@@ -66,20 +60,28 @@
                         <label for="pf-unidad">Unidad</label>
                         <select id="pf-unidad" name="unidad"><option value="">Todas</option></select>
                     </div>
-                    <div>
-                        <label for="pf-entrega1">Fecha de entrega</label>
-                        <div class="sialss-pf__rango">
-                            <input type="date" id="pf-entrega1" name="entrega1" aria-label="Fecha de entrega desde">
-                            <input type="date" id="pf-entrega2" name="entrega2" aria-label="Fecha de entrega hasta">
+                    <fieldset class="sialss-pf__rango">
+                        <legend>Fecha de entrega</legend>
+                        <div>
+                            <label for="pf-entrega1">Desde</label>
+                            <input type="date" id="pf-entrega1" name="entrega1">
                         </div>
-                    </div>
-                    <div>
-                        <label for="pf-carga1">Fecha de carga</label>
-                        <div class="sialss-pf__rango">
-                            <input type="date" id="pf-carga1" name="carga1" aria-label="Fecha de carga desde">
-                            <input type="date" id="pf-carga2" name="carga2" aria-label="Fecha de carga hasta">
+                        <div>
+                            <label for="pf-entrega2">Hasta</label>
+                            <input type="date" id="pf-entrega2" name="entrega2">
                         </div>
-                    </div>
+                    </fieldset>
+                    <fieldset class="sialss-pf__rango">
+                        <legend>Fecha de carga</legend>
+                        <div>
+                            <label for="pf-carga1">Desde</label>
+                            <input type="date" id="pf-carga1" name="carga1">
+                        </div>
+                        <div>
+                            <label for="pf-carga2">Hasta</label>
+                            <input type="date" id="pf-carga2" name="carga2">
+                        </div>
+                    </fieldset>
                 </div>
                 <div class="sialss-pf__botones">
                     <button type="submit" class="sialss-boton sialss-boton--primario" id="pf-mostrar">Mostrar</button>
