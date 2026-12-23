@@ -2,7 +2,7 @@
  * Document   : Captcha
  * Created on : 02/12/2026
  * Author     : sistemas_cedis
- * Updated on : 07/12/2026
+ * Updated on : 23/12/2026
  */
 package mx.medalfa.sialss.seguridad;
 
@@ -20,13 +20,12 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
 import javax.imageio.ImageIO;
-import mx.medalfa.sialss.config.Entorno;
 
 /**
  * Código de verificación con imagen para el login (no soy un robot), sin servicios externos.
  * La imagen la sirve {@link CaptchaServlet} ({@code /captcha}); el código queda en la sesión con vigencia de
- * 5 minutos y se usa una sola vez (acierte o no). Se apaga con {@code LOGIN_CAPTCHA=0} en el .env (solo para
- * ambientes de prueba automatizada).
+ * 5 minutos y se usa una sola vez (acierte o no). Siempre está encendido: ya no se puede apagar desde el .env
+ * ({@code LOGIN_CAPTCHA} se ignora).
  */
 public final class Captcha {
 
@@ -40,8 +39,9 @@ public final class Captcha {
     private Captcha() {
     }
 
+    /** Siempre {@code true}: el código de verificación se pide en todos los logins, en cualquier ambiente. */
     public static boolean activo() {
-        return !"0".equals(Entorno.get("LOGIN_CAPTCHA", "1").trim());
+        return true;
     }
 
     static String nuevoCodigo() {
