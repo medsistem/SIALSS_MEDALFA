@@ -2,9 +2,10 @@
     Document   : ManualUsuario
     Created on : 17/11/2026
     Author     : sistemas_cedis
-    Updated on : 07/12/2026
+    Updated on : 22/12/2026
 --%><%-- Manual de usuario filtrado por el perfil de la sesión: solo los módulos y opciones de su menú.
-     Contenido: SAAISEM/Manuales (copiado a WEB-INF/manuales). PDF: servlet /ManualUsuario?formato=pdf (iText 2.1.7). --%>
+     Contenido: SAAISEM/Manuales (copiado a WEB-INF/manuales). PDF: servlet /ManualUsuario?formato=pdf (iText 2.1.7).
+     Lectura en voz alta (opcional): js/sialss-manual-voz.js, con la voz del navegador. --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
     HttpSession sesion = request.getSession();
@@ -33,6 +34,7 @@
     <body>
         <%@include file="jspf/sialssBarra.jspf"%>
         <%@include file="jspf/menuSialss.jspf"%>
+        <link href="<%=request.getContextPath()%>/css/sialss-manual-voz.css?v=1" rel="stylesheet">
         <div class="container sialss-manual" id="manual-inicio">
             <header class="sialss-manual__cabeza">
                 <div class="sialss-manual__titulo">
@@ -46,6 +48,11 @@
                     </ul>
                 </div>
                 <div class="sialss-manual__acciones">
+                    <% if (!manual.capitulos().isEmpty()) { %>
+                    <label class="sialss-voz__interruptor" for="manual-voz">
+                        <input type="checkbox" role="switch" id="manual-voz" autocomplete="off"> Leer en voz alta
+                    </label>
+                    <% } %>
                     <% if (administra) { %>
                     <form method="get" action="ManualUsuario.jsp" class="sialss-manual__perfil">
                         <label for="manual-perfil">Ver el manual del perfil</label>
@@ -63,13 +70,31 @@
                         Descargar PDF
                     </a>
                 </div>
+                <p class="sialss-manual__nota sialss-voz__aviso" id="manual-voz-aviso" role="status" hidden></p>
             </header>
             <% if (manual.capitulos().isEmpty()) { %>
             <p class="sialss-manual__nota">Este perfil no tiene opciones en el menú, por eso el manual no tiene módulos.</p>
             <% } %>
             <%=mx.medalfa.sialss.manual.ManualUsuario.html(manual)%>
+            <div class="sialss-voz__barra" id="manual-voz-barra" role="group" aria-label="Lectura en voz alta" hidden>
+                <p class="sialss-voz__titulo" id="manual-voz-titulo"></p>
+                <button type="button" class="sialss-boton" id="manual-voz-anterior">Anterior</button>
+                <button type="button" class="sialss-boton sialss-boton--primario" id="manual-voz-leer">Escuchar todo</button>
+                <button type="button" class="sialss-boton" id="manual-voz-siguiente">Siguiente</button>
+                <button type="button" class="sialss-boton" id="manual-voz-detener">Detener</button>
+                <label>Velocidad
+                    <select id="manual-voz-velocidad">
+                        <option value="0.8">Lenta</option>
+                        <option value="1" selected>Normal</option>
+                        <option value="1.25">Rápida</option>
+                        <option value="1.5">Muy rápida</option>
+                    </select>
+                </label>
+                <label>Voz <select id="manual-voz-voz"></select></label>
+            </div>
         </div>
         <script src="<%=request.getContextPath()%>/js/sialss-manual.js?v=1" defer></script>
+        <script src="<%=request.getContextPath()%>/js/sialss-manual-voz.js?v=1" defer></script>
         <%@include file="jspf/piePagina.jspf" %>
     </body>
 </html>

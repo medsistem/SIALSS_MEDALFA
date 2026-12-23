@@ -1,0 +1,39 @@
+/* Manual de usuario: lectura en voz alta (ManualUsuario.jsp + js/sialss-manual-voz.js).
+   Author: sistemas_cedis · 22/12/2026 */
+.sialss-voz__interruptor { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; margin: 0; font-weight: 600; cursor: pointer; }
+.sialss-voz__interruptor input {
+  appearance: none; position: relative; flex: none; width: 44px; height: 24px; margin: 0; border-radius: 999px;
+  background: var(--s-texto-2); cursor: pointer; transition: background .15s;
+}
+.sialss-voz__interruptor input::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--s-blanco); transition: transform .15s;
+}
+.sialss-voz__interruptor input:checked { background: var(--s-turquesa-osc); }
+.sialss-voz__interruptor input:checked::after { transform: translateX(20px); }
+.sialss-voz__interruptor input:disabled { opacity: .5; cursor: not-allowed; }
+.sialss-voz__interruptor input:focus-visible, .sialss-voz__barra :focus-visible, .sialss-voz__escuchar:focus-visible { outline: 3px solid var(--s-lima); outline-offset: 2px; }
+.sialss-voz__aviso { flex-basis: 100%; margin: 0; }
+
+/* Los botones "Escuchar" solo se ven con la lectura en voz alta encendida. */
+.sialss-voz__escuchar { display: none; margin-left: 10px; vertical-align: middle; letter-spacing: normal; }
+.sialss-voz .sialss-voz__escuchar { display: inline-block; }
+.sialss-manual__capitulo > h2 .sialss-voz__escuchar { margin-left: auto; }
+.sialss-voz__actual { background: var(--s-cambio-fondo); box-shadow: 0 0 0 4px var(--s-cambio-fondo); border-radius: 2px; }
+.sialss-manual__tabla tbody tr.sialss-voz__actual td { background: var(--s-cambio-fondo); }
+
+.sialss-voz__barra {
+  position: sticky; bottom: calc(var(--s-alto-pie) + 14px); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding: 12px 16px;
+  background: var(--s-superficie); border: 1px solid var(--s-borde); border-top: 4px solid var(--s-turquesa-osc); border-radius: var(--s-radio); box-shadow: 0 6px 24px rgba(0, 0, 0, .2);
+}
+.sialss-voz__barra[hidden] { display: none; }
+.sialss-voz__titulo { flex: 1 1 220px; margin: 0; font-weight: 600; }
+.sialss-voz__barra .sialss-boton:disabled { opacity: .5; cursor: not-allowed; }
+.sialss-voz__barra label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 600; color: var(--s-texto-2); }
+.sialss-voz__barra select { min-height: 42px; max-width: 190px; padding: 6px 10px; font: inherit; color: var(--s-texto); background: var(--s-superficie); border: 1px solid var(--s-borde); border-radius: var(--s-radio); }
+@media (max-width: 600px) {
+  .sialss-voz__barra { gap: 8px; padding: 10px; }
+  .sialss-voz__barra .sialss-boton { flex: 1 1 40%; padding: 8px 10px; }
+  .sialss-voz__titulo { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .sialss-voz__interruptor input, .sialss-voz__interruptor input::after { transition: none; } }
+@media print { .sialss-voz__barra, .sialss-voz .sialss-voz__escuchar, .sialss-voz__aviso { display: none !important; } }
