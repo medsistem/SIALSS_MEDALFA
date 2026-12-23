@@ -2,7 +2,7 @@
     Document   : catalogoSimple
     Created on : 21/12/2026
     Author     : sistemas_cedis
-    Updated on : 21/12/2026
+    Updated on : 23/12/2026
 --%><%-- Pantalla común de los catálogos de clave y descripción (mx.medalfa.sialss.catalogos.CatalogoSimple): lista con
      buscador y alta sin repetidos. La página que lo incluye define antes "cat" (CatalogoSimple). Servlet: cat.ruta. --%>
 <%@ page pageEncoding="UTF-8" %>
@@ -66,7 +66,7 @@
                     <datalist id="cs-tipos"></datalist>
                     <% } %>
                     <p class="sialss-pin__ayuda" id="cs-ayuda">Hasta <%=cat.largoNombre%> caracteres; se guarda en mayúsculas. La clave
-                        la asigna el sistema (la siguiente a la mayor).</p>
+                        la asigna el sistema (la siguiente a la mayor<%=cat.claveReservada == null ? "" : ", sin contar la " + cat.claveReservada%>).</p>
                     <p class="sialss-cat__aviso" id="cs-aviso" hidden></p>
                     <button type="submit" class="sialss-boton sialss-boton--primario sialss-boton--ancho" id="cs-guardar">Dar de alta</button>
                 </form>

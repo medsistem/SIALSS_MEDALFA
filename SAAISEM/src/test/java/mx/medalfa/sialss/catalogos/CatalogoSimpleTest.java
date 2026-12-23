@@ -2,7 +2,7 @@
  * Document   : CatalogoSimpleTest
  * Created on : 21/12/2026
  * Author     : sistemas_cedis
- * Updated on : 21/12/2026
+ * Updated on : 23/12/2026
  */
 package mx.medalfa.sialss.catalogos;
 
@@ -73,5 +73,22 @@ class CatalogoSimpleTest {
         assertNotNull(TIPO.revisar("EQUIPO'; DROP", ""));
         assertNotNull(TIPO.revisar("<SCRIPT>", ""));
         assertNotNull(ORI.revisar("MDF", "ADMIN\"X"));
+    }
+
+    @Test
+    void elOrigen100EsReservadoYNoCuentaParaLaSiguiente() {
+        assertTrue(ORI.esReservada(100));
+        assertFalse(ORI.esReservada(5));
+        assertEquals(6, ORI.siguiente(5));
+        assertEquals(1, ORI.siguiente(0));
+        assertEquals(101, ORI.siguiente(99));
+    }
+
+    @Test
+    void elTipoDeMedicamentoNoTieneReservada() {
+        assertNull(TIPO.claveReservada);
+        assertFalse(TIPO.esReservada(100));
+        assertEquals(100, TIPO.siguiente(99));
+        assertEquals(2525, TIPO.siguiente(2524));
     }
 }

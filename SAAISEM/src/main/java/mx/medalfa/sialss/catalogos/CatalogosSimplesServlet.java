@@ -2,7 +2,7 @@
  * Document   : CatalogosSimplesServlet
  * Created on : 21/12/2026
  * Author     : sistemas_cedis
- * Updated on : 21/12/2026
+ * Updated on : 23/12/2026
  */
 package mx.medalfa.sialss.catalogos;
 
@@ -76,7 +76,15 @@ public class CatalogosSimplesServlet extends HttpServlet {
                         MenuSialss.idUsuario(s.getAttribute("IdUsu")), cat.pagina);
     }
 
+    /** Lo que se muestra: sin la clave reservada (origen 100). */
     static List<Registro> lista(Connection c, CatalogoSimple cat) throws SQLException {
+        List<Registro> r = new ArrayList<>(todos(c, cat));
+        r.removeIf(x -> cat.esReservada(x.clave()));
+        return r;
+    }
+
+    /** Todos, con la reservada: para no repetir un nombre. */
+    static List<Registro> todos(Connection c, CatalogoSimple cat) throws SQLException {
         String sql = "SELECT " + cat.colClave + ", " + cat.colNombre + (cat.tieneTipo() ? ", " + cat.colTipo : "")
                 + " FROM " + cat.tabla + " ORDER BY " + cat.colClave;
         List<Registro> r = new ArrayList<>();
@@ -139,13 +147,14 @@ public class CatalogosSimplesServlet extends HttpServlet {
                 // Bloquea el catálogo mientras revisa y toma la clave siguiente: dos altas a la vez no chocan.
                 int clave;
                 try (Statement st = c.createStatement();
-                     ResultSet rs = st.executeQuery("SELECT COALESCE(MAX(" + cat.colClave + "), 0) + 1 FROM "
-                             + cat.tabla + " FOR UPDATE")) {
+                     ResultSet rs = st.executeQuery("SELECT COALESCE(MAX(" + cat.colClave + "), 0) FROM " + cat.tabla
+                             + (cat.claveReservada == null ? "" : " WHERE " + cat.colClave + " <> " + cat.claveReservada)
+                             + " FOR UPDATE")) {
                     rs.next();
-                    clave = rs.getInt(1);
+                    clave = cat.siguiente(rs.getInt(1));
                 }
                 Parecidos registrados = new Parecidos(false);
-                for (Registro r : lista(c, cat)) {
+                for (Registro r : todos(c, cat)) {
                     registrados.agregar(r.nombre());
                 }
                 Parecidos.Coincidencia ya = registrados.buscar(nombre);
